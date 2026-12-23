@@ -1,5 +1,6 @@
 //! Everything a designer edits: plain tables, no logic.
 
+pub mod advice;
 pub mod difficulties;
 pub mod foes;
 pub mod gods;

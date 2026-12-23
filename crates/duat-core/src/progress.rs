@@ -1,5 +1,5 @@
 //! What the player keeps between runs: records, unlocked mummies and
-//! difficulties, and everything ever met.
+//! difficulties, everything ever met, and what was already explained.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -7,6 +7,7 @@ use serde::de::value::{Error, StrDeserializer};
 use serde::de::{Deserializer, IgnoredAny, IntoDeserializer};
 use serde::{Deserialize, Serialize};
 
+use crate::content::advice::Advice;
 use crate::content::difficulties::TOP_DIFFICULTY;
 use crate::content::foes::FoeKind;
 use crate::content::heroes::{HeroId, Unlock};
@@ -14,6 +15,7 @@ use crate::content::hours::LAST_HOUR;
 use crate::content::relics::RelicId;
 use crate::content::weapons::WeaponId;
 use crate::run::{Run, Stage};
+use crate::world::{Event, Loot, World};
 
 /// Runs in the list of the last ones.
 const MOST_PAST: usize = 10;
@@ -74,6 +76,8 @@ pub struct Progress {
     pub relics: BTreeSet<RelicId>,
     #[serde(deserialize_with = "known")]
     pub weapons: BTreeSet<WeaponId>,
+    #[serde(deserialize_with = "known")]
+    advised: BTreeSet<Advice>,
 }
 
 /// Reads a list without the entries that this version does not know. A relic
@@ -124,8 +128,28 @@ impl Progress {
         !self.taught && self.best_hour == 0
     }
 
+    /// Call it at the end of the tutorial. Somebody who skips it still gets
+    /// all the advice.
     pub fn finish_tutorial(&mut self) {
         self.taught = true;
+        self.advised.extend([Advice::Linen, Advice::Boat]);
+    }
+
+    /// Advice for something that the player meets for the first time.
+    pub fn advise(&mut self, world: &World) -> Option<Advice> {
+        if world.tutor().is_some() {
+            return None;
+        }
+        let golden = world.marks.iter().any(|mark| mark.gilded).then_some(Advice::Golden);
+        let news = world.events.iter().filter_map(|event| match event {
+            Event::Hurt { .. } => Some(Advice::Linen),
+            Event::BarqueComes => Some(Advice::Boat),
+            Event::Picked { loot: Loot::Chest, .. } => Some(Advice::Chest),
+            // Ammit does not end the hour, and the judgement announces her.
+            Event::BossComes(kind) if *kind != FoeKind::Ammit => Some(Advice::Boss),
+            _ => None,
+        });
+        news.chain(golden).find(|&advice| self.advised.insert(advice))
     }
 
     /// Takes over what is new in a run. Call it after every hour. Returns the
@@ -202,6 +226,7 @@ fn is_won(run: &Run) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::world::Input;
 
     fn run(stage: Stage) -> Run {
         let mut run = Run::new(HeroId::Ankhu, WeaponId::Khopesh, 0, 1);
@@ -316,6 +341,20 @@ mod tests {
         progress.observe(&mut run);
         assert_eq!(progress.slain, 7);
         assert!(progress.foes.contains(&FoeKind::Asp));
+    }
+
+    #[test]
+    fn advice_comes_once() {
+        let mut progress = Progress::default();
+        let mut run = run(Stage::Hour);
+        let mut heard = Vec::new();
+        while run.stage == Stage::Hour {
+            run.tick(Input::default());
+            heard.extend(run.world.as_ref().and_then(|world| progress.advise(world)));
+        }
+        heard.sort();
+        assert!(heard.starts_with(&[Advice::Linen, Advice::Boat]), "{heard:?}");
+        assert!(heard.is_sorted_by(|a, b| a < b), "{heard:?} has something twice");
     }
 
     #[test]
