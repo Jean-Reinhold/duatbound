@@ -255,12 +255,10 @@ fn next_hour(run: &Run) -> Html {
     let next = hour(number);
     html! {
         footer.onward {
-            @if let Some(boss) = next.boss { (portrait(boss)) }
+            (portrait(next.boss))
             div {
                 h2 { "Hour " (number) ": " (next.name) }
-                @if let Some(boss) = next.boss {
-                    p { (icon("boss")) "Boss: " (boss.def().name) }
-                }
+                p { (icon("boss")) "Boss: " (next.boss.def().name) }
                 @if run.ammit_hunts() { p.danger { (icon("boss")) "Ammit hunts you" } }
                 @if let Some(omen) = next.omen { p { (omen.text()) } }
                 @if let Some((at, limit)) = run.next_weighing() {

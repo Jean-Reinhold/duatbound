@@ -43,14 +43,15 @@ pub struct HourDef {
     pub line: &'static str,
     pub realm: Realm,
     pub omen: Option<Omen>,
-    /// Seconds until the boss comes. Without a boss, the hour is over then.
+    /// Seconds until the boss comes.
     pub seconds: f32,
     /// Packs per second, averaged over the countdown.
     pub rate: f32,
     /// Living foes at which spawning pauses.
     pub crowd: usize,
     pub elites: u8,
-    pub boss: Option<FoeKind>,
+    /// It comes when the countdown is over, and the hour ends when it falls.
+    pub boss: FoeKind,
     pub foes: &'static [(FoeKind, f32)],
 }
 
@@ -69,7 +70,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 0.5,
         crowd: 40,
         elites: 0,
-        boss: Some(FoeKind::GateBaboon),
+        boss: FoeKind::GateBaboon,
         foes: &[(FoeKind::Scarab, 10.0), (FoeKind::Locust, 2.0)],
     },
     HourDef {
@@ -81,7 +82,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 0.8,
         crowd: 50,
         elites: 0,
-        boss: Some(FoeKind::RedHippo),
+        boss: FoeKind::RedHippo,
         foes: &[(FoeKind::Scarab, 8.0), (FoeKind::Locust, 4.0), (FoeKind::Asp, 4.0)],
     },
     HourDef {
@@ -93,7 +94,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 0.92,
         crowd: 60,
         elites: 1,
-        boss: Some(FoeKind::Double),
+        boss: FoeKind::Double,
         foes: &[
             (FoeKind::Scarab, 6.0),
             (FoeKind::Shabti, 5.0),
@@ -110,7 +111,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.02,
         crowd: 70,
         elites: 1,
-        boss: Some(FoeKind::WalkingSerpent),
+        boss: FoeKind::WalkingSerpent,
         foes: &[
             (FoeKind::Asp, 5.0),
             (FoeKind::Scorpion, 5.0),
@@ -127,7 +128,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 0.84,
         crowd: 60,
         elites: 0,
-        boss: Some(FoeKind::Colossus),
+        boss: FoeKind::Colossus,
         foes: &[(FoeKind::Shabti, 5.0), (FoeKind::Scarab, 6.0), (FoeKind::Scorpion, 2.0)],
     },
     HourDef {
@@ -139,7 +140,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.0,
         crowd: 85,
         elites: 1,
-        boss: Some(FoeKind::BlackSun),
+        boss: FoeKind::BlackSun,
         foes: &[
             (FoeKind::Jackal, 5.0),
             (FoeKind::IbisScribe, 4.0),
@@ -156,7 +157,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.28,
         crowd: 95,
         elites: 2,
-        boss: Some(FoeKind::Khamsin),
+        boss: FoeKind::Khamsin,
         foes: &[
             (FoeKind::Crocodile, 3.0),
             (FoeKind::Asp, 5.0),
@@ -173,7 +174,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.34,
         crowd: 80,
         elites: 0,
-        boss: Some(FoeKind::ScorpionQueen),
+        boss: FoeKind::ScorpionQueen,
         foes: &[
             (FoeKind::Scorpion, 5.0),
             (FoeKind::Asp, 4.0),
@@ -191,7 +192,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.42,
         crowd: 105,
         elites: 2,
-        boss: Some(FoeKind::LastOarsman),
+        boss: FoeKind::LastOarsman,
         foes: &[
             (FoeKind::JarMimic, 4.0),
             (FoeKind::Guardian, 2.0),
@@ -209,7 +210,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.45,
         crowd: 115,
         elites: 2,
-        boss: Some(FoeKind::Drowned),
+        boss: FoeKind::Drowned,
         foes: &[
             (FoeKind::Crocodile, 4.0),
             (FoeKind::Shade, 4.0),
@@ -227,7 +228,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 0.98,
         crowd: 125,
         elites: 3,
-        boss: Some(FoeKind::PitKeeper),
+        boss: FoeKind::PitKeeper,
         foes: &[
             (FoeKind::Uraeus, 4.0),
             (FoeKind::Guardian, 2.5),
@@ -245,7 +246,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.9,
         crowd: 70,
         elites: 0,
-        boss: Some(FoeKind::Apep),
+        boss: FoeKind::Apep,
         foes: &[
             (FoeKind::Jackal, 4.0),
             (FoeKind::Asp, 4.0),
@@ -267,7 +268,7 @@ pub static PRACTICE: HourDef = HourDef {
     rate: 0.75,
     crowd: 12,
     elites: 0,
-    boss: Some(FoeKind::GateBaboon),
+    boss: FoeKind::GateBaboon,
     foes: &[(FoeKind::Scarab, 10.0), (FoeKind::Locust, 2.0)],
 };
 

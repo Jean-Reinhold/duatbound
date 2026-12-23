@@ -297,7 +297,7 @@ impl World {
 
     /// The clock ran out. The boss of the hour fights, or it is about to rise.
     pub fn is_boss_time(&self) -> bool {
-        self.def.boss.is_some() && self.time >= self.seconds
+        self.time >= self.seconds
     }
 
     pub fn is_done(&self) -> bool {
@@ -361,11 +361,6 @@ impl World {
         self.move_loot(false);
         self.bury_the_slain();
         self.teach();
-        // A boss ends its hour itself, when it falls.
-        let timed = self.def.boss.is_none();
-        if self.phase == Phase::Fight && timed && self.time >= self.seconds {
-            self.end_hour();
-        }
     }
 
     fn remember_positions(&mut self) {

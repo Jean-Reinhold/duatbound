@@ -50,7 +50,8 @@ impl Spawner {
         let mut gilded: Vec<f32> =
             (0..def.elites + extra).map(|_| rng.range(0.2, 0.75) * def.seconds).collect();
         gilded.sort_by(|a, b| b.total_cmp(a));
-        Self { wait: 0.3, gilded, boss: def.boss, ammit: ammit.then_some(def.seconds * 0.16) }
+        let ammit = ammit.then_some(def.seconds * 0.16);
+        Self { wait: 0.3, gilded, boss: Some(def.boss), ammit }
     }
 
     /// Sends nobody until it wakes.
@@ -58,9 +59,9 @@ impl Spawner {
         Self { wait: f32::INFINITY, gilded: Vec::new(), boss: None, ammit: None }
     }
 
-    pub fn wake(&mut self, boss: Option<FoeKind>) {
+    pub fn wake(&mut self, boss: FoeKind) {
         self.wait = 0.3;
-        self.boss = boss;
+        self.boss = Some(boss);
     }
 }
 

@@ -161,8 +161,7 @@ impl Hud {
         let duel = world.is_boss_time();
         let ticks = left.is_finite() && !duel;
         self.clock.set(if ticks { format!("{left}") } else { String::new() });
-        let boss_waits = ticks && world.def().boss.is_some();
-        self.until.set(if boss_waits { "until the boss" } else { "" }.to_owned());
+        self.until.set(if ticks { "until the boss" } else { "" }.to_owned());
         if duel != self.duel {
             self.duel = duel;
             let _ = self.root.class_list().toggle_with_force("duel", duel);

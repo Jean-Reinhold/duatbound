@@ -67,8 +67,10 @@ fn the_four_jars_cover_every_stat_once() {
 fn hours_only_name_common_foes_and_real_bosses() {
     for hour in &HOURS {
         assert!(hour.foes.iter().all(|(kind, weight)| !kind.def().boss && *weight > 0.0));
-        assert!(hour.boss.is_none_or(|kind| kind.def().boss), "{}", hour.name);
+        assert!(hour.boss.def().boss, "{}", hour.name);
     }
+    let bosses: HashSet<FoeKind> = HOURS.iter().map(|hour| hour.boss).collect();
+    assert_eq!(bosses.len(), HOURS.len(), "two hours share a boss");
 }
 
 #[test]
