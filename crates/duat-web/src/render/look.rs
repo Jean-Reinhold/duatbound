@@ -100,6 +100,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         FoeKind::Colossus => {
             look(BOSSES_COLOSSUS, 212.0, [(188.0, 86.0), (183.0, 103.0)], EMBER, 2.4, 0.0)
         }
+        FoeKind::BlackSun => {
+            look(BOSSES_BLACK_SUN, 200.0, [(128.0, 129.0), (135.5, 122.0)], EMBER, 2.0, 20.0)
+        }
         FoeKind::ScorpionQueen => {
             look(BOSSES_SCORPION_QUEEN, 200.0, [(182.0, 64.0), (179.0, 102.0)], CARNELIAN, 6.0, 0.0)
         }
@@ -235,6 +238,7 @@ pub fn shot(look: ShotLook) -> ShotDrawing {
 
 pub fn bolt(look: BoltLook) -> (Sprite, f32, Color) {
     match look {
+        BoltLook::Flame => (SHOTS_BOLT_FLAME, 30.0, EMBER),
         BoltLook::Drop => (SHOTS_BOLT_DROP, 28.0, WATER),
         BoltLook::Ink => (SHOTS_BOLT_INK, 27.0, VIOLET),
         BoltLook::Sting => (SHOTS_BOLT_STING, 26.0, CARNELIAN),

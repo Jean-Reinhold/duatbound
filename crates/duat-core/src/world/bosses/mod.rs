@@ -3,6 +3,7 @@
 
 mod ammit;
 mod apep;
+mod black_sun;
 mod colossus;
 mod double;
 mod drowned;
@@ -145,6 +146,12 @@ impl World {
             let aim = turn + f32::from(index) * TAU / f32::from(count);
             self.shoot(look, foe.pos, aim, speed, foe.damage);
         }
+    }
+
+    /// Fire that bursts out of a marked circle and stays for a while.
+    fn ignite(&mut self, at: Vec2, radius: f32, delay: f32, damage: f32) {
+        let at = self.clamp(at, 20.0);
+        self.threaten(Threat { kind: ThreatKind::Fire, at, radius, age: 0.0, delay, damage });
     }
 
     /// Calls common foes to the side of a boss.

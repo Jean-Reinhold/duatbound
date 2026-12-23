@@ -27,6 +27,7 @@ ids!(
         Double,
         WalkingSerpent,
         Colossus,
+        BlackSun,
         ScorpionQueen,
         LastOarsman,
         Drowned,
@@ -340,6 +341,21 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         ka: 40.0,
         boss: true,
         lore: "The hill in the cavern stood up.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::BlackSun,
+        name: "The Black Sun",
+        life: 121.0,
+        damage: 5.0,
+        speed: 62.0,
+        radius: 46.0,
+        mass: 40.0,
+        gold: 14.0,
+        ka: 14.0,
+        flies: true,
+        boss: true,
+        lore: "What is left of the sun after the day has used it up.",
         ..BASE
     },
     FoeDef {

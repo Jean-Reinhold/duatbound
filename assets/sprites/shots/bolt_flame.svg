@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Fire of the burnt sun: a black core with a slit of embers, two tails. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M58 33C58 44 50.5 52 40.5 52C30 52 26 44 17.5 45C12.5 46 9 49.5 6 55C5 44.5 8.5 37.5 14.5 34.5C19.5 32 23.5 31 26.5 26C29 20 25 14 17.5 9C29 7 36 10 40.5 14C51 14 58 22 58 33Z" fill="#c9402f"/>
+    <path d="M54 33C54 41.5 48.5 47.5 40.5 47.5C32 47.5 28 40.5 20 40.5C16.5 40.5 14 41.5 11.5 44C13.5 39.5 17 37.5 21 36.5C27 35 31 32 32.5 27C33.5 22 32 17 28.5 13.5C34 14 37.5 16 39.5 18.5C48.5 18.5 54 24.5 54 33Z" fill="#f4b83a" stroke="none"/>
+    <path d="M54 33C54 24.5 48.5 18.5 39.5 18.5C37.5 16 34 14 28.5 13.5C31 16 32.8 19.5 32.8 23C38 21 48.5 22 50 34C51 40 47 45 42.5 47.3C49.5 46.5 54 40.5 54 33Z" fill="#ffe08a" stroke="none"/>
+    <circle cx="41" cy="33.5" r="9" fill="#1a1224" stroke="none"/>
+    <path d="M41 27C45.5 30.5 45.5 36.5 41 40C36.5 36.5 36.5 30.5 41 27Z" fill="#f0785a" stroke="none"/>
+  </g>
+</svg>
