@@ -19,17 +19,17 @@ pub use arms::{Arm, Swing};
 pub use event::{BurstKind, Event, HitKind, Loot};
 pub use foes::{Foe, Mood};
 pub use hazards::{Ring, Stream, Threat, ThreatKind, Zone, ZoneKind};
-pub use player::{Player, STEP_COOLDOWN};
+pub use player::{DASH_COOLDOWN, Player};
 pub use servants::Servant;
 pub use shots::{Bolt, BoltLook, Shot, ShotMotion};
 pub use spawner::Mark;
 
+use crate::content::difficulties::{DifficultyDef, difficulty};
 use crate::content::foes::FoeKind;
 use crate::content::heroes::{Gift, HeroId};
 use crate::content::hours::{self, HourDef, LAST_HOUR, Omen};
 use crate::content::jars::Jar;
 use crate::content::relics::Power;
-use crate::content::seals::{SealDef, seal};
 use crate::content::weapons::WeaponId;
 use crate::rng::Rng;
 use crate::stats::{Stat, Stats};
@@ -49,11 +49,11 @@ const FALL_SECONDS: f32 = 2.2;
 pub struct Input {
     /// Direction to walk. Longer vectors are cut to length one.
     pub steer: Vec2,
-    /// Falls to sand and gathers again a few paces ahead.
-    pub step: bool,
+    /// Turns to sand and gathers again a few paces ahead.
+    pub dash: bool,
 }
 
-/// A weapon in a linen strip. `rank` runs from 0 to 3.
+/// A weapon in a slot. `rank` runs from 0 to 3.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Held {
     pub weapon: WeaponId,
@@ -67,9 +67,9 @@ pub struct Loadout {
     pub stats: Stats,
     pub arms: Vec<Held>,
     pub powers: [u8; Power::COUNT],
-    /// Open seals of each canopic jar, zero to two.
-    pub open_seals: [u8; 4],
-    /// Killing blows that the hero can still survive this night.
+    /// Powers that each canopic jar grants, zero to two.
+    pub jar_powers: [u8; 4],
+    /// Deaths that the hero can still survive in this run.
     pub lives: u8,
 }
 
@@ -78,8 +78,8 @@ impl Loadout {
         self.powers[power as usize] > 0
     }
 
-    pub fn jar(&self, jar: Jar, seal: u8) -> bool {
-        self.open_seals[jar as usize] >= seal
+    pub fn jar(&self, jar: Jar, power: u8) -> bool {
+        self.jar_powers[jar as usize] >= power
     }
 
     pub fn gift(&self) -> Gift {
@@ -99,15 +99,16 @@ pub enum Phase {
 /// What the run takes out of the hour.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Gains {
-    pub deben: i32,
+    pub gold: i32,
     pub ka: f32,
     pub chests: u8,
     pub slain: u32,
+    pub foes: Vec<(FoeKind, u32)>,
     pub ammit_slain: bool,
     pub ankh_broken: bool,
     pub damage: Vec<f32>,
-    pub linen_lost: f32,
-    pub linen_rewrapped: f32,
+    pub health_lost: f32,
+    pub health_recovered: f32,
 }
 
 /// The boat of the sun. Standing in its light speeds attacks and mends linen.
@@ -134,7 +135,7 @@ pub struct Pickup {
     pull: f32,
 }
 
-/// Linen torn off by a hit. The mummy can walk over it to wrap it back on.
+/// Linen torn off by a hit. Walking over it gives part of the health back.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Scrap {
     pub pos: Vec2,
@@ -172,7 +173,7 @@ pub struct World {
     pub gains: Gains,
     /// What happened in the last step. Every step starts with an empty list.
     pub events: Vec<Event>,
-    seal: &'static SealDef,
+    difficulty: &'static DifficultyDef,
     rng: Rng,
     grid: Grid,
     spawner: Spawner,
@@ -180,8 +181,8 @@ pub struct World {
     trail: VecDeque<Vec2>,
     next_id: u32,
     clocks: Clocks,
-    /// Linen that Siphon may still restore in this second.
-    siphon_left: f32,
+    /// Health that Life steal may still restore in this second.
+    steal_left: f32,
 }
 
 /// Timers of the relic powers.
@@ -196,15 +197,15 @@ struct Clocks {
 
 impl World {
     /// `ammit` sends the eater of hearts into this hour.
-    pub fn new(hour: u8, seal_number: u8, load: Loadout, ammit: bool, mut rng: Rng) -> Self {
+    pub fn new(hour: u8, number: u8, load: Loadout, ammit: bool, mut rng: Rng) -> Self {
         let def = hours::hour(hour);
-        let seal = seal(seal_number);
+        let difficulty = difficulty(number);
         let half = match hour {
             0..=3 => Vec2::new(700.0, 470.0),
             4..=8 => Vec2::new(780.0, 520.0),
             _ => Vec2::new(860.0, 570.0),
         };
-        let spawner = Spawner::new(hour, def, seal, ammit, &mut rng);
+        let spawner = Spawner::new(hour, def, difficulty, ammit, &mut rng);
         let streams = if def.omen == Some(Omen::Flood) {
             hazards::lay_streams(half, &mut rng)
         } else {
@@ -234,14 +235,14 @@ impl World {
             gains: Gains { damage: vec![0.0; load.arms.len()], ..Gains::default() },
             events: Vec::new(),
             load,
-            seal,
+            difficulty,
             rng,
             grid: Grid::default(),
             spawner,
             trail: VecDeque::new(),
             next_id: 1,
             clocks: Clocks::default(),
-            siphon_left: SIPHON_PER_SECOND,
+            steal_left: STEAL_PER_SECOND,
         };
         world.call_servants();
         world
@@ -265,7 +266,7 @@ impl World {
 
     /// True when the mummy unravelled in this hour.
     pub fn is_lost(&self) -> bool {
-        self.player.linen <= 0.0
+        self.player.health <= 0.0
     }
 
     pub fn step(&mut self, input: Input) {
@@ -298,7 +299,7 @@ impl World {
 
     fn fight(&mut self, input: Input) {
         self.time += DT;
-        self.siphon_left = (self.siphon_left + SIPHON_PER_SECOND * DT).min(SIPHON_PER_SECOND);
+        self.steal_left = (self.steal_left + STEAL_PER_SECOND * DT).min(STEAL_PER_SECOND);
         self.eclipse = (self.eclipse - DT).max(0.0);
         self.move_barque();
         self.move_player(input);
@@ -436,10 +437,10 @@ impl World {
     }
 
     /// Drops rings that add up to `amount`, in as few pieces as the values allow.
-    fn drop_deben(&mut self, mut amount: i32, at: Vec2) {
+    fn drop_gold(&mut self, mut amount: i32, at: Vec2) {
         for value in [20, 5, 1] {
             while amount >= value {
-                self.drop_loot(Loot::Deben(value), at);
+                self.drop_loot(Loot::Gold(value), at);
                 amount -= value;
             }
         }
@@ -499,8 +500,8 @@ impl World {
 
     fn take(&mut self, pickup: Pickup) {
         match pickup.loot {
-            Loot::Deben(value) => self.gains.deben += value,
-            Loot::Bread => self.mend(6.0),
+            Loot::Gold(value) => self.gains.gold += value,
+            Loot::Bread => self.heal(6.0),
             Loot::Chest => self.gains.chests = self.gains.chests.saturating_add(1),
         }
         self.events.push(Event::Picked { loot: pickup.loot, at: pickup.pos });
@@ -514,37 +515,37 @@ impl World {
 
     /// Damage factor from the state of the mummy, on top of the stats.
     fn fury(&self) -> f32 {
-        let full = self.player.linen / self.player.max_linen;
+        let full = self.player.health / self.player.max_health;
         let mut fury = 1.0;
         if self.load.gift() == Gift::Unravelled {
             fury += 1.0 - full.clamp(0.0, 1.0);
         }
-        if self.load.has(Power::FullLinenMight) && full > 0.8 {
+        if self.load.has(Power::FullHealthPower) && full > 0.8 {
             fury *= 1.2;
         }
         fury
     }
 
     /// Attack speed factor, with the sun and the lotus.
-    fn haste(&self) -> f32 {
+    fn attack_speed(&self) -> f32 {
         let lotus = if self.player.lotus > 0.0 { 0.3 } else { 0.0 };
-        self.load.stats.haste_factor() * (1.0 + 0.25 * self.sunlight() + lotus)
+        self.load.stats.attack_speed_factor() * (1.0 + 0.25 * self.sunlight() + lotus)
     }
 
-    fn reach(&self) -> f32 {
-        self.load.stats.reach_factor()
+    fn range(&self) -> f32 {
+        self.load.stats.range_factor()
     }
 
-    fn heka(&self) -> f32 {
-        self.load.stats.power(Stat::Heka) * self.fury()
+    fn magic(&self) -> f32 {
+        self.load.stats.power(Stat::Magic) * self.fury()
     }
 
-    fn might(&self) -> f32 {
-        self.load.stats.power(Stat::Might) * self.fury()
+    fn strength(&self) -> f32 {
+        self.load.stats.power(Stat::Strength) * self.fury()
     }
 }
 
-const SIPHON_PER_SECOND: f32 = 6.0;
+const STEAL_PER_SECOND: f32 = 6.0;
 
 impl Barque {
     fn hidden() -> Self {

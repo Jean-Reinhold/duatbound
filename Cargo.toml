@@ -31,9 +31,16 @@ cast_possible_truncation = "allow"
 cast_possible_wrap = "allow"
 cast_precision_loss = "allow"
 cast_sign_loss = "allow"
-# These two fight the short, table-like style of the content modules.
+# These fight the short, table-like style of the content modules.
+match_same_arms = "allow"
 too_many_lines = "allow"
 unreadable_literal = "allow"
+# A foe has one special mood and a default one. A match reads best there.
+single_match_else = "allow"
+# Names such as `shot` and `slot` are clear enough.
+similar_names = "allow"
+# Settings and the state of the HUD are plain switches.
+struct_excessive_bools = "allow"
 # The crates are internal to this workspace.
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"

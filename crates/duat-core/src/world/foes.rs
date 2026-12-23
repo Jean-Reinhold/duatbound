@@ -6,12 +6,12 @@ use super::arms::{Blow, turn_toward};
 use super::hazards::{Threat, ThreatKind};
 use super::shots::{BoltLook, Shot};
 use super::{BurstKind, DT, Event, HitKind, Loot, World, player};
+use crate::content::difficulties::DifficultyDef;
 use crate::content::foes::{FoeDef, FoeKind, MAX_RADIUS};
 use crate::content::heroes::Gift;
 use crate::content::hours::{damage_scale, life_scale};
 use crate::content::jars::Jar;
 use crate::content::relics::Power;
-use crate::content::seals::SealDef;
 use crate::content::weapons::{Inflict, ShotLook};
 
 /// What a foe is doing. The renderer picks the pose from it.
@@ -55,7 +55,7 @@ pub struct Foe {
     /// Index of a coil behind the head of Apep.
     pub link: u8,
     pub burn_for: f32,
-    pub venom: f32,
+    pub poison: f32,
     pub slow_for: f32,
     pub held_for: f32,
     /// Seconds of the song of a priest.
@@ -69,7 +69,7 @@ pub struct Foe {
     at_rest: bool,
     knock: Vec2,
     burn_rate: f32,
-    venom_for: f32,
+    poison_for: f32,
     slow: f32,
     tick: f32,
 }
@@ -81,10 +81,11 @@ impl Foe {
         at: Vec2,
         gilded: bool,
         hour: u8,
-        seal: &SealDef,
+        difficulty: &DifficultyDef,
     ) -> Self {
         let def = kind.def();
-        let life = def.life * life_scale(hour) * seal.foe_life * if gilded { 7.0 } else { 1.0 };
+        let life =
+            def.life * life_scale(hour) * difficulty.foe_life * if gilded { 7.0 } else { 1.0 };
         Self {
             id,
             kind,
@@ -105,21 +106,21 @@ impl Foe {
             raged: false,
             link: 0,
             burn_for: 0.0,
-            venom: 0.0,
+            poison: 0.0,
             slow_for: 0.0,
             held_for: 0.0,
             sung_for: 0.0,
             damage: def.damage
                 * damage_scale(hour)
-                * seal.foe_damage
+                * difficulty.foe_damage
                 * if gilded { 1.4 } else { 1.0 },
-            speed: def.speed * seal.foe_speed * if gilded { 1.06 } else { 1.0 },
+            speed: def.speed * difficulty.foe_speed * if gilded { 1.06 } else { 1.0 },
             plan: 0,
             count: 0,
             at_rest: false,
             knock: Vec2::ZERO,
             burn_rate: 0.0,
-            venom_for: 0.0,
+            poison_for: 0.0,
             slow: 1.0,
             tick: 0.0,
         }
@@ -152,6 +153,49 @@ impl Foe {
     /// Eases the velocity toward the wanted one.
     pub(super) fn steer(&mut self, wanted: Vec2, grip: f32) {
         self.vel = self.vel.lerp(wanted, 1.0 - (-grip * DT).exp());
+    }
+
+    /// The side on which this foe walks around the player.
+    fn side(&self) -> f32 {
+        if self.id.is_multiple_of(2) { 1.0 } else { -1.0 }
+    }
+
+    /// Stands still, then rushes in the direction it chose when it stopped.
+    fn rush(&mut self, windup: f32, speed: f32, seconds: f32, rest: f32) {
+        match self.mood {
+            Mood::Windup => {
+                self.steer(Vec2::ZERO, 14.0);
+                self.facing = if self.aim.x < 0.0 { -1.0 } else { 1.0 };
+                if self.clock >= windup {
+                    self.go(Mood::Act);
+                }
+            }
+            Mood::Act => {
+                self.vel = self.aim * speed;
+                if self.clock >= seconds {
+                    self.go(Mood::Rest);
+                }
+            }
+            Mood::Rest => {
+                self.steer(Vec2::ZERO, 7.0);
+                if self.clock >= rest {
+                    self.go(Mood::Roam);
+                }
+            }
+            Mood::Roam | Mood::Hidden => {}
+        }
+    }
+
+    /// Walks to a comfortable distance and sidesteps there.
+    fn keep_range(&mut self, dir: Vec2, distance: f32, near: f32, far: f32) {
+        let wanted = if distance > far {
+            dir
+        } else if distance < near {
+            -dir
+        } else {
+            dir.perp() * self.side() * 0.45
+        };
+        self.steer(wanted * self.speed, 6.0);
     }
 
     fn is_common(&self) -> bool {
@@ -196,21 +240,21 @@ impl World {
         self.afflict(index, blow, damage);
 
         if blow.slot.is_some() {
-            if self.siphon_left >= 1.0 && self.rng.chance(blow.siphon) {
-                self.siphon_left -= 1.0;
-                self.mend(1.0);
+            if self.steal_left >= 1.0 && self.rng.chance(blow.life_steal) {
+                self.steal_left -= 1.0;
+                self.heal(1.0);
             }
             if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 0.5 {
                 self.clocks.feast -= 0.5;
-                self.mend(1.0);
+                self.heal(1.0);
             }
         }
     }
 
-    /// Knockback, fire, venom, slowness and ropes of one hit.
+    /// Knockback, fire, poison, slowness and ropes of one hit.
     fn afflict(&mut self, index: usize, blow: &Blow, damage: f32) {
         let charmer = self.load.gift() == Gift::Charmer && blow.slot.is_some();
-        let tooth = self.load.has(Power::VenomTouch) && blow.slot.is_some();
+        let tooth = self.load.has(Power::PoisonTouch) && blow.slot.is_some();
         let bitten =
             f32::from(u8::from(charmer)) + f32::from(u8::from(tooth && self.rng.chance(0.25)));
         let snared =
@@ -221,8 +265,8 @@ impl World {
         // The shove is a speed that friction eats within a fraction of a second.
         foe.knock += blow.dir * blow.knock * 3.0 / foe.def().mass;
         if bitten > 0.0 {
-            foe.venom = (foe.venom + bitten).min(MAX_VENOM);
-            foe.venom_for = 4.0;
+            foe.poison = (foe.poison + bitten).min(MAX_POISON);
+            foe.poison_for = 4.0;
         }
         if snared && foe.is_common() {
             foe.held_for = 1.0;
@@ -232,9 +276,9 @@ impl World {
                 foe.burn_rate = foe.burn_rate.max(damage * share / 2.0);
                 foe.burn_for = foe.burn_for.max(2.0 * long);
             }
-            Some(Inflict::Venom(stacks)) => {
-                foe.venom = (foe.venom + stacks).min(MAX_VENOM);
-                foe.venom_for = 4.0;
+            Some(Inflict::Poison(stacks)) => {
+                foe.poison = (foe.poison + stacks).min(MAX_POISON);
+                foe.poison_for = 4.0;
             }
             Some(Inflict::Slow(factor, seconds)) => {
                 let factor = if foe.def().boss { factor.midpoint(1.0) } else { factor };
@@ -294,32 +338,32 @@ impl World {
         }
     }
 
-    /// Fire and venom.
+    /// Fire and poison.
     fn suffer(&mut self, index: usize) {
-        let heka = self.heka();
+        let magic = self.magic();
         let foe = &mut self.foes[index];
-        if foe.burn_for <= 0.0 && foe.venom <= 0.0 {
+        if foe.burn_for <= 0.0 && foe.poison <= 0.0 {
             return;
         }
         foe.burn_for -= DT;
-        foe.venom_for -= DT;
+        foe.poison_for -= DT;
         if foe.burn_for <= 0.0 {
             foe.burn_rate = 0.0;
         }
-        if foe.venom_for <= 0.0 {
-            foe.venom = 0.0;
+        if foe.poison_for <= 0.0 {
+            foe.poison = 0.0;
         }
         foe.tick += DT;
         if foe.tick < 0.5 {
             return;
         }
         foe.tick = 0.0;
-        let (fire, venom, at) = (foe.burn_rate * 0.5, foe.venom * VENOM_BITE * heka, foe.pos);
+        let (fire, poison, at) = (foe.burn_rate * 0.5, foe.poison * POISON_BITE * magic, foe.pos);
         if fire > 0.0 {
             self.wound(index, fire, HitKind::Fire, at, None);
         }
-        if venom > 0.0 {
-            self.wound(index, venom, HitKind::Venom, at, None);
+        if poison > 0.0 {
+            self.wound(index, poison, HitKind::Poison, at, None);
         }
     }
 
@@ -436,35 +480,9 @@ impl World {
         self.events.push(Event::Warned { kind: foe.kind, at: foe.pos });
     }
 
-    /// Stands still, then rushes in the direction it chose when it stopped.
-    fn rush(&mut self, foe: &mut Foe, windup: f32, speed: f32, seconds: f32, rest: f32) {
-        match foe.mood {
-            Mood::Windup => {
-                foe.steer(Vec2::ZERO, 14.0);
-                foe.facing = if foe.aim.x < 0.0 { -1.0 } else { 1.0 };
-                if foe.clock >= windup {
-                    foe.go(Mood::Act);
-                }
-            }
-            Mood::Act => {
-                foe.vel = foe.aim * speed;
-                if foe.clock >= seconds {
-                    foe.go(Mood::Rest);
-                }
-            }
-            Mood::Rest => {
-                foe.steer(Vec2::ZERO, 7.0);
-                if foe.clock >= rest {
-                    foe.go(Mood::Roam);
-                }
-            }
-            Mood::Roam | Mood::Hidden => {}
-        }
-    }
-
     fn think_asp(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
         if foe.mood != Mood::Roam {
-            self.rush(foe, 0.45, 370.0, 0.36, 0.7);
+            foe.rush(0.45, 370.0, 0.36, 0.7);
             return;
         }
         let sway = Vec2::from_angle((foe.age * 7.0 + foe.quirk() * 9.0).sin() * 0.6);
@@ -478,31 +496,17 @@ impl World {
 
     fn think_jackal(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
         if foe.mood != Mood::Roam {
-            self.rush(foe, 0.38, 430.0, 0.5, 0.55);
+            foe.rush(0.38, 430.0, 0.5, 0.55);
             return;
         }
-        let side = if foe.id % 2 == 0 { 1.0 } else { -1.0 };
         let closing = ((distance - 185.0) / 90.0).clamp(-1.0, 1.0);
-        let wanted = (dir * closing + dir.perp() * side * 0.9).normalize_or_zero();
+        let wanted = (dir * closing + dir.perp() * foe.side() * 0.9).normalize_or_zero();
         foe.steer(wanted * foe.speed, 6.0);
         if distance < 250.0 && foe.clock > 1.2 + 1.6 * foe.quirk() {
             foe.aim = dir;
             foe.go(Mood::Windup);
             self.warn(foe);
         }
-    }
-
-    /// Walks to a comfortable distance and sidesteps there.
-    fn keep_range(&mut self, foe: &mut Foe, dir: Vec2, distance: f32, near: f32, far: f32) {
-        let side = if foe.id % 2 == 0 { 1.0 } else { -1.0 };
-        let wanted = if distance > far {
-            dir
-        } else if distance < near {
-            -dir
-        } else {
-            dir.perp() * side * 0.45
-        };
-        foe.steer(wanted * foe.speed, 6.0);
     }
 
     /// Looses an even fan of bolts around the aim of the foe.
@@ -528,7 +532,7 @@ impl World {
                 }
             }
             _ => {
-                self.keep_range(foe, dir, distance, 150.0, 235.0);
+                foe.keep_range(dir, distance, 150.0, 235.0);
                 if distance < 330.0 && foe.clock > 2.2 + foe.quirk() {
                     foe.go(Mood::Windup);
                     self.warn(foe);
@@ -549,7 +553,7 @@ impl World {
                 }
             }
             _ => {
-                self.keep_range(foe, dir, distance, 220.0, 310.0);
+                foe.keep_range(dir, distance, 220.0, 310.0);
                 if distance < 390.0 && foe.clock > 2.4 + foe.quirk() {
                     foe.go(Mood::Windup);
                     self.warn(foe);
@@ -560,7 +564,7 @@ impl World {
 
     fn think_crocodile(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
         if foe.mood != Mood::Roam {
-            self.rush(foe, 0.78, 460.0, 0.72, 1.05);
+            foe.rush(0.78, 460.0, 0.72, 1.05);
             return;
         }
         foe.steer(dir * foe.speed, 5.0);
@@ -585,7 +589,7 @@ impl World {
                 foe.aim = dir;
                 foe.go(Mood::Windup);
             }
-            Mood::Windup | Mood::Act | Mood::Rest => self.rush(foe, 0.34, 330.0, 0.36, 0.42),
+            Mood::Windup | Mood::Act | Mood::Rest => foe.rush(0.34, 330.0, 0.36, 0.42),
         }
     }
 
@@ -641,7 +645,7 @@ impl World {
                 }
             }
             _ => {
-                self.keep_range(foe, dir, distance, 260.0, 350.0);
+                foe.keep_range(dir, distance, 260.0, 350.0);
                 if foe.clock > 4.0 + foe.quirk() {
                     foe.go(Mood::Windup);
                     self.warn(foe);
@@ -669,7 +673,7 @@ impl World {
                     foe.go(Mood::Hidden);
                 }
             }
-            Mood::Windup | Mood::Act | Mood::Rest => self.rush(foe, 0.45, 430.0, 0.38, 0.35),
+            Mood::Windup | Mood::Act | Mood::Rest => foe.rush(0.45, 430.0, 0.38, 0.35),
         }
     }
 
@@ -694,7 +698,7 @@ impl World {
                 }
             }
             _ => {
-                self.keep_range(foe, dir, distance, 190.0, 290.0);
+                foe.keep_range(dir, distance, 190.0, 290.0);
                 if distance < 380.0 && foe.clock > 2.3 + foe.quirk() {
                     foe.go(Mood::Windup);
                     self.warn(foe);
@@ -721,6 +725,10 @@ impl World {
         let def = foe.def();
         let boss = def.boss;
         self.gains.slain += 1;
+        match self.gains.foes.iter_mut().find(|(kind, _)| *kind == foe.kind) {
+            Some((_, count)) => *count += 1,
+            None => self.gains.foes.push((foe.kind, 1)),
+        }
         // Later foes teach more, so that levels keep coming.
         let lesson = 1.0 + 0.06 * (f32::from(self.hour) - 1.0);
         self.gains.ka += def.ka * lesson * if foe.gilded { 6.0 } else { 1.0 };
@@ -751,12 +759,12 @@ impl World {
     }
 
     fn drop_spoils(&mut self, foe: &Foe) {
-        let fortune = self.load.stats.fortune_factor();
+        let fortune = self.load.stats.luck_factor();
         let thief = if self.load.gift() == Gift::Thief { 1.25 } else { 1.0 };
         let gilded = if foe.gilded { 5.0 } else { 1.0 };
-        let expected = foe.def().deben * fortune * thief * gilded;
+        let expected = foe.def().gold * fortune * thief * gilded;
         let extra = self.rng.chance(expected.fract());
-        self.drop_deben(expected as i32 + i32::from(extra), foe.pos);
+        self.drop_gold(expected as i32 + i32::from(extra), foe.pos);
         if foe.gilded || self.rng.chance(0.0025 * fortune) {
             self.drop_loot(Loot::Chest, foe.pos);
         }
@@ -768,16 +776,16 @@ impl World {
     /// Powers that act when a foe dies.
     fn reap(&mut self, foe: &Foe) {
         if self.load.has(Power::GraveBurst) && self.rng.chance(1.0 / 6.0) {
-            let damage = (foe.max_life * 0.3).max(6.0) * self.might().sqrt();
-            self.burst(BurstKind::Grave, foe.pos, 78.0 * self.reach(), damage, 120.0);
+            let damage = (foe.max_life * 0.3).max(6.0) * self.strength().sqrt();
+            self.burst(BurstKind::Grave, foe.pos, 78.0 * self.range(), damage, 120.0);
         }
-        if foe.venom > 0.0 {
-            if self.load.has(Power::VenomBurst) {
+        if foe.poison > 0.0 {
+            if self.load.has(Power::PoisonBurst) {
                 let at = foe.pos;
-                let radius = 88.0 * self.reach();
-                self.events.push(Event::Burst { kind: BurstKind::Venom, at, radius });
-                let mut blow = Blow::plain((4.0 + f32::from(self.hour)) * self.heka(), 40.0);
-                blow.inflict = Some(Inflict::Venom(3.0));
+                let radius = 88.0 * self.range();
+                self.events.push(Event::Burst { kind: BurstKind::Poison, at, radius });
+                let mut blow = Blow::plain((4.0 + f32::from(self.hour)) * self.magic(), 40.0);
+                blow.inflict = Some(Inflict::Poison(3.0));
                 for index in self.foes_within(at, radius) {
                     self.strike(index, &blow);
                 }
@@ -786,12 +794,12 @@ impl World {
                 && let Some(next) = self.nearest_foe(foe.pos, foe.pos, 200.0)
             {
                 let next = &mut self.foes[next];
-                next.venom = (next.venom + foe.venom).min(MAX_VENOM);
-                next.venom_for = 4.0;
+                next.poison = (next.poison + foe.poison).min(MAX_POISON);
+                next.poison_for = 4.0;
             }
         }
         if self.load.has(Power::KhepriSwarm) && self.rng.chance(1.0 / 7.0) {
-            let damage = (9.0 + 2.4 * f32::from(self.hour)) * self.might();
+            let damage = (9.0 + 2.4 * f32::from(self.hour)) * self.strength();
             let aim = self.rng.angle();
             let mut shot = Shot::bare(ShotLook::Scarab, foe.pos, aim, 330.0, damage);
             shot.homing = 9.0;
@@ -804,13 +812,13 @@ impl World {
                 Some(index) => self.foes[index].pos,
                 None => foe.pos,
             };
-            let damage = (26.0 + 6.0 * f32::from(self.hour)) * self.heka();
-            self.burst(BurstKind::Star, at, 150.0 * self.reach(), damage, 200.0);
+            let damage = (26.0 + 6.0 * f32::from(self.hour)) * self.magic();
+            self.burst(BurstKind::Star, at, 150.0 * self.range(), damage, 200.0);
         }
     }
 }
 
-const MAX_VENOM: f32 = 12.0;
+const MAX_POISON: f32 = 12.0;
 
-/// Damage of one stack every half second, before Heka.
-const VENOM_BITE: f32 = 0.7;
+/// Damage of one stack every half second, before Magic.
+const POISON_BITE: f32 = 0.7;

@@ -5,6 +5,7 @@
 //! bot both drive it through the same types.
 
 pub mod content;
+pub mod progress;
 pub mod rng;
 pub mod run;
 pub mod stats;

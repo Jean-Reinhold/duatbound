@@ -31,6 +31,7 @@ impl Rng {
     }
 
     /// Splits off a generator, so one system cannot shift the rolls of another.
+    #[must_use]
     pub fn fork(&mut self) -> Self {
         let high = u64::from(self.next_u32());
         Self::new((high << 32) | u64::from(self.next_u32()))

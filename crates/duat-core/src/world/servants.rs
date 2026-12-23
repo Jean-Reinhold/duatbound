@@ -82,7 +82,7 @@ impl World {
     fn drive_servant(&mut self, servant: &mut Servant, taken: &mut Vec<u32>) {
         let twin = self.load.gift() == Gift::TwinSouled;
         let hurry = if twin { 1.3 } else { 1.0 };
-        servant.wait -= DT * self.haste() * hurry;
+        servant.wait -= DT * self.attack_speed() * hurry;
         servant.lunge = (servant.lunge - DT * 5.0).max(0.0);
         let home = self.player.pos + Vec2::from_angle(servant.seat) * 62.0;
 
@@ -145,8 +145,8 @@ impl World {
         }
         let base = 9.0 + 2.2 * f32::from(self.hour);
         match servant.beast {
-            Beast::Shabti => (Blow::plain(base * 1.3 * self.might(), 150.0), 0.9),
-            _ => (Blow::plain(base * self.heka(), 30.0), 0.7),
+            Beast::Shabti => (Blow::plain(base * 1.3 * self.strength(), 150.0), 0.9),
+            _ => (Blow::plain(base * self.magic(), 30.0), 0.7),
         }
     }
 }

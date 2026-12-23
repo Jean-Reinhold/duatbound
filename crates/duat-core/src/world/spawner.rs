@@ -4,9 +4,9 @@ use glam::Vec2;
 
 use super::foes::Foe;
 use super::{DT, Event, World};
+use crate::content::difficulties::DifficultyDef;
 use crate::content::foes::FoeKind;
 use crate::content::hours::HourDef;
-use crate::content::seals::SealDef;
 use crate::rng::Rng;
 
 /// Seconds between the mark in the sand and the foe.
@@ -33,8 +33,14 @@ pub(super) struct Spawner {
 }
 
 impl Spawner {
-    pub fn new(hour: u8, def: &HourDef, seal: &SealDef, ammit: bool, rng: &mut Rng) -> Self {
-        let extra = if hour > 1 && def.boss.is_none() { seal.extra_elites } else { 0 };
+    pub fn new(
+        hour: u8,
+        def: &HourDef,
+        difficulty: &DifficultyDef,
+        ammit: bool,
+        rng: &mut Rng,
+    ) -> Self {
+        let extra = if hour > 1 && def.boss.is_none() { difficulty.extra_elites } else { 0 };
         let mut gilded: Vec<f32> =
             (0..def.elites + extra).map(|_| rng.range(0.2, 0.75) * def.seconds).collect();
         gilded.sort_by(|a, b| b.total_cmp(a));
@@ -72,7 +78,7 @@ impl World {
             return;
         }
         let ramp = 0.65 + 0.7 * time / def.seconds;
-        self.spawner.wait -= DT * def.rate * ramp * self.seal.spawn_rate;
+        self.spawner.wait -= DT * def.rate * ramp * self.difficulty.spawn_rate;
         if self.spawner.wait > 0.0 {
             return;
         }
@@ -130,7 +136,7 @@ impl World {
 
     fn raise(&mut self, mark: Mark) {
         let id = self.fresh_id();
-        let foe = Foe::new(id, mark.kind, mark.at, mark.gilded, self.hour, self.seal);
+        let foe = Foe::new(id, mark.kind, mark.at, mark.gilded, self.hour, self.difficulty);
         self.foes.push(foe);
         if mark.kind == FoeKind::Apep {
             self.raise_coils(mark.at);

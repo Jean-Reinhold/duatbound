@@ -2,7 +2,7 @@
 
 use super::gods::God;
 use super::ids;
-use crate::stats::Stat;
+use crate::stats::{Stat, Stats};
 
 ids!(
     WeaponId,
@@ -71,8 +71,8 @@ pub enum Beast {
 pub enum Inflict {
     /// Share of the hit dealt again as fire over two seconds.
     Burn(f32),
-    /// Stacks of venom. Each stack bites every half second.
-    Venom(f32),
+    /// Stacks of poison. Each stack bites every half second.
+    Poison(f32),
     /// Speed factor and seconds.
     Slow(f32, f32),
 }
@@ -116,19 +116,19 @@ pub struct WeaponDef {
     pub id: WeaponId,
     pub name: &'static str,
     pub god: God,
-    /// `Stat::Might` or `Stat::Heka`: the stat that scales the damage.
+    /// `Stat::Strength` or `Stat::Magic`: the stat that scales the damage.
     pub school: Stat,
     pub damage: ByRank<f32>,
-    /// Seconds between attacks at 0 Haste.
+    /// Seconds between attacks without the stat.
     pub cooldown: ByRank<f32>,
     pub range: f32,
-    /// Chance of a critical strike in percent, before Keen.
+    /// Chance of a critical strike in percent, before the stat.
     pub crit: f32,
     pub crit_factor: f32,
     /// Negative values pull.
     pub knock: f32,
-    /// Added to the Siphon of the mummy for hits of this weapon.
-    pub siphon: f32,
+    /// Added to the stat of the mummy for hits of this weapon.
+    pub life_steal: f32,
     pub inflict: Option<Inflict>,
     pub pattern: Pattern,
     pub price: i32,
@@ -136,6 +136,37 @@ pub struct WeaponDef {
 }
 
 impl WeaponDef {
+    /// Damage per second against a single foe, to compare weapons. Weapons that
+    /// hit crowds do more than this.
+    pub fn damage_per_second(&self, rank: u8, stats: &Stats) -> f32 {
+        let rank = usize::from(rank);
+        let speed = stats.attack_speed_factor();
+        let mut rate = speed / self.cooldown[rank];
+        let hits = match self.pattern {
+            Pattern::Volley { count, gamble: true, .. } => {
+                f32::midpoint(1.0, f32::from(count[rank]))
+            }
+            Pattern::Volley { count, .. } | Pattern::Servant { count, .. } => {
+                f32::from(count[rank])
+            }
+            // Once on the way out and once on the way back.
+            Pattern::Boomerang { count, .. } => 2.0 * f32::from(count[rank]),
+            // Every disk passes a foe once in each turn.
+            Pattern::Orbit { count, spin, .. } => {
+                rate = spin * speed.sqrt() / std::f32::consts::TAU;
+                f32::from(count[rank])
+            }
+            _ => 1.0,
+        };
+        let burn = match self.inflict {
+            Some(Inflict::Burn(share)) => 1.0 + share,
+            _ => 1.0,
+        };
+        let critical = ((self.crit + stats[Stat::Critical]) / 100.0).clamp(0.0, 1.0);
+        let critical = 1.0 + critical * (self.crit_factor - 1.0);
+        self.damage[rank] * stats.power(self.school) * hits * burn * critical * rate
+    }
+
     /// Weapons that need the mummy close to its target.
     pub fn is_melee(&self) -> bool {
         matches!(self.pattern, Pattern::Sweep { .. } | Pattern::Thrust { .. })
@@ -146,14 +177,14 @@ const BASE: WeaponDef = WeaponDef {
     id: WeaponId::FalconBow,
     name: "",
     god: God::Horus,
-    school: Stat::Might,
+    school: Stat::Strength,
     damage: [0.0; 4],
     cooldown: [1.0; 4],
     range: 100.0,
     crit: 4.0,
     crit_factor: 2.0,
     knock: 60.0,
-    siphon: 0.0,
+    life_steal: 0.0,
     inflict: None,
     pattern: Pattern::Pulse,
     price: 18,
@@ -179,7 +210,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
             homing: 0.0,
             radius: 6.0,
         },
-        blurb: "Looses one arrow at the nearest foe.",
+        blurb: "Shoots one arrow at the nearest enemy.",
         ..BASE
     },
     WeaponDef {
@@ -200,14 +231,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
         id: WeaponId::WedjatEye,
         name: "Wedjat Eye",
         god: God::Horus,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [15.0, 23.0, 35.0, 53.0],
         cooldown: [1.9, 1.78, 1.65, 1.48],
         range: 330.0,
         knock: 20.0,
         pattern: Pattern::Beam { width: 15.0 },
         price: 21,
-        blurb: "Its gaze burns every foe in a line.",
+        blurb: "A ray that hits every enemy in a line.",
         ..BASE
     },
     WeaponDef {
@@ -221,7 +252,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 130.0,
         pattern: Pattern::Sweep { arc: 2.7, time: 0.24 },
         price: 18,
-        blurb: "Sweeps a wide arc and throws foes back.",
+        blurb: "Cuts in a wide arc and pushes enemies back.",
         ..BASE
     },
     WeaponDef {
@@ -233,17 +264,17 @@ pub static WEAPONS: [WeaponDef; 24] = [
         range: 86.0,
         crit: 10.0,
         knock: 30.0,
-        siphon: 5.0,
+        life_steal: 5.0,
         pattern: Pattern::Sweep { arc: 1.4, time: 0.13 },
         price: 19,
-        blurb: "Tears fast at close range and drinks what it draws.",
+        blurb: "Very fast at close range. Heals you now and then.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::RedBeer,
         name: "Jug of Red Beer",
         god: God::Sekhmet,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [9.0, 14.0, 21.0, 32.0],
         cooldown: [2.3, 2.15, 2.0, 1.8],
         range: 320.0,
@@ -251,14 +282,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
         inflict: Some(Inflict::Slow(0.6, 1.5)),
         pattern: Pattern::Lob { look: ShotLook::Beer, blast: 78.0, pool: true },
         price: 20,
-        blurb: "Splashes a pool that slows and stings all who wade in it.",
+        blurb: "Leaves a pool that slows and hurts enemies.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::SunDisk,
         name: "Sun Disk",
         god: God::Ra,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [6.0, 8.0, 11.0, 16.0],
         cooldown: [0.55, 0.52, 0.48, 0.44],
         range: 96.0,
@@ -266,14 +297,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
         inflict: Some(Inflict::Burn(0.5)),
         pattern: Pattern::Orbit { count: [1, 2, 3, 3], radius: 92.0, spin: 2.9 },
         price: 21,
-        blurb: "Circles you and sets fire to what it touches.",
+        blurb: "Circles around you and burns what it touches.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::EmberCenser,
         name: "Ember Censer",
         god: God::Ra,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [3.5, 5.0, 7.5, 11.0],
         cooldown: [0.95, 0.88, 0.8, 0.7],
         range: 165.0,
@@ -291,7 +322,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
             radius: 9.0,
         },
         price: 19,
-        blurb: "Breathes a short cone of embers.",
+        blurb: "Sprays a short cone of fire.",
         ..BASE
     },
     WeaponDef {
@@ -305,14 +336,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 90.0,
         inflict: Some(Inflict::Burn(0.35)),
         pattern: Pattern::Thrust { width: 17.0, time: 0.26 },
-        blurb: "Runs through a whole line of foes.",
+        blurb: "Stabs through a whole line of enemies.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::ReedPen,
         name: "Reed Pen",
         god: God::Thoth,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [5.0, 7.5, 11.0, 16.0],
         cooldown: [0.48, 0.44, 0.4, 0.35],
         range: 330.0,
@@ -328,14 +359,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
             homing: 1.6,
             radius: 6.0,
         },
-        blurb: "Flicks drops of ink without rest.",
+        blurb: "Fires quick drops of magic ink.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::BreathScroll,
         name: "Scroll of Breathings",
         god: God::Thoth,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [6.0, 8.0, 11.0, 15.0],
         cooldown: [1.6, 1.5, 1.4, 1.25],
         range: 420.0,
@@ -351,7 +382,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
             radius: 10.0,
         },
         price: 20,
-        blurb: "Speaks words that seek their target.",
+        blurb: "Sends out signs that chase enemies.",
         ..BASE
     },
     WeaponDef {
@@ -372,7 +403,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
             homing: 0.0,
             radius: 8.0,
         },
-        blurb: "Throws a random number of sticks. Luck decides.",
+        blurb: "Throws a random number of sticks.",
         ..BASE
     },
     WeaponDef {
@@ -385,28 +416,28 @@ pub static WEAPONS: [WeaponDef; 24] = [
         crit: 9.0,
         knock: -120.0,
         pattern: Pattern::Thrust { width: 16.0, time: 0.3 },
-        blurb: "Catches foes far away and drags them in.",
+        blurb: "Hooks distant enemies and pulls them in.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::CrackedCanopic,
         name: "Cracked Canopic Jar",
         god: God::Anubis,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [19.0, 29.0, 44.0, 66.0],
         cooldown: [2.3, 2.15, 2.0, 1.8],
         range: 330.0,
         knock: 160.0,
         pattern: Pattern::Lob { look: ShotLook::Jar, blast: 84.0, pool: false },
         price: 21,
-        blurb: "Bursts among the foes and scatters them.",
+        blurb: "Explodes and throws enemies apart.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::JackalWhistle,
         name: "Jackal Whistle",
         god: God::Anubis,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [8.0, 11.0, 15.0, 21.0],
         cooldown: [0.75, 0.72, 0.68, 0.62],
         range: 340.0,
@@ -414,7 +445,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 50.0,
         pattern: Pattern::Servant { beast: Beast::Jackal, count: [1, 2, 2, 3] },
         price: 22,
-        blurb: "Calls spirit jackals that hunt on their own.",
+        blurb: "Calls spirit jackals that hunt for you.",
         ..BASE
     },
     WeaponDef {
@@ -437,7 +468,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
             radius: 11.0,
         },
         price: 21,
-        blurb: "One heavy cast that goes through a crowd.",
+        blurb: "One heavy throw that goes through a crowd.",
         ..BASE
     },
     WeaponDef {
@@ -449,17 +480,17 @@ pub static WEAPONS: [WeaponDef; 24] = [
         range: 100.0,
         crit: 5.0,
         knock: 60.0,
-        siphon: 8.0,
+        life_steal: 8.0,
         pattern: Pattern::Thrust { width: 40.0, time: 0.28 },
         price: 20,
-        blurb: "Waits, then bites everything close in front.",
+        blurb: "A slow, huge bite right in front of you.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::FloodVase,
         name: "Vase of the Flood",
         god: God::Sobek,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [10.0, 15.0, 22.0, 33.0],
         cooldown: [1.75, 1.64, 1.52, 1.36],
         range: 300.0,
@@ -476,14 +507,14 @@ pub static WEAPONS: [WeaponDef; 24] = [
             radius: 30.0,
         },
         price: 20,
-        blurb: "Pours a slow wave that carries foes away.",
+        blurb: "A slow wave that carries enemies away.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::StormSceptre,
         name: "Storm Sceptre",
         god: God::Set,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [12.0, 17.0, 25.0, 37.0],
         cooldown: [1.4, 1.3, 1.2, 1.05],
         range: 290.0,
@@ -491,21 +522,21 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 25.0,
         pattern: Pattern::Chain { jumps: [2, 3, 4, 6] },
         price: 21,
-        blurb: "Lightning that jumps between foes.",
+        blurb: "Lightning that jumps between enemies.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::GaleFan,
         name: "Fan of Gales",
         god: God::Set,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [8.0, 12.0, 18.0, 27.0],
         cooldown: [1.6, 1.5, 1.38, 1.22],
         range: 132.0,
         crit: 3.0,
         knock: 260.0,
         pattern: Pattern::Pulse,
-        blurb: "Blows everything around you away.",
+        blurb: "Blows away everything around you.",
         ..BASE
     },
     WeaponDef {
@@ -520,21 +551,21 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 30.0,
         pattern: Pattern::Thrust { width: 12.0, time: 0.15 },
         price: 19,
-        blurb: "Fell from the sky. Finds the gap in any armour.",
+        blurb: "Quick stabs with many critical hits.",
         ..BASE
     },
     WeaponDef {
         id: WeaponId::Sistrum,
         name: "Sistrum",
         god: God::Bastet,
-        school: Stat::Heka,
+        school: Stat::Magic,
         damage: [6.0, 9.0, 13.5, 20.0],
         cooldown: [1.15, 1.07, 0.98, 0.86],
         range: 118.0,
         knock: 30.0,
         inflict: Some(Inflict::Slow(0.65, 1.2)),
         pattern: Pattern::Pulse,
-        blurb: "Its rattle hurts and slows all who hear it.",
+        blurb: "Its rattle hurts and slows everyone near you.",
         ..BASE
     },
     WeaponDef {
@@ -548,7 +579,7 @@ pub static WEAPONS: [WeaponDef; 24] = [
         knock: 20.0,
         pattern: Pattern::Servant { beast: Beast::Cat, count: [1, 2, 2, 3] },
         price: 21,
-        blurb: "Cats that pounce on whatever moves.",
+        blurb: "Calls cats that attack for you.",
         ..BASE
     },
     WeaponDef {

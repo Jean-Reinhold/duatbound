@@ -10,7 +10,7 @@ pub enum HitKind {
     Blow,
     Critical,
     Fire,
-    Venom,
+    Poison,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -18,7 +18,7 @@ pub enum BurstKind {
     Jar,
     Beer,
     Grave,
-    Venom,
+    Poison,
     Star,
     Sand,
     Slam,
@@ -29,7 +29,7 @@ pub enum BurstKind {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Loot {
-    Deben(i32),
+    Gold(i32),
     Bread,
     Chest,
 }
@@ -90,16 +90,16 @@ pub enum Event {
         amount: f32,
         from: Vec2,
     },
-    Evaded,
+    Dodged,
     Blocked,
     Rewrapped {
         amount: f32,
     },
-    Stepped {
+    Dashed {
         from: Vec2,
         to: Vec2,
     },
-    /// The mummy survived a killing blow.
+    /// The mummy came back from death.
     Risen,
     Fell,
     Picked {

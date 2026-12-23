@@ -1,4 +1,4 @@
-//! Patron gods. Weapons of the same god earn the god's favour.
+//! Patron gods. Two or more weapons of the same god earn a bonus.
 
 use super::ids;
 use crate::stats::{Mod, Stat};
@@ -11,7 +11,7 @@ pub struct GodDef {
     pub domain: &'static str,
     pub glyph: char,
     /// Granted once for every weapon of this god after the first.
-    pub favour: &'static [Mod],
+    pub bonus: &'static [Mod],
 }
 
 pub static GODS: [GodDef; 8] = [
@@ -20,55 +20,55 @@ pub static GODS: [GodDef; 8] = [
         name: "Horus",
         domain: "the falcon",
         glyph: '\u{13143}',
-        favour: &[(Stat::Reach, 6.0), (Stat::Keen, 4.0)],
+        bonus: &[(Stat::Range, 6.0), (Stat::Critical, 4.0)],
     },
     GodDef {
         id: God::Sekhmet,
         name: "Sekhmet",
         domain: "the red lioness",
         glyph: '\u{130EC}',
-        favour: &[(Stat::Might, 7.0), (Stat::Siphon, 2.0)],
+        bonus: &[(Stat::Strength, 7.0), (Stat::LifeSteal, 2.0)],
     },
     GodDef {
         id: God::Ra,
         name: "Ra",
         domain: "the sun",
         glyph: '\u{131F6}',
-        favour: &[(Stat::Heka, 8.0), (Stat::Mending, 2.0)],
+        bonus: &[(Stat::Magic, 8.0), (Stat::Regeneration, 2.0)],
     },
     GodDef {
         id: God::Thoth,
         name: "Thoth",
         domain: "the ibis",
         glyph: '\u{1315D}',
-        favour: &[(Stat::Haste, 6.0), (Stat::Fortune, 6.0)],
+        bonus: &[(Stat::AttackSpeed, 6.0), (Stat::Luck, 6.0)],
     },
     GodDef {
         id: God::Anubis,
         name: "Anubis",
         domain: "the jackal",
         glyph: '\u{130E2}',
-        favour: &[(Stat::Might, 4.0), (Stat::Heka, 4.0), (Stat::Linen, 2.0)],
+        bonus: &[(Stat::Strength, 4.0), (Stat::Magic, 4.0), (Stat::Health, 2.0)],
     },
     GodDef {
         id: God::Sobek,
         name: "Sobek",
         domain: "the crocodile",
         glyph: '\u{1318A}',
-        favour: &[(Stat::Linen, 5.0), (Stat::Ward, 2.0)],
+        bonus: &[(Stat::Health, 5.0), (Stat::Armor, 2.0)],
     },
     GodDef {
         id: God::Set,
         name: "Set",
         domain: "the storm",
         glyph: '\u{130E9}',
-        favour: &[(Stat::Heka, 5.0), (Stat::Keen, 5.0)],
+        bonus: &[(Stat::Magic, 5.0), (Stat::Critical, 5.0)],
     },
     GodDef {
         id: God::Bastet,
         name: "Bastet",
         domain: "the cat",
         glyph: '\u{130E0}',
-        favour: &[(Stat::Grace, 4.0), (Stat::Stride, 4.0)],
+        bonus: &[(Stat::Dodge, 4.0), (Stat::Speed, 4.0)],
     },
 ];

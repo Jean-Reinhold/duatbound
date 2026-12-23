@@ -1,12 +1,12 @@
 //! Everything a designer edits: plain tables, no logic.
 
+pub mod difficulties;
 pub mod foes;
 pub mod gods;
 pub mod heroes;
 pub mod hours;
 pub mod jars;
 pub mod relics;
-pub mod seals;
 pub mod weapons;
 
 /// Declares an identifier enum whose discriminants index a definition table.

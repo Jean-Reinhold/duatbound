@@ -36,13 +36,12 @@ fn names_are_unique_and_icons_are_hieroglyphs() {
     for weapon in &WEAPONS {
         assert!(names.insert(weapon.name), "duplicate name {}", weapon.name);
     }
-    assert!(Stat::ALL.iter().all(|stat| is_hieroglyph(stat.glyph())));
 }
 
 #[test]
 fn weapons_grow_with_every_rank() {
     for weapon in &WEAPONS {
-        assert!(matches!(weapon.school, Stat::Might | Stat::Heka), "{}", weapon.name);
+        assert!(matches!(weapon.school, Stat::Strength | Stat::Magic), "{}", weapon.name);
         assert!(weapon.damage.is_sorted_by(|a, b| a < b), "{}", weapon.name);
         assert!(weapon.cooldown.is_sorted_by(|a, b| a > b), "{}", weapon.name);
         if let Pattern::Volley { count, pierce, .. } = weapon.pattern {

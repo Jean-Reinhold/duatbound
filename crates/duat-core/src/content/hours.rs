@@ -18,10 +18,10 @@ pub enum Omen {
 impl Omen {
     pub const fn text(self) -> &'static str {
         match self {
-            Self::Flood => "Streams cross the sand. Water slows all who walk in it.",
-            Self::Darkness => "The dark is thick here. Stay near the light.",
-            Self::Gale => "The wind pushes. Lean into it.",
-            Self::FirePits => "The ground opens. Leave the marked places.",
+            Self::Flood => "Rivers cross the arena. Water slows you and your enemies.",
+            Self::Darkness => "It is dark. Shades stay invisible until they are close.",
+            Self::Gale => "Strong wind pushes you around.",
+            Self::FirePits => "Fire bursts out of the ground. Leave the marked circles.",
         }
     }
 }

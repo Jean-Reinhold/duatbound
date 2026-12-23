@@ -149,7 +149,7 @@ impl World {
 
     pub(super) fn leave_embers(&mut self) {
         let long = if self.load.has(Power::LongFire) { 2.0 } else { 1.0 };
-        let power = (2.5 + 0.7 * f32::from(self.hour)) * self.heka();
+        let power = (2.5 + 0.7 * f32::from(self.hour)) * self.magic();
         self.zones.push(Zone {
             kind: ZoneKind::Fire,
             at: self.player.pos + Vec2::new(0.0, 10.0),
@@ -268,7 +268,7 @@ impl World {
             if !ring.spent
                 && (to.length() - ring.radius).abs() < 13.0
                 && !ring.is_gap(to.to_angle())
-                && !self.player.is_stepping()
+                && !self.player.is_dashing()
             {
                 self.rings[index].spent = true;
                 self.hurt(ring.damage, ring.at);
@@ -330,7 +330,7 @@ impl World {
                 self.clocks.spit = 0.0;
                 let from = self.player.pos - Vec2::new(0.0, 26.0);
                 let aim = (self.foes[index].pos - from).to_angle();
-                let damage = (10.0 + 2.6 * hour) * self.heka();
+                let damage = (10.0 + 2.6 * hour) * self.magic();
                 let mut shot = Shot::bare(ShotLook::Flame, from, aim, 420.0, damage);
                 shot.pierce = 2;
                 self.shots.push(shot);
@@ -340,14 +340,14 @@ impl World {
             self.clocks.tempest += DT;
             if self.clocks.tempest >= 4.0 {
                 self.clocks.tempest = 0.0;
-                self.call_lightning(5, 430.0, (14.0 + 3.6 * hour) * self.heka());
+                self.call_lightning(5, 430.0, (14.0 + 3.6 * hour) * self.magic());
             }
         }
         if self.load.has(Power::StandingStorm) && self.player.still > 0.35 {
             self.clocks.storm += DT;
             if self.clocks.storm >= 0.5 {
                 self.clocks.storm = 0.0;
-                self.call_lightning(1, 250.0, (9.0 + 2.4 * hour) * self.heka());
+                self.call_lightning(1, 250.0, (9.0 + 2.4 * hour) * self.magic());
             }
         }
     }
@@ -363,7 +363,7 @@ impl World {
     }
 
     pub(super) fn foe_damage_scale(&self) -> f32 {
-        crate::content::hours::damage_scale(self.hour) * self.seal.foe_damage
+        crate::content::hours::damage_scale(self.hour) * self.difficulty.foe_damage
     }
 
     /// The burst of a Hungry Jar.

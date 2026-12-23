@@ -1,7 +1,7 @@
-//! Difficulty. Each seal opens after a dawn on the one before it.
+//! Difficulty. Each level opens after a win on the one before it.
 
 #[derive(Debug)]
-pub struct SealDef {
+pub struct DifficultyDef {
     pub name: &'static str,
     pub text: &'static str,
     pub foe_life: f32,
@@ -10,16 +10,16 @@ pub struct SealDef {
     pub spawn_rate: f32,
     /// Added to the elites of every hour from the second on.
     pub extra_elites: u8,
-    /// Seconds before a boss acts again, relative to the open gate.
+    /// Seconds before a boss acts again, relative to the normal game.
     pub boss_patience: f32,
 }
 
-pub const TOP_SEAL: u8 = 5;
+pub const TOP_DIFFICULTY: u8 = 5;
 
-pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
-    SealDef {
-        name: "Open Gate",
-        text: "The night as it was written.",
+pub static DIFFICULTIES: [DifficultyDef; TOP_DIFFICULTY as usize + 1] = [
+    DifficultyDef {
+        name: "Normal",
+        text: "The standard game. Start here.",
         foe_life: 1.0,
         foe_damage: 1.0,
         foe_speed: 1.0,
@@ -27,9 +27,9 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
         extra_elites: 0,
         boss_patience: 1.0,
     },
-    SealDef {
-        name: "Seal of Clay",
-        text: "Foes have 15% more life.",
+    DifficultyDef {
+        name: "Hard",
+        text: "Enemies have 15% more health.",
         foe_life: 1.15,
         foe_damage: 1.0,
         foe_speed: 1.0,
@@ -37,9 +37,9 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
         extra_elites: 0,
         boss_patience: 1.0,
     },
-    SealDef {
-        name: "Seal of Copper",
-        text: "Foes have 20% more life and deal 15% more damage.",
+    DifficultyDef {
+        name: "Very hard",
+        text: "Enemies have 20% more health and hit 15% harder.",
         foe_life: 1.2,
         foe_damage: 1.15,
         foe_speed: 1.0,
@@ -47,9 +47,9 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
         extra_elites: 0,
         boss_patience: 1.0,
     },
-    SealDef {
-        name: "Seal of Basalt",
-        text: "One more elite each hour. Bosses rest less.",
+    DifficultyDef {
+        name: "Brutal",
+        text: "One more golden enemy every hour. Bosses rest less.",
         foe_life: 1.25,
         foe_damage: 1.2,
         foe_speed: 1.03,
@@ -57,9 +57,9 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
         extra_elites: 1,
         boss_patience: 0.8,
     },
-    SealDef {
-        name: "Seal of Gold",
-        text: "Foes are faster and more of them come.",
+    DifficultyDef {
+        name: "Nightmare",
+        text: "Enemies are faster, and more of them come.",
         foe_life: 1.35,
         foe_damage: 1.3,
         foe_speed: 1.07,
@@ -67,9 +67,9 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
         extra_elites: 1,
         boss_patience: 0.75,
     },
-    SealDef {
-        name: "Seal of Apep",
-        text: "The serpent knows your name.",
+    DifficultyDef {
+        name: "Apep",
+        text: "All of it at once, and worse.",
         foe_life: 1.5,
         foe_damage: 1.45,
         foe_speed: 1.1,
@@ -79,6 +79,6 @@ pub static SEALS: [SealDef; TOP_SEAL as usize + 1] = [
     },
 ];
 
-pub fn seal(number: u8) -> &'static SealDef {
-    &SEALS[usize::from(number.min(TOP_SEAL))]
+pub fn difficulty(number: u8) -> &'static DifficultyDef {
+    &DIFFICULTIES[usize::from(number.min(TOP_DIFFICULTY))]
 }

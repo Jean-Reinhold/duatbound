@@ -20,9 +20,9 @@ const COIL_GAP: f32 = 33.0;
 const TRAIL_GAP: f32 = 6.0;
 
 impl World {
-    /// Seconds a boss waits, shorter on higher seals and in rage.
+    /// Seconds a boss waits, shorter on higher difficulties and in rage.
     fn patience(&self, foe: &Foe, seconds: f32) -> f32 {
-        seconds * self.seal.boss_patience * if foe.raged { 0.7 } else { 1.0 }
+        seconds * self.difficulty.boss_patience * if foe.raged { 0.7 } else { 1.0 }
     }
 
     fn rage_at_half(&mut self, foe: &mut Foe) {
@@ -178,7 +178,7 @@ impl World {
                 if foe.clock >= f32::from(foe.link) * 0.34 {
                     foe.aim = dir;
                     let count = 6 + foe.link % 2;
-                    self.fan(foe, BoltLook::Venom, count, 1.35, 215.0);
+                    self.fan(foe, BoltLook::Poison, count, 1.35, 215.0);
                     foe.link += 1;
                     if foe.link >= fans {
                         foe.go(Mood::Rest);
@@ -203,7 +203,7 @@ impl World {
                     foe.pos = foe.aim;
                     foe.prev = foe.pos;
                     let count = if foe.raged { 16 } else { 10 };
-                    self.fan(foe, BoltLook::Venom, count, TAU, 175.0);
+                    self.fan(foe, BoltLook::Poison, count, TAU, 175.0);
                     foe.go(Mood::Rest);
                 }
             }
@@ -217,7 +217,7 @@ impl World {
     }
 
     pub(super) fn think_ammit(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
-        const CHARGE: u8 = 0;
+        const CHARGE: u8 = AMMIT_CHARGE;
         const INHALE: u8 = 1;
         self.rage_at_half(foe);
         match foe.mood {
@@ -262,7 +262,7 @@ impl World {
                 // She breathes in, and the mummy slides toward her mouth.
                 foe.vel = Vec2::ZERO;
                 Self::face(foe, dir);
-                if distance < 420.0 && !self.player.is_stepping() {
+                if distance < 420.0 && !self.player.is_dashing() {
                     let pull = if foe.raged { 150.0 } else { 125.0 };
                     self.player.pos -= dir * pull * DT;
                 }
@@ -289,7 +289,7 @@ impl World {
 
     pub(super) fn think_apep(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
         const HUNT: u8 = 0;
-        const SPIT: u8 = 1;
+        const SPIT: u8 = APEP_SPIT;
         const COIL: u8 = 2;
         const SWALLOW: u8 = 3;
         const ORDER: [u8; 6] = [HUNT, SPIT, COIL, HUNT, SWALLOW, SPIT];
@@ -342,7 +342,7 @@ impl World {
             foe.link += 1;
             let aim = std::mem::replace(&mut foe.aim, dir);
             let count = if foe.raged { 7 } else { 5 };
-            self.fan(foe, BoltLook::Venom, count, 0.95, 230.0);
+            self.fan(foe, BoltLook::Poison, count, 0.95, 230.0);
             foe.aim = aim;
         }
         if foe.raged {
@@ -355,20 +355,26 @@ impl World {
         self.leave_trail(foe.pos);
     }
 
+    /// Stores the path of the head in points that are exactly `TRAIL_GAP` apart,
+    /// whatever its speed. The coils count on that distance.
     fn leave_trail(&mut self, at: Vec2) {
-        let far = self.trail.front().is_none_or(|last| last.distance(at) >= TRAIL_GAP);
-        if far {
+        let mut last = self.trail.front().copied().unwrap_or(at);
+        if self.trail.is_empty() {
             self.trail.push_front(at);
-            let most = (f32::from(COILS + 2) * COIL_GAP / TRAIL_GAP) as usize;
-            self.trail.truncate(most);
         }
+        while last.distance(at) >= TRAIL_GAP {
+            last += (at - last).normalize_or(Vec2::X) * TRAIL_GAP;
+            self.trail.push_front(last);
+        }
+        let most = (f32::from(COILS + 2) * COIL_GAP / TRAIL_GAP) as usize;
+        self.trail.truncate(most);
     }
 
     pub(super) fn raise_coils(&mut self, at: Vec2) {
         self.trail.clear();
         for link in 0..COILS {
             let id = self.fresh_id();
-            let mut coil = Foe::new(id, FoeKind::ApepCoil, at, false, self.hour, self.seal);
+            let mut coil = Foe::new(id, FoeKind::ApepCoil, at, false, self.hour, self.difficulty);
             coil.link = link;
             // The body tapers.
             let taper = f32::from(link) / f32::from(COILS);
@@ -381,24 +387,23 @@ impl World {
     pub(super) fn drag_coils(&mut self) {
         let Some(head) = self.foes.iter().find(|foe| foe.kind == FoeKind::Apep) else { return };
         let (head_at, head_life, head_max) = (head.pos, head.life, head.max_life);
-        for foe in &mut self.foes {
-            if foe.kind != FoeKind::ApepCoil {
-                continue;
-            }
-            let behind = f32::from(foe.link + 1) * COIL_GAP / TRAIL_GAP;
-            let index = behind as usize;
-            let from = self.trail.get(index).copied();
-            let to = self.trail.get(index + 1).copied().or(from);
-            let at = match (from, to) {
-                (Some(from), Some(to)) => from.lerp(to, behind.fract()),
-                // The tail is still under the sand where the head came out.
-                _ => self.trail.back().copied().unwrap_or(head_at),
-            };
-            let ahead =
-                if index > 0 { self.trail[index.min(self.trail.len()) - 1] } else { head_at };
-            foe.aim = (ahead - at).normalize_or(foe.aim);
+        let Some(&front) = self.trail.front() else { return };
+        // The head is a little ahead of the newest point.
+        let lead = head_at.distance(front);
+        let trail = &self.trail;
+        // A place on the path. Beyond its end, the tail is still under the sand.
+        let place = |behind: f32| {
+            let along = (behind - lead).max(0.0) / TRAIL_GAP;
+            let last = trail.len() - 1;
+            let from = trail[(along as usize).min(last)];
+            let to = trail[(along as usize + 1).min(last)];
+            from.lerp(to, along.fract())
+        };
+        for foe in self.foes.iter_mut().filter(|foe| foe.kind == FoeKind::ApepCoil) {
+            let behind = f32::from(foe.link + 1) * COIL_GAP;
+            foe.pos = place(behind);
+            foe.aim = (place(behind - COIL_GAP * 0.5) - foe.pos).normalize_or(foe.aim);
             foe.facing = if foe.aim.x < 0.0 { -1.0 } else { 1.0 };
-            foe.pos = at;
             // The bar and the wounds belong to the head.
             foe.life = head_life.max(1.0);
             foe.max_life = head_max;
@@ -406,10 +411,24 @@ impl World {
     }
 }
 
+/// Plans that the renderer asks about.
+const AMMIT_CHARGE: u8 = 0;
+const APEP_SPIT: u8 = 1;
+
 /// Seconds the Colossus spends in the air.
 const LEAP_SECONDS: f32 = 0.85;
 
 impl Foe {
+    /// Ammit is about to run, and not to breathe in.
+    pub fn is_charging(&self) -> bool {
+        self.kind == FoeKind::Ammit && self.plan == AMMIT_CHARGE
+    }
+
+    /// Apep spits, so its mouth is open.
+    pub fn is_spitting(&self) -> bool {
+        self.kind == FoeKind::Apep && self.plan == APEP_SPIT
+    }
+
     /// Height of the leap of the Colossus from zero to one, for the renderer.
     pub fn leap(&self) -> f32 {
         if self.kind == FoeKind::Colossus && self.mood == Mood::Act {
@@ -417,5 +436,47 @@ impl Foe {
         } else {
             0.0
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::content::heroes::HeroId;
+    use crate::content::weapons::WeaponId;
+    use crate::run::Run;
+    use crate::stats::Stat;
+    use crate::world::Input;
+
+    #[test]
+    fn the_coils_of_apep_stay_together_at_every_speed() {
+        let mut run = Run::new(HeroId::Ankhu, WeaponId::Khopesh, 0, 5);
+        run.learned[Stat::Health] = 90_000.0;
+        run.hour = 12;
+        run.world = None;
+        run.resume();
+        let world = run.world.as_mut().unwrap();
+        let mut checked = 0;
+        for step in 0..60 * 45 {
+            world.step(Input { steer: Vec2::from_angle(step as f32 * 0.01), dash: false });
+            // After six seconds the whole body is out of the sand.
+            if step < 60 * 8 {
+                continue;
+            }
+            let mut body: Vec<_> = world
+                .foes
+                .iter()
+                .filter(|foe| foe.kind == FoeKind::ApepCoil)
+                .map(|foe| (foe.link, foe.pos))
+                .collect();
+            body.sort_by_key(|(link, _)| *link);
+            assert_eq!(body.len(), usize::from(COILS));
+            for pair in body.windows(2) {
+                let gap = pair[0].1.distance(pair[1].1);
+                assert!(gap < COIL_GAP + 2.0, "a gap of {gap} at step {step}");
+                checked += 1;
+            }
+        }
+        assert!(checked > 0);
     }
 }

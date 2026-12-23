@@ -1,4 +1,4 @@
-//! The mummy: walking, the sand step, wounds and linen.
+//! The mummy: walking, the dash, wounds and linen.
 
 use glam::Vec2;
 
@@ -13,10 +13,10 @@ use crate::stats::Stat;
 pub const BASE_SPEED: f32 = 212.0;
 pub const RADIUS: f32 = 14.0;
 
-/// Seconds between two sand steps.
-pub const STEP_COOLDOWN: f32 = 3.2;
-const STEP_SECONDS: f32 = 0.16;
-const STEP_SPEED: f32 = 860.0;
+/// Seconds between two dashs.
+pub const DASH_COOLDOWN: f32 = 3.2;
+const DASH_SECONDS: f32 = 0.16;
+const DASH_SPEED: f32 = 860.0;
 
 /// Seconds without harm after a hit.
 const GUARD_SECONDS: f32 = 0.55;
@@ -30,45 +30,45 @@ pub struct Player {
     pub vel: Vec2,
     /// Minus one or one.
     pub facing: f32,
-    pub linen: f32,
-    pub max_linen: f32,
+    pub health: f32,
+    pub max_health: f32,
     /// Seconds in which nothing can hurt the mummy.
     pub guard: f32,
-    /// Seconds left of the current sand step.
-    pub stepping: f32,
-    /// Seconds until the next sand step.
-    pub step_wait: f32,
-    step_dir: Vec2,
+    /// Seconds left of the current dash.
+    pub dashing: f32,
+    /// Seconds until the next dash.
+    pub dash_wait: f32,
+    dash_dir: Vec2,
     /// Seconds since the last wound, for the flash.
     pub since_hurt: f32,
     /// Seconds of haste left from the Blue Lotus.
     pub lotus: f32,
-    /// Seconds of speed left from the first seal of Hapi.
+    /// Seconds of speed left from the first power of Hapi's jar.
     pub swift: f32,
-    /// The second seal of Hapi holds a breath that stops one hit.
+    /// The second power of Hapi's jar is a shield that stops one hit.
     pub breath: bool,
     breath_wait: f32,
     /// Seconds since the mummy last moved.
     pub still: f32,
     walked: f32,
-    /// The second seal of Imsety already saved the mummy in this hour.
+    /// The second power of Imsety's jar already saved the mummy in this hour.
     spared: bool,
 }
 
 impl Player {
     pub fn new(load: &Loadout) -> Self {
-        let max_linen = load.stats.max_linen();
+        let max_health = load.stats.max_health();
         Self {
             pos: Vec2::ZERO,
             prev: Vec2::ZERO,
             vel: Vec2::ZERO,
             facing: 1.0,
-            linen: max_linen,
-            max_linen,
+            health: max_health,
+            max_health,
             guard: 0.0,
-            stepping: 0.0,
-            step_wait: 0.0,
-            step_dir: Vec2::X,
+            dashing: 0.0,
+            dash_wait: 0.0,
+            dash_dir: Vec2::X,
             since_hurt: 100.0,
             lotus: 0.0,
             swift: 0.0,
@@ -80,8 +80,8 @@ impl Player {
         }
     }
 
-    pub fn is_stepping(&self) -> bool {
-        self.stepping > 0.0
+    pub fn is_dashing(&self) -> bool {
+        self.dashing > 0.0
     }
 }
 
@@ -90,32 +90,32 @@ impl World {
         let steer = input.steer.clamp_length_max(1.0);
         let swift = if self.player.swift > 0.0 { 1.35 } else { 1.0 };
         let water = if self.in_stream(self.player.pos) { 0.68 } else { 1.0 };
-        let speed = BASE_SPEED * self.load.stats.stride_factor() * swift * water;
+        let speed = BASE_SPEED * self.load.stats.speed_factor() * swift * water;
 
         let player = &mut self.player;
         player.guard = (player.guard - DT).max(0.0);
-        player.step_wait = (player.step_wait - DT).max(0.0);
+        player.dash_wait = (player.dash_wait - DT).max(0.0);
         player.lotus = (player.lotus - DT).max(0.0);
         player.swift = (player.swift - DT).max(0.0);
         player.since_hurt += DT;
 
         let mut started = None;
-        if input.step && player.step_wait <= 0.0 && player.stepping <= 0.0 {
+        if input.dash && player.dash_wait <= 0.0 && player.dashing <= 0.0 {
             let ahead = Vec2::new(player.facing, 0.0);
-            player.step_dir = steer.try_normalize().unwrap_or(ahead);
-            player.stepping = STEP_SECONDS;
-            player.step_wait = STEP_COOLDOWN;
-            player.guard = player.guard.max(STEP_SECONDS + 0.14);
-            started = Some((player.pos, player.pos + player.step_dir * STEP_SPEED * STEP_SECONDS));
+            player.dash_dir = steer.try_normalize().unwrap_or(ahead);
+            player.dashing = DASH_SECONDS;
+            player.dash_wait = DASH_COOLDOWN;
+            player.guard = player.guard.max(DASH_SECONDS + 0.14);
+            started = Some((player.pos, player.pos + player.dash_dir * DASH_SPEED * DASH_SECONDS));
         }
-        let wanted = if player.stepping > 0.0 {
-            player.stepping -= DT;
-            player.step_dir * STEP_SPEED
+        let wanted = if player.dashing > 0.0 {
+            player.dashing -= DT;
+            player.dash_dir * DASH_SPEED
         } else {
             steer * speed
         };
         // Quick to start and to stop, without a hard edge.
-        let grip = if player.stepping > 0.0 { 1.0 } else { 1.0 - (-22.0 * DT).exp() };
+        let grip = if player.dashing > 0.0 { 1.0 } else { 1.0 - (-22.0 * DT).exp() };
         player.vel = player.vel.lerp(wanted, grip);
         if steer.x.abs() > 0.1 {
             player.facing = steer.x.signum();
@@ -126,7 +126,7 @@ impl World {
 
         if let Some((from, to)) = started {
             let to = self.clamp(to, RADIUS);
-            self.events.push(Event::Stepped { from, to });
+            self.events.push(Event::Dashed { from, to });
         }
 
         let moved = steer.length() > 0.1;
@@ -139,14 +139,14 @@ impl World {
                     self.leave_embers();
                 }
             }
-            self.heal_over_time();
+            self.regenerate();
         }
     }
 
-    fn heal_over_time(&mut self) {
-        let rate = self.load.stats.mending_rate() + 1.2 * self.sunlight();
+    fn regenerate(&mut self) {
+        let rate = self.load.stats.regeneration_rate() + 1.2 * self.sunlight();
         let player = &mut self.player;
-        player.linen = (player.linen + rate * DT).min(player.max_linen);
+        player.health = (player.health + rate * DT).min(player.max_health);
         if self.load.jar(Jar::Hapi, 2) && !player.breath {
             player.breath_wait -= DT;
             if player.breath_wait <= 0.0 {
@@ -156,24 +156,24 @@ impl World {
         }
     }
 
-    pub(super) fn mend(&mut self, amount: f32) {
+    pub(super) fn heal(&mut self, amount: f32) {
         let player = &mut self.player;
-        if player.linen > 0.0 {
-            player.linen = (player.linen + amount).min(player.max_linen);
+        if player.health > 0.0 {
+            player.health = (player.health + amount).min(player.max_health);
         }
     }
 
     pub(super) fn rewrap(&mut self, amount: f32) {
-        self.mend(amount);
-        self.gains.linen_rewrapped += amount;
-        if self.load.has(Power::LotusHaste) {
+        self.heal(amount);
+        self.gains.health_recovered += amount;
+        if self.load.has(Power::LotusSpeed) {
             self.player.lotus = 4.0;
         }
         self.quicken();
         self.events.push(Event::Rewrapped { amount });
     }
 
-    /// The first seal of Hapi.
+    /// The first power of Hapi's jar.
     fn quicken(&mut self) {
         if self.load.jar(Jar::Hapi, 1) {
             self.player.swift = 2.0;
@@ -182,15 +182,15 @@ impl World {
 
     /// `raw` is the damage before Ward. `from` is where the hit came from.
     pub(super) fn hurt(&mut self, raw: f32, from: Vec2) {
-        if self.phase != Phase::Fight || self.player.guard > 0.0 || self.player.is_stepping() {
+        if self.phase != Phase::Fight || self.player.guard > 0.0 || self.player.is_dashing() {
             return;
         }
-        if self.rng.chance(self.load.stats.evasion()) {
+        if self.rng.chance(self.load.stats.dodge_chance()) {
             self.player.guard = 0.3;
-            self.events.push(Event::Evaded);
+            self.events.push(Event::Dodged);
             self.quicken();
-            if self.load.has(Power::EvadeMends) {
-                self.mend(2.0);
+            if self.load.has(Power::DodgeHeals) {
+                self.heal(2.0);
             }
             if self.load.has(Power::MirrorDarts) {
                 self.loose_mirror_darts();
@@ -204,18 +204,18 @@ impl World {
             return;
         }
         let amount = (raw * self.load.stats.damage_taken()).round().max(1.0);
-        self.player.linen -= amount;
+        self.player.health -= amount;
         self.player.guard = GUARD_SECONDS;
         self.player.since_hurt = 0.0;
-        self.gains.linen_lost += amount;
+        self.gains.health_lost += amount;
         self.events.push(Event::Hurt { amount, from });
         self.tear_scrap(amount, from);
         if self.load.has(Power::SandVeil) {
             let at = self.player.pos;
-            let damage = (8.0 + 3.0 * f32::from(self.hour)) * self.heka();
+            let damage = (8.0 + 3.0 * f32::from(self.hour)) * self.magic();
             self.burst(BurstKind::Sand, at, 150.0, damage, 340.0);
         }
-        if self.player.linen <= 0.0 {
+        if self.player.health <= 0.0 {
             self.face_death();
         }
     }
@@ -254,12 +254,12 @@ impl World {
             self.gains.ankh_broken = true;
             0.6
         } else {
-            player.linen = 0.0;
+            player.health = 0.0;
             self.phase = Phase::Fallen(FALL_SECONDS);
             self.events.push(Event::Fell);
             return;
         };
-        player.linen = (player.max_linen * share).max(1.0);
+        player.health = (player.max_health * share).max(1.0);
         player.guard = 1.6;
         let at = player.pos;
         self.events.push(Event::Risen);
@@ -267,7 +267,7 @@ impl World {
     }
 
     fn loose_mirror_darts(&mut self) {
-        let damage = 12.0 * self.load.stats.power(Stat::Heka);
+        let damage = 12.0 * self.load.stats.power(Stat::Magic);
         let from = self.player.pos;
         for index in 0..6 {
             let aim = index as f32 * std::f32::consts::TAU / 6.0;

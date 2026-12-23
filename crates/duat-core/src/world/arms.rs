@@ -11,6 +11,9 @@ use crate::content::heroes::Gift;
 use crate::content::weapons::{Inflict, Pattern, ShotLook, WeaponDef, WeaponId};
 use crate::stats::Stat;
 
+/// Distance of a resting weapon from the mummy, wide enough to keep it visible.
+const SEAT: Vec2 = Vec2::new(58.0, 44.0);
+
 /// How far lightning jumps.
 const JUMP: f32 = 170.0;
 
@@ -55,7 +58,7 @@ pub(super) struct Blow {
     pub knock: f32,
     pub dir: Vec2,
     /// Chance to restore one linen, from zero to one.
-    pub siphon: f32,
+    pub life_steal: f32,
     pub inflict: Option<Inflict>,
     /// Weapon slot that gets the credit.
     pub slot: Option<u8>,
@@ -70,7 +73,7 @@ impl Blow {
             crit_factor: 1.0,
             knock,
             dir: Vec2::ZERO,
-            siphon: 0.0,
+            life_steal: 0.0,
             inflict: None,
             slot: None,
         }
@@ -88,7 +91,7 @@ pub(super) fn seat_arms(load: &Loadout) -> Vec<Arm> {
         .iter()
         .enumerate()
         .map(|(index, held)| {
-            let seat = 0.35 + index as f32 * TAU / count;
+            let seat = 0.25 + index as f32 * TAU / count;
             Arm {
                 weapon: held.weapon,
                 rank: held.rank,
@@ -119,7 +122,7 @@ impl World {
 
     fn weapon_reach(&self, def: &WeaponDef) -> f32 {
         let bull = self.load.gift() == Gift::Bull && def.is_melee();
-        def.range * self.reach() * if bull { 1.2 } else { 1.0 }
+        def.range * self.range() * if bull { 1.2 } else { 1.0 }
     }
 
     pub(super) fn weapon_blow(&self, slot: u8, def: &WeaponDef, rank: u8) -> Blow {
@@ -127,11 +130,11 @@ impl World {
         let bull = self.load.gift() == Gift::Bull && def.is_melee();
         Blow {
             damage: def.damage[usize::from(rank)] * stats.power(def.school) * self.fury(),
-            crit: ((def.crit + stats[Stat::Keen]) / 100.0).max(0.0),
+            crit: ((def.crit + stats[Stat::Critical]) / 100.0).max(0.0),
             crit_factor: def.crit_factor,
             knock: def.knock * if bull { 2.0 } else { 1.0 },
             dir: Vec2::ZERO,
-            siphon: ((def.siphon + stats[Stat::Siphon]) / 100.0).max(0.0),
+            life_steal: ((def.life_steal + stats[Stat::LifeSteal]) / 100.0).max(0.0),
             inflict: def.inflict,
             slot: Some(slot),
         }
@@ -141,7 +144,7 @@ impl World {
         let def = arm.weapon.def();
         let reach = self.weapon_reach(def);
         arm.recoil = (arm.recoil - DT * 5.0).max(0.0);
-        arm.wait -= DT * self.haste();
+        arm.wait -= DT * self.attack_speed();
 
         if let Some(mut swing) = arm.swing {
             swing.age += DT;
@@ -157,11 +160,11 @@ impl World {
             arm.swing = None;
         }
 
-        let seat = self.player.pos + Vec2::from_angle(arm.seat) * Vec2::new(38.0, 31.0);
+        let seat = self.player.pos + Vec2::from_angle(arm.seat) * SEAT - Vec2::new(0.0, 8.0);
         arm.pos = arm.pos.lerp(seat, 1.0 - (-17.0 * DT).exp());
 
         if let Pattern::Orbit { count, radius, spin } = def.pattern {
-            self.orbit(slot, arm, count[usize::from(arm.rank)], radius * self.reach(), spin);
+            self.orbit(slot, arm, count[usize::from(arm.rank)], radius * self.range(), spin);
             return;
         }
         if matches!(def.pattern, Pattern::Servant { .. }) {
@@ -241,7 +244,7 @@ impl World {
         self.events.push(Event::Fired { weapon: arm.weapon, at: arm.pos, aim: arm.aim });
         match def.pattern {
             Pattern::Sweep { time, .. } | Pattern::Thrust { time, .. } => {
-                let span = time.min(def.cooldown[rank] / self.haste() * 0.75);
+                let span = time.min(def.cooldown[rank] / self.attack_speed() * 0.75);
                 let from_player = self.foes[target].pos - self.player.pos;
                 let aim = from_player.normalize_or(Vec2::X).to_angle();
                 arm.swing = Some(Swing { age: 0.0, span, aim, side: arm.side });
@@ -255,7 +258,7 @@ impl World {
                 for index in 0..count {
                     let aim = arm.aim + fan(index, count, 0.7);
                     let mut shot = Shot::armed(ShotLook::Stick, arm.pos, aim, speed, blow);
-                    shot.radius = 15.0 * self.reach();
+                    shot.radius = 15.0 * self.range();
                     shot.life = 6.0;
                     shot.motion = ShotMotion::Returning { turn_at: reach / speed * 1.4 };
                     self.shots.push(shot);
@@ -285,7 +288,7 @@ impl World {
                     from: arm.pos,
                     to,
                     span: 0.55,
-                    blast: blast * self.reach(),
+                    blast: blast * self.range(),
                     pool,
                 };
                 self.shots.push(shot);
@@ -294,7 +297,7 @@ impl World {
                 let dir = Vec2::from_angle(arm.aim);
                 let from = arm.pos + dir * 14.0;
                 let to = from + dir * reach;
-                let width = width * self.reach().sqrt();
+                let width = width * self.range().sqrt();
                 self.events.push(Event::Ray { from, to, width });
                 let blow = self.weapon_blow(slot, def, arm.rank).toward(dir);
                 let middle = from.midpoint(to);
@@ -331,7 +334,7 @@ impl World {
             let mut shot = Shot::armed(look, arm.pos, aim, speed, blow);
             shot.pierce = i16::from(pierce[rank]);
             shot.homing = homing;
-            shot.radius = if wide { radius * self.reach() } else { radius };
+            shot.radius = if wide { radius * self.range() } else { radius };
             shot.life = reach / speed * 1.1;
             self.shots.push(shot);
         }
@@ -401,7 +404,7 @@ impl World {
         let tip = center + dir * extent;
         arm.aim = swing.aim;
         arm.pos = center + dir * (extent - 24.0).max(26.0);
-        let width = width * self.reach().sqrt();
+        let width = width * self.range().sqrt();
         let blow = self.weapon_blow(slot, arm.weapon.def(), arm.rank).toward(dir);
         for index in self.foes_within(center, reach) {
             let foe = &self.foes[index];
@@ -418,13 +421,13 @@ impl World {
     fn orbit(&mut self, slot: u8, arm: &mut Arm, count: u8, radius: f32, spin: f32) {
         let def = arm.weapon.def();
         // Haste turns the disks faster, but less than it speeds other weapons.
-        arm.spin = (arm.spin + spin * self.haste().sqrt() * DT) % TAU;
+        arm.spin = (arm.spin + spin * self.attack_speed().sqrt() * DT) % TAU;
         for hit in &mut arm.hits {
-            hit.1 -= DT * self.haste();
+            hit.1 -= DT * self.attack_speed();
         }
         arm.hits.retain(|hit| hit.1 > 0.0);
         let blow = self.weapon_blow(slot, def, arm.rank);
-        let size = 17.0 * self.reach().sqrt();
+        let size = 17.0 * self.range().sqrt();
         for position in orbit_points(self.player.pos, arm.spin, count, radius) {
             for index in self.foes_within(position, size) {
                 let foe = &self.foes[index];
@@ -442,7 +445,7 @@ impl World {
     pub fn orbit_of(&self, arm: &Arm, center: Vec2) -> impl Iterator<Item = Vec2> + use<> {
         let (count, radius) = match arm.weapon.def().pattern {
             Pattern::Orbit { count, radius, .. } => {
-                (count[usize::from(arm.rank)], radius * self.reach())
+                (count[usize::from(arm.rank)], radius * self.range())
             }
             _ => (0, 0.0),
         };

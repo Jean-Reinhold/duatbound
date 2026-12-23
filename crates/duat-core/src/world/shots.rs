@@ -39,6 +39,7 @@ pub struct Shot {
     pub(super) homing: f32,
     blow: Blow,
     hits: Vec<u32>,
+    aim: f32,
 }
 
 impl Shot {
@@ -56,11 +57,17 @@ impl Shot {
             homing: 0.0,
             blow: Blow::plain(damage, 30.0),
             hits: Vec::new(),
+            aim,
         }
     }
 
     pub(super) fn armed(look: ShotLook, from: Vec2, aim: f32, speed: f32, blow: Blow) -> Self {
         Self { blow, ..Self::bare(look, from, aim, speed, 0.0) }
+    }
+
+    /// Angle at which the shot left its weapon. It never changes.
+    pub fn launched(&self) -> f32 {
+        self.aim.abs()
     }
 
     /// Height above the ground while the shot falls, from zero to one.
@@ -79,7 +86,7 @@ pub enum BoltLook {
     Sting,
     Glyph,
     Shard,
-    Venom,
+    Poison,
 }
 
 /// A projectile of a foe.
@@ -213,7 +220,7 @@ impl World {
             bolt.pos += bolt.vel * DT;
             let gone = bolt.age > BOLT_SECONDS || bolt.pos.abs().cmpgt(limit).any();
             let reach = bolt.radius + player::RADIUS * 0.8;
-            let hit = !self.player.is_stepping() && bolt.pos.distance(self.player.pos) < reach;
+            let hit = !self.player.is_dashing() && bolt.pos.distance(self.player.pos) < reach;
             if gone || hit {
                 let bolt = self.bolts.swap_remove(index);
                 if hit {

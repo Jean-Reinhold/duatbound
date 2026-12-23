@@ -1,25 +1,26 @@
 //! A whole night: hours, and the choices between them.
 //!
-//! After every hour the run walks through a fixed order of stages: rites for
-//! new levels, chests, the weighing of the heart, and the market.
+//! After every hour the run goes through a fixed order of stages: level-ups,
+//! chests, the weighing of the heart, and the shop.
 
 use serde::{Deserialize, Serialize};
 
+use crate::content::foes::FoeKind;
 use crate::content::gods::God;
 use crate::content::heroes::{Gift, HeroId};
 use crate::content::hours::{LAST_HOUR, WEIGHINGS};
-use crate::content::jars::{Jar, Rite, SEALS_OPEN_AT};
+use crate::content::jars::{JAR_OPENS_AT, Jar, LevelUp};
 use crate::content::relics::{Power, RELICS, RelicId, Tier};
 use crate::content::weapons::{RANKS, WeaponDef, WeaponId};
 use crate::rng::Rng;
 use crate::stats::{Stat, Stats};
 use crate::world::{Held, Input, Loadout, World};
 
-/// Linen strips that no relic can exceed.
-pub const MOST_STRIPS: u8 = 6;
+/// Weapon slots that no relic can exceed.
+pub const MOST_SLOTS: u8 = 6;
 
-/// Weight that Ma'at's feather balances at each weighing.
-pub const FEATHER: [i32; 3] = [1, 3, 5];
+/// Sin that is still forgiven at each weighing.
+pub const SIN_LIMITS: [i32; 3] = [1, 3, 5];
 
 const WARES: usize = 4;
 
@@ -45,8 +46,8 @@ pub struct Ware {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Market {
     pub wares: Vec<Ware>,
-    /// New wares asked for since the ferryman landed.
-    pub calls: u8,
+    /// Times the player paid for other wares in this shop.
+    pub rerolls: u8,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -54,15 +55,15 @@ pub enum Verdict {
     /// The gods offer three boons.
     Justified([RelicId; 3]),
     /// Ammit hunts in the next hour.
-    TooHeavy,
+    Guilty,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Stage {
     Hour,
-    Rites {
-        cards: [Rite; 4],
-        calls: u8,
+    LevelUp {
+        cards: [LevelUp; 4],
+        rerolls: u8,
     },
     Chest(RelicId),
     Judgement(Verdict),
@@ -71,21 +72,21 @@ pub enum Stage {
     Over(bool),
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
-    TakeRite(usize),
-    /// Pays for four new rites.
-    CallRites,
-    KeepRelic,
-    /// Turns the relic of a chest into deben.
-    MeltRelic,
+    TakeLevelUp(usize),
+    /// Pays for four other bonuses.
+    RerollLevelUp,
+    TakeRelic,
+    /// Sells the relic of a chest.
+    SellRelic,
     TakeBoon(usize),
     AcceptVerdict,
     Buy(usize),
     Lock(usize),
-    /// Pays for new wares.
-    CallWares,
-    Inscribe(usize),
+    /// Pays for other wares.
+    RerollWares,
+    Upgrade(usize),
     Sell(usize),
     Depart,
     /// Goes on past the dawn, into a second night.
@@ -98,7 +99,7 @@ pub enum Refusal {
     WrongStage,
     NoSuchThing,
     TooPoor,
-    NoFreeStrip,
+    NoFreeSlot,
     CannotHold,
     AlreadyBest,
 }
@@ -106,34 +107,36 @@ pub enum Refusal {
 impl Refusal {
     pub const fn text(self) -> &'static str {
         match self {
-            Self::WrongStage | Self::NoSuchThing => "That is not possible now.",
-            Self::TooPoor => "Not enough deben.",
-            Self::NoFreeStrip => "No free linen strip. Sell a weapon first.",
+            Self::WrongStage | Self::NoSuchThing => "That does not work now.",
+            Self::TooPoor => "Not enough gold.",
+            Self::NoFreeSlot => "No free weapon slot. Sell a weapon first.",
             Self::CannotHold => "This mummy cannot hold that weapon.",
-            Self::AlreadyBest => "It cannot get any better.",
+            Self::AlreadyBest => "You cannot hold more of this relic.",
         }
     }
 }
 
-/// Numbers for the last screen and for the chronicle.
+/// Numbers for the last screen and for the progress.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Tally {
     pub slain: u32,
     pub earned: i32,
-    pub most_deben: i32,
-    pub linen_lost: f32,
-    pub linen_rewrapped: f32,
+    pub most_gold: i32,
+    pub health_lost: f32,
+    pub health_recovered: f32,
     pub seconds: f32,
     pub damage: Vec<(WeaponId, f32)>,
+    /// Foes slain, by kind.
+    pub foes: Vec<(FoeKind, u32)>,
     pub ammit_slain: bool,
-    /// Least linen left at the end of an hour.
+    /// Least health left at the end of an hour.
     pub closest_call: Option<u8>,
 }
 
 /// What the player still has to go through before the market.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 struct Queue {
-    rites: u8,
+    level_ups: u8,
     chests: u8,
     weighing: bool,
 }
@@ -141,20 +144,20 @@ struct Queue {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Run {
     pub hero: HeroId,
-    pub seal: u8,
+    pub difficulty: u8,
     /// The hour being played, or the last one played.
     pub hour: u8,
-    pub deben: i32,
+    pub gold: i32,
     pub level: u16,
     /// Ka gathered toward the next level.
     pub ka: f32,
     pub arms: Vec<Held>,
     pub relics: Vec<Owned>,
-    /// Sum of all rites taken.
-    pub rites: Stats,
-    /// Rites placed in each canopic jar.
+    /// Sum of all level-ups taken.
+    pub learned: Stats,
+    /// Level-ups in each canopic jar.
     pub jars: [u8; 4],
-    pub heart: i32,
+    pub sin: i32,
     pub lives: u8,
     pub tally: Tally,
     pub stage: Stage,
@@ -169,20 +172,20 @@ pub struct Run {
 }
 
 impl Run {
-    pub fn new(hero: HeroId, weapon: WeaponId, seal: u8, seed: u64) -> Self {
+    pub fn new(hero: HeroId, weapon: WeaponId, difficulty: u8, seed: u64) -> Self {
         let def = hero.def();
         let mut run = Self {
             hero,
-            seal,
+            difficulty,
             hour: 1,
-            deben: 0,
+            gold: 0,
             level: 1,
             ka: 0.0,
             arms: vec![Held { weapon, rank: 0 }],
             relics: Vec::new(),
-            rites: Stats::default(),
+            learned: Stats::default(),
             jars: [0; 4],
-            heart: def.heart,
+            sin: def.sin,
             lives: if def.gift == Gift::NineLives { 3 } else { 0 },
             tally: Tally::default(),
             stage: Stage::Hour,
@@ -196,23 +199,23 @@ impl Run {
         run
     }
 
-    /// Ka needed for the next level.
-    pub fn ka_needed(&self) -> f32 {
-        let level = f32::from(self.level);
+    /// Ka needed to go from a level to the next one.
+    pub fn ka_for(level: u16) -> f32 {
+        let level = f32::from(level);
         9.0 + 5.5 * level + 0.55 * level * level
     }
 
-    pub fn strips(&self) -> u8 {
-        (self.hero.def().strips + self.count_power(Power::ExtraStrip)).min(MOST_STRIPS)
+    pub fn slots(&self) -> u8 {
+        (self.hero.def().slots + self.count_power(Power::ExtraSlot)).min(MOST_SLOTS)
     }
 
-    pub fn has_free_strip(&self) -> bool {
-        self.arms.len() < usize::from(self.strips())
+    pub fn has_free_slot(&self) -> bool {
+        self.arms.len() < usize::from(self.slots())
     }
 
-    /// Open seals of a jar, zero to two.
-    pub fn open_seals(&self, jar: Jar) -> u8 {
-        SEALS_OPEN_AT.iter().filter(|&&at| self.jars[jar as usize] >= at).count() as u8
+    /// Powers that a jar grants, zero to two.
+    pub fn jar_powers(&self, jar: Jar) -> u8 {
+        JAR_OPENS_AT.iter().filter(|&&at| self.jars[jar as usize] >= at).count() as u8
     }
 
     pub fn count_of(&self, relic: RelicId) -> u8 {
@@ -236,34 +239,34 @@ impl Run {
     pub fn stats(&self) -> Stats {
         let hero = self.hero.def();
         let mut stats = Stats::of(hero.mods);
-        stats += self.rites;
+        stats += self.learned;
         let relic_factor = if hero.gift == Gift::Unnamed { 1.5 } else { 1.0 };
         for owned in &self.relics {
             stats.add(owned.relic.def().mods, relic_factor * f32::from(owned.count));
         }
         for &god in God::ALL {
             let steps = self.devotion(god).saturating_sub(1);
-            stats.add(god.def().favour, f32::from(steps));
+            stats.add(god.def().bonus, f32::from(steps));
         }
         stats
     }
 
-    /// The feather for the next weighing, and the hour of that weighing.
+    /// The hour of the next weighing, and the sin that it forgives.
     pub fn next_weighing(&self) -> Option<(u8, i32)> {
         let played = if self.stage == Stage::Hour || self.queue.weighing {
             self.hour
         } else {
             self.hour + 1
         };
-        WEIGHINGS.iter().zip(FEATHER).find(|(hour, _)| **hour >= played).map(|(h, f)| (*h, f))
+        WEIGHINGS.iter().zip(SIN_LIMITS).find(|(hour, _)| **hour >= played).map(|(h, f)| (*h, f))
     }
 
     pub fn ammit_hunts(&self) -> bool {
         self.ammit_hunts
     }
 
-    pub fn rites_left(&self) -> u8 {
-        self.queue.rites
+    pub fn level_ups_left(&self) -> u8 {
+        self.queue.level_ups
     }
 
     pub fn chests_left(&self) -> u8 {
@@ -277,28 +280,28 @@ impl Run {
                 powers[power as usize] += owned.count;
             }
         }
-        let mut open_seals = [0; 4];
+        let mut jar_powers = [0; 4];
         for &jar in Jar::ALL {
-            open_seals[jar as usize] = self.open_seals(jar);
+            jar_powers[jar as usize] = self.jar_powers(jar);
         }
         Loadout {
             hero: self.hero,
             stats: self.stats(),
             arms: self.arms.clone(),
             powers,
-            open_seals,
+            jar_powers,
             lives: self.lives,
         }
     }
 
     fn start_hour(&mut self) {
-        if self.count_power(Power::GateRite) > 0 {
+        if self.count_power(Power::GateBonus) > 0 {
             let jar = self.rng.pick(Jar::ALL);
-            let rite = Rite::roll(jar, 2, &mut self.rng);
-            self.place_rite(rite);
+            let bonus = LevelUp::roll(jar, 2, &mut self.rng);
+            self.take_level_up(bonus);
         }
         let rng = self.rng.fork();
-        let world = World::new(self.hour, self.seal, self.loadout(), self.ammit_hunts, rng);
+        let world = World::new(self.hour, self.difficulty, self.loadout(), self.ammit_hunts, rng);
         self.world = Some(Box::new(world));
         self.stage = Stage::Hour;
     }
@@ -325,8 +328,8 @@ impl Run {
         let Some(world) = self.world.take() else { return };
         let gains = &world.gains;
         self.tally.slain += gains.slain;
-        self.tally.linen_lost += gains.linen_lost;
-        self.tally.linen_rewrapped += gains.linen_rewrapped;
+        self.tally.health_lost += gains.health_lost;
+        self.tally.health_recovered += gains.health_recovered;
         self.tally.seconds += world.time;
         for (held, dealt) in self.arms.iter().zip(&gains.damage) {
             match self.tally.damage.iter_mut().find(|(weapon, _)| *weapon == held.weapon) {
@@ -334,16 +337,22 @@ impl Run {
                 None => self.tally.damage.push((held.weapon, *dealt)),
             }
         }
+        for &(kind, count) in &gains.foes {
+            match self.tally.foes.iter_mut().find(|(known, _)| *known == kind) {
+                Some((_, total)) => *total += count,
+                None => self.tally.foes.push((kind, count)),
+            }
+        }
         self.lives = world.load.lives;
         if gains.ankh_broken {
             self.relics.retain(|owned| owned.relic != RelicId::Ankh);
         }
-        self.earn(gains.deben);
+        self.earn(gains.gold);
         if world.is_lost() {
             self.stage = Stage::Over(false);
             return;
         }
-        let left = world.player.linen.ceil() as u8;
+        let left = world.player.health.ceil() as u8;
         self.tally.closest_call =
             Some(self.tally.closest_call.map_or(left, |least| least.min(left)));
 
@@ -351,13 +360,13 @@ impl Run {
             self.ammit_hunts = false;
             if gains.ammit_slain {
                 self.tally.ammit_slain = true;
-                self.heart /= 2;
+                self.sin /= 2;
             }
         }
         self.queue.chests = gains.chests;
         self.gain_ka(gains.ka);
-        if self.count_power(Power::ExtraRite) > 0 {
-            self.queue.rites += 1;
+        if self.count_power(Power::ExtraLevelUp) > 0 {
+            self.queue.level_ups += 1;
         }
         self.pay_the_hour();
         self.queue.weighing = WEIGHINGS.contains(&self.hour);
@@ -369,24 +378,24 @@ impl Run {
     }
 
     fn earn(&mut self, amount: i32) {
-        self.deben += amount;
+        self.gold += amount;
         self.tally.earned += amount;
-        self.tally.most_deben = self.tally.most_deben.max(self.deben);
+        self.tally.most_gold = self.tally.most_gold.max(self.gold);
     }
 
     fn gain_ka(&mut self, amount: f32) {
         self.ka += amount;
-        while self.ka >= self.ka_needed() {
-            self.ka -= self.ka_needed();
+        while self.ka >= Self::ka_for(self.level) {
+            self.ka -= Self::ka_for(self.level);
             self.level += 1;
-            self.queue.rites += 1;
+            self.queue.level_ups += 1;
         }
     }
 
-    /// Relics that pay deben when an hour ends.
+    /// Relics that pay gold when an hour ends.
     fn pay_the_hour(&mut self) {
         if self.count_power(Power::Interest) > 0 {
-            let interest = (self.deben as f32 * 0.08) as i32;
+            let interest = (self.gold as f32 * 0.08) as i32;
             self.earn(interest.min(25));
         }
         if self.count_power(Power::Harvest) > 0 {
@@ -396,8 +405,8 @@ impl Run {
 
     /// Moves to the next stage that still has something to do.
     fn advance(&mut self) {
-        self.stage = if self.queue.rites > 0 {
-            Stage::Rites { cards: self.deal_rites(), calls: 0 }
+        self.stage = if self.queue.level_ups > 0 {
+            Stage::LevelUp { cards: self.deal_level_ups(), rerolls: 0 }
         } else if self.queue.chests > 0 {
             Stage::Chest(self.roll_relic(0.6))
         } else if self.queue.weighing {
@@ -407,29 +416,29 @@ impl Run {
         };
     }
 
-    // Rites
+    // Level-ups
 
-    fn deal_rites(&mut self) -> [Rite; 4] {
+    fn deal_level_ups(&mut self) -> [LevelUp; 4] {
         [Jar::Imsety, Jar::Hapi, Jar::Duamutef, Jar::Qebehsenuef].map(|jar| {
             let tier = self.roll_tier(0.0) as u8;
-            Rite::roll(jar, tier, &mut self.rng)
+            LevelUp::roll(jar, tier, &mut self.rng)
         })
     }
 
-    pub fn rite_call_price(&self) -> i32 {
-        let Stage::Rites { calls, .. } = self.stage else { return 0 };
-        1 + i32::from(self.hour) / 2 + i32::from(calls) * (1 + i32::from(self.hour) / 3)
+    pub fn level_up_reroll_price(&self) -> i32 {
+        let Stage::LevelUp { rerolls, .. } = self.stage else { return 0 };
+        1 + i32::from(self.hour) / 2 + i32::from(rerolls) * (1 + i32::from(self.hour) / 3)
     }
 
-    /// Adds a rite to its jar. The Nameless learns half as much.
-    fn place_rite(&mut self, rite: Rite) {
+    /// Takes a bonus into its jar. The Nameless learns half as much.
+    fn take_level_up(&mut self, bonus: LevelUp) {
         let gift = self.hero.def().gift;
         let factor = if gift == Gift::Unnamed { 0.5 } else { 1.0 };
-        self.rites[rite.stat] += rite.amount * factor;
+        self.learned[bonus.stat] += bonus.amount * factor;
         if gift == Gift::Scribe {
-            self.rites[Stat::Heka] += 3.0;
+            self.learned[Stat::Magic] += 3.0;
         }
-        self.jars[rite.jar as usize] = self.jars[rite.jar as usize].saturating_add(1);
+        self.jars[bonus.jar as usize] = self.jars[bonus.jar as usize].saturating_add(1);
     }
 
     // Relics
@@ -437,7 +446,7 @@ impl Run {
     /// Rolls a tier. `luck` moves the odds toward the better ones.
     fn roll_tier(&mut self, luck: f32) -> Tier {
         let hour = f32::from(self.hour);
-        let fortune = self.stats().fortune_factor() * (1.0 + luck);
+        let fortune = self.stats().luck_factor() * (1.0 + luck);
         let weights = [
             100.0,
             (6.0 + 9.0 * hour) * fortune,
@@ -454,8 +463,8 @@ impl Run {
 
     fn can_own(&self, relic: RelicId) -> bool {
         let def = relic.def();
-        let strips_full = def.power == Some(Power::ExtraStrip) && self.strips() >= MOST_STRIPS;
-        (def.cap == 0 || self.count_of(relic) < def.cap) && !strips_full
+        let slots_full = def.power == Some(Power::ExtraSlot) && self.slots() >= MOST_SLOTS;
+        (def.cap == 0 || self.count_of(relic) < def.cap) && !slots_full
     }
 
     fn roll_relic(&mut self, luck: f32) -> RelicId {
@@ -486,7 +495,7 @@ impl Run {
             None => self.relics.push(Owned { relic, count: 1 }),
         }
         let def = relic.def();
-        self.heart = (self.heart + def.weight).max(0);
+        self.sin = (self.sin + def.sin).max(0);
         match def.power {
             Some(Power::Windfall) => self.earn(40),
             Some(Power::RaiseAll) => {
@@ -498,7 +507,7 @@ impl Run {
         }
     }
 
-    pub fn melt_value(&self, relic: RelicId) -> i32 {
+    pub fn relic_value(&self, relic: RelicId) -> i32 {
         (relic.def().price as f32 * self.inflation() * 0.4).round() as i32
     }
 
@@ -506,9 +515,9 @@ impl Run {
 
     fn weigh(&mut self) -> Verdict {
         let index = WEIGHINGS.iter().position(|&hour| hour == self.hour).unwrap_or(0);
-        if self.heart > FEATHER[index] {
+        if self.sin > SIN_LIMITS[index] {
             self.ammit_hunts = true;
-            return Verdict::TooHeavy;
+            return Verdict::Guilty;
         }
         let mut pool: Vec<RelicId> = RELICS
             .iter()
@@ -544,7 +553,7 @@ impl Run {
     }
 
     /// Price to raise a held weapon by one rank, or `None` at the last rank.
-    pub fn inscribe_price(&self, slot: usize) -> Option<i32> {
+    pub fn upgrade_price(&self, slot: usize) -> Option<i32> {
         let held = self.arms.get(slot)?;
         if usize::from(held.rank) + 1 >= RANKS {
             return None;
@@ -561,10 +570,10 @@ impl Run {
         })
     }
 
-    pub fn ware_call_price(&self) -> i32 {
+    pub fn ware_reroll_price(&self) -> i32 {
         let Stage::Market(market) = &self.stage else { return 0 };
         let hour = i32::from(self.hour);
-        1 + hour / 2 + i32::from(market.calls) * (1 + hour / 3)
+        1 + hour / 2 + i32::from(market.rerolls) * (1 + hour / 3)
     }
 
     fn ware_count(&self) -> usize {
@@ -574,7 +583,7 @@ impl Run {
     fn open_market(&mut self) -> Market {
         let mut wares = std::mem::take(&mut self.kept);
         wares.truncate(self.ware_count());
-        self.stage = Stage::Market(Market { wares, calls: 0 });
+        self.stage = Stage::Market(Market { wares, rerolls: 0 });
         self.fill_market();
         let Stage::Market(market) = std::mem::replace(&mut self.stage, Stage::Hour) else {
             unreachable!("the stage was set above")
@@ -608,7 +617,7 @@ impl Run {
     }
 
     fn roll_weapon(&mut self) -> Held {
-        // Gods remember their own: a third of the weapons follow the favour.
+        // A third of the weapons belong to a god whose weapons the player holds.
         let devoted = self.rng.chance(0.35);
         let pool: Vec<WeaponId> = WeaponId::ALL
             .iter()
@@ -641,10 +650,10 @@ impl Run {
     }
 
     fn pay(&mut self, price: i32) -> Result<(), Refusal> {
-        if self.deben < price {
+        if self.gold < price {
             return Err(Refusal::TooPoor);
         }
-        self.deben -= price;
+        self.gold -= price;
         Ok(())
     }
 
@@ -652,24 +661,24 @@ impl Run {
 
     pub fn act(&mut self, action: Action) -> Result<(), Refusal> {
         match (action, self.stage.clone()) {
-            (Action::TakeRite(index), Stage::Rites { cards, .. }) => {
-                let rite = *cards.get(index).ok_or(Refusal::NoSuchThing)?;
-                self.place_rite(rite);
-                self.queue.rites -= 1;
+            (Action::TakeLevelUp(index), Stage::LevelUp { cards, .. }) => {
+                let bonus = *cards.get(index).ok_or(Refusal::NoSuchThing)?;
+                self.take_level_up(bonus);
+                self.queue.level_ups -= 1;
                 self.advance();
             }
-            (Action::CallRites, Stage::Rites { calls, .. }) => {
-                self.pay(self.rite_call_price())?;
-                let cards = self.deal_rites();
-                self.stage = Stage::Rites { cards, calls: calls.saturating_add(1) };
+            (Action::RerollLevelUp, Stage::LevelUp { rerolls, .. }) => {
+                self.pay(self.level_up_reroll_price())?;
+                let cards = self.deal_level_ups();
+                self.stage = Stage::LevelUp { cards, rerolls: rerolls.saturating_add(1) };
             }
-            (Action::KeepRelic, Stage::Chest(relic)) => {
+            (Action::TakeRelic, Stage::Chest(relic)) => {
                 self.gain_relic(relic);
                 self.queue.chests -= 1;
                 self.advance();
             }
-            (Action::MeltRelic, Stage::Chest(relic)) => {
-                self.earn(self.melt_value(relic));
+            (Action::SellRelic, Stage::Chest(relic)) => {
+                self.earn(self.relic_value(relic));
                 self.queue.chests -= 1;
                 self.advance();
             }
@@ -679,7 +688,7 @@ impl Run {
                 self.queue.weighing = false;
                 self.advance();
             }
-            (Action::AcceptVerdict, Stage::Judgement(Verdict::TooHeavy)) => {
+            (Action::AcceptVerdict, Stage::Judgement(Verdict::Guilty)) => {
                 self.queue.weighing = false;
                 self.advance();
             }
@@ -694,19 +703,19 @@ impl Run {
                 }
                 ware.locked = !ware.locked;
             }
-            (Action::CallWares, Stage::Market(_)) => {
-                self.pay(self.ware_call_price())?;
+            (Action::RerollWares, Stage::Market(_)) => {
+                self.pay(self.ware_reroll_price())?;
                 if let Stage::Market(market) = &mut self.stage {
                     market.wares.retain(|ware| ware.locked && !ware.sold);
-                    market.calls = market.calls.saturating_add(1);
+                    market.rerolls = market.rerolls.saturating_add(1);
                 }
                 self.fill_market();
             }
-            (Action::Inscribe(slot), Stage::Market(_)) => {
+            (Action::Upgrade(slot), Stage::Market(_)) => {
                 if slot >= self.arms.len() {
                     return Err(Refusal::NoSuchThing);
                 }
-                let price = self.inscribe_price(slot).ok_or(Refusal::AlreadyBest)?;
+                let price = self.upgrade_price(slot).ok_or(Refusal::AlreadyBest)?;
                 self.pay(price)?;
                 self.arms[slot].rank += 1;
             }
@@ -716,7 +725,7 @@ impl Run {
                 }
                 let value = self.sell_value(slot);
                 self.arms.remove(slot);
-                self.deben += value;
+                self.gold += value;
             }
             (Action::Depart, Stage::Market(market)) => {
                 self.kept =
@@ -743,7 +752,7 @@ impl Run {
     pub fn refusal_for(&self, goods: Goods) -> Option<Refusal> {
         match goods {
             Goods::Weapon(held) if !self.can_hold(held.weapon) => Some(Refusal::CannotHold),
-            Goods::Weapon(_) if !self.has_free_strip() => Some(Refusal::NoFreeStrip),
+            Goods::Weapon(_) if !self.has_free_slot() => Some(Refusal::NoFreeSlot),
             Goods::Weapon(_) => None,
             Goods::Relic(relic) => (!self.can_own(relic)).then_some(Refusal::AlreadyBest),
         }
