@@ -1,2 +1,3 @@
 [alias]
 balance = "run --release --package duat-bot --"
+reference = "run --quiet --package duat-bot --example reference"

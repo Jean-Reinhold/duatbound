@@ -2,6 +2,7 @@
 
 pub mod broker;
 pub mod pilot;
+pub mod reference;
 
 use duat_core::content::heroes::HeroId;
 use duat_core::content::weapons::WeaponId;
