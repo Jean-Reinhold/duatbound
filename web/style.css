@@ -168,12 +168,10 @@ a {
 
 /* Buttons */
 
-/* The main button is a cartouche: a ring tied at one end. */
+/* The main button has the shape of a cartouche, the ring around a royal name. */
 .main {
-  position: relative;
   min-width: 12rem;
   min-height: 3.4rem;
-  margin-right: 0.35rem;
   padding: 0.5rem 2.2rem;
   border-radius: 99rem;
   background: linear-gradient(#ffe08c, #f0a92c);
@@ -187,16 +185,6 @@ a {
     transform 0.1s,
     box-shadow 0.1s,
     filter 0.1s;
-}
-
-.main::after {
-  content: "";
-  position: absolute;
-  inset: 0.25rem -0.32rem 0.25rem auto;
-  width: 0.42rem;
-  border-radius: 0.2rem;
-  background: #f0a92c;
-  box-shadow: 0 0.35rem 0 #9a5f16;
 }
 
 .main:hover,
@@ -1149,7 +1137,7 @@ h2 small {
 }
 
 .choose footer .main {
-  width: calc(100% - 0.35rem);
+  width: 100%;
 }
 
 /* Level up, chest */
