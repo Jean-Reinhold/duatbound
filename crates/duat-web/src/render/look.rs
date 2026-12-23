@@ -85,6 +85,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
             look(FOES_SAND_WRAITH, 78.0, [(74.0, 29.5), (74.0, 30.5)], EMBER, 5.0, 8.0)
         }
         FoeKind::Uraeus => look(FOES_URAEUS, 72.0, [(72.0, 21.5), (72.0, 19.5)], EMBER, 3.0, 0.0),
+        FoeKind::GateBaboon => {
+            look(BOSSES_GATE_BABOON, 158.0, [(166.0, 97.0), (114.0, 79.0)], CARNELIAN, 5.0, 0.0)
+        }
         FoeKind::Colossus => {
             look(BOSSES_COLOSSUS, 212.0, [(188.0, 86.0), (183.0, 103.0)], EMBER, 2.4, 0.0)
         }

@@ -307,7 +307,7 @@ impl Run {
         self.queue.chests
     }
 
-    fn loadout(&self) -> Loadout {
+    pub(crate) fn loadout(&self) -> Loadout {
         let mut powers = [0; Power::COUNT];
         for owned in &self.relics {
             if let Some(power) = owned.relic.def().power {

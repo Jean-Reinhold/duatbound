@@ -680,6 +680,7 @@ fn pose(foe: &Foe, step: f32) -> usize {
         FoeKind::Crocodile
         | FoeKind::JarMimic
         | FoeKind::Uraeus
+        | FoeKind::GateBaboon
         | FoeKind::Colossus
         | FoeKind::ScorpionQueen
         | FoeKind::Ammit => usize::from(attacking),

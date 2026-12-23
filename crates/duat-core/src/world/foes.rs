@@ -195,7 +195,7 @@ impl Foe {
     }
 
     /// Walks to a comfortable distance and sidesteps there.
-    fn keep_range(&mut self, dir: Vec2, distance: f32, near: f32, far: f32) {
+    pub(super) fn keep_range(&mut self, dir: Vec2, distance: f32, near: f32, far: f32) {
         let wanted = if distance > far {
             dir
         } else if distance < near {
@@ -475,6 +475,7 @@ impl World {
             FoeKind::ApepPriest => self.think_priest(foe, dir, distance),
             FoeKind::SandWraith => self.think_wraith(foe, dir),
             FoeKind::Uraeus => self.think_uraeus(foe, dir, distance),
+            FoeKind::GateBaboon => self.think_baboon(foe, dir, distance),
             FoeKind::Colossus => self.think_colossus(foe, dir),
             FoeKind::ScorpionQueen => self.think_queen(foe, dir, distance),
             FoeKind::Ammit => self.think_ammit(foe, dir, distance),

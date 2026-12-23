@@ -22,6 +22,7 @@ ids!(
         ApepPriest,
         SandWraith,
         Uraeus,
+        GateBaboon,
         Colossus,
         ScorpionQueen,
         Ammit,
@@ -68,7 +69,7 @@ const BASE: FoeDef = FoeDef {
     lore: "",
 };
 
-pub static FOES: [FoeDef; 20] = [
+pub static FOES: [FoeDef; 21] = [
     FoeDef {
         id: FoeKind::Scarab,
         name: "Tomb Scarab",
@@ -264,6 +265,20 @@ pub static FOES: [FoeDef; 20] = [
         gold: 1.8,
         ka: 2.2,
         lore: "It guarded a crown. The crown is gone and the fire is not.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::GateBaboon,
+        name: "The Gate Baboon",
+        life: 150.0,
+        damage: 4.0,
+        speed: 84.0,
+        radius: 40.0,
+        mass: 30.0,
+        gold: 14.0,
+        ka: 10.0,
+        boss: true,
+        lore: "It opens the gate at sunset. Nobody asked it to let you in.",
         ..BASE
     },
     FoeDef {

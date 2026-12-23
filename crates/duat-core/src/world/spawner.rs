@@ -110,7 +110,7 @@ impl World {
         }
     }
 
-    fn summon(&mut self, kind: FoeKind) {
+    pub(super) fn summon(&mut self, kind: FoeKind) {
         let at = self.place(330.0, 460.0);
         self.events.push(Event::BossComes(kind));
         self.marks.push(Mark { kind, at, gilded: false, age: 0.0, delay: BOSS_MARK_SECONDS });
