@@ -1145,6 +1145,12 @@ h2 small {
   width: 100%;
 }
 
+.choose footer p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
 /* Level up, chest */
 
 #page > .levelup,

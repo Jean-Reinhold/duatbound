@@ -107,7 +107,8 @@ pub fn unlock_goal(unlock: Unlock, progress: &Progress) -> Html {
     }
 }
 
-pub fn choose(choice: Choice, progress: &Progress) -> Html {
+/// `saved` is the run that a new one replaces.
+pub fn choose(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html {
     let hero = choice.hero.def();
     let open = progress.is_unlocked(choice.hero);
     let start = Stats::of(hero.mods);
@@ -207,6 +208,11 @@ pub fn choose(choice: Choice, progress: &Progress) -> Html {
                 }
                 footer {
                     button.main type="button" data-key="start" data-do=(order(Command::Start)) { "Start" }
+                    @if let Some(run) = saved {
+                        p.faint {
+                            "This ends your run with " (run.hero.def().name) " in hour " (run.hour) "."
+                        }
+                    }
                 }
             }
         }

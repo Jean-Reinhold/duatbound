@@ -549,6 +549,12 @@ impl App {
             return;
         }
         self.vault.keep_choice(self.choice);
+        // A run that waits in the storage ends here. It still counts.
+        self.run = self.vault.run();
+        if let Some(run) = &mut self.run {
+            run.give_up();
+        }
+        self.record();
         let Choice { hero, weapon, difficulty } = self.choice;
         let seed = (js_sys::Math::random() * 9e15) as u64;
         self.ending = Ending::default();
@@ -731,7 +737,7 @@ impl App {
     fn content(&self) -> Option<Html> {
         if let Some(page) = self.pages.last() {
             return Some(match page {
-                Page::Choose => ui::choose(self.choice, &self.progress),
+                Page::Choose => ui::choose(self.choice, &self.progress, self.vault.run().as_ref()),
                 Page::Settings => {
                     ui::settings(&self.settings, self.document.fullscreen_element().is_some())
                 }
