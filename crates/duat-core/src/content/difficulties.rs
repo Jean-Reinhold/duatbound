@@ -79,6 +79,18 @@ pub static DIFFICULTIES: [DifficultyDef; TOP_DIFFICULTY as usize + 1] = [
     },
 ];
 
+/// The practice yard. Everybody hits softly there, and the boss takes its time.
+pub static PRACTICE: DifficultyDef = DifficultyDef {
+    name: "Practice",
+    text: "",
+    foe_life: 1.0,
+    foe_damage: 0.5,
+    foe_speed: 1.0,
+    spawn_rate: 1.0,
+    extra_elites: 0,
+    boss_patience: 1.5,
+};
+
 pub fn difficulty(number: u8) -> &'static DifficultyDef {
     &DIFFICULTIES[usize::from(number.min(TOP_DIFFICULTY))]
 }

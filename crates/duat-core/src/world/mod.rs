@@ -26,7 +26,7 @@ pub use shots::{Bolt, BoltLook, Shot, ShotMotion};
 pub use spawner::Mark;
 pub use tutor::{LIGHT_RADIUS, Lesson, Tutor};
 
-use crate::content::difficulties::{DifficultyDef, difficulty};
+use crate::content::difficulties::{self, DifficultyDef, difficulty};
 use crate::content::foes::FoeKind;
 use crate::content::heroes::{Gift, HeroId};
 use crate::content::hours::{self, HourDef, Omen, PRACTICE};
@@ -234,7 +234,7 @@ impl World {
     /// The yard of the tutorial. Its clock stands still until the last lesson.
     pub fn practice(load: Loadout, rng: Rng) -> Self {
         let half = Vec2::new(560.0, 380.0);
-        let mut world = Self::empty(1, &PRACTICE, difficulty(0), half, load, rng);
+        let mut world = Self::empty(1, &PRACTICE, &difficulties::PRACTICE, half, load, rng);
         world.seconds = f32::INFINITY;
         world.tutor = Some(Tutor::new(Lesson::Walk));
         world

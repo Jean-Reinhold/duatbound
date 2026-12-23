@@ -58,8 +58,9 @@ impl Spawner {
         Self { wait: f32::INFINITY, gilded: Vec::new(), boss: None, ammit: None }
     }
 
-    pub fn wake(&mut self) {
+    pub fn wake(&mut self, boss: Option<FoeKind>) {
         self.wait = 0.3;
+        self.boss = boss;
     }
 }
 

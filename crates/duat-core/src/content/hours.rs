@@ -255,11 +255,11 @@ pub static PRACTICE: HourDef = HourDef {
     line: "The night has not begun. The ferryman has time for you.",
     realm: Realm::Desert,
     omen: None,
-    seconds: 20.0,
+    seconds: 15.0,
     rate: 0.75,
     crowd: 12,
     elites: 0,
-    boss: None,
+    boss: Some(FoeKind::GateBaboon),
     foes: &[(FoeKind::Scarab, 10.0), (FoeKind::Locust, 2.0)],
 };
 

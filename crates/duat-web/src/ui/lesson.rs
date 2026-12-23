@@ -115,7 +115,11 @@ fn words(lesson: Lesson, device: Device) -> (&'static str, Html) {
         ),
         Lesson::Clock => (
             "Survive until the clock shows zero",
-            html! { "Then the hour is over, and your enemies turn to sand." },
+            html! { "Enemies keep coming until then. After that, the boss of the hour arrives." },
+        ),
+        Lesson::Boss => (
+            "Defeat the boss",
+            html! { "Leave the marked circles, and slip through the gaps in its rings. When it falls, the hour is over." },
         ),
     }
 }
@@ -130,6 +134,7 @@ const fn praise(lesson: Lesson) -> &'static str {
         Lesson::Danger => "Most people stand still. Once.",
         Lesson::Linen => "Good as new. Almost.",
         Lesson::Boat => "Warm, is it not?",
-        Lesson::Clock => "You are still here.",
+        Lesson::Clock => "You are still here. So is somebody else.",
+        Lesson::Boss => "Only twelve more.",
     }
 }

@@ -43,7 +43,7 @@ fn study(run: &mut Run, idle: f32, most_seconds: u32) -> Vec<Lesson> {
 fn a_pupil_who_listens_learns_everything_in_order() {
     for seed in 0..16 {
         let mut run = Run::practice(seed);
-        assert_eq!(study(&mut run, 0.0, 100), Lesson::ALL, "seed {seed}");
+        assert_eq!(study(&mut run, 0.0, 150), Lesson::ALL, "seed {seed}");
         assert!(matches!(run.stage, Stage::LevelUp { .. }), "seed {seed}: {:?}", run.stage);
     }
 }
@@ -52,7 +52,7 @@ fn a_pupil_who_listens_learns_everything_in_order() {
 fn a_stubborn_pupil_gets_everything_again_and_survives() {
     for seed in 0..6 {
         let mut run = Run::practice(seed);
-        assert_eq!(study(&mut run, 25.0, 420), Lesson::ALL, "seed {seed}");
+        assert_eq!(study(&mut run, 25.0, 480), Lesson::ALL, "seed {seed}");
         assert!(matches!(run.stage, Stage::LevelUp { .. }), "seed {seed}: {:?}", run.stage);
     }
 }
@@ -67,7 +67,7 @@ fn the_first_lesson_waits_for_ever() {
 #[test]
 fn the_pages_after_the_yard_have_what_the_ferryman_explains() {
     let mut run = Run::practice(3);
-    study(&mut run, 0.0, 100);
+    study(&mut run, 0.0, 150);
     run.act(Action::TakeLevelUp(0)).unwrap();
     let Stage::Market(market) = run.stage.clone() else { panic!("{:?}", run.stage) };
     assert!(matches!(market.wares[0].goods, Goods::Weapon(_)));

@@ -26,10 +26,12 @@ pub enum Lesson {
     Boat,
     /// Survive until the clock runs out.
     Clock,
+    /// Defeat the boss, which ends the hour.
+    Boss,
 }
 
 impl Lesson {
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::Walk,
         Self::Fight,
         Self::Gold,
@@ -38,6 +40,7 @@ impl Lesson {
         Self::Linen,
         Self::Boat,
         Self::Clock,
+        Self::Boss,
     ];
 
     /// How often the player does it. The boat counts seconds.
@@ -45,8 +48,7 @@ impl Lesson {
         match self {
             Self::Walk | Self::Fight | Self::Gold | Self::Danger | Self::Boat => 3,
             Self::Dash | Self::Linen => 2,
-            // The end of the hour ends this lesson.
-            Self::Clock => 1,
+            Self::Clock | Self::Boss => 1,
         }
     }
 }
@@ -102,6 +104,7 @@ impl World {
             Lesson::Gold => self.pickups.iter().map(|pickup| pickup.pos).min_by(nearest),
             Lesson::Linen => self.scraps.iter().map(|scrap| scrap.pos).min_by(nearest),
             Lesson::Boat => self.barque.is_here().then_some(self.barque.pos),
+            Lesson::Boss => self.boss().map(|boss| boss.pos),
             Lesson::Dash | Lesson::Danger | Lesson::Clock => None,
         }
     }
@@ -136,7 +139,7 @@ impl World {
         let lesson = Lesson::ALL[last as usize + 1];
         if lesson == Lesson::Clock {
             self.seconds = self.time + self.def.seconds;
-            self.spawner.wake();
+            self.spawner.wake(self.def.boss);
         }
         Tutor::new(lesson)
     }
@@ -163,7 +166,9 @@ impl World {
             }
             Lesson::Linen => count(|event| matches!(event, Event::Rewrapped { .. })),
             Lesson::Boat if self.in_sunlight() => DT,
-            Lesson::Boat | Lesson::Clock => 0.0,
+            Lesson::Boat => 0.0,
+            Lesson::Clock => f32::from(u8::from(self.is_boss_time())),
+            Lesson::Boss => count(|event| matches!(event, Event::BossFalls { .. })),
         }
     }
 

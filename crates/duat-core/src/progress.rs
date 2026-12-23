@@ -132,7 +132,7 @@ impl Progress {
     /// all the advice.
     pub fn finish_tutorial(&mut self) {
         self.taught = true;
-        self.advised.extend([Advice::Linen, Advice::Boat]);
+        self.advised.extend([Advice::Linen, Advice::Boat, Advice::Boss]);
     }
 
     /// Advice for something that the player meets for the first time.
