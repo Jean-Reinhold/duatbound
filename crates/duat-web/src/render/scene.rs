@@ -768,6 +768,7 @@ fn draw_charge(foe: &Foe, layers: &mut Layers) {
         FoeKind::Ammit => (300.0, 0.55),
         FoeKind::RedHippo => (432.0, 0.7),
         FoeKind::Double => (206.0, 0.5),
+        FoeKind::WalkingSerpent => (230.0, 0.6),
         _ => return,
     };
     // The next charge of a boss warns only briefly.

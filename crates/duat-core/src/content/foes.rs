@@ -25,6 +25,7 @@ ids!(
         GateBaboon,
         RedHippo,
         Double,
+        WalkingSerpent,
         Colossus,
         ScorpionQueen,
         LastOarsman,
@@ -311,6 +312,20 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         ka: 10.0,
         boss: true,
         lore: "It has your face. It wears it better.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::WalkingSerpent,
+        name: "The Walking Serpent",
+        life: 247.0,
+        damage: 5.5,
+        speed: 84.0,
+        radius: 38.0,
+        mass: 25.0,
+        gold: 11.0,
+        ka: 11.0,
+        boss: true,
+        lore: "A snake with legs. It had to walk all this way.",
         ..BASE
     },
     FoeDef {

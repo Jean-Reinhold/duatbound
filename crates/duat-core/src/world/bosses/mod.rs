@@ -10,6 +10,7 @@ mod gate_baboon;
 mod last_oarsman;
 mod queen;
 mod red_hippo;
+mod walking_serpent;
 
 use std::f32::consts::{PI, TAU};
 
@@ -164,6 +165,7 @@ impl Foe {
             (FoeKind::Ammit, ammit::CHARGE)
                 | (FoeKind::RedHippo, red_hippo::CHARGE)
                 | (FoeKind::Double, double::DASH)
+                | (FoeKind::WalkingSerpent, walking_serpent::BITE)
         )
     }
 

@@ -94,6 +94,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         FoeKind::Double => {
             look(BOSSES_DOUBLE, 132.0, [(141.0, 63.5), (195.0, 76.0)], CARNELIAN, 6.0, 0.0)
         }
+        FoeKind::WalkingSerpent => {
+            look(BOSSES_WALKING_SERPENT, 192.0, [(188.5, 39.0), (155.5, 31.5)], GOLD, 5.0, 0.0)
+        }
         FoeKind::Colossus => {
             look(BOSSES_COLOSSUS, 212.0, [(188.0, 86.0), (183.0, 103.0)], EMBER, 2.4, 0.0)
         }
