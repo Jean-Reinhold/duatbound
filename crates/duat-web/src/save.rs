@@ -1,4 +1,4 @@
-//! Progress, settings and the current run in the storage of the browser.
+//! Progress, settings and the current run in the local storage of the browser.
 
 use duat_core::progress::Progress;
 use duat_core::run::Run;
@@ -11,6 +11,8 @@ use crate::render::Taste;
 const PROGRESS: &str = "duatbound.progress";
 const SETTINGS: &str = "duatbound.settings";
 const RUN: &str = "duatbound.run";
+/// A copy of progress that this version cannot read.
+const UNREADABLE: &str = "duatbound.unreadable";
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -55,19 +57,33 @@ impl Vault {
         Self { storage: window.local_storage().ok().flatten() }
     }
 
+    fn read(&self, key: &str) -> Option<String> {
+        self.storage.as_ref()?.get_item(key).ok()?
+    }
+
+    fn write(&self, key: &str, text: &str) {
+        if let Some(storage) = &self.storage {
+            let _ = storage.set_item(key, text);
+        }
+    }
+
     fn load<T: DeserializeOwned>(&self, key: &str) -> Option<T> {
-        let text = self.storage.as_ref()?.get_item(key).ok()??;
-        serde_json::from_str(&text).ok()
+        serde_json::from_str(&self.read(key)?).ok()
     }
 
     fn store(&self, key: &str, value: &impl Serialize) {
-        if let (Some(storage), Ok(text)) = (&self.storage, serde_json::to_string(value)) {
-            let _ = storage.set_item(key, &text);
+        if let Ok(text) = serde_json::to_string(value) {
+            self.write(key, &text);
         }
     }
 
     pub fn progress(&self) -> Progress {
-        self.load(PROGRESS).unwrap_or_default()
+        let Some(text) = self.read(PROGRESS) else { return Progress::default() };
+        serde_json::from_str(&text).unwrap_or_else(|_| {
+            // The next save writes over it, so a copy stays behind.
+            self.write(UNREADABLE, &text);
+            Progress::default()
+        })
     }
 
     pub fn keep_progress(&self, progress: &Progress) {
