@@ -6,7 +6,6 @@ use std::rc::Rc;
 use duat_audio::Sfx;
 use duat_core::content::difficulties::difficulty;
 use duat_core::content::heroes::HeroId;
-use duat_core::content::hours::LAST_HOUR;
 use duat_core::content::weapons::WeaponId;
 use duat_core::progress::Progress;
 use duat_core::run::{Action, Run, Stage, Verdict};
@@ -346,24 +345,9 @@ impl App {
     fn leave_hour(&mut self) {
         self.controls.release();
         self.ui.hud.hint("");
+        self.record();
         let Some(run) = &self.run else { return };
-        let unlocked = self.progress.observe(run);
-        for hero in &unlocked {
-            self.ui.toast(&format!("New mummy unlocked: {}", hero.def().name));
-        }
-        self.ending.unlocked.extend(unlocked);
         if let Stage::Over(dawn) = run.stage {
-            // A run past the twelfth hour was already counted.
-            let counted = run.hour > LAST_HOUR;
-            let open = self.progress.open_difficulty;
-            if counted {
-                self.progress.slain += run.tally.slain;
-            } else {
-                self.progress.close(run);
-            }
-            if self.progress.open_difficulty > open {
-                self.ending.opened = Some(difficulty(self.progress.open_difficulty).name);
-            }
             self.vault.forget_run();
             if let Some(speaker) = &mut self.speaker {
                 speaker.go(Place::Silence);
@@ -374,9 +358,26 @@ impl App {
         } else {
             self.vault.keep_run(run);
         }
-        self.vault.keep_progress(&self.progress);
         self.announce_stage();
         self.refresh(true);
+    }
+
+    /// Takes what is new in the run over into the progress, and stores it.
+    fn record(&mut self) {
+        let Some(run) = &mut self.run else { return };
+        let unlocked = self.progress.observe(run);
+        for hero in &unlocked {
+            self.ui.toast(&format!("New mummy unlocked: {}", hero.def().name));
+        }
+        self.ending.unlocked.extend(unlocked);
+        if matches!(run.stage, Stage::Over(_)) {
+            let open = self.progress.open_difficulty;
+            self.progress.close(run);
+            if self.progress.open_difficulty > open {
+                self.ending.opened = Some(difficulty(self.progress.open_difficulty).name);
+            }
+        }
+        self.vault.keep_progress(&self.progress);
     }
 
     /// The sound of a new stage.
@@ -508,10 +509,10 @@ impl App {
                 self.refresh(true);
             }
             Command::Quit => {
-                if let Some(run) = &self.run {
-                    self.progress.close(run);
-                    self.vault.keep_progress(&self.progress);
+                if let Some(run) = &mut self.run {
+                    run.give_up();
                 }
+                self.record();
                 self.vault.forget_run();
                 self.leave_run();
                 self.refresh(true);

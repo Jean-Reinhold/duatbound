@@ -168,6 +168,12 @@ pub struct Run {
     ammit_hunts: bool,
     /// Wares the player locked, kept for the next market.
     kept: Vec<Ware>,
+    /// Kills that the progress of the player already contains.
+    #[serde(default)]
+    pub(crate) reported: u32,
+    /// The run is in the records of the player.
+    #[serde(default)]
+    pub(crate) closed: bool,
     #[serde(skip)]
     practice: bool,
     rng: Rng,
@@ -217,6 +223,8 @@ impl Run {
             queue: Queue::default(),
             ammit_hunts: false,
             kept: Vec::new(),
+            reported: 0,
+            closed: false,
             practice: false,
             rng: Rng::new(seed),
             world: None,
@@ -348,8 +356,16 @@ impl Run {
         }
     }
 
-    fn finish_hour(&mut self) {
-        let Some(world) = self.world.take() else { return };
+    /// Ends the run where it stands. What the mummy did until now still counts.
+    pub fn give_up(&mut self) {
+        if let Some(world) = self.world.take() {
+            self.write_down(&world);
+        }
+        self.stage = Stage::Over(false);
+    }
+
+    /// Adds the numbers of an hour to the tally.
+    fn write_down(&mut self, world: &World) {
         let gains = &world.gains;
         self.tally.slain += gains.slain;
         self.tally.health_lost += gains.health_lost;
@@ -367,6 +383,12 @@ impl Run {
                 None => self.tally.foes.push((kind, count)),
             }
         }
+    }
+
+    fn finish_hour(&mut self) {
+        let Some(world) = self.world.take() else { return };
+        self.write_down(&world);
+        let gains = &world.gains;
         self.lives = world.load.lives;
         if gains.ankh_broken {
             self.relics.retain(|owned| owned.relic != RelicId::Ankh);
