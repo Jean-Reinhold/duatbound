@@ -54,6 +54,8 @@ struct App {
     /// Slow motion: its factor and the seconds it lasts.
     slow: (f32, f32),
     pace: Pace,
+    /// The browser was asked to protect the storage.
+    protected: bool,
     lesson: usize,
 }
 
@@ -124,6 +126,7 @@ pub fn start() -> Result<(), String> {
         owed: 0.0,
         slow: (1.0, 0.0),
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
+        protected: false,
         lesson: 0,
     };
     app.set_density();
@@ -344,6 +347,10 @@ impl App {
         self.controls.release();
         self.ui.hud.hint("");
         self.record();
+        if !self.protected {
+            self.protected = true;
+            Vault::protect(&self.window.navigator());
+        }
         let Some(run) = &self.run else { return };
         if let Stage::Over(dawn) = run.stage {
             self.vault.forget_run();

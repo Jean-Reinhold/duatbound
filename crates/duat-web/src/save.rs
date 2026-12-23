@@ -4,7 +4,7 @@ use duat_core::progress::Progress;
 use duat_core::run::Run;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
-use web_sys::Storage;
+use web_sys::{Navigator, Storage};
 
 use crate::render::Taste;
 
@@ -64,6 +64,12 @@ impl Vault {
     /// False if the browser forgets everything when the page closes.
     pub fn works(&self) -> bool {
         self.storage.is_some()
+    }
+
+    /// Asks the browser to keep the storage even when the disk gets full.
+    pub fn protect(navigator: &Navigator) {
+        // The answer does not change anything for the game.
+        let _ = navigator.storage().persist();
     }
 
     fn read(&self, key: &str) -> Option<String> {
