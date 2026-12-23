@@ -725,7 +725,7 @@ impl App {
             Some(run) if !self.paused => ui::stage(run, &self.ending),
             _ => {
                 let saved = self.vault.run();
-                Some(ui::title(saved.as_ref(), &self.progress))
+                Some(ui::title(saved.as_ref(), &self.progress, self.vault.works()))
             }
         }
     }

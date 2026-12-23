@@ -37,7 +37,7 @@ fn found(progress: &Progress) -> (usize, usize) {
     (have, FoeKind::ALL.len() - 1 + RelicId::ALL.len() + WeaponId::ALL.len())
 }
 
-pub fn title(saved: Option<&Run>, progress: &Progress) -> Html {
+pub fn title(saved: Option<&Run>, progress: &Progress, keeps: bool) -> Html {
     let (have, all) = found(progress);
     let entry = |name: &str, note: Option<String>, command: Command, first: bool| {
         html! {
@@ -73,6 +73,12 @@ pub fn title(saved: Option<&Run>, progress: &Progress) -> Html {
                 (entry("Settings", None, Command::Open(Page::Settings), false))
             }
             footer {
+                @if !keeps {
+                    p.danger {
+                        "This browser does not let the game save. "
+                        "Your progress is gone when you close the page."
+                    }
+                }
                 @if progress.runs > 0 {
                     span { "Runs " b { (progress.runs) } }
                     span { "Wins " b { (progress.wins) } }

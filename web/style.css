@@ -891,6 +891,10 @@ h2 small {
   text-shadow: 0 0.06em 0.35em #000;
 }
 
+.title footer .danger {
+  flex-basis: 100%;
+}
+
 /* Hero choice */
 
 #page > .choose {

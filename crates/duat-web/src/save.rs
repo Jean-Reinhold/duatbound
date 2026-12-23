@@ -13,6 +13,7 @@ const SETTINGS: &str = "duatbound.settings";
 const RUN: &str = "duatbound.run";
 /// A copy of progress that this version cannot read.
 const UNREADABLE: &str = "duatbound.unreadable";
+const PROBE: &str = "duatbound.probe";
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -48,13 +49,21 @@ impl Settings {
 }
 
 pub struct Vault {
-    /// Private windows can refuse storage. The game then forgets on reload.
     storage: Option<Storage>,
 }
 
 impl Vault {
     pub fn new(window: &web_sys::Window) -> Self {
-        Self { storage: window.local_storage().ok().flatten() }
+        // Some private windows have a storage that refuses every write.
+        let writes = |storage: &Storage| {
+            storage.set_item(PROBE, "1").and_then(|()| storage.remove_item(PROBE)).is_ok()
+        };
+        Self { storage: window.local_storage().ok().flatten().filter(writes) }
+    }
+
+    /// False if the browser forgets everything when the page closes.
+    pub fn works(&self) -> bool {
+        self.storage.is_some()
     }
 
     fn read(&self, key: &str) -> Option<String> {
