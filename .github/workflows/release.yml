@@ -1,0 +1,40 @@
+name: Release
+
+# A tag such as v0.1.0 publishes the built site as a zip file.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  release:
+    name: Publish the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - name: Compare the tag with the version of the workspace
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          test "$TAG" = "v$version"
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.3
+      - run: trunk build --release --locked
+      - name: Take the notes of this version from the changelog
+        run: |
+          awk -v start="## ${TAG#v} " 'index($0, start) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - run: cd dist && zip -qr "../duatbound-$TAG.zip" .
+      - run: gh release create "$TAG" "duatbound-$TAG.zip" docs/media/trailer.mp4 --title "Duatbound ${TAG#v}" --notes-file notes.md
