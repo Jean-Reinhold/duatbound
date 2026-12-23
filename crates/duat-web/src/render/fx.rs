@@ -334,6 +334,15 @@ impl Effects {
                 self.flash(player, 900.0, SUN, 0.8, 1.4);
                 self.pulse(player, 640.0, SUN, 1.2, true);
             }
+            Event::LessonStep => {
+                self.pulse(player, 90.0, FAIENCE, 0.4, true);
+                self.spray(player, 10, 170.0, 3.2, FAIENCE, true);
+            }
+            Event::LessonDone => {
+                self.pulse(player, 190.0, SUN, 0.7, true);
+                self.flash(player, 360.0, SUN, 0.7, 0.6);
+                self.spray(player, 26, 300.0, 4.2, GOLD, true);
+            }
         }
     }
 

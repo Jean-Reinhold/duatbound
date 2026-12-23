@@ -243,7 +243,10 @@ impl World {
 
     fn face_death(&mut self) {
         let player = &mut self.player;
-        let share = if self.load.lives > 0 {
+        let share = if self.tutor.is_some() {
+            // Nobody dies in a lesson.
+            1.0
+        } else if self.load.lives > 0 {
             self.load.lives -= 1;
             0.5
         } else if self.load.jar(Jar::Imsety, 2) && !player.spared {

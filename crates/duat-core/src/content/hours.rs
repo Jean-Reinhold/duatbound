@@ -37,6 +37,7 @@ pub enum Realm {
     Spine,
 }
 
+#[derive(Debug)]
 pub struct HourDef {
     pub name: &'static str,
     pub line: &'static str,
@@ -246,6 +247,20 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         ],
     },
 ];
+
+/// The yard where the ferryman teaches. Its clock starts with the last lesson.
+pub static PRACTICE: HourDef = HourDef {
+    name: "The Landing",
+    line: "The night has not begun. The ferryman has time for you.",
+    realm: Realm::Desert,
+    omen: None,
+    seconds: 20.0,
+    rate: 0.75,
+    crowd: 12,
+    elites: 0,
+    boss: None,
+    foes: &[(FoeKind::Scarab, 10.0), (FoeKind::Locust, 2.0)],
+};
 
 /// The table entry for an hour. Hours after the twelfth repeat the second half.
 pub fn hour(number: u8) -> &'static HourDef {

@@ -116,4 +116,7 @@ pub enum Event {
         at: Vec2,
     },
     HourEnds,
+    /// The player did one part of a lesson.
+    LessonStep,
+    LessonDone,
 }

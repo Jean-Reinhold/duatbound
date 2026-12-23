@@ -51,6 +51,15 @@ impl Spawner {
         }
         Self { wait: 0.3, gilded, bosses }
     }
+
+    /// Sends nobody until it wakes.
+    pub fn asleep() -> Self {
+        Self { wait: f32::INFINITY, gilded: Vec::new(), bosses: Vec::new() }
+    }
+
+    pub fn wake(&mut self) {
+        self.wait = 0.3;
+    }
 }
 
 impl World {
@@ -77,7 +86,8 @@ impl World {
         if self.foes.len() + self.marks.len() >= def.crowd || self.seconds_left() < 1.5 {
             return;
         }
-        let ramp = 0.65 + 0.7 * time / def.seconds;
+        let along = (1.0 - self.seconds_left() / def.seconds).max(0.0);
+        let ramp = 0.65 + 0.7 * along;
         self.spawner.wait -= DT * def.rate * ramp * self.difficulty.spawn_rate;
         if self.spawner.wait > 0.0 {
             return;

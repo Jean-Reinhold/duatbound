@@ -301,6 +301,8 @@ impl Speaker {
             Event::BossRages(_) => (Sfx::BossRages, 1.0, None),
             Event::BossFalls { .. } => (Sfx::BossFalls, 1.0, None),
             Event::HourEnds => (Sfx::HourEnds, 0.9, None),
+            Event::LessonStep => (Sfx::UiBuy, 0.5, None),
+            Event::LessonDone => (Sfx::Upgrade, 0.8, None),
         })
     }
 

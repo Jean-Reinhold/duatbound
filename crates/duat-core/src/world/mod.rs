@@ -10,6 +10,7 @@ mod player;
 mod servants;
 mod shots;
 mod spawner;
+mod tutor;
 
 use std::collections::VecDeque;
 
@@ -23,11 +24,12 @@ pub use player::{DASH_COOLDOWN, Player};
 pub use servants::Servant;
 pub use shots::{Bolt, BoltLook, Shot, ShotMotion};
 pub use spawner::Mark;
+pub use tutor::{Lesson, Tutor};
 
 use crate::content::difficulties::{DifficultyDef, difficulty};
 use crate::content::foes::FoeKind;
 use crate::content::heroes::{Gift, HeroId};
-use crate::content::hours::{self, HourDef, LAST_HOUR, Omen};
+use crate::content::hours::{self, HourDef, LAST_HOUR, Omen, PRACTICE};
 use crate::content::jars::Jar;
 use crate::content::relics::Power;
 use crate::content::weapons::WeaponId;
@@ -149,6 +151,8 @@ pub struct Scrap {
 pub struct World {
     pub hour: u8,
     pub time: f32,
+    /// Time at which the hour ends. The practice yard sets it late.
+    pub seconds: f32,
     pub phase: Phase,
     /// The arena is the rectangle from `-half` to `half`.
     pub half: Vec2,
@@ -173,6 +177,8 @@ pub struct World {
     pub gains: Gains,
     /// What happened in the last step. Every step starts with an empty list.
     pub events: Vec<Event>,
+    def: &'static HourDef,
+    tutor: Option<Tutor>,
     difficulty: &'static DifficultyDef,
     rng: Rng,
     grid: Grid,
@@ -211,9 +217,34 @@ impl World {
         } else {
             Vec::new()
         };
-        let mut world = Self {
+        let mut world = Self::empty(hour, def, difficulty, half, load, rng);
+        world.spawner = spawner;
+        world.streams = streams;
+        world.call_servants();
+        world
+    }
+
+    /// The yard of the tutorial. Its clock stands still until the last lesson.
+    pub fn practice(load: Loadout, rng: Rng) -> Self {
+        let half = Vec2::new(560.0, 380.0);
+        let mut world = Self::empty(1, &PRACTICE, difficulty(0), half, load, rng);
+        world.seconds = f32::INFINITY;
+        world.tutor = Some(Tutor::new(Lesson::Walk));
+        world
+    }
+
+    fn empty(
+        hour: u8,
+        def: &'static HourDef,
+        difficulty: &'static DifficultyDef,
+        half: Vec2,
+        load: Loadout,
+        rng: Rng,
+    ) -> Self {
+        Self {
             hour,
             time: 0.0,
+            seconds: def.seconds,
             phase: Phase::Fight,
             half,
             player: Player::new(&load),
@@ -228,32 +259,32 @@ impl World {
             marks: Vec::new(),
             pickups: Vec::new(),
             scraps: Vec::new(),
-            streams,
+            streams: Vec::new(),
             barque: Barque::hidden(),
             wind: Vec2::ZERO,
             eclipse: 0.0,
             gains: Gains { damage: vec![0.0; load.arms.len()], ..Gains::default() },
             events: Vec::new(),
             load,
+            def,
+            tutor: None,
             difficulty,
             rng,
             grid: Grid::default(),
-            spawner,
+            spawner: Spawner::asleep(),
             trail: VecDeque::new(),
             next_id: 1,
             clocks: Clocks::default(),
             steal_left: STEAL_PER_SECOND,
-        };
-        world.call_servants();
-        world
+        }
     }
 
     pub fn def(&self) -> &'static HourDef {
-        hours::hour(self.hour)
+        self.def
     }
 
     pub fn seconds_left(&self) -> f32 {
-        (self.def().seconds - self.time).max(0.0)
+        (self.seconds - self.time).max(0.0)
     }
 
     pub fn is_done(&self) -> bool {
@@ -316,7 +347,8 @@ impl World {
         self.run_powers();
         self.move_loot(false);
         self.bury_the_slain();
-        if self.phase == Phase::Fight && self.time >= self.def().seconds {
+        self.teach();
+        if self.phase == Phase::Fight && self.time >= self.seconds {
             self.end_hour();
         }
     }
@@ -374,12 +406,16 @@ impl World {
         at.clamp(-limit, limit)
     }
 
+    /// The mummy stands in the light of the sun boat.
+    fn in_sunlight(&self) -> bool {
+        let barque = &self.barque;
+        barque.glow > 0.3 && barque.pos.distance(self.player.pos) < barque.radius
+    }
+
     /// Strength of the sun on the mummy, from zero to one, or two for Merit.
     pub fn sunlight(&self) -> f32 {
-        let barque = &self.barque;
-        let inside = barque.glow > 0.3 && barque.pos.distance(self.player.pos) < barque.radius;
         let horizon = self.load.has(Power::HorizonLight) && self.time < 12.0;
-        let base: f32 = if inside || horizon {
+        let base: f32 = if self.in_sunlight() || horizon {
             1.0
         } else if self.load.has(Power::CarriedLight) {
             0.5
@@ -390,7 +426,6 @@ impl World {
     }
 
     fn move_barque(&mut self) {
-        let def_seconds = self.def().seconds;
         let barque = &mut self.barque;
         if barque.glow > 0.0 || barque.age > 0.0 {
             barque.age += DT;
@@ -405,29 +440,38 @@ impl World {
             }
             return;
         }
+        if self.tutor.is_some() {
+            // It comes when the lesson needs it.
+            return;
+        }
         let long = self.hour == LAST_HOUR;
         let visits: &[f32] = if long { &[0.05, 0.36, 0.68] } else { &[0.12, 0.6] };
         if visits.iter().any(|visit| {
-            let at = visit * def_seconds;
+            let at = visit * self.seconds;
             self.time >= at && self.time < at + DT
         }) {
             let heading = if self.rng.chance(0.5) { 1.0 } else { -1.0 };
             let y = self.rng.range(-0.5, 0.5) * self.half.y;
-            let slow = if self.load.has(Power::SlowBarque) { 1.6 } else { 1.0 };
-            let wide = if self.load.gift() == Gift::Lamplighter { 1.4 } else { 1.0 };
-            let from = Vec2::new(-heading * (self.half.x + 260.0), y);
-            self.barque = Barque {
-                pos: from,
-                prev: from,
-                radius: 165.0 * wide,
-                glow: 0.0,
-                age: DT,
-                span: 13.0 * slow,
-                from,
-                heading,
-            };
-            self.events.push(Event::BarqueComes);
+            self.call_barque(heading, y);
         }
+    }
+
+    /// Sends the sun boat through the arena along a height.
+    fn call_barque(&mut self, heading: f32, y: f32) {
+        let slow = if self.load.has(Power::SlowBarque) { 1.6 } else { 1.0 };
+        let wide = if self.load.gift() == Gift::Lamplighter { 1.4 } else { 1.0 };
+        let from = Vec2::new(-heading * (self.half.x + 260.0), y);
+        self.barque = Barque {
+            pos: from,
+            prev: from,
+            radius: 165.0 * wide,
+            glow: 0.0,
+            age: DT,
+            span: 13.0 * slow,
+            from,
+            heading,
+        };
+        self.events.push(Event::BarqueComes);
     }
 
     fn drop_loot(&mut self, loot: Loot, at: Vec2) {

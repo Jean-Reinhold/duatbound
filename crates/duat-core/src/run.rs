@@ -24,6 +24,9 @@ pub const SIN_LIMITS: [i32; 3] = [1, 3, 5];
 
 const WARES: usize = 4;
 
+/// Gold in the shop of the tutorial. It pays for the bow and for an upgrade.
+const PRACTICE_GOLD: i32 = 60;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Owned {
     pub relic: RelicId,
@@ -165,6 +168,8 @@ pub struct Run {
     ammit_hunts: bool,
     /// Wares the player locked, kept for the next market.
     kept: Vec<Ware>,
+    #[serde(skip)]
+    practice: bool,
     rng: Rng,
     /// The hour in progress. Saves are made between hours, so it is not stored.
     #[serde(skip)]
@@ -173,8 +178,28 @@ pub struct Run {
 
 impl Run {
     pub fn new(hero: HeroId, weapon: WeaponId, difficulty: u8, seed: u64) -> Self {
+        let mut run = Self::blank(hero, weapon, difficulty, seed);
+        run.start_hour();
+        run
+    }
+
+    /// The run of the tutorial: the lessons, one level-up and one shop. It never
+    /// counts, and nobody stores it.
+    pub fn practice(seed: u64) -> Self {
+        let mut run = Self::blank(HeroId::Ankhu, WeaponId::Khopesh, 0, seed);
+        run.practice = true;
+        let rng = run.rng.fork();
+        run.world = Some(Box::new(World::practice(run.loadout(), rng)));
+        run
+    }
+
+    pub fn is_practice(&self) -> bool {
+        self.practice
+    }
+
+    fn blank(hero: HeroId, weapon: WeaponId, difficulty: u8, seed: u64) -> Self {
         let def = hero.def();
-        let mut run = Self {
+        Self {
             hero,
             difficulty,
             hour: 1,
@@ -192,11 +217,10 @@ impl Run {
             queue: Queue::default(),
             ammit_hunts: false,
             kept: Vec::new(),
+            practice: false,
             rng: Rng::new(seed),
             world: None,
-        };
-        run.start_hour();
-        run
+        }
     }
 
     /// Ka needed to go from a level to the next one.
@@ -370,6 +394,11 @@ impl Run {
         }
         self.pay_the_hour();
         self.queue.weighing = WEIGHINGS.contains(&self.hour);
+        if self.practice {
+            // One level-up and the shop, whatever happened in the yard.
+            self.queue = Queue { level_ups: 1, ..Queue::default() };
+            self.gold = self.gold.max(PRACTICE_GOLD);
+        }
         if self.hour == LAST_HOUR {
             self.stage = Stage::Over(true);
             return;
@@ -581,7 +610,8 @@ impl Run {
     }
 
     fn open_market(&mut self) -> Market {
-        let mut wares = std::mem::take(&mut self.kept);
+        let mut wares =
+            if self.practice { practice_wares() } else { std::mem::take(&mut self.kept) };
         wares.truncate(self.ware_count());
         self.stage = Stage::Market(Market { wares, rerolls: 0 });
         self.fill_market();
@@ -727,6 +757,7 @@ impl Run {
                 self.arms.remove(slot);
                 self.gold += value;
             }
+            (Action::Depart, Stage::Market(_)) if self.practice => self.stage = Stage::Over(true),
             (Action::Depart, Stage::Market(market)) => {
                 self.kept =
                     market.wares.into_iter().filter(|ware| ware.locked && !ware.sold).collect();
@@ -776,4 +807,16 @@ impl Run {
         }
         Ok(())
     }
+}
+
+/// The shop of the tutorial never changes, so that the ferryman can explain it.
+fn practice_wares() -> Vec<Ware> {
+    [
+        Goods::Weapon(Held { weapon: WeaponId::FalconBow, rank: 0 }),
+        Goods::Relic(RelicId::BarleyLoaf),
+        Goods::Relic(RelicId::ReedSandals),
+        Goods::Relic(RelicId::StolenRing),
+    ]
+    .map(|goods| Ware { goods, locked: false, sold: false })
+    .to_vec()
 }
