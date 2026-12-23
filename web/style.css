@@ -1570,16 +1570,29 @@ h2 small {
 }
 
 .upgrade {
-  display: flex;
+  display: grid;
   grid-column: 1 / 3;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 2.4rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 2.8rem;
+  padding: 0.15rem 0.3rem 0.25rem;
   border-radius: 0.45rem;
   background: #1f7f77;
   font-size: 0.95rem;
   font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.upgrade span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.upgrade small {
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .upgrade:hover {
@@ -1598,7 +1611,10 @@ h2 small {
 }
 
 .sell {
-  min-height: 2.4rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 2.8rem;
   padding: 0 0.5rem;
   border-radius: 0.45rem;
   color: var(--dim);

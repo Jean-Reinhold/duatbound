@@ -12,8 +12,8 @@ use super::Command;
 use super::pages::weapon_tip;
 use super::parts::{
     before_and_after, button, figure, glyph, gold, hero_art, icon, main_button, numeral, order,
-    rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line, signed, stat_key,
-    stat_panel, tier_class, tier_name, weapon_art, weapon_lines, weapon_power,
+    plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line, signed, stat_key,
+    stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines, weapon_power,
 };
 
 /// News for the last page of a run.
@@ -363,12 +363,15 @@ fn weapon_bench(run: &Run) -> Html {
                         }
                         (weapon_tip(held, &stats, run.devotion(held.weapon.def().god)))
                         @if let Some(price) = run.upgrade_price(slot) {
-                            @let better = Held { rank: held.rank + 1, ..held };
-                            @let gain = better.weapon.def().damage_per_second(better.rank, &stats);
+                            @let power = |rank| held.weapon.def().damage_per_second(rank, &stats);
                             button.upgrade type="button" data-key=(format!("upgrade{slot}"))
                                 aria-disabled=(run.gold < price) .poor[run.gold < price]
                                 data-do=(order(Command::Act(Action::Upgrade(slot)))) {
-                                (icon("up")) "Upgrade to " (super::parts::plain(gain.round())) " " (gold(price))
+                                span { (icon("up")) "Upgrade " (gold(price)) }
+                                small {
+                                    (plain(power(held.rank).round())) " \u{2192} "
+                                    (plain(power(held.rank + 1).round())) " damage / s"
+                                }
                             }
                         } @else {
                             span.full { "Highest rank" }
@@ -406,7 +409,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
                         (hour(run.hour).name) " was the end of " (run.hero.def().name) "."
                     }
                 }
-                (super::parts::trail(run))
+                (trail(run))
             }
             @if !ending.unlocked.is_empty() || ending.opened.is_some() {
                 section.news aria-label="Unlocked" {
