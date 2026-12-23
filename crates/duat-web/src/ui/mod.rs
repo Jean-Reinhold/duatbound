@@ -230,6 +230,7 @@ impl Ui {
         let kept = !fresh && focused.is_some_and(|key| focus::by_key(&stops, &key));
         if !kept {
             focus::first(&stops);
+            tips::hide(&self.document);
         }
     }
 

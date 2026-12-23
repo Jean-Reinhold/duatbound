@@ -14,7 +14,9 @@ pub fn watch(document: &Document, root: &HtmlElement) -> Result<(), String> {
     for name in ["pointerover", "focusin"] {
         let tip = tip.clone();
         listen::<web_sys::Event>(root, name, true, move |event| {
-            match closest(&event, "[data-tip]") {
+            // A click moves the focus too, but only keys and a gamepad make it visible.
+            let asked = name == "pointerover" || closest(&event, ":focus-visible").is_some();
+            match closest(&event, "[data-tip]").filter(|_| asked) {
                 Some(owner) => show(&tip, &owner),
                 None => tip.set_hidden(true),
             }
