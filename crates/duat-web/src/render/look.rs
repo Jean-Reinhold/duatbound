@@ -86,10 +86,10 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         }
         FoeKind::Uraeus => look(FOES_URAEUS, 72.0, [(72.0, 21.5), (72.0, 19.5)], EMBER, 3.0, 0.0),
         FoeKind::GateBaboon => {
-            look(BOSSES_GATE_BABOON, 158.0, [(166.0, 97.0), (114.0, 79.0)], CARNELIAN, 5.0, 0.0)
+            look(BOSSES_GATE_BABOON, 158.0, [(166.0, 98.0), (116.0, 68.0)], GOLD, 5.0, 0.0)
         }
         FoeKind::RedHippo => {
-            look(BOSSES_RED_HIPPO, 182.0, [(186.0, 105.5), (137.0, 101.5)], CARNELIAN, 4.0, 0.0)
+            look(BOSSES_RED_HIPPO, 182.0, [(186.0, 105.5), (137.0, 101.5)], GOLD, 4.0, 0.0)
         }
         FoeKind::Double => {
             look(BOSSES_DOUBLE, 132.0, [(141.0, 63.5), (195.0, 76.0)], CARNELIAN, 6.0, 0.0)
@@ -101,10 +101,10 @@ pub fn foe(kind: FoeKind) -> FoeLook {
             look(BOSSES_SCORPION_QUEEN, 200.0, [(182.0, 64.0), (179.0, 102.0)], CARNELIAN, 6.0, 0.0)
         }
         FoeKind::LastOarsman => {
-            look(BOSSES_LAST_OARSMAN, 214.0, [(150.0, 62.0), (138.0, 88.5)], EMBER, 3.0, 0.0)
+            look(BOSSES_LAST_OARSMAN, 214.0, [(148.0, 63.0), (136.0, 90.0)], GOLD, 3.0, 0.0)
         }
         FoeKind::Drowned => {
-            look(BOSSES_DROWNED, 192.0, [(143.5, 75.0), (145.5, 77.0)], FAIENCE, 3.0, 0.0)
+            look(BOSSES_DROWNED, 192.0, [(144.0, 76.0), (142.0, 78.0)], SUN, 3.0, 0.0)
         }
         FoeKind::Ammit => {
             look(BOSSES_AMMIT, 172.0, [(158.0, 104.0), (148.0, 89.0)], CARNELIAN, 5.0, 0.0)

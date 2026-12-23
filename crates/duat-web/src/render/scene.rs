@@ -397,7 +397,10 @@ impl Scene {
         let warn = foe.mood == FoeMood::Windup;
         let size = if warn { 13.0 } else { 7.0 } * (foe.radius / 17.0).sqrt();
         let glow = drawing.glow.alpha(if warn { 1.0 } else { 0.72 });
-        layers.air.shape(eye, Vec2::splat(size), 0.0, glow, [shape::LIGHT, 0.0, 0.0, 0.0]);
+        // The Drowned smiles with closed eyes until it attacks.
+        if foe.kind != FoeKind::Drowned || frame == 1 {
+            layers.air.shape(eye, Vec2::splat(size), 0.0, glow, [shape::LIGHT, 0.0, 0.0, 0.0]);
+        }
 
         if foe.burn_for > 0.0 {
             layers.light(at, foe.radius * 4.0, EMBER, 0.5);
