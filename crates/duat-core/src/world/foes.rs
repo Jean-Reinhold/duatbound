@@ -50,6 +50,8 @@ pub struct Foe {
     pub age: f32,
     /// Shades: zero in the light, one in the dark.
     pub veil: f32,
+    /// How high a leaping boss is, from zero to one.
+    pub height: f32,
     /// Bosses below half life.
     pub raged: bool,
     /// Index of a coil behind the head of Apep.
@@ -103,6 +105,7 @@ impl Foe {
             flash: 0.0,
             age: 0.0,
             veil: 0.0,
+            height: 0.0,
             raged: false,
             link: 0,
             burn_for: 0.0,
@@ -145,6 +148,11 @@ impl Foe {
         self.clock = 0.0;
     }
 
+    /// Turns to a side without walking there.
+    pub(super) fn face(&mut self, dir: Vec2) {
+        self.facing = if dir.x < 0.0 { -1.0 } else { 1.0 };
+    }
+
     /// A steady value from zero to one that differs between foes.
     fn quirk(&self) -> f32 {
         (self.id as f32 * 0.618_034).fract()
@@ -165,7 +173,7 @@ impl Foe {
         match self.mood {
             Mood::Windup => {
                 self.steer(Vec2::ZERO, 14.0);
-                self.facing = if self.aim.x < 0.0 { -1.0 } else { 1.0 };
+                self.face(self.aim);
                 if self.clock >= windup {
                     self.go(Mood::Act);
                 }
@@ -428,8 +436,7 @@ impl World {
 
     fn touch(&mut self, foe: &Foe) {
         let idle = foe.mood == Mood::Hidden || foe.held_for > 0.0;
-        let airborne = foe.kind == FoeKind::Colossus && foe.mood == Mood::Act;
-        if idle || airborne || foe.age < 0.25 {
+        if idle || foe.height > 0.0 || foe.age < 0.25 {
             return;
         }
         let reach = foe.radius * 0.82 + player::RADIUS * 0.75;
@@ -523,7 +530,7 @@ impl World {
         match foe.mood {
             Mood::Windup => {
                 foe.steer(Vec2::ZERO, 12.0);
-                foe.facing = if dir.x < 0.0 { -1.0 } else { 1.0 };
+                foe.face(dir);
                 if foe.clock >= 0.42 {
                     foe.aim = dir;
                     let count = if self.hour >= 8 { 3 } else { 1 };
@@ -545,7 +552,7 @@ impl World {
         match foe.mood {
             Mood::Windup => {
                 foe.steer(Vec2::ZERO, 12.0);
-                foe.facing = if dir.x < 0.0 { -1.0 } else { 1.0 };
+                foe.face(dir);
                 if foe.clock >= 0.6 {
                     foe.aim = dir;
                     self.fan(foe, BoltLook::Glyph, 3, 0.62, 180.0);
@@ -611,7 +618,7 @@ impl World {
                 foe.steer(dir * foe.speed, 5.0);
                 if distance < foe.radius + 82.0 && foe.clock > 0.7 {
                     foe.go(Mood::Windup);
-                    foe.facing = if dir.x < 0.0 { -1.0 } else { 1.0 };
+                    foe.face(dir);
                     self.warn(foe);
                     self.threaten(Threat {
                         kind: ThreatKind::Slam,
@@ -681,7 +688,7 @@ impl World {
         match foe.mood {
             Mood::Windup => {
                 foe.steer(Vec2::ZERO, 12.0);
-                foe.facing = if dir.x < 0.0 { -1.0 } else { 1.0 };
+                foe.face(dir);
                 if foe.clock >= 0.5 {
                     foe.go(Mood::Roam);
                     let ahead = self.player.pos + self.player.vel * 0.45;

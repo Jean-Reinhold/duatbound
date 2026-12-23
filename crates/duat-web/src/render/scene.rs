@@ -191,7 +191,7 @@ impl Scene {
                 continue;
             }
             let at = foe.prev.lerp(foe.pos, blend) + Vec2::new(0.0, foe.radius * 0.78);
-            shadow(layers, at, foe.radius * (1.3 - 0.4 * foe.leap()), 0.55 * (1.0 - foe.veil));
+            shadow(layers, at, foe.radius * (1.3 - 0.4 * foe.height), 0.55 * (1.0 - foe.veil));
         }
         for servant in &world.servants {
             let at = servant.prev.lerp(servant.pos, blend) + Vec2::new(0.0, 12.0);
@@ -345,7 +345,7 @@ impl Scene {
             (step * PI).sin().abs() * 3.0 * speed.min(1.0)
         };
         let rise = (foe.age * 4.0).min(1.0);
-        let lift = drawing.lift + bounce + foe.leap() * 210.0;
+        let lift = drawing.lift + bounce + foe.height * 210.0;
         // The foot line is at 116 of 128 pixels.
         let foot = 0.406 * drawing.sprite.height * scale * tall;
         let at = ground + Vec2::new(0.0, foe.radius * 0.78 - foot - lift);
