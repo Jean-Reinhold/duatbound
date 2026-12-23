@@ -20,7 +20,9 @@ use crate::audio::{Place, Speaker};
 use crate::input::{Controls, Wish, listen};
 use crate::render::{Renderer, Scene, View};
 use crate::save::{PROGRESS, Settings, Vault};
-use crate::ui::{self, Choice, Command, Ending, Page, Reading, Slider, Switch, Ui};
+use crate::ui::{
+    self, Choice, Command, Ending, Page, Point, Reading, Slider, Switch, Ui, Wait, points,
+};
 
 /// Longest time that one frame may simulate. A slow device then runs slower
 /// instead of falling behind for ever.
@@ -56,6 +58,8 @@ struct App {
     pace: Pace,
     /// The browser was asked to protect the storage.
     protected: bool,
+    /// Point of the ferryman on the current page of the tutorial.
+    step: usize,
 }
 
 /// Lowers the resolution when frames take too long.
@@ -127,6 +131,7 @@ pub fn start() -> Result<(), String> {
         slow: (1.0, 0.0),
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
         protected: false,
+        step: 0,
     };
     app.set_density();
     app.ui.set_rider(app.choice.hero);
@@ -248,6 +253,7 @@ impl App {
             }
         }
         self.ui.set_device(self.controls.device());
+        self.ui.place();
         self.draw(dt);
         if let Some(speaker) = &mut self.speaker {
             // A failed sound must not stop the game.
@@ -476,9 +482,14 @@ impl App {
             }
             Command::Start | Command::Again => self.begin(),
             Command::Continue => self.go_on(),
+            Command::Next => {
+                self.step += 1;
+                self.refresh(false);
+            }
             Command::Tutorial => {
                 let seed = (js_sys::Math::random() * 9e15) as u64;
                 self.run = Some(Run::practice(seed));
+                self.step = 0;
                 self.enter_hour();
             }
             Command::SkipTutorial => {
@@ -591,6 +602,13 @@ impl App {
         if trained {
             self.finish_tutorial();
         }
+        if changed {
+            self.step = 0;
+        } else if self.points().get(self.step).is_some_and(|now| matches!(now.wait, Wait::Press(_)))
+        {
+            // The player did what the ferryman asked for.
+            self.step += 1;
+        }
         if playing {
             self.enter_hour();
             return;
@@ -699,6 +717,14 @@ impl App {
 
     // Pages
 
+    /// What the ferryman says about the page of the run.
+    fn points(&self) -> &'static [Point] {
+        match &self.run {
+            Some(run) if !self.paused && self.pages.is_empty() => points(run),
+            _ => &[],
+        }
+    }
+
     /// Shows the page that fits the state. `fresh` moves the focus to its start.
     fn refresh(&mut self, fresh: bool) {
         let fighting = self.is_fighting();
@@ -710,7 +736,8 @@ impl App {
         };
         self.ui.set_scene(scene);
         let content = if fighting { None } else { self.content() };
-        self.ui.show(content, fresh);
+        let points = self.points();
+        self.ui.show(content, fresh, points, self.step);
     }
 
     fn run_in_hour(&self) -> bool {

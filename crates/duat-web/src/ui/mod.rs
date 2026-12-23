@@ -3,6 +3,7 @@
 //! Buttons carry their command as JSON in `data-do`. One listener on the page
 //! puts commands into a queue, and the game takes them from there once a frame.
 
+mod coach;
 mod focus;
 mod hud;
 mod lesson;
@@ -12,7 +13,7 @@ mod records;
 mod stages;
 mod tips;
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use duat_core::content::heroes::HeroId;
@@ -23,11 +24,13 @@ use serde::{Deserialize, Serialize};
 use wasm_bindgen::JsCast;
 use web_sys::{Document, Element, HtmlElement, HtmlInputElement};
 
+pub use coach::{Point, Wait, points};
 pub use hud::{Hud, Reading};
 pub use pages::{Choice, choose, collection, help, pause, quit, settings, title, welcome};
 pub use stages::{Ending, stage};
 
 use crate::input::{Device, Wish, listen};
+use coach::Coach;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Tab {
@@ -77,6 +80,8 @@ pub enum Command {
     Continue,
     Tutorial,
     SkipTutorial,
+    /// The ferryman goes on to his next point.
+    Next,
     Act(Action),
     Pause,
     Resume,
@@ -96,6 +101,9 @@ pub struct Ui {
     page: HtmlElement,
     toasts: HtmlElement,
     queue: Rc<RefCell<Vec<Command>>>,
+    coach: Coach,
+    /// Selector of the part of the page that reacts, or none for all of it.
+    limit: Rc<Cell<Option<&'static str>>>,
     pub hud: Hud,
 }
 
@@ -104,6 +112,10 @@ pub fn element(document: &Document, id: &str) -> Result<HtmlElement, String> {
         .get_element_by_id(id)
         .and_then(|element| element.dyn_into().ok())
         .ok_or_else(|| format!("the page has no #{id}"))
+}
+
+fn is_inside(element: &Element, selector: &str) -> bool {
+    element.closest(selector).ok().flatten().is_some()
 }
 
 /// The nearest ancestor of the event target that matches a selector.
@@ -115,11 +127,17 @@ impl Ui {
     pub fn new(document: &Document) -> Result<Self, String> {
         let root = element(document, "ui")?;
         let queue = Rc::new(RefCell::new(Vec::new()));
+        let limit = Rc::new(Cell::new(None));
 
         let clicks = Rc::clone(&queue);
+        let allowed = Rc::clone(&limit);
         listen::<web_sys::Event>(&root, "click", true, move |event| {
             let Some(button) = closest(&event, "[data-do]") else { return };
             if button.get_attribute("aria-disabled").as_deref() == Some("true") {
+                return;
+            }
+            let reacts = |selector| is_inside(&button, selector) || is_inside(&button, "#coach");
+            if !allowed.get().is_none_or(reacts) {
                 return;
             }
             let command = button.get_attribute("data-do");
@@ -156,6 +174,8 @@ impl Ui {
         Ok(Self {
             page: element(document, "page")?,
             toasts: element(document, "toasts")?,
+            coach: Coach::new(document, Rc::clone(&limit))?,
+            limit,
             hud: Hud::new(document)?,
             document: document.clone(),
             root,
@@ -167,9 +187,31 @@ impl Ui {
         std::mem::take(&mut self.queue.borrow_mut())
     }
 
+    /// Buttons that react now, on the page and in the bubble of the ferryman.
+    fn stops(&self) -> Vec<HtmlElement> {
+        let mut stops = focus::stops(&self.page);
+        if let Some(selector) = self.limit.get() {
+            stops.retain(|stop| is_inside(stop, selector));
+        }
+        stops.extend(focus::stops(&self.coach.root));
+        stops
+    }
+
+    /// Keeps the ferryman beside the thing he points at. Call it once a frame.
+    pub fn place(&mut self) {
+        self.coach.place();
+    }
+
     /// Shows a page, or nothing. The focus stays on the button with the same
-    /// command, so that a player can press it again.
-    pub fn show(&self, content: Option<Html>, fresh: bool) {
+    /// command, so that a player can press it again. `points` is what the
+    /// ferryman says about the page, and `step` is where he is.
+    pub fn show(
+        &mut self,
+        content: Option<Html>,
+        fresh: bool,
+        points: &'static [Point],
+        step: usize,
+    ) {
         let focused = self.document.active_element().and_then(|element| {
             element.get_attribute("data-key").or_else(|| element.get_attribute("data-do"))
         });
@@ -178,24 +220,22 @@ impl Ui {
         self.page.set_hidden(content.is_none());
         let Some(content) = content else {
             self.page.set_inner_html("");
+            self.coach.show(&[], 0);
             return;
         };
         self.page.set_inner_html(&content.into_string());
-        let stops = focus::stops(&self.page);
-        if fresh {
-            self.page.set_scroll_top(0);
+        self.page.set_scroll_top(if fresh { 0 } else { scroll });
+        self.coach.show(points, step);
+        let stops = self.stops();
+        let kept = !fresh && focused.is_some_and(|key| focus::by_key(&stops, &key));
+        if !kept {
             focus::first(&stops);
-        } else {
-            self.page.set_scroll_top(scroll);
-            if !focused.is_some_and(|key| focus::by_key(&stops, &key)) {
-                focus::first(&stops);
-            }
         }
     }
 
     /// Moves the focus or presses the focused button.
     pub fn navigate(&self, wish: Wish) {
-        let stops = focus::stops(&self.page);
+        let stops = self.stops();
         match wish {
             Wish::Up => focus::shift(&self.document, &stops, (0.0, -1.0)),
             Wish::Down => focus::shift(&self.document, &stops, (0.0, 1.0)),
