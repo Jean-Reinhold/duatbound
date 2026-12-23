@@ -111,11 +111,16 @@ pub fn plain(amount: f32) -> String {
     if size.fract() < 0.05 { format!("{sign}{size:.0}") } else { format!("{sign}{size:.1}") }
 }
 
-/// The value of a stat as the player reads it.
+/// The value of a stat as the player reads it. A chance is `5%`, a bonus on top
+/// of the normal value is `+5%`.
 fn reading(stat: Stat, stats: &Stats) -> String {
+    let value = stats[stat];
     match stat {
         Stat::Health => plain(stats.max_health()),
-        _ => format!("{}{}", plain(stats[stat]), stat.unit()),
+        Stat::Regeneration | Stat::Armor => plain(value),
+        Stat::Dodge | Stat::Critical | Stat::LifeSteal => format!("{}%", plain(value)),
+        _ if value == 0.0 => "0%".into(),
+        _ => format!("{}%", signed(value)),
     }
 }
 
@@ -136,7 +141,9 @@ pub fn change_lines(mods: &[Mod], factor: f32, stats: Option<&Stats>) -> Html {
 pub fn before_and_after(stat: Stat, amount: f32, stats: &Stats) -> Html {
     let mut after = *stats;
     after[stat] += amount;
-    html! { (reading(stat, stats)) " \u{2192} " (reading(stat, &after)) }
+    // Cards are narrow, and one unit is enough for both numbers.
+    let before = reading(stat, stats);
+    html! { (before.trim_end_matches('%')) " \u{2192} " (reading(stat, &after)) }
 }
 
 pub fn sin_line(sin: i32) -> Html {
