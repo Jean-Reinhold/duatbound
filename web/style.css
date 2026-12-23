@@ -1286,9 +1286,19 @@ h2 small {
   grid-template-areas: "bar" "head";
 }
 
+.balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 3rem;
+}
+
+.balance .art {
+  width: min(15rem, 40vw);
+}
+
 .scales {
-  width: min(24rem, 90%);
-  justify-self: center;
+  width: min(20rem, 90%);
   fill: none;
   stroke: var(--gold);
   stroke-linecap: round;
@@ -1342,11 +1352,6 @@ h2 small {
 .judgement .cards {
   grid-template-columns: repeat(3, minmax(0, 18rem));
   justify-content: center;
-}
-
-.hunter .art {
-  width: min(15rem, 50vw);
-  margin: -2rem auto 0;
 }
 
 /* Shop */

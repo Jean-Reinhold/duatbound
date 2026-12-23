@@ -178,7 +178,10 @@ fn judgement(run: &Run, verdict: Verdict) -> Html {
                 h1 { "Your heart is judged" }
                 p { "You carry " b { (run.sin) } " Sin. After hour " (run.hour) ", up to " b { (limit) } " is forgiven." }
             }
-            (scales(run.sin, limit))
+            div.balance {
+                (scales(run.sin, limit))
+                @if verdict == Verdict::Guilty { (figure("bosses", "ammit", false)) }
+            }
             @match verdict {
                 Verdict::Justified(gifts) => {
                     p.verdict.good { "You pass. Choose the gift of a god." }
@@ -195,7 +198,6 @@ fn judgement(run: &Run, verdict: Verdict) -> Html {
                     }
                 }
                 Verdict::Guilty => {
-                    div.hunter { (figure("bosses", "Ammit", false)) }
                     p.verdict.bad { "Too much Sin. Ammit will hunt you in the next hour." }
                     p { "Defeat her and you get a chest, and half of your Sin is gone." }
                     nav { (main_button("Face her", Command::Act(Action::AcceptVerdict))) }
