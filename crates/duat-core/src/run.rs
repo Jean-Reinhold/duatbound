@@ -117,6 +117,17 @@ impl Refusal {
             Self::AlreadyBest => "You cannot hold more of this relic.",
         }
     }
+
+    /// Two or three words, for a button that does not work now.
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::WrongStage | Self::NoSuchThing => "Not now",
+            Self::TooPoor => "Not enough gold",
+            Self::NoFreeSlot => "No free slot",
+            Self::CannotHold => "Cannot hold it",
+            Self::AlreadyBest => "Limit reached",
+        }
+    }
 }
 
 /// Numbers for the last screen and for the progress.

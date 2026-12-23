@@ -299,7 +299,7 @@ fn ware_card(run: &Run, index: usize, ware: Ware) -> Html {
                     aria-disabled=(poor || refusal.is_some())
                     data-do=(order(Command::Act(Action::Buy(index)))) {
                     @match refusal {
-                        Some(refusal) => small { (refusal.text()) },
+                        Some(refusal) => small { (refusal.label()) },
                         None => { "Buy " (gold(price)) }
                     }
                 }
