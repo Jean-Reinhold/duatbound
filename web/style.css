@@ -2139,6 +2139,10 @@ input[type="range"] {
   color: var(--sun);
 }
 
+.records p .icon {
+  margin-right: 0.3rem;
+}
+
 .mummies ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
