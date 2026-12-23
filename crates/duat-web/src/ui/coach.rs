@@ -85,7 +85,7 @@ const SHOP: [Point; 8] = [
     },
     Point {
         at: ".runbar .trail",
-        text: "The night has twelve hours. A skull marks an hour with a boss.",
+        text: "The night has twelve hours, and each one ends with a boss. After an hour with a feather, your Sin is weighed.",
         wait: Wait::Next,
     },
     Point {

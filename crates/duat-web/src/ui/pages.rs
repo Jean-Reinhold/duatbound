@@ -324,6 +324,16 @@ pub fn help(tutorial: bool) -> Html {
                     "It crosses the arena twice every hour. In its light you attack faster and heal.",
                 ))
                 (card(
+                    portrait(FoeKind::GateBaboon),
+                    "Defeat the boss",
+                    "When the clock shows zero, the boss of the hour comes. It drops a chest, and the hour is over.",
+                ))
+                (card(
+                    picture("art/props/canopic_row.svg"),
+                    "Choose your bonus",
+                    "Every level gives you one bonus. It also fills one of four jars, and full jars grant powers.",
+                ))
+                (card(
                     picture("art/loot/deben_20.svg"),
                     "Spend your gold",
                     "Enemies drop gold rings. Between the hours you buy weapons and relics with them.",

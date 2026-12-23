@@ -1868,7 +1868,7 @@ input[type="range"] {
 
 .help ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
   gap: 1rem;
 }
 

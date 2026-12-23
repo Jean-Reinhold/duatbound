@@ -3,7 +3,7 @@
 use duat_core::content::foes::FoeKind;
 use duat_core::content::gods::God;
 use duat_core::content::heroes::{Gift, HeroId};
-use duat_core::content::hours::{HOURS, LAST_HOUR, WEIGHINGS};
+use duat_core::content::hours::{LAST_HOUR, WEIGHINGS};
 use duat_core::content::relics::{RelicDef, Tier};
 use duat_core::content::weapons::{Inflict, Pattern, WeaponId};
 use duat_core::run::{Run, Stage};
@@ -385,7 +385,6 @@ pub fn relic_shelf(run: &Run) -> Html {
     }
 }
 
-/// The twelve hours as a path: where the player is, and what comes.
 /// The drawing of a foe.
 pub fn portrait(kind: FoeKind) -> Html {
     match kind {
@@ -394,16 +393,16 @@ pub fn portrait(kind: FoeKind) -> Html {
     }
 }
 
+/// The twelve hours as a path: where the player is, and what comes.
 pub fn trail(run: &Run) -> Html {
     // The hour in which a mummy dies is not done.
     let fell = run.stage == Stage::Over(false);
     let done = if fell { run.hour.saturating_sub(1) } else { run.hour };
     html! {
         ol.trail .fell[fell] aria-label=(format!("{done} of {LAST_HOUR} hours are done")) {
-            @for (index, hour) in HOURS.iter().enumerate() {
-                @let number = index as u8 + 1;
+            @for number in 1..=LAST_HOUR {
                 li .done[number <= done] .now[number == done + 1] {
-                    @if hour.boss.is_some() { (icon("boss")) } @else { span { (number) } }
+                    span { (number) }
                     @if WEIGHINGS.contains(&number) { i { (icon("feather")) } }
                 }
             }
