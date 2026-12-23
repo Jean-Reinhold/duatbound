@@ -80,8 +80,8 @@ pub fn file_name(id: impl std::fmt::Debug) -> String {
 }
 
 /// A drawing with two frames. `walk` plays them.
-pub fn figure(folder: &str, id: impl std::fmt::Debug, walk: bool) -> Html {
-    let path = format!("art/{folder}/{}@2.svg", file_name(id));
+pub fn figure(folder: &str, name: &str, walk: bool) -> Html {
+    let path = format!("art/{folder}/{name}@2.svg");
     html! { span.art.two .walk[walk] { img src=(path) alt="" draggable="false"; } }
 }
 
@@ -91,7 +91,7 @@ pub fn weapon_art(weapon: WeaponId) -> Html {
 }
 
 pub fn hero_art(hero: HeroId, walk: bool) -> Html {
-    figure("heroes", hero, walk)
+    figure("heroes", &file_name(hero), walk)
 }
 
 pub const fn numeral(rank: u8) -> &'static str {

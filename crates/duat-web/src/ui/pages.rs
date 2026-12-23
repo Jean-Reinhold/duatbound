@@ -13,9 +13,9 @@ use duat_core::world::Held;
 use maud::{Html, html};
 
 use super::parts::{
-    back, button, change_lines, figure, glyph, hero_art, icon, main_button, order, relic_lines,
-    relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name, weapon_art, weapon_lines,
-    weapon_power,
+    back, button, change_lines, figure, file_name, glyph, hero_art, icon, main_button, order,
+    relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name, weapon_art,
+    weapon_lines, weapon_power,
 };
 use super::{Command, Page, Slider, Switch, Tab};
 use crate::save::Settings;
@@ -283,8 +283,8 @@ pub fn help() -> Html {
                     "Enemies drop gold rings. Between the hours you buy weapons and relics with them.",
                 ))
                 (card(
-                    figure("bosses", "Ammit", false),
-                    "Watch your sin",
+                    figure("bosses", "ammit", false),
+                    "Watch your Sin",
                     "Some strong relics add Sin. After hours 3, 6 and 9 it is judged. Too much, and Ammit hunts you.",
                 ))
             }
@@ -369,8 +369,8 @@ pub fn collection(tab: Tab, progress: &Progress) -> Html {
 fn foe_entry(kind: FoeKind, known: bool) -> Html {
     let def = kind.def();
     let art = match kind {
-        FoeKind::Apep => figure("bosses", "ApepHead", false),
-        _ => figure(if def.boss { "bosses" } else { "foes" }, kind, false),
+        FoeKind::Apep => figure("bosses", "apep_head", false),
+        _ => figure(if def.boss { "bosses" } else { "foes" }, &file_name(kind), false),
     };
     html! {
         li .unknown[!known] {
