@@ -1,11 +1,133 @@
-# Duatbound
+<p align="center">
+  <a href="https://jean-reinhold.github.io/duatbound/"><img src="docs/media/banner.webp" alt="Duatbound. Survive the twelve hours of the Egyptian night."></a>
+</p>
 
-An arena survival game about a mummy who must live through the twelve hours of
-the Egyptian night. Written in Rust, playable in the browser.
+<p align="center">
+  <a href="https://jean-reinhold.github.io/duatbound/"><b>Play in the browser</b></a> ·
+  <a href="docs/media/trailer.mp4">Trailer</a> ·
+  <a href="docs/guide.md">Player's guide</a> ·
+  <a href="docs/bosses.md">Bosses</a> ·
+  <a href="docs/reference.md">All numbers</a>
+</p>
 
-Development has just started. The game will be at
-<https://jean-reinhold.github.io/duatbound/>.
+<p align="center">
+  <a href="https://github.com/Jean-Reinhold/duatbound/actions/workflows/ci.yml"><img src="https://github.com/Jean-Reinhold/duatbound/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f4b83a" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/Rust-2024-c9402f" alt="Rust 2024">
+</p>
+
+You are a mummy, the gate has closed behind you, and there are twelve hours until dawn.
+Duatbound is an original arena survival game, with its own rules, cast, art and music. It
+is written in Rust and runs in the browser, on a computer, a tablet or a phone. There is
+nothing to install.
+
+You walk and dash. Your weapons attack on their own. When the clock of an hour runs out,
+its boss comes. When the boss falls, you pick bonuses, open chests and visit the ferryman's
+shop. Then the next hour begins, and it is worse.
+
+## Six of the twelve bosses
+
+| | |
+| --- | --- |
+| ![The Red Hippopotamus charges](docs/media/play/hippo.webp) | ![The Colossus leaps](docs/media/play/colossus.webp) |
+| **Hour 2.** The Red Hippopotamus charges across the river. | **Hour 5.** The Colossus of Sokar lands where you were. |
+| ![The wheel of the Black Sun](docs/media/play/black-sun.webp) | ![Khamsin gathers](docs/media/play/khamsin.webp) |
+| **Hour 6.** The Black Sun turns a wheel of flames. | **Hour 7.** Khamsin falls apart and gathers somewhere else. |
+| ![The Keeper of the Pits](docs/media/play/pit-keeper.webp) | ![Apep hunts](docs/media/play/apep.webp) |
+| **Hour 11.** The Keeper of the Pits throws burning knives. | **Hour 12.** Apep swallows the light and hunts you. |
+
+A bot plays in these recordings. The [trailer](docs/media/trailer.mp4) has the music of the
+game, and the [boss guide](docs/bosses.md) tells you how to beat all of them.
+
+## What is in it
+
+| | |
+| ---: | --- |
+| **12** | hours, each with its own arena, enemies and boss |
+| **10** | mummies who play differently. Two are open from the start |
+| **24** | weapons of eight gods. Two weapons of the same god give a bonus |
+| **73** | relics. The strongest ones are stolen and add Sin |
+| **3** | judgements. Too much Sin, and Ammit hunts you |
+| **6** | difficulties. A win opens the next one |
+
+![The ten mummies](docs/media/mummies.webp)
+
+The browser keeps your records, your unlocked mummies and your current run. If you close
+the page, you continue later. If you never played, the ferryman teaches you in a short
+tutorial that ends with a small boss.
+
+| | |
+| --- | --- |
+| ![Choosing a mummy](docs/media/choose.webp) | ![A level-up](docs/media/level-up.webp) |
+| Every mummy breaks one rule. | A card shows the value before and after. |
+| ![The shop](docs/media/shop.webp) | ![The judgement](docs/media/judgement.webp) |
+| The shop between two hours. | After hours 3, 6 and 9, your heart is weighed. |
+| ![The tutorial](docs/media/tutorial.webp) | ![The records](docs/media/progress.webp) |
+| The ferryman teaches you to walk, dash and shop. | Records of every mummy and of the last runs. |
+
+On a phone, drag a thumb to walk and tap the round button to dash:
+
+![The title, the shop and the arena on a phone](docs/media/phones.webp)
+
+## Controls
+
+| | Keyboard | Gamepad | Touch |
+| --- | --- | --- | --- |
+| Walk | `W` `A` `S` `D` or arrow keys | Left stick | Drag a thumb |
+| Dash | `Space` or `Shift` | `A` | Round button |
+| Pause | `P` or `Esc` | `Start` | Pause button |
+| Mute, full screen | `M`, `F` | | In the settings |
+
+## How it is made
+
+No game engine, no bitmap images and no audio files.
+
+- **Rules:** [`duat-core`](crates/duat-core) simulates an hour in fixed steps, without a
+  clock and without a screen. The same seed and the same inputs always give the same hour.
+- **Picture:** [`duat-web`](crates/duat-web) draws with WebGL2 and lights every lamp. The
+  drawings are SVG files, packed into one texture when the game is built.
+- **Sound:** [`duat-audio`](crates/duat-audio) makes every effect and the whole score from
+  numbers when the game starts.
+- **Balance:** [`duat-bot`](crates/duat-bot) plays a thousand runs in less than a minute, so
+  a change to a number is measured and not guessed.
+
+The [architecture page](docs/architecture.md) explains the rest.
+
+## Build it
+
+You need [Rust](https://rustup.rs) and [Trunk](https://trunkrs.dev). The right version of
+Rust installs itself.
+
+```sh
+git clone https://github.com/Jean-Reinhold/duatbound.git
+cd duatbound
+cargo install --locked trunk
+trunk serve --open
+```
+
+| Command | What it does |
+| --- | --- |
+| `cargo test --workspace --exclude duat-web` | Runs all tests |
+| `cargo balance --runs 100` | Lets the bot play 100 runs with every mummy |
+| `cargo reference` | Writes the tables in `docs/reference.md` |
+| `scripts/render-art.sh` | Renders the drawings for the docs |
+
+## Read more
+
+| Page | For |
+| --- | --- |
+| [Player's guide](docs/guide.md) | Rules, controls and advice for the first nights |
+| [Boss guide](docs/bosses.md) | Every attack of every boss, and what to do |
+| [Reference](docs/reference.md) | Every number, generated from the game |
+| [Design](docs/design.md) | Where the ideas come from and why the rules are like this |
+| [Balance](docs/balance.md) | How hard the game is, measured |
+| [Architecture](docs/architecture.md) | The crates, the frame, saving and publishing |
+| [Sound](docs/sound.md) | How the music works |
+| [Art style](docs/art-style.md) | Palette and rules for new drawings |
+
+Ideas, bug reports and drawings are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-[MIT](LICENSE)
+Code, art and music are under the [MIT licence](LICENSE). The fonts in
+[`assets/fonts`](assets/fonts) are under the SIL Open Font License.
