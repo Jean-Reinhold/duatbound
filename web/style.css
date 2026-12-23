@@ -1199,6 +1199,10 @@ h2 small {
   gap: 0.9rem 1.2rem;
 }
 
+.levelup > .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .bonus strong {
   font-size: 1.45rem;
 }
@@ -2465,6 +2469,18 @@ noscript {
     break-inside: avoid;
   }
 
+  .levelup > .cards {
+    gap: 0.6rem;
+  }
+
+  .levelup .card {
+    padding-inline: 0.6rem;
+  }
+
+  .bonus strong {
+    font-size: 1.25rem;
+  }
+
   #page > .pause {
     grid-template-columns: 14rem minmax(0, 1fr);
   }
@@ -2536,6 +2552,7 @@ noscript {
   }
 
   .cards,
+  .levelup > .cards,
   .judgement .cards {
     grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
