@@ -758,6 +758,7 @@ fn draw_charge(foe: &Foe, layers: &mut Layers) {
         FoeKind::SandWraith => (170.0, 0.45),
         _ if !foe.is_charging() => return,
         FoeKind::Ammit => (300.0, 0.55),
+        FoeKind::RedHippo => (432.0, 0.7),
         FoeKind::Double => (206.0, 0.5),
         _ => return,
     };

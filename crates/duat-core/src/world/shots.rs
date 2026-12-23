@@ -88,6 +88,7 @@ pub enum BoltLook {
     Shard,
     Poison,
     Ink,
+    Drop,
 }
 
 /// A projectile of a foe.

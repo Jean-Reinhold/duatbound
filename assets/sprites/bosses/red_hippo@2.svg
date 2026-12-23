@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- painted blue lotus, the stem starts at the origin -->
+    <g id="lotus" stroke-width="4.5">
+      <path d="M0 0C-16 0 -28 -12 -30 -30C-18 -28 -6 -18 0 0ZM0 0C16 0 28 -12 30 -30C18 -28 6 -18 0 0Z" fill="#2746a8"/>
+      <path d="M0 0C-14 -10 -18 -26 -12 -42C-2 -32 2 -16 0 0ZM0 0C14 -10 18 -26 12 -42C2 -32 -2 -16 0 0Z" fill="#4f7be0"/>
+      <path d="M0 2C-9 -12 -9 -30 0 -46C9 -30 9 -12 0 2Z" fill="#7fe3cf"/>
+    </g>
+    <g id="bud" stroke-width="4.5">
+      <path d="M0 0C-12 -8 -12 -24 0 -36C12 -24 12 -8 0 0Z" fill="#4f7be0"/>
+      <path d="M0 0C-10 -2 -14 -10 -12 -20C-4 -16 0 -10 0 0ZM0 0C10 -2 14 -10 12 -20C4 -16 0 -10 0 0Z" fill="#2746a8"/>
+    </g>
+    <path id="nails" d="M0 0C0 -10 12 -10 12 0M14 0C14 -10 26 -10 26 0M28 0C28 -10 39 -10 39 0" fill="#f3e6c4" stroke-width="4.5"/>
+    <g id="eye" stroke="none">
+      <path d="M-22 1C-12 -13 10 -13 22 3C12 12 -10 13 -22 1Z" fill="#1a1224"/>
+      <path d="M-9 1C-3 -5 9 -5 15 2C7 7 -3 6 -9 1Z" fill="#fff6dc"/>
+      <circle cx="4" cy=".5" r="4.2" fill="#c9402f"/>
+    </g>
+    <path id="ear" d="M-8 6C-18 -4 -18 -18 -8 -24C4 -20 10 -8 8 6Z" fill="#c9402f"/>
+    <path id="tusk" d="M-9 4C-13 -18 -10 -40 4 -54C12 -38 14 -16 10 4Z" fill="#fff6dc" stroke-width="5.5"/>
+    <!-- broken shaft of a harpoon, the wound is the origin -->
+    <g id="harpoon" stroke-width="5.5">
+      <ellipse cx="0" cy="2" rx="19" ry="10" fill="#7d1f22" stroke="none"/>
+      <path d="M-8.5 -34L-8.5 -65L-2.5 -57L3 -79L8.5 -60L8.5 -34Z" fill="#cf9f62" stroke="none"/>
+      <path d="M-8.5 -34L-8.5 -65L-2.5 -57L-2.5 -34Z" fill="#8a5f35" stroke="none"/>
+      <path d="M-8.5 -34L-8.5 -65L-2.5 -57L3 -79L8.5 -60L8.5 -34Z" fill="none"/>
+      <!-- the rear barbs of the head still show -->
+      <path d="M-7 4L-27 -23L-8 -14L-8 -28L8 -28L8 -14L27 -23L7 4C4 7 -4 7 -7 4Z" fill="#c9c3cf" stroke="none"/>
+      <path d="M0 -28L8 -28L8 -14L27 -23L7 4C5 6 2 6 0 6Z" fill="#fff6dc" stroke="none"/>
+      <path d="M-7 4L-27 -23L-8 -14L-8 -28L8 -28L8 -14L27 -23L7 4C4 7 -4 7 -7 4Z" fill="none"/>
+      <path d="M-11 -39L11 -39L11 -25L-11 -25Z" fill="#dcc797"/>
+    </g>
+    <!-- barrel of the body with the near hind leg -->
+    <path id="hideshape" d="M184 84C160 50 130 34 96 34C52 34 20 66 13 112C9 142 14 166 22 184C27 200 24 218 22 236L76 236C75 224 76 214 80 206C104 217 140 216 164 204C190 190 200 130 184 84Z"/>
+    <clipPath id="hideclip"><use href="#hideshape"/></clipPath>
+    <g id="hide">
+      <use href="#hideshape" fill="#c9402f" stroke="none"/>
+      <g clip-path="url(#hideclip)" stroke="none">
+        <path d="M0 80C16 90 20 130 34 158C42 176 44 200 40 240L0 240ZM76 240L80 206C84 199 86 192 86 184C110 196 150 194 200 160L200 240Z" fill="#7d1f22"/>
+        <path d="M60 30C110 20 170 40 200 110C176 76 140 52 96 52C78 52 60 46 60 30Z" fill="#f0785a"/>
+      </g>
+      <path d="M56 61C64 55 73 52 82 50M130 48C136 50 141 53 146 57" fill="none" stroke="#fff6dc" stroke-width="5.5"/>
+      <use href="#hideshape" fill="none"/>
+      <path d="M80 206C88 192 88 176 80 162" fill="none" stroke-width="5.5"/>
+      <use href="#nails" transform="translate(36 236)"/>
+    </g>
+    <!-- the same body with the head down: high rump, low shoulder -->
+    <path id="lowshape" d="M126 100C114 64 92 42 64 41C34 41 14 68 12 110C10 142 14 166 22 184C27 200 24 218 22 236L76 236C75 224 76 214 80 206C100 217 126 214 146 200L170 140Z"/>
+    <clipPath id="lowclip"><use href="#lowshape"/></clipPath>
+    <g id="low">
+      <use href="#lowshape" fill="#c9402f" stroke="none"/>
+      <g clip-path="url(#lowclip)" stroke="none">
+        <path d="M0 80C16 90 20 130 34 158C42 176 44 200 40 240L0 240ZM76 240L80 206C84 199 86 192 86 184C110 196 150 194 200 160L200 240Z" fill="#7d1f22"/>
+        <path d="M44 30C80 26 120 50 132 104C116 78 98 60 72 58C56 58 46 46 44 30Z" fill="#f0785a"/>
+      </g>
+      <path d="M33 75C36 68 40 63 45 59" fill="none" stroke="#fff6dc" stroke-width="5.5"/>
+      <use href="#lowshape" fill="none"/>
+      <path d="M80 206C88 192 88 176 80 162" fill="none" stroke-width="5.5"/>
+      <use href="#nails" transform="translate(36 236)"/>
+    </g>
+    <!-- upper head, the corner of the mouth is the origin -->
+    <path id="skullshape" d="M-22 -42C-24 -66 -12 -82 6 -84C18 -85 28 -80 34 -70C39 -61 45 -57 52 -59C58 -70 72 -69 76 -58C81 -48 81 -30 79 -14C78 2 70 12 58 12C44 12 36 6 26 4C16 3 10 8 2 6C-12 0 -20 -20 -22 -42Z"/>
+    <clipPath id="skullclip"><use href="#skullshape"/></clipPath>
+    <g id="skull">
+      <use href="#skullshape" fill="#c9402f" stroke="none"/>
+      <g clip-path="url(#skullclip)" stroke="none">
+        <path d="M-30 -40C-16 -10 20 -8 44 -4C62 -2 74 -8 84 -18L84 20L-30 20Z" fill="#7d1f22"/>
+        <path d="M-6 -90C22 -92 34 -80 38 -70C44 -62 50 -62 54 -64C60 -76 80 -74 84 -40C78 -50 66 -52 54 -46C42 -44 32 -50 26 -62C20 -72 8 -78 -6 -78Z" fill="#f0785a"/>
+      </g>
+      <use href="#skullshape" fill="none"/>
+      <use href="#eye" transform="translate(16 -57)"/>
+      <path d="M62 -56L68 -54" fill="none" stroke-width="5.5"/>
+    </g>
+    <!-- open jaws, both lie along x with the corner of the mouth at the origin -->
+    <path id="upperjawshape" d="M-16 8C-34 0 -40 -24 -34 -44C-28 -60 -8 -66 8 -61C20 -57 28 -50 36 -44C44 -40 50 -42 54 -48C60 -64 84 -68 98 -56C112 -42 116 -18 112 0C109 14 96 20 84 14C70 8 58 4 44 2C28 0 10 2 -2 8C-6 12 -12 12 -16 8Z"/>
+    <clipPath id="upperjawclip"><use href="#upperjawshape"/></clipPath>
+    <g id="upperjaw">
+      <use href="#upperjawshape" fill="#c9402f" stroke="none"/>
+      <g clip-path="url(#upperjawclip)" stroke="none">
+        <path d="M-40 -8C-10 -14 60 -18 116 -16L116 24L-40 24Z" fill="#7d1f22"/>
+        <path d="M-40 -60C-10 -80 26 -66 40 -46C46 -42 50 -46 54 -54C70 -74 108 -66 118 -30C100 -50 78 -52 62 -38C46 -28 30 -34 16 -46C0 -54 -22 -48 -36 -36Z" fill="#f0785a"/>
+      </g>
+      <use href="#upperjawshape" fill="none"/>
+      <path d="M84 -52L92 -48" fill="none" stroke-width="5.5"/>
+    </g>
+    <path id="lowerjawshape" d="M-14 -4C4 2 34 2 60 -2C74 -6 92 -10 102 -2C112 8 108 26 98 34C74 42 26 44 -4 36C-24 30 -28 8 -14 -4Z"/>
+    <clipPath id="lowerjawclip"><use href="#lowerjawshape"/></clipPath>
+    <g id="lowerjaw">
+      <use href="#lowerjawshape" fill="#c9402f" stroke="none"/>
+      <path d="M-30 14C10 28 70 28 112 10L112 50L-30 50Z" clip-path="url(#lowerjawclip)" fill="#7d1f22" stroke="none"/>
+      <use href="#lowerjawshape" fill="none"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far legs -->
+    <path d="M80 200L78 234L112 234L116 200Z" fill="#7d1f22"/>
+    <path d="M116 200L112 234L146 234L150 200Z" fill="#7d1f22"/>
+    <use href="#hide"/>
+    <use href="#lotus" transform="translate(84 159) rotate(-6)"/>
+    <use href="#bud" transform="translate(42 122) rotate(-20)"/>
+    <use href="#bud" transform="translate(126 146) rotate(8) scale(.9)"/>
+    <use href="#harpoon" transform="translate(120 90) rotate(-22)"/>
+    <!-- near foreleg -->
+    <path d="M136 164C134 186 144 208 144 236L198 236C199 214 204 196 202 164Z" fill="#c9402f" stroke="none"/>
+    <path d="M138 172C138 192 144 212 144 236L160 236C158 212 146 194 138 172Z" fill="#7d1f22" stroke="none"/>
+    <path d="M138 172C138 190 144 210 144 236L198 236C199 214 204 196 202 164" fill="none"/>
+    <use href="#nails" transform="translate(158 236)"/>
+    <!-- head -->
+    <use href="#ear" transform="translate(182 82) rotate(24)"/>
+    <use href="#ear" transform="translate(160 86) rotate(-14)"/>
+    <g transform="translate(166 162)">
+      <path d="M-10 -4C-2 12 18 8 32 8L70 8C70 22 58 32 40 34C18 36 -4 28 -14 10Z" fill="#7d1f22"/>
+      <use href="#skull"/>
+      <path d="M54 12C54 2 58 -6 64 -11C69 -4 70 4 67 12Z" fill="#fff6dc" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far legs -->
+    <path d="M82 200L80 234L104 234L108 200Z" fill="#7d1f22"/>
+    <path d="M160 180L162 234L196 234L198 180Z" fill="#7d1f22"/>
+    <use href="#low"/>
+    <use href="#lotus" transform="translate(61 162) rotate(-6)"/>
+    <use href="#bud" transform="translate(39 115) rotate(-16)"/>
+    <use href="#harpoon" transform="translate(72 87) rotate(-14)"/>
+    <!-- near foreleg, lifted -->
+    <path d="M100 156C96 178 99 194 104 205C107 211 112 213 118 211L160 196C164 184 162 170 158 156Z" fill="#c9402f" stroke="none"/>
+    <path d="M100 164C97 180 99 194 104 205C107 211 112 213 118 211L132 206C118 198 106 184 100 164Z" fill="#7d1f22" stroke="none"/>
+    <path d="M100 164C97 180 99 194 104 205C107 211 112 213 118 211L160 196C164 184 162 170 158 156" fill="none"/>
+    <use href="#nails" transform="translate(122 209) rotate(-19)"/>
+    <!-- head -->
+    <g transform="translate(155 134) scale(.97)">
+      <g transform="rotate(-52)">
+        <use href="#ear" transform="translate(6 -58) rotate(20)"/>
+        <use href="#ear" transform="translate(-20 -58) rotate(-10)"/>
+      </g>
+      <path d="M-10 0L61 -69C50 -36 52 4 69 40L0 40Z" fill="#7d1f22"/>
+      <use href="#tusk" transform="translate(74 42) rotate(16) scale(.85)"/>
+      <path d="M-6 2C4 -26 36 -32 54 -18C62 -12 66 -6 70 -2L0 8Z" transform="rotate(30)" fill="#f0785a" stroke-width="5.5"/>
+      <use href="#tusk" transform="translate(60 42) rotate(10) scale(1.05)"/>
+      <use href="#lowerjaw" transform="rotate(30)"/>
+      <use href="#tusk" transform="translate(58 -58) rotate(172) scale(.62)"/>
+      <use href="#upperjaw" transform="rotate(-52)"/>
+      <use href="#eye" transform="translate(-22 -32) rotate(-30)"/>
+    </g>
+  </g>
+</svg>

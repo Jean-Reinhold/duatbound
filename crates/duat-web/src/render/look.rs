@@ -88,6 +88,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         FoeKind::GateBaboon => {
             look(BOSSES_GATE_BABOON, 158.0, [(166.0, 97.0), (114.0, 79.0)], CARNELIAN, 5.0, 0.0)
         }
+        FoeKind::RedHippo => {
+            look(BOSSES_RED_HIPPO, 182.0, [(186.0, 105.5), (137.0, 101.5)], CARNELIAN, 4.0, 0.0)
+        }
         FoeKind::Double => {
             look(BOSSES_DOUBLE, 132.0, [(141.0, 63.5), (195.0, 76.0)], CARNELIAN, 6.0, 0.0)
         }
@@ -223,6 +226,7 @@ pub fn shot(look: ShotLook) -> ShotDrawing {
 
 pub fn bolt(look: BoltLook) -> (Sprite, f32, Color) {
     match look {
+        BoltLook::Drop => (SHOTS_BOLT_DROP, 28.0, WATER),
         BoltLook::Ink => (SHOTS_BOLT_INK, 27.0, VIOLET),
         BoltLook::Sting => (SHOTS_BOLT_STING, 26.0, CARNELIAN),
         BoltLook::Glyph => (SHOTS_BOLT_GLYPH, 32.0, VIOLET),

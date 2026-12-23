@@ -23,6 +23,7 @@ ids!(
         SandWraith,
         Uraeus,
         GateBaboon,
+        RedHippo,
         Double,
         Colossus,
         ScorpionQueen,
@@ -280,6 +281,20 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         ka: 10.0,
         boss: true,
         lore: "It opens the gate at sunset. Nobody asked it to let you in.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::RedHippo,
+        name: "The Red Hippopotamus",
+        life: 195.0,
+        damage: 5.0,
+        speed: 74.0,
+        radius: 48.0,
+        mass: 45.0,
+        gold: 9.0,
+        ka: 9.0,
+        boss: true,
+        lore: "The river belongs to it. So does everything that stands in it.",
         ..BASE
     },
     FoeDef {

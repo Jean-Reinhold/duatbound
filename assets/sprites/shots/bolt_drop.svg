@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A heavy drop of river water with a red heart. The round end flies first. -->
+  <defs>
+    <path id="drop" d="M58 32C58 44 49 52 38 52C25 52 20 42 6 32C20 22 25 12 38 12C49 12 58 20 58 32Z"/>
+    <clipPath id="in"><use href="#drop"/></clipPath>
+    <path id="heart" d="M48 33C48 39 43.5 43 37 43C30 43 26 38 16 32.5C26 30 30 24 37 24C43.5 24 48 27 48 33Z"/>
+    <clipPath id="core"><use href="#heart"/></clipPath>
+  </defs>
+  <use href="#drop" fill="#2746a8"/>
+  <g clip-path="url(#in)">
+    <path d="M4 31C18 38 24 47 38 47C48 47 55 41 60 31L60 56L4 56Z" fill="#152461"/>
+    <path d="M23 21C29 13 42 11 50 18C54 22 56 26 56 31C50 22 37 17 23 21Z" fill="#7fe3cf"/>
+  </g>
+  <use href="#heart" fill="#c9402f"/>
+  <path clip-path="url(#core)" d="M12 32C24 34 34 28 52 38L52 20L12 20Z" fill="#f0785a"/>
+  <use href="#drop" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

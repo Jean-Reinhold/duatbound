@@ -7,13 +7,15 @@ mod colossus;
 mod double;
 mod gate_baboon;
 mod queen;
+mod red_hippo;
 
-use std::f32::consts::PI;
+use std::f32::consts::{PI, TAU};
 
 use glam::Vec2;
 
 use super::foes::{Foe, Mood};
 use super::hazards::{Threat, ThreatKind};
+use super::shots::BoltLook;
 use super::{DT, Event, World};
 use crate::content::foes::FoeKind;
 
@@ -133,6 +135,15 @@ impl World {
         foe.link >= times
     }
 
+    /// Bolts in all directions, evenly spread. The first one flies at `turn`.
+    fn radiate(&mut self, foe: &Foe, look: BoltLook, count: u8, turn: f32, speed: f32) {
+        self.events.push(Event::FoeShot { kind: foe.kind, at: foe.pos });
+        for index in 0..count {
+            let aim = turn + f32::from(index) * TAU / f32::from(count);
+            self.shoot(look, foe.pos, aim, speed, foe.damage);
+        }
+    }
+
     /// Calls common foes to the side of a boss.
     fn call_escort(&mut self, foe: &Foe, kind: FoeKind, count: u8) {
         for _ in 0..count {
@@ -148,7 +159,9 @@ impl Foe {
     pub fn is_charging(&self) -> bool {
         matches!(
             (self.kind, self.plan),
-            (FoeKind::Ammit, ammit::CHARGE) | (FoeKind::Double, double::DASH)
+            (FoeKind::Ammit, ammit::CHARGE)
+                | (FoeKind::RedHippo, red_hippo::CHARGE)
+                | (FoeKind::Double, double::DASH)
         )
     }
 

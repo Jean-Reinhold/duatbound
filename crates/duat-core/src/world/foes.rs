@@ -476,6 +476,7 @@ impl World {
             FoeKind::SandWraith => self.think_wraith(foe, dir),
             FoeKind::Uraeus => self.think_uraeus(foe, dir, distance),
             FoeKind::GateBaboon => self.think_baboon(foe, dir, distance),
+            FoeKind::RedHippo => self.think_hippo(foe, dir, distance),
             FoeKind::Double => self.think_double(foe, dir, distance),
             FoeKind::Colossus => self.think_colossus(foe, dir),
             FoeKind::ScorpionQueen => self.think_queen(foe, dir, distance),
