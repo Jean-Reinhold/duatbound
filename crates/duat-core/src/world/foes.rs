@@ -748,7 +748,7 @@ impl World {
         }
         // Later foes teach more, so that levels keep coming.
         let lesson = 1.0 + 0.06 * (f32::from(self.hour) - 1.0);
-        self.gains.ka += def.ka * lesson * if foe.gilded { 6.0 } else { 1.0 };
+        self.gains.ka += def.ka * lesson * self.worth(foe) * if foe.gilded { 6.0 } else { 1.0 };
         self.drop_spoils(foe);
         if boss {
             self.events.push(Event::BossFalls { kind: foe.kind, at: foe.pos });
@@ -775,11 +775,17 @@ impl World {
         self.reap(foe);
     }
 
+    /// Where more foes come, each of them gives less. A crowd is a danger and not
+    /// an income.
+    fn worth(&self, foe: &Foe) -> f32 {
+        if foe.def().boss { 1.0 } else { 1.0 / self.difficulty.spawn_rate }
+    }
+
     fn drop_spoils(&mut self, foe: &Foe) {
         let fortune = self.load.stats.luck_factor();
         let thief = if self.load.gift() == Gift::Thief { 1.25 } else { 1.0 };
         let gilded = if foe.gilded { 5.0 } else { 1.0 };
-        let expected = foe.def().gold * fortune * thief * gilded;
+        let expected = foe.def().gold * fortune * thief * gilded * self.worth(foe);
         let extra = self.rng.chance(expected.fract());
         self.drop_gold(expected as i32 + i32::from(extra), foe.pos);
         if foe.gilded || self.rng.chance(0.0025 * fortune) {
