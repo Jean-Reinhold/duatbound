@@ -252,7 +252,7 @@ impl World {
                 self.steal_left -= 1.0;
                 self.heal(1.0, Healing::LifeSteal);
             }
-            if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 1.0 {
+            if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 3.0 {
                 self.clocks.feast = 0.0;
                 self.heal(1.0, Healing::Critical);
             }

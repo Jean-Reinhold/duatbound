@@ -84,7 +84,7 @@ pub static HEROES: [HeroDef; 10] = [
         name: "Ankhu",
         title: "First of the Wrapped",
         gift: Gift::Embalmed,
-        gift_text: "Linen scraps give back 40% of the health you lost, instead of 25%.",
+        gift_text: "Linen scraps give back 35% of the health you lost, instead of 20%.",
         mods: &[(Stat::Health, 4.0), (Stat::Speed, 3.0)],
         slots: 4,
         sin: 0,

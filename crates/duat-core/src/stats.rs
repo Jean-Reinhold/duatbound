@@ -66,7 +66,7 @@ impl Stat {
     pub const fn help(self) -> &'static str {
         match self {
             Self::Health => "How much damage you can take.",
-            Self::Regeneration => "Health you get back every 20 seconds.",
+            Self::Regeneration => "Health you get back every 30 seconds.",
             Self::Armor => "Lowers the damage of every hit.",
             Self::Dodge => "Chance that a hit misses you. 60% at most.",
             Self::Speed => "How fast you walk.",
@@ -75,7 +75,7 @@ impl Stat {
             Self::AttackSpeed => "Every weapon attacks more often.",
             Self::Critical => "Chance that a hit deals double damage.",
             Self::Range => "Weapons reach farther, and blasts are bigger.",
-            Self::LifeSteal => "Chance to heal 1 health when you hit, at most every 2 seconds.",
+            Self::LifeSteal => "Chance to heal 1 health when you hit, at most every 3 seconds.",
             Self::Luck => "More gold, more chests and better items.",
         }
     }
@@ -106,7 +106,7 @@ impl Stats {
 
     /// Health restored per second.
     pub fn regeneration_rate(&self) -> f32 {
-        self[Stat::Regeneration].max(0.0) / 20.0
+        self[Stat::Regeneration].max(0.0) / 30.0
     }
 
     /// Factor on incoming damage. 30 armor halve it, negative armor raises it.

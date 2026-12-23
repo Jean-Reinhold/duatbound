@@ -603,7 +603,7 @@ impl World {
     }
 }
 
-const STEAL_PER_SECOND: f32 = 0.5;
+const STEAL_PER_SECOND: f32 = 1.0 / 3.0;
 
 impl Barque {
     fn hidden() -> Self {

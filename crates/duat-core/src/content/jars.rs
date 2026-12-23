@@ -28,7 +28,7 @@ pub static JARS: [JarDef; 4] = [
         glyph: '\u{1303E}',
         stats: [Stat::Health, Stat::Regeneration, Stat::Armor],
         powers: [
-            "Linen scraps last twice as long and give back 15% more.",
+            "Linen scraps last twice as long and give back 10% more of the lost health.",
             "Once every hour, you survive a deadly hit with 30% health.",
         ],
     },
@@ -50,7 +50,7 @@ pub static JARS: [JarDef; 4] = [
         glyph: '\u{130E5}',
         stats: [Stat::Strength, Stat::Critical, Stat::LifeSteal],
         powers: [
-            "Critical hits heal 1 health, at most once a second.",
+            "Critical hits heal 1 health, at most every 3 seconds.",
             "Normal enemies below 15% health die at once.",
         ],
     },

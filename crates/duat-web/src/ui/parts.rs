@@ -311,7 +311,7 @@ fn meaning(stat: Stat, stats: &Stats) -> String {
         Stat::LifeSteal if stats[stat] == 0.0 => "chance to heal when you hit".into(),
         Stat::Health => "damage you can take".into(),
         Stat::Regeneration if stats[stat] <= 0.0 => "no healing over time".into(),
-        Stat::Regeneration => format!("heals {value} every 20 seconds"),
+        Stat::Regeneration => format!("heals {value} every 30 seconds"),
         Stat::Armor => {
             let change = (stats.damage_taken() - 1.0) * 100.0;
             if change > 0.5 {
