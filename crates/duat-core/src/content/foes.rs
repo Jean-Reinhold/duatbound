@@ -28,6 +28,7 @@ ids!(
         WalkingSerpent,
         Colossus,
         BlackSun,
+        Khamsin,
         ScorpionQueen,
         LastOarsman,
         Drowned,
@@ -356,6 +357,21 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         flies: true,
         boss: true,
         lore: "What is left of the sun after the day has used it up.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::Khamsin,
+        name: "Khamsin, the Red Wind",
+        life: 150.0,
+        damage: 5.5,
+        speed: 128.0,
+        radius: 38.0,
+        mass: 20.0,
+        gold: 15.0,
+        ka: 15.0,
+        flies: true,
+        boss: true,
+        lore: "It blows for fifty days. This is the last one.",
         ..BASE
     },
     FoeDef {

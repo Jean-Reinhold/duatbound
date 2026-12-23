@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- the whirl: four turns of sand, the top turn covers the next one -->
+    <path id="whirl1" d="M64 142C75 147 86 145 94 140C116 149 146 146 166 134C180 131 191 122 200 106C204 130 188 150 165 160C140 170 108 170 90 162C77 160 68 153 64 142Z"/>
+    <clipPath id="whirl1-in"><use href="#whirl1"/></clipPath>
+    <g id="whirl1-art">
+      <use href="#whirl1" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#whirl1-in)">
+        <use href="#whirl1" transform="translate(5 -9)" fill="#cf9f62" stroke="none"/>
+        <path d="M178 140C164 150 146 154 126 154M108 152L99 150" fill="none" stroke="#ecc98a" stroke-width="6.5"/>
+      </g>
+      <use href="#whirl1" fill="none"/>
+    </g>
+    <path id="whirl2" d="M56 178C70 182 84 177 91 168C112 176 140 173 160 161C172 158 181 150 186 138C192 161 175 178 152 186C130 194 108 194 91 187C78 190 65 187 56 178Z"/>
+    <clipPath id="whirl2-in"><use href="#whirl2"/></clipPath>
+    <g id="whirl2-art">
+      <use href="#whirl2" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#whirl2-in)">
+        <use href="#whirl2" transform="translate(5 -8)" fill="#c9402f" stroke="none"/>
+        <path d="M168 168C154 177 136 180 118 179" fill="none" stroke="#f0785a" stroke-width="6"/>
+      </g>
+      <use href="#whirl2" fill="none"/>
+    </g>
+    <path id="whirl3" d="M80 206C93 208 104 202 110 194C126 199 142 196 156 187C168 184 178 175 184 162C190 185 173 201 151 208C135 214 120 214 108 209C98 213 87 212 80 206Z"/>
+    <clipPath id="whirl3-in"><use href="#whirl3"/></clipPath>
+    <g id="whirl3-art">
+      <use href="#whirl3" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#whirl3-in)">
+        <use href="#whirl3" transform="translate(5 -7)" fill="#cf9f62" stroke="none"/>
+        <path d="M164 192C154 200 140 203 128 203" fill="none" stroke="#ecc98a" stroke-width="5.5"/>
+      </g>
+      <use href="#whirl3" fill="none"/>
+    </g>
+    <path id="whirl4" d="M72 221C87 224 101 219 108 211C120 215 134 213 144 206C153 202 161 194 165 183C171 202 159 213 148 219C140 224 137 231 130 235C126 238 121 236 120 232C118 227 115 225 112 223C99 228 83 228 72 221Z"/>
+    <clipPath id="whirl4-in"><use href="#whirl4"/></clipPath>
+    <g id="whirl4-art">
+      <use href="#whirl4" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#whirl4-in)">
+        <use href="#whirl4" transform="translate(5 -6)" fill="#c9402f" stroke="none"/>
+      </g>
+      <use href="#whirl4" fill="none"/>
+    </g>
+    <g id="whirl"><use href="#whirl4-art"/><use href="#whirl3-art"/><use href="#whirl2-art"/><use href="#whirl1-art"/></g>
+    <!-- the same whirl, it leans forward -->
+    <path id="storm1" d="M67.9 142C77.8 147 90 145 100.1 140C120.2 149 152.7 146 177.7 134C191.2 131 199.2 126 205.4 120C206.4 136 191 151 168 160C138.5 170 104.9 170 88.6 162C75.6 160 68.5 153 67.9 142Z"/>
+    <clipPath id="storm1-in"><use href="#storm1"/></clipPath>
+    <g id="storm1-art">
+      <use href="#storm1" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#storm1-in)">
+        <use href="#storm1" transform="translate(5 -9)" fill="#cf9f62" stroke="none"/>
+        <path d="M188.3 140C170.3 150 150.1 154 129.1 154M110.8 152L102 150" fill="none" stroke="#ecc98a" stroke-width="6.5"/>
+      </g>
+      <use href="#storm1" fill="none"/>
+    </g>
+    <path id="storm2" d="M47.6 178C61 182 77.4 177 87.7 168C107.1 176 137.5 173 162.4 161C176 158 188.1 150 197.3 138C196.1 161 172.6 178 145.8 186C120.1 194 97 194 81.4 187C66.8 190 54.1 187 47.6 178Z"/>
+    <clipPath id="storm2-in"><use href="#storm2"/></clipPath>
+    <g id="storm2-art">
+      <use href="#storm2" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#storm2-in)">
+        <use href="#storm2" transform="translate(5 -8)" fill="#c9402f" stroke="none"/>
+        <path d="M168.5 168C150.9 177 131 180 112.4 179" fill="none" stroke="#f0785a" stroke-width="6"/>
+      </g>
+      <use href="#storm2" fill="none"/>
+    </g>
+    <path id="storm3" d="M63.6 206C76.6 208 90.1 202 99.1 194C114.2 199 132 196 149.7 187C163.3 184 176.7 175 187.3 162C186 185 162.9 201 137.5 208C118.7 214 103 214 92 209C80.2 213 69 212 63.6 206Z"/>
+    <clipPath id="storm3-in"><use href="#storm3"/></clipPath>
+    <g id="storm3-art">
+      <use href="#storm3" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#storm3-in)">
+        <use href="#storm3" transform="translate(5 -7)" fill="#cf9f62" stroke="none"/>
+        <path d="M156.4 192C143.3 200 127.6 203 115 203" fill="none" stroke="#ecc98a" stroke-width="5.5"/>
+      </g>
+      <use href="#storm3" fill="none"/>
+    </g>
+    <path id="storm4" d="M50.2 221C65 224 81.4 219 91.3 211C102.6 215 118 213 130.8 206C141.6 202 152.6 194 160.4 183C160.5 202 144.2 213 130.7 219C120.7 224 115.2 231 106.5 235C101.3 238 96.8 236 97 232C96.6 227 94.1 225 91.6 223C76.3 228 59.5 228 50.2 221Z"/>
+    <clipPath id="storm4-in"><use href="#storm4"/></clipPath>
+    <g id="storm4-art">
+      <use href="#storm4" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#storm4-in)">
+        <use href="#storm4" transform="translate(5 -6)" fill="#c9402f" stroke="none"/>
+      </g>
+      <use href="#storm4" fill="none"/>
+    </g>
+    <g id="storm"><use href="#storm4-art"/><use href="#storm3-art"/><use href="#storm2-art"/><use href="#storm1-art"/></g>
+    <path id="torso" d="M70 106C78 90 100 86 126 86C154 86 178 90 188 104C190 122 180 136 170 150L88 154C76 138 66 122 70 106Z"/>
+    <clipPath id="torso-in"><use href="#torso"/></clipPath>
+    <g id="torso-art">
+      <use href="#torso" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#torso-in)">
+        <use href="#torso" transform="translate(14 -4)" fill="#c9402f" stroke="none"/>
+      </g>
+      <use href="#torso" fill="none"/>
+    </g>
+    <!-- broad collar -->
+    <g id="collar">
+      <path d="M84 102C92 134 164 134 176 102L156 92C150 112 110 112 102 92Z" fill="#f4b83a"/>
+      <path d="M94 98C102 122 154 122 166 98" fill="none" stroke="#b5741c" stroke-width="4"/>
+    </g>
+    <path id="left" d="M91.7 110.2C85.9 113.8 79.4 116.5 74.1 120.9C69.8 124.5 66.7 129.8 64 134.7C53.5 153.2 54 162.7 53 183.4L39 184.6C37 176.5 34 168.6 33.5 160.2C33 149.4 41.9 120 47 111.5C49.5 107.3 52.8 103.6 56.9 101C65.3 95.6 75 96 84.3 93.8Z"/>
+    <clipPath id="left-in"><use href="#left"/></clipPath>
+    <g id="left-art">
+      <use href="#left" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#left-in)">
+        <use href="#left" transform="translate(7 -4)" fill="#c9402f" stroke="none"/>
+        <path d="M70 112C62 120 58 130 56 140" fill="none" stroke="#f0785a" stroke-width="5"/>
+      </g>
+      <use href="#left" fill="none"/>
+    </g>
+    <path id="right" d="M171.2 93.6C180 95 189 94.1 197.3 98.2C201.9 100.5 205.6 103.9 208.6 108C215.5 117.6 224.8 142 224.5 154.4C224.3 163.5 221.1 171.9 219 180.6L205 179.4C204 158.9 205.7 149.1 193.3 131.8C190.1 127.3 186.4 122.4 181.7 119.3C176.5 115.7 170.4 113.4 164.8 110.4Z"/>
+    <clipPath id="right-in"><use href="#right"/></clipPath>
+    <g id="right-art">
+      <use href="#right" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#right-in)">
+        <use href="#right" transform="translate(6 -4)" fill="#c9402f" stroke="none"/>
+        <path d="M200 112C209 120 214 130 217 142" fill="none" stroke="#f0785a" stroke-width="5"/>
+      </g>
+      <use href="#right" fill="none"/>
+    </g>
+    <path id="raised" d="M110 124.1C102.8 129.6 97.3 136.8 88.5 140C79.6 143.2 69.8 141.3 61.2 137.9C43.8 131.2 29.6 117.4 29.1 97.7C29 92.6 30.4 87.7 31 82.7L45 81.3C47 89.1 50.4 104.7 57.2 109.7C60 111.8 64 112.6 67.3 113.2C82.7 116.4 87.5 112.7 102 107.9Z"/>
+    <clipPath id="raised-in"><use href="#raised"/></clipPath>
+    <g id="raised-art">
+      <use href="#raised" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#raised-in)">
+        <use href="#raised" transform="translate(5 -7)" fill="#c9402f" stroke="none"/>
+      </g>
+      <use href="#raised" fill="none"/>
+    </g>
+    <path id="reach" d="M178.1 111.3C186.5 111.5 194.9 109.9 203 112.7C218.8 118.2 233 141.9 232.4 158.5C232.2 164.2 229.7 169.1 228 174.5L214 173.5C213.2 167 212.2 156 209.2 150.1C204.7 141.1 182.7 132.5 173.9 128.7Z"/>
+    <clipPath id="reach-in"><use href="#reach"/></clipPath>
+    <g id="reach-art">
+      <use href="#reach" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#reach-in)">
+        <use href="#reach" transform="translate(6 -5)" fill="#c9402f" stroke="none"/>
+        <path d="M210 124C218 131 224 140 227 150" fill="none" stroke="#f0785a" stroke-width="5"/>
+      </g>
+      <use href="#reach" fill="none"/>
+    </g>
+    <!-- hands -->
+    <path id="talon" d="M-6.5 7C-9 19 -6 31 5 40C9 28 9 17 6 7Z" fill="#fff6dc" stroke-width="5"/>
+    <path id="palm" d="M-12 -10C-18 0 -17 9 -11 13C-4 17 8 16 13 10C17 3 14 -6 9 -12Z" fill="#c9402f" stroke-width="5.5"/>
+    <g id="hand">
+      <use href="#talon" transform="rotate(20)"/>
+      <use href="#talon" transform="rotate(-20)"/>
+      <use href="#talon"/>
+      <use href="#palm"/>
+    </g>
+    <g id="claws">
+      <use href="#talon" transform="rotate(66) scale(.92)"/>
+      <use href="#talon" transform="rotate(-44) scale(.92)"/>
+      <use href="#talon" transform="rotate(28)"/>
+      <use href="#talon" transform="rotate(-9)"/>
+      <use href="#palm"/>
+    </g>
+    <!-- head of the beast of Set: square ears, a mane of blown sand, a curved snout -->
+    <path id="mane" d="M112 50C96 46 78 50 62 44C68 58 80 64 90 66C76 70 64 72 52 70C62 84 78 88 92 86C84 92 76 94 66 94C76 104 94 106 108 100Z"/>
+    <clipPath id="mane-in"><use href="#mane"/></clipPath>
+    <g id="mane-art">
+      <use href="#mane" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#mane-in)">
+        <use href="#mane" transform="translate(5 -6)" fill="#cf9f62" stroke="none"/>
+      </g>
+      <use href="#mane" fill="none"/>
+    </g>
+    <path id="ear" d="M103 62C99 46 91 28 82 14L107 10C113 24 119 38 121 52Z"/>
+    <clipPath id="ear-in"><use href="#ear"/></clipPath>
+    <g id="ear-art">
+      <use href="#ear" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#ear-in)">
+        <use href="#ear" transform="translate(8 0)" fill="#c9402f" stroke="none"/>
+      </g>
+      <use href="#ear" fill="none"/>
+    </g>
+    <path id="jaw" d="M136 92C154 78 186 78 214 94C219 103 214 111 206 109C191 104 177 103 167 107C160 110 154 113 148 113L126 104Z"/>
+    <clipPath id="jaw-in"><use href="#jaw"/></clipPath>
+    <g id="jaw-art">
+      <use href="#jaw" fill="#8a5f35" stroke="none"/>
+      <g clip-path="url(#jaw-in)">
+        <use href="#jaw" transform="translate(4 -5)" fill="#cf9f62" stroke="none"/>
+      </g>
+      <use href="#jaw" fill="none"/>
+    </g>
+    <path id="head" d="M106 98C98 82 98 62 110 50C119 42 131 42 141 46C166 46 194 54 214 72C222 79 228 88 226 97C224 103 217 103 212 98C199 88 181 83 162 87C156 93 152 100 149 110Z"/>
+    <clipPath id="head-in"><use href="#head"/></clipPath>
+    <g id="head-art">
+      <use href="#head" fill="#7d1f22" stroke="none"/>
+      <g clip-path="url(#head-in)">
+        <use href="#head" transform="translate(6 -9)" fill="#c9402f" stroke="none"/>
+        <path d="M124 40C152 40 192 50 213 74L207 80C190 62 160 54 132 55Z" fill="#f0785a" stroke="none"/>
+      </g>
+      <use href="#head" fill="none"/>
+    </g>
+    <g id="crest">
+      <path d="M126 50C127 36 127 24 126 11L149 14C146 28 142 40 139 52Z" fill="#7d1f22"/>
+      <use href="#mane-art"/>
+      <use href="#ear-art"/>
+    </g>
+    <g id="face">
+      <use href="#head-art"/>
+      <path d="M212 70C222 78 228 88 226 97C218 95 211 86 209 77Z" fill="#1a1224" stroke="none"/>
+      <path d="M178 73C164 59 148 55 134 61C126 65 119 67 111 65C117 73 126 75 134 73C147 81 166 81 178 73Z" fill="#1a1224" stroke="none"/>
+      <path d="M143 67C153 62 164 65 171 72C161 75 150 74 143 67Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="160" cy="69.5" r="4.2" fill="#c9402f" stroke="none"/>
+    </g>
+    <g id="stone">
+      <path d="M-11 -4L-4 -11L7 -8L11 2L4 10L-8 7Z" fill="#6d6a80" stroke="none"/>
+      <path d="M-4 -11L7 -8L11 2L2 -1Z" fill="#9a98ad" stroke="none"/>
+      <path d="M-11 -4L-4 -11L7 -8L11 2L4 10L-8 7Z" fill="none" stroke-width="5.5"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#torso-art"/>
+    <use href="#collar"/>
+    <use href="#whirl"/>
+    <use href="#hand" transform="translate(47 192) rotate(-4) scale(1.1)"/>
+    <use href="#hand" transform="translate(212 188) rotate(4) scale(-1.1 1.1)"/>
+    <use href="#left-art"/>
+    <use href="#right-art"/>
+    <path d="M33 166L57 168L56 182L35 180ZM202 163L226 162L224 176L203 178Z" fill="#f4b83a" stroke-width="5.5"/>
+    <use href="#crest"/>
+    <use href="#jaw-art"/>
+    <use href="#face"/>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#stone" transform="translate(27 156) rotate(0) scale(1.1)"/>
+    <use href="#stone" transform="translate(42 199) rotate(40) scale(0.8)"/>
+    <use href="#stone" transform="translate(20 222) rotate(80) scale(0.62)"/>
+    <use href="#stone" transform="translate(174 218) rotate(120) scale(1)"/>
+    <use href="#stone" transform="translate(206 231) rotate(20) scale(0.6)"/>
+    <g transform="translate(12 6)">
+      <use href="#torso-art"/>
+      <use href="#collar"/>
+    </g>
+    <use href="#storm"/>
+    <use href="#claws" transform="translate(38 69) rotate(178)"/>
+    <use href="#claws" transform="translate(221 184) rotate(2) scale(.95)"/>
+    <use href="#raised-art"/>
+    <use href="#reach-art"/>
+    <path d="M26 85L50 84L52 98L28 99ZM209 161L233 161L233 175L210 175Z" fill="#f4b83a" stroke-width="5.5"/>
+    <!-- the head goes up, the jaw drops -->
+    <g transform="translate(9 10)">
+      <use href="#crest" transform="rotate(-16 118 84)"/>
+      <path d="M146 78L196 60C184 76 178 94 183 116L146 108Z" fill="#7d1f22"/>
+      <g transform="rotate(27 150 96)">
+        <path d="M170 86L179 63L191 88Z" fill="#fff6dc" stroke-width="5"/>
+        <use href="#jaw-art"/>
+      </g>
+      <g transform="rotate(-16 118 84)">
+        <path d="M207 94L199 110L191 88ZM187 86L179 101L172 84Z" fill="#fff6dc" stroke-width="5"/>
+        <use href="#face"/>
+      </g>
+    </g>
+  </g>
+</svg>

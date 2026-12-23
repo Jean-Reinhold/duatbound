@@ -482,6 +482,7 @@ impl World {
             FoeKind::WalkingSerpent => self.think_serpent(foe, dir, distance),
             FoeKind::Colossus => self.think_colossus(foe, dir),
             FoeKind::BlackSun => self.think_black_sun(foe, dir, distance),
+            FoeKind::Khamsin => self.think_khamsin(foe, dir, distance),
             FoeKind::ScorpionQueen => self.think_queen(foe, dir, distance),
             FoeKind::LastOarsman => self.think_oarsman(foe, dir, distance),
             FoeKind::Drowned => self.think_drowned(foe, dir, distance),

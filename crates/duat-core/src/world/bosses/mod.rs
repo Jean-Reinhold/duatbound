@@ -8,6 +8,7 @@ mod colossus;
 mod double;
 mod drowned;
 mod gate_baboon;
+mod khamsin;
 mod last_oarsman;
 mod queen;
 mod red_hippo;

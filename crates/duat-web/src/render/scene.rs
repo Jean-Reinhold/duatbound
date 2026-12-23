@@ -320,6 +320,10 @@ impl Scene {
             if foe.kind == FoeKind::ScorpionQueen && self.fx.chance(0.5) {
                 self.fx.trail(foe.aim, SAND, 8.0, false);
             }
+            // The wind leaves only dust where it was.
+            if foe.kind == FoeKind::Khamsin && self.fx.chance(0.7) {
+                self.fx.trail(foe.pos, SAND, 9.0, false);
+            }
             return;
         }
         if matches!(foe.kind, FoeKind::Apep | FoeKind::ApepCoil) {
