@@ -1,5 +1,6 @@
 //! Pieces that several pages share.
 
+use duat_core::content::foes::FoeKind;
 use duat_core::content::gods::God;
 use duat_core::content::heroes::{Gift, HeroId};
 use duat_core::content::hours::{HOURS, LAST_HOUR, WEIGHINGS};
@@ -385,6 +386,14 @@ pub fn relic_shelf(run: &Run) -> Html {
 }
 
 /// The twelve hours as a path: where the player is, and what comes.
+/// The drawing of a foe.
+pub fn portrait(kind: FoeKind) -> Html {
+    match kind {
+        FoeKind::Apep => figure("bosses", "apep_head", false),
+        _ => figure(if kind.def().boss { "bosses" } else { "foes" }, &file_name(kind), false),
+    }
+}
+
 pub fn trail(run: &Run) -> Html {
     // The hour in which a mummy dies is not done.
     let fell = run.stage == Stage::Over(false);

@@ -1730,6 +1730,15 @@ h2 small {
   gap: 0.1rem 1.4rem;
 }
 
+.onward > .art {
+  flex: none;
+  width: 4rem;
+}
+
+.onward > .art + div {
+  flex: 1;
+}
+
 .onward h2 {
   flex-basis: 100%;
   font-size: 1.25rem;

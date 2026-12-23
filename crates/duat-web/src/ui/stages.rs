@@ -12,8 +12,8 @@ use super::Command;
 use super::pages::weapon_tip;
 use super::parts::{
     before_and_after, button, ferryman, figure, glyph, gold, hero_art, icon, main_button, minutes,
-    numeral, order, plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line,
-    signed, stat_key, stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines,
+    numeral, order, plain, portrait, rank_class, relic_factor, relic_lines, relic_shelf, run_bar,
+    set_line, signed, stat_key, stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines,
     weapon_power,
 };
 
@@ -255,10 +255,11 @@ fn next_hour(run: &Run) -> Html {
     let next = hour(number);
     html! {
         footer.onward {
+            @if let Some(boss) = next.boss { (portrait(boss)) }
             div {
                 h2 { "Hour " (number) ": " (next.name) }
                 @if let Some(boss) = next.boss {
-                    p.danger { (icon("boss")) "Boss: " (boss.def().name) }
+                    p { (icon("boss")) "Boss: " (boss.def().name) }
                 }
                 @if run.ammit_hunts() { p.danger { (icon("boss")) "Ammit hunts you" } }
                 @if let Some(omen) = next.omen { p { (omen.text()) } }

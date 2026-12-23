@@ -14,8 +14,8 @@ use maud::{Html, html};
 use serde::{Deserialize, Serialize};
 
 use super::parts::{
-    back, button, change_lines, ferryman, figure, file_name, glyph, hero_art, icon, main_button,
-    order, relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name,
+    back, button, change_lines, ferryman, figure, glyph, hero_art, icon, main_button, order,
+    portrait, relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name,
     weapon_art, weapon_lines, weapon_power,
 };
 use super::records::records;
@@ -425,13 +425,9 @@ pub fn collection(tab: Tab, progress: &Progress) -> Html {
 
 fn foe_entry(kind: FoeKind, known: bool) -> Html {
     let def = kind.def();
-    let art = match kind {
-        FoeKind::Apep => figure("bosses", "apep_head", false),
-        _ => figure(if def.boss { "bosses" } else { "foes" }, &file_name(kind), false),
-    };
     html! {
         li .unknown[!known] {
-            (art)
+            (portrait(kind))
             div {
                 h2 { @if known { (def.name) } @else { "Unknown enemy" } }
                 p { @if known { (def.lore) } @else { "Defeat it to see it here." } }
