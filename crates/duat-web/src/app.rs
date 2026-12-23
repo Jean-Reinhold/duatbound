@@ -106,7 +106,7 @@ pub fn start() -> Result<(), String> {
         controls: Controls::new(&window, &canvas),
         ui: Ui::new(&document)?,
         speaker: None,
-        run: vault.run(),
+        run: None,
         choice,
         view: View::new(16.0, 9.0),
         window,
@@ -118,7 +118,7 @@ pub fn start() -> Result<(), String> {
         progress,
         pages: Vec::new(),
         ending: Ending::default(),
-        paused: false,
+        paused: true,
         scene: None,
         last: 0.0,
         owed: 0.0,
@@ -126,8 +126,6 @@ pub fn start() -> Result<(), String> {
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
         lesson: 0,
     };
-    // A stored run waits on the title page until the player continues it.
-    app.paused = true;
     app.set_density();
     app.ui.set_rider(app.choice.hero);
     app.refresh(true);
@@ -539,7 +537,10 @@ impl App {
         self.enter_hour();
     }
 
+    /// Goes on with the stored run.
     fn go_on(&mut self) {
+        self.ending = Ending::default();
+        self.run = self.vault.run();
         match self.run.as_ref().map(|run| &run.stage) {
             Some(Stage::Hour) => self.enter_hour(),
             Some(_) => {
