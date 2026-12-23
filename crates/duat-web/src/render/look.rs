@@ -95,13 +95,13 @@ pub fn foe(kind: FoeKind) -> FoeLook {
             look(BOSSES_DOUBLE, 132.0, [(141.0, 63.5), (195.0, 76.0)], CARNELIAN, 6.0, 0.0)
         }
         FoeKind::WalkingSerpent => {
-            look(BOSSES_WALKING_SERPENT, 192.0, [(188.5, 39.0), (155.5, 31.5)], GOLD, 5.0, 0.0)
+            look(BOSSES_WALKING_SERPENT, 192.0, [(189.0, 39.5), (155.7, 31.8)], CARNELIAN, 5.0, 0.0)
         }
         FoeKind::Colossus => {
             look(BOSSES_COLOSSUS, 212.0, [(188.0, 86.0), (183.0, 103.0)], EMBER, 2.4, 0.0)
         }
         FoeKind::BlackSun => {
-            look(BOSSES_BLACK_SUN, 200.0, [(128.0, 129.0), (135.5, 122.0)], EMBER, 2.0, 20.0)
+            look(BOSSES_BLACK_SUN, 200.0, [(134.0, 137.5), (136.0, 122.0)], SUN, 2.0, 20.0)
         }
         FoeKind::Khamsin => {
             look(BOSSES_KHAMSIN, 218.0, [(160.0, 69.5), (163.0, 68.5)], GOLD, 3.0, 6.0)
