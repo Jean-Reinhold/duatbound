@@ -1,7 +1,7 @@
 //! Prints how far the bot gets with every mummy.
 //!
 //! ```sh
-//! cargo balance --runs 200 --seal 0 --skill 0.6
+//! cargo balance --runs 200 --difficulty 0 --skill 0.6
 //! ```
 
 use std::collections::BTreeMap;
@@ -15,34 +15,25 @@ use duat_core::run::{Run, Stage};
 
 struct Options {
     runs: u64,
-    seal: u8,
+    difficulty: u8,
     skill: f32,
     seed: u64,
     hero: Option<HeroId>,
 }
 
 const USAGE: &str =
-    "Usage: cargo balance [--runs N] [--seal 0-5] [--skill 0-1] [--seed N] [--hero NAME]";
+    "Usage: cargo balance [--runs N] [--difficulty 0-5] [--skill 0-1] [--seed N] [--hero NAME]";
 
 fn options() -> Result<Options, String> {
-    let mut options = Options { runs: 100, seal: 0, skill: 0.6, seed: 1, hero: None };
+    let mut options = Options { runs: 100, difficulty: 0, skill: 0.6, seed: 1, hero: None };
     let mut args = std::env::args().skip(1);
     while let Some(name) = args.next() {
         let value = args.next().ok_or_else(|| format!("{name} needs a value"))?;
-        let bad = |_| format!("{name} cannot be {value}");
         match name.as_str() {
-            "--runs" => {
-                options.runs = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
-            }
-            "--seal" => {
-                options.seal = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
-            }
-            "--seed" => {
-                options.seed = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
-            }
-            "--skill" => {
-                options.skill = value.parse().map_err(|_| format!("{name} cannot be {value}"))?
-            }
+            "--runs" => options.runs = parse(&name, &value)?,
+            "--difficulty" => options.difficulty = parse(&name, &value)?,
+            "--seed" => options.seed = parse(&name, &value)?,
+            "--skill" => options.skill = parse(&name, &value)?,
             "--hero" => {
                 let hero = HeroId::ALL
                     .iter()
@@ -54,6 +45,10 @@ fn options() -> Result<Options, String> {
         }
     }
     Ok(options)
+}
+
+fn parse<T: std::str::FromStr>(name: &str, value: &str) -> Result<T, String> {
+    value.parse().map_err(|_| format!("{name} cannot be {value}"))
 }
 
 fn main() -> ExitCode {
@@ -68,23 +63,26 @@ fn main() -> ExitCode {
     let start = Instant::now();
     let mut weapons: BTreeMap<&str, (u32, u32)> = BTreeMap::new();
     let mut falls = [0_u32; 13];
-    println!("seal {}  skill {}  {} runs each", options.seal, options.skill, options.runs);
-    println!("mummy         dawns   hour  level  slain  deben  lost  rewrapped");
+    println!(
+        "difficulty {}  skill {}  {} runs each",
+        options.difficulty, options.skill, options.runs
+    );
+    println!("mummy         wins   hour  level  slain  gold  lost  rewrapped");
     for hero in heroes {
         let runs = play_many(hero, &options);
         let count = runs.len() as f32;
         let mean = |value: &dyn Fn(&Run) -> f32| runs.iter().map(value).sum::<f32>() / count;
-        let dawns = runs.iter().filter(|run| run.stage == Stage::Over(true)).count();
+        let wins = runs.iter().filter(|run| run.stage == Stage::Over(true)).count();
         println!(
             "{:<12} {:>5.1}%  {:>5.1}  {:>5.1}  {:>5.0}  {:>5.0}  {:>4.0}  {:>8.0}%",
             hero.def().name,
-            dawns as f32 / count * 100.0,
+            wins as f32 / count * 100.0,
             mean(&|run| f32::from(run.hour)),
             mean(&|run| f32::from(run.level)),
             mean(&|run| run.tally.slain as f32),
             mean(&|run| run.tally.earned as f32),
-            mean(&|run| run.tally.linen_lost),
-            mean(&|run| run.tally.linen_rewrapped) / mean(&|run| run.tally.linen_lost).max(1.0)
+            mean(&|run| run.tally.health_lost),
+            mean(&|run| run.tally.health_recovered) / mean(&|run| run.tally.health_lost).max(1.0)
                 * 100.0,
         );
         for run in &runs {
@@ -99,11 +97,12 @@ fn main() -> ExitCode {
             }
         }
     }
-    println!(
-        "\nfalls by hour  {}",
-        falls[1..].iter().map(|n| format!("{n:>4}")).collect::<String>()
-    );
-    println!("\ndawns of nights that used a weapon");
+    print!("\nfalls by hour  ");
+    for count in &falls[1..] {
+        print!("{count:>4}");
+    }
+    println!();
+    println!("\nwins of runs that used a weapon");
     let mut rows: Vec<_> = weapons.into_iter().collect();
     rows.sort_by(|(_, a), (_, b)| (b.0 * a.1).cmp(&(a.0 * b.1)));
     for (name, (won, used)) in rows {
@@ -113,7 +112,7 @@ fn main() -> ExitCode {
     ExitCode::SUCCESS
 }
 
-/// Spreads the nights of one mummy over all cores and its starting weapons.
+/// Spreads the runs of one mummy over all cores and its starting weapons.
 fn play_many(hero: HeroId, options: &Options) -> Vec<Run> {
     let next = AtomicU64::new(0);
     let threads = std::thread::available_parallelism().map_or(1, usize::from);
@@ -130,11 +129,11 @@ fn play_many(hero: HeroId, options: &Options) -> Vec<Run> {
                         }
                         let weapon = arms[index as usize % arms.len()];
                         let seed = options.seed.wrapping_mul(1_000_003).wrapping_add(index);
-                        runs.push(play(hero, weapon, options.seal, seed, options.skill));
+                        runs.push(play(hero, weapon, options.difficulty, seed, options.skill));
                     }
                 })
             })
             .collect();
-        workers.into_iter().flat_map(|worker| worker.join().expect("a night panicked")).collect()
+        workers.into_iter().flat_map(|worker| worker.join().expect("a run panicked")).collect()
     })
 }

@@ -9,11 +9,11 @@ use duat_core::run::{Run, Stage};
 
 use pilot::Pilot;
 
-/// Plays one night to its end and returns the finished run.
+/// Plays one run to its end and returns it.
 ///
 /// `skill` runs from 0, a slow and careless player, to 1, a quick one.
-pub fn play(hero: HeroId, weapon: WeaponId, seal: u8, seed: u64, skill: f32) -> Run {
-    let mut run = Run::new(hero, weapon, seal, seed);
+pub fn play(hero: HeroId, weapon: WeaponId, difficulty: u8, seed: u64, skill: f32) -> Run {
+    let mut run = Run::new(hero, weapon, difficulty, seed);
     let mut pilot = Pilot::new(seed, skill);
     loop {
         match &run.stage {

@@ -14,7 +14,7 @@ pub struct Pilot {
     skill: f32,
     wait: u32,
     steer: Vec2,
-    step: bool,
+    dash: bool,
 }
 
 impl Pilot {
@@ -24,7 +24,7 @@ impl Pilot {
             skill: skill.clamp(0.0, 1.0),
             wait: 0,
             steer: Vec2::ZERO,
-            step: false,
+            dash: false,
         }
     }
 
@@ -36,12 +36,12 @@ impl Pilot {
             self.decide(world);
         }
         self.wait -= 1;
-        Input { steer: self.steer, step: std::mem::take(&mut self.step) }
+        Input { steer: self.steer, dash: std::mem::take(&mut self.dash) }
     }
 
     fn decide(&mut self, world: &World) {
         let at = world.player.pos;
-        let speed = 212.0 * world.load.stats.stride_factor();
+        let speed = 212.0 * world.load.stats.speed_factor();
         let noise = 9.0 * (1.0 - self.skill);
         let mut best = (f32::INFINITY, Vec2::ZERO);
         for index in 0..=DIRECTIONS {
@@ -61,9 +61,9 @@ impl Pilot {
             }
         }
         self.steer = best.1;
-        // A sand step when even the best direction ends in a hit.
+        // A dash when even the best direction ends in a hit.
         let trapped = danger(world, at + best.1 * speed * 0.16, 0.16) > 60.0;
-        self.step = trapped && world.player.step_wait <= 0.0 && self.rng.chance(self.skill);
+        self.dash = trapped && world.player.dash_wait <= 0.0 && self.rng.chance(self.skill);
     }
 }
 
@@ -119,10 +119,10 @@ fn danger(world: &World, at: Vec2, ahead: f32) -> f32 {
 /// What the place offers: loot, linen, light and foes in range.
 fn gain(world: &World, at: Vec2) -> f32 {
     let mut sum = 0.0;
-    let hungry = 1.0 - world.player.linen / world.player.max_linen;
+    let hungry = 1.0 - world.player.health / world.player.max_health;
     for pickup in &world.pickups {
         let worth = match pickup.loot {
-            Loot::Deben(value) => 2.0 + value as f32,
+            Loot::Gold(value) => 2.0 + value as f32,
             Loot::Bread => 30.0 * hungry,
             Loot::Chest => 40.0,
         };
