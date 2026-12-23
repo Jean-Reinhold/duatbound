@@ -176,25 +176,27 @@ impl Ui {
             return;
         };
         self.page.set_inner_html(&content.into_string());
+        let stops = focus::stops(&self.page);
         if fresh {
             self.page.set_scroll_top(0);
-            focus::first(&self.page);
+            focus::first(&stops);
         } else {
             self.page.set_scroll_top(scroll);
-            if !focused.is_some_and(|key| focus::by_key(&self.page, &key)) {
-                focus::first(&self.page);
+            if !focused.is_some_and(|key| focus::by_key(&stops, &key)) {
+                focus::first(&stops);
             }
         }
     }
 
     /// Moves the focus or presses the focused button.
     pub fn navigate(&self, wish: Wish) {
+        let stops = focus::stops(&self.page);
         match wish {
-            Wish::Up => focus::shift(&self.document, &self.page, (0.0, -1.0)),
-            Wish::Down => focus::shift(&self.document, &self.page, (0.0, 1.0)),
-            Wish::Left => focus::shift(&self.document, &self.page, (-1.0, 0.0)),
-            Wish::Right => focus::shift(&self.document, &self.page, (1.0, 0.0)),
-            Wish::Confirm => focus::press(&self.document, &self.page),
+            Wish::Up => focus::shift(&self.document, &stops, (0.0, -1.0)),
+            Wish::Down => focus::shift(&self.document, &stops, (0.0, 1.0)),
+            Wish::Left => focus::shift(&self.document, &stops, (-1.0, 0.0)),
+            Wish::Right => focus::shift(&self.document, &stops, (1.0, 0.0)),
+            Wish::Confirm => focus::press(&self.document, &stops),
             _ => {}
         }
     }
