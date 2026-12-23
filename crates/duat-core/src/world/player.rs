@@ -22,8 +22,8 @@ const DASH_SPEED: f32 = 860.0;
 const GUARD_SECONDS: f32 = 0.55;
 const SCRAP_SECONDS: f32 = 4.5;
 /// Share of the lost health in a scrap of linen.
-const SCRAP_SHARE: f32 = 0.3;
-const EMBALMED_SHARE: f32 = 0.5;
+const SCRAP_SHARE: f32 = 0.25;
+const EMBALMED_SHARE: f32 = 0.4;
 /// Health restored per second in the light of the sun.
 const SUN_MENDS: f32 = 0.5;
 const BREATH_SECONDS: f32 = 9.0;
@@ -250,7 +250,7 @@ impl World {
         let mut share = if embalmed { EMBALMED_SHARE } else { SCRAP_SHARE };
         let mut span = SCRAP_SECONDS;
         if self.load.jar(Jar::Imsety, 1) {
-            share += 0.2;
+            share += 0.15;
             span *= 2.0;
         }
         // It lands near the foe, so taking it back is a risk.

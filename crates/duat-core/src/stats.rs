@@ -75,7 +75,7 @@ impl Stat {
             Self::AttackSpeed => "Every weapon attacks more often.",
             Self::Critical => "Chance that a hit deals double damage.",
             Self::Range => "Weapons reach farther, and blasts are bigger.",
-            Self::LifeSteal => "Chance to heal 1 health when you hit, at most once a second.",
+            Self::LifeSteal => "Chance to heal 1 health when you hit, at most every 2 seconds.",
             Self::Luck => "More gold, more chests and better items.",
         }
     }

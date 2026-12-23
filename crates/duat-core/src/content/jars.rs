@@ -28,7 +28,7 @@ pub static JARS: [JarDef; 4] = [
         glyph: '\u{1303E}',
         stats: [Stat::Health, Stat::Regeneration, Stat::Armor],
         powers: [
-            "Linen scraps last twice as long and heal 20% more.",
+            "Linen scraps last twice as long and give back 15% more.",
             "Once every hour, you survive a deadly hit with 30% health.",
         ],
     },

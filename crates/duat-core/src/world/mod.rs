@@ -194,7 +194,7 @@ pub struct World {
     trail: VecDeque<Vec2>,
     next_id: u32,
     clocks: Clocks,
-    /// Health that Life steal may still restore in this second.
+    /// Health that Life steal may still restore. It fills up again slowly.
     steal_left: f32,
 }
 
@@ -282,7 +282,7 @@ impl World {
             trail: VecDeque::new(),
             next_id: 1,
             clocks: Clocks::default(),
-            steal_left: STEAL_PER_SECOND,
+            steal_left: 1.0,
         }
     }
 
@@ -343,7 +343,7 @@ impl World {
 
     fn fight(&mut self, input: Input) {
         self.time += DT;
-        self.steal_left = (self.steal_left + STEAL_PER_SECOND * DT).min(STEAL_PER_SECOND);
+        self.steal_left = (self.steal_left + STEAL_PER_SECOND * DT).min(1.0);
         self.eclipse = (self.eclipse - DT).max(0.0);
         self.move_barque();
         self.move_player(input);
@@ -608,7 +608,7 @@ impl World {
     }
 }
 
-const STEAL_PER_SECOND: f32 = 1.0;
+const STEAL_PER_SECOND: f32 = 0.5;
 
 impl Barque {
     fn hidden() -> Self {
