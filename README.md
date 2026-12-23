@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://jean-reinhold.github.io/duatbound/"><b>Play in the browser</b></a> ·
-  <a href="docs/media/trailer.mp4">Trailer</a> ·
+  <a href="https://jean-reinhold.github.io/duatbound/trailer.mp4">Trailer</a> ·
   <a href="docs/guide.md">Player's guide</a> ·
   <a href="docs/bosses.md">Bosses</a> ·
   <a href="docs/reference.md">All numbers</a>
@@ -27,28 +27,64 @@ shop. Then the next hour begins, and it is worse.
 
 ## Six of the twelve bosses
 
-| | |
-| --- | --- |
-| ![The Red Hippopotamus charges](docs/media/play/hippo.webp) | ![The Colossus leaps](docs/media/play/colossus.webp) |
-| **Hour 2.** The Red Hippopotamus charges across the river. | **Hour 5.** The Colossus of Sokar lands where you were. |
-| ![The wheel of the Black Sun](docs/media/play/black-sun.webp) | ![Khamsin gathers](docs/media/play/khamsin.webp) |
-| **Hour 6.** The Black Sun turns a wheel of flames. | **Hour 7.** Khamsin falls apart and gathers somewhere else. |
-| ![The Keeper of the Pits](docs/media/play/pit-keeper.webp) | ![Apep hunts](docs/media/play/apep.webp) |
-| **Hour 11.** The Keeper of the Pits throws burning knives. | **Hour 12.** Apep swallows the light and hunts you. |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/play/hippo.webp" alt="The Red Hippopotamus charges"></td>
+    <td width="50%"><img src="docs/media/play/colossus.webp" alt="The Colossus leaps"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Hour 2.</b> The Red Hippopotamus charges across the river.</td>
+    <td width="50%"><b>Hour 5.</b> The Colossus of Sokar lands where you were.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/play/black-sun.webp" alt="The wheel of the Black Sun"></td>
+    <td width="50%"><img src="docs/media/play/khamsin.webp" alt="Khamsin gathers"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Hour 6.</b> The Black Sun turns a wheel of flames.</td>
+    <td width="50%"><b>Hour 7.</b> Khamsin falls apart and gathers somewhere else.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/play/pit-keeper.webp" alt="The Keeper of the Pits"></td>
+    <td width="50%"><img src="docs/media/play/apep.webp" alt="Apep hunts"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Hour 11.</b> The Keeper of the Pits throws burning knives.</td>
+    <td width="50%"><b>Hour 12.</b> Apep swallows the light and hunts you.</td>
+  </tr>
+</table>
 
-A bot plays in these recordings. The [trailer](docs/media/trailer.mp4) has the music of the
+A bot plays in these recordings. The [trailer](https://jean-reinhold.github.io/duatbound/trailer.mp4) has the music of the
 game, and the [boss guide](docs/bosses.md) tells you how to beat all of them.
 
 ## What is in it
 
-| | |
-| ---: | --- |
-| **12** | hours, each with its own arena, enemies and boss |
-| **10** | mummies who play differently. Two are open from the start |
-| **24** | weapons of eight gods. Two weapons of the same god give a bonus |
-| **73** | relics. The strongest ones are stolen and add Sin |
-| **3** | judgements. Too much Sin, and Ammit hunts you |
-| **6** | difficulties. A win opens the next one |
+<table>
+  <tr>
+    <td align="right"><b>12</b></td>
+    <td>hours, each with its own arena, enemies and boss</td>
+  </tr>
+  <tr>
+    <td align="right"><b>10</b></td>
+    <td>mummies who play differently. Two are open from the start</td>
+  </tr>
+  <tr>
+    <td align="right"><b>24</b></td>
+    <td>weapons of eight gods. Two weapons of the same god give a bonus</td>
+  </tr>
+  <tr>
+    <td align="right"><b>73</b></td>
+    <td>relics. The strongest ones are stolen and add Sin</td>
+  </tr>
+  <tr>
+    <td align="right"><b>3</b></td>
+    <td>judgements. Too much Sin, and Ammit hunts you</td>
+  </tr>
+  <tr>
+    <td align="right"><b>6</b></td>
+    <td>difficulties. A win opens the next one</td>
+  </tr>
+</table>
 
 ![The ten mummies](docs/media/mummies.webp)
 
@@ -56,14 +92,32 @@ The browser keeps your records, your unlocked mummies and your current run. If y
 the page, you continue later. If you never played, the ferryman teaches you in a short
 tutorial that ends with a small boss.
 
-| | |
-| --- | --- |
-| ![Choosing a mummy](docs/media/choose.webp) | ![A level-up](docs/media/level-up.webp) |
-| Every mummy breaks one rule. | A card shows the value before and after. |
-| ![The shop](docs/media/shop.webp) | ![The judgement](docs/media/judgement.webp) |
-| The shop between two hours. | After hours 3, 6 and 9, your heart is weighed. |
-| ![The tutorial](docs/media/tutorial.webp) | ![The records](docs/media/progress.webp) |
-| The ferryman teaches you to walk, dash and shop. | Records of every mummy and of the last runs. |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/choose.webp" alt="Choosing a mummy"></td>
+    <td width="50%"><img src="docs/media/level-up.webp" alt="A level-up"></td>
+  </tr>
+  <tr>
+    <td width="50%">Every mummy breaks one rule.</td>
+    <td width="50%">A card shows the value before and after.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/shop.webp" alt="The shop"></td>
+    <td width="50%"><img src="docs/media/judgement.webp" alt="The judgement"></td>
+  </tr>
+  <tr>
+    <td width="50%">The shop between two hours.</td>
+    <td width="50%">After hours 3, 6 and 9, your heart is weighed.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/tutorial.webp" alt="The tutorial"></td>
+    <td width="50%"><img src="docs/media/progress.webp" alt="The records"></td>
+  </tr>
+  <tr>
+    <td width="50%">The ferryman teaches you to walk, dash and shop.</td>
+    <td width="50%">Records of every mummy and of the last runs.</td>
+  </tr>
+</table>
 
 On a phone, drag a thumb to walk and tap the round button to dash:
 
