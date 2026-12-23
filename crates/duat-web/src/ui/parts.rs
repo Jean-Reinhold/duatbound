@@ -323,15 +323,17 @@ pub fn stat_panel(run: &Run) -> Html {
         aside.stats aria-label="Your stats" {
             h2 { "Stats" }
             @for (title, group) in GROUPS {
-                h3 { (title) }
-                ul {
-                    @for &stat in group {
-                        @let value = stats[stat];
-                        @let neutral = stat != Stat::Health && value == 0.0;
-                        li .neutral[neutral] .loss[value < 0.0] {
-                            (icon(stat_key(stat)))
-                            span { (stat.name()) small { (meaning(stat, &stats)) } }
-                            b { (reading(stat, &stats)) }
+                div {
+                    h3 { (title) }
+                    ul {
+                        @for &stat in group {
+                            @let value = stats[stat];
+                            @let neutral = stat != Stat::Health && value == 0.0;
+                            li .neutral[neutral] .loss[value < 0.0] {
+                                (icon(stat_key(stat)))
+                                span { (stat.name()) small { (meaning(stat, &stats)) } }
+                                b { (reading(stat, &stats)) }
+                            }
                         }
                     }
                 }

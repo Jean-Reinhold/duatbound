@@ -2461,7 +2461,7 @@ noscript {
     column-span: all;
   }
 
-  .stats ul {
+  .stats > div {
     break-inside: avoid;
   }
 
