@@ -34,6 +34,7 @@ pub enum Wish {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Device {
     Keys,
+    Pad,
     #[default]
     Mouse,
     Touch,
@@ -104,7 +105,7 @@ impl Controls {
                 .dyn_into::<web_sys::GamepadButton>()
                 .is_ok_and(|button| button.pressed());
             if down && !self.pad_down[index] {
-                state.device = Device::Keys;
+                state.device = Device::Pad;
                 match index {
                     0 => {
                         state.dash = true;
@@ -132,7 +133,7 @@ impl Controls {
         };
         if lean != self.pad_lean {
             if lean.is_some() {
-                state.device = Device::Keys;
+                state.device = Device::Pad;
             }
             state.wishes.extend(lean);
             self.pad_lean = lean;

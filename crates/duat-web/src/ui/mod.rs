@@ -218,7 +218,8 @@ impl Ui {
     /// The style sheet shows the focus only to players who steer with it.
     pub fn set_device(&self, device: Device) {
         let name = match device {
-            Device::Keys => "keys",
+            // Both move a focus that the player has to see.
+            Device::Keys | Device::Pad => "keys",
             Device::Mouse => "mouse",
             Device::Touch => "touch",
         };

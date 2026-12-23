@@ -323,16 +323,19 @@ impl App {
             return;
         }
         let Some(world) = self.run.as_ref().and_then(|run| run.world.as_ref()) else { return };
-        let touch = self.controls.device() == Device::Touch;
-        let walk = if touch {
-            "Drag your thumb to walk. Your weapons attack on their own."
-        } else {
-            "Walk with W A S D or the arrow keys. Your weapons attack on their own."
-        };
-        let dash = if touch {
-            "Tap the round button to dash. Nothing can hurt you while you dash."
-        } else {
-            "Press Space to dash. Nothing can hurt you while you dash."
+        let (walk, dash) = match self.controls.device() {
+            Device::Touch => (
+                "Drag your thumb to walk. Your weapons attack on their own.",
+                "Tap the round button to dash. Nothing can hurt you while you dash.",
+            ),
+            Device::Pad => (
+                "Walk with the left stick. Your weapons attack on their own.",
+                "Press A to dash. Nothing can hurt you while you dash.",
+            ),
+            Device::Keys | Device::Mouse => (
+                "Walk with W A S D or the arrow keys. Your weapons attack on their own.",
+                "Press Space to dash. Nothing can hurt you while you dash.",
+            ),
         };
         let lessons = [
             (1.0, walk),
