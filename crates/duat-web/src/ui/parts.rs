@@ -5,7 +5,7 @@ use duat_core::content::heroes::{Gift, HeroId};
 use duat_core::content::hours::{HOURS, LAST_HOUR, WEIGHINGS};
 use duat_core::content::relics::{RelicDef, Tier};
 use duat_core::content::weapons::{Inflict, Pattern, WeaponId};
-use duat_core::run::Run;
+use duat_core::run::{Run, Stage};
 use duat_core::stats::{Mod, Stat, Stats};
 use duat_core::world::Held;
 use maud::{Html, html};
@@ -367,9 +367,11 @@ pub fn relic_shelf(run: &Run) -> Html {
 
 /// The twelve hours as a path: where the player is, and what comes.
 pub fn trail(run: &Run) -> Html {
-    let done = run.hour;
+    // The hour in which a mummy dies is not done.
+    let fell = run.stage == Stage::Over(false);
+    let done = if fell { run.hour.saturating_sub(1) } else { run.hour };
     html! {
-        ol.trail aria-label=(format!("Hour {done} of {LAST_HOUR} is done")) {
+        ol.trail .fell[fell] aria-label=(format!("{done} of {LAST_HOUR} hours are done")) {
             @for (index, hour) in HOURS.iter().enumerate() {
                 @let number = index as u8 + 1;
                 li .done[number <= done] .now[number == done + 1] {

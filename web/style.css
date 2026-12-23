@@ -802,6 +802,17 @@ h2 small {
   font-size: 0.72rem;
 }
 
+.trail.fell li.now::before {
+  background: var(--bad);
+}
+
+.trail.fell li.now > span,
+.trail.fell li.now > .icon {
+  border-color: #ffc4ae;
+  background: #a8352a;
+  color: #fff;
+}
+
 /* Title */
 
 #page > .title {
