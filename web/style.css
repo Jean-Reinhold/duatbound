@@ -2660,8 +2660,30 @@ noscript {
 /* Phones on their side */
 
 @media (max-height: 500px) {
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  #page {
+    padding-block: 0.7rem;
+  }
+
+  #page > main {
+    gap: 0.6rem;
+    align-content: start;
+  }
+
+  #page > .title {
+    grid-template-rows: auto auto auto 1fr auto;
+    padding-top: 2vh;
+  }
+
   .logo {
     font-size: 17vh;
+  }
+
+  .title nav {
+    margin-top: 0;
   }
 
   .entry {
@@ -2673,12 +2695,112 @@ noscript {
     font-size: 1.7rem;
   }
 
-  #page > main {
-    align-content: start;
+  /* The button to start sits in the corner, so nobody has to scroll for it. */
+  #page > .choose {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head go"
+      "roster roster"
+      "stage facts"
+      "weapon level";
+    gap: 0.6rem 1.2rem;
+  }
+
+  .choose footer .main {
+    min-height: 2.6rem;
+  }
+
+  .roster {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .roster li:last-child {
+    grid-column: auto;
   }
 
   .pedestal {
-    width: 10rem;
+    width: 8rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .choose .stage h2 {
+    font-size: 1.5rem;
+  }
+
+  .choose .facts {
+    padding: 0.8rem 1rem;
+  }
+
+  .choose .facts h3:not(:first-child) {
+    margin-top: 0.6rem;
+  }
+
+  .card .top,
+  .shop .card .top {
+    width: 2.7rem;
+    height: 2.7rem;
+    font-size: 2.3rem;
+  }
+
+  .card .top .icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .card .top .art,
+  .shop .card .top .art {
+    width: 2.7rem;
+  }
+
+  .levelup > header,
+  .chest > header,
+  .judgement > header {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .levelup .card {
+    gap: 0.2rem;
+    padding-block: 0.6rem 0.7rem;
+  }
+
+  .levelup .note {
+    display: none;
+  }
+
+  .scales {
+    width: 11rem;
+  }
+
+  .balance .art {
+    width: 8rem;
+  }
+
+  .ferryman {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  /* It would hide the buttons of the cards. */
+  .onward {
+    position: static;
+  }
+
+  .over .portrait {
+    width: 5rem;
+  }
+
+  .over h1 {
+    font-size: 2rem;
+  }
+
+  #hud .clock {
+    font-size: 2.3rem;
+  }
+
+  #hud .boss {
+    top: 4.2rem;
   }
 }
 
