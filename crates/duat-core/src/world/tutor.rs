@@ -43,8 +43,7 @@ impl Lesson {
     /// How often the player does it. The boat counts seconds.
     pub const fn goal(self) -> u8 {
         match self {
-            Self::Walk | Self::Fight | Self::Danger | Self::Boat => 3,
-            Self::Gold => 5,
+            Self::Walk | Self::Fight | Self::Gold | Self::Danger | Self::Boat => 3,
             Self::Dash | Self::Linen => 2,
             // The end of the hour ends this lesson.
             Self::Clock => 1,
@@ -186,7 +185,7 @@ impl World {
                 for index in 0..left {
                     let pos = here + inward * (140.0 + 44.0 * f32::from(index));
                     let pos = self.clamp(pos, 30.0);
-                    let loot = Loot::Gold(5);
+                    let loot = Loot::Gold(20);
                     self.pickups.push(Pickup { loot, pos, prev: pos, age: 0.0, pull: 0.0 });
                 }
             }
