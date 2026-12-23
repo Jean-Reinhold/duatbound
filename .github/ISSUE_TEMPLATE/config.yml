@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Player's guide
+    url: https://github.com/Jean-Reinhold/duatbound/blob/main/docs/guide.md
+    about: Rules, controls and advice for the first nights.

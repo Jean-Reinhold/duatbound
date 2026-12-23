@@ -1,0 +1,16 @@
+name: Balance
+description: Something is too strong, too weak, too easy or too hard.
+labels: [balance]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is out of balance?
+      placeholder: "Hour 6 is much harder than hour 7."
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Your run
+      description: Mummy, weapons, difficulty and the hour in which it ended.

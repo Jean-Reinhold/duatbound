@@ -1,0 +1,29 @@
+name: Bug
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you saw and what you expected. Add a screenshot if you can.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      placeholder: "Hour 5, Merit, difficulty Hard"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Firefox 146 on Windows, or Safari on an iPhone 15"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the browser console
+      description: Press F12 and open the console. Leave this empty if there are none.
+      render: text

@@ -1,0 +1,15 @@
+name: Idea
+description: A new weapon, relic, boss or rule, or a better screen.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it improve?
+      description: Which decision becomes more interesting, or what gets easier to understand?
