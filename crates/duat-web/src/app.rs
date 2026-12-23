@@ -1,6 +1,7 @@
 //! The loop that ties simulation, picture, sound and pages together.
 
 use std::cell::RefCell;
+use std::collections::VecDeque;
 use std::rc::Rc;
 
 use duat_audio::Sfx;
@@ -27,6 +28,9 @@ use crate::ui::{
 /// Longest time that one frame may simulate. A slow device then runs slower
 /// instead of falling behind for ever.
 const MOST_SECONDS: f32 = 0.1;
+
+/// Seconds that a line of advice stays on screen.
+const ADVICE_SECONDS: f32 = 6.5;
 
 /// Pixels that the picture may have before it is scaled down.
 const MOST_PIXELS: f32 = 2560.0 * 1440.0;
@@ -60,6 +64,10 @@ struct App {
     protected: bool,
     /// Point of the ferryman on the current page of the tutorial.
     step: usize,
+    /// Advice that waits for its turn.
+    advice: VecDeque<&'static str>,
+    /// Seconds left for the advice on screen.
+    advising: f32,
 }
 
 /// Lowers the resolution when frames take too long.
@@ -132,6 +140,8 @@ pub fn start() -> Result<(), String> {
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
         protected: false,
         step: 0,
+        advice: VecDeque::new(),
+        advising: 0.0,
     };
     app.set_density();
     app.ui.set_rider(app.choice.hero);
@@ -270,6 +280,12 @@ impl App {
     // Simulation
 
     fn advance(&mut self, dt: f32) {
+        self.advising -= dt;
+        if self.advising <= 0.0 {
+            let next = self.advice.pop_front();
+            self.advising = if next.is_some() { ADVICE_SECONDS } else { 0.0 };
+            self.ui.hud.hint(next.unwrap_or(""));
+        }
         let (factor, left) = self.slow;
         self.slow.1 = left - dt;
         let factor = if left > 0.0 { factor } else { 1.0 };
@@ -297,6 +313,10 @@ impl App {
             self.leave_hour();
             return;
         };
+        if let Some(advice) = self.progress.advise(world) {
+            self.advice.push_back(advice.text());
+            self.vault.keep_progress(&self.progress);
+        }
         let taste = self.settings.taste();
         if let Some(scene) = &mut self.scene {
             scene.absorb(world, &taste);
@@ -323,7 +343,7 @@ impl App {
     /// Runs once when an hour is over.
     fn leave_hour(&mut self) {
         self.controls.release();
-        self.ui.hud.hint("");
+        self.quiet_advice();
         self.record();
         if !self.protected {
             self.protected = true;
@@ -343,6 +363,12 @@ impl App {
         }
         self.announce_stage();
         self.refresh(true);
+    }
+
+    fn quiet_advice(&mut self) {
+        self.advice.clear();
+        self.advising = 0.0;
+        self.ui.hud.hint("");
     }
 
     /// Takes what is new in the run over into the progress, and stores it.
@@ -493,7 +519,8 @@ impl App {
                 self.enter_hour();
             }
             Command::SkipTutorial => {
-                self.finish_tutorial();
+                self.progress.taught = true;
+                self.vault.keep_progress(&self.progress);
                 self.leave_run();
                 self.pages.push(Page::Choose);
                 self.refresh(true);
@@ -547,11 +574,6 @@ impl App {
         self.enter_hour();
     }
 
-    fn finish_tutorial(&mut self) {
-        self.progress.finish_tutorial();
-        self.vault.keep_progress(&self.progress);
-    }
-
     /// Goes on with the stored run.
     fn go_on(&mut self) {
         self.ending = Ending::default();
@@ -569,6 +591,7 @@ impl App {
 
     /// Back to the title. The run is gone from memory, not from the storage.
     fn leave_run(&mut self) {
+        self.quiet_advice();
         self.run = None;
         self.scene = None;
         self.paused = true;
@@ -600,7 +623,8 @@ impl App {
         let trained = run.is_practice() && matches!(run.stage, Stage::Over(_));
         self.sound(sound);
         if trained {
-            self.finish_tutorial();
+            self.progress.finish_tutorial();
+            self.vault.keep_progress(&self.progress);
         }
         if changed {
             self.step = 0;
