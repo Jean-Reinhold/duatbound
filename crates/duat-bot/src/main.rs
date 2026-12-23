@@ -9,10 +9,10 @@ use std::process::ExitCode;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Instant;
 
-use duat_bot::play;
+use duat_bot::watch;
 use duat_core::content::heroes::HeroId;
 use duat_core::run::{Run, Stage};
-use duat_core::world::Healing;
+use duat_core::world::{Healing, World};
 
 struct Options {
     runs: u64,
@@ -66,13 +66,20 @@ fn main() -> ExitCode {
     let mut falls = [0_u32; 13];
     let mut healed = [0.0_f32; Healing::COUNT];
     let mut minutes = 0.0;
+    // Number and sum of the seconds of the fights that the mummy won.
+    let mut fights = [(0_u32, 0.0_f32); 13];
     println!(
         "difficulty {}  skill {}  {} runs each",
         options.difficulty, options.skill, options.runs
     );
     println!("mummy         wins   hour  level  slain  gold  lost    healed");
     for hero in heroes {
-        let runs = play_many(hero, &options);
+        let (runs, won): (Vec<Run>, Vec<Vec<Fight>>) =
+            play_many(hero, &options).into_iter().unzip();
+        for (hour, seconds) in won.into_iter().flatten() {
+            let entry = &mut fights[usize::from(hour.min(12))];
+            *entry = (entry.0 + 1, entry.1 + seconds);
+        }
         let count = runs.len() as f32;
         let mean = |value: &dyn Fn(&Run) -> f32| runs.iter().map(value).sum::<f32>() / count;
         let wins = runs.iter().filter(|run| run.stage == Stage::Over(true)).count();
@@ -109,8 +116,11 @@ fn main() -> ExitCode {
     for count in &falls[1..] {
         print!("{count:>4}");
     }
-    println!();
-    println!("\nhealth healed in a minute");
+    print!("\nboss seconds   ");
+    for (count, seconds) in &fights[1..] {
+        print!("{:>4.0}", seconds / *count as f32);
+    }
+    println!("\n\nhealth healed in a minute");
     for (name, amount) in Healing::NAMES.iter().zip(healed) {
         println!("  {name:<22} {:>5.1}", amount / minutes);
     }
@@ -124,8 +134,11 @@ fn main() -> ExitCode {
     ExitCode::SUCCESS
 }
 
+/// An hour and the seconds that its boss took.
+type Fight = (u8, f32);
+
 /// Spreads the runs of one mummy over all cores and its starting weapons.
-fn play_many(hero: HeroId, options: &Options) -> Vec<Run> {
+fn play_many(hero: HeroId, options: &Options) -> Vec<(Run, Vec<Fight>)> {
     let next = AtomicU64::new(0);
     let threads = std::thread::available_parallelism().map_or(1, usize::from);
     let arms = hero.def().arms;
@@ -141,7 +154,15 @@ fn play_many(hero: HeroId, options: &Options) -> Vec<Run> {
                         }
                         let weapon = arms[index as usize % arms.len()];
                         let seed = options.seed.wrapping_mul(1_000_003).wrapping_add(index);
-                        runs.push(play(hero, weapon, options.difficulty, seed, options.skill));
+                        let mut fights = Vec::new();
+                        let note = |world: &World| {
+                            if world.is_boss_time() && !world.is_lost() {
+                                fights.push((world.hour, world.time - world.seconds));
+                            }
+                        };
+                        let (level, skill) = (options.difficulty, options.skill);
+                        let run = watch(hero, weapon, level, seed, skill, note);
+                        runs.push((run, fights));
                     }
                 })
             })
