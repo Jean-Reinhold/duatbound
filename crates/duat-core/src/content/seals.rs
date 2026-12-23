@@ -1,5 +1,6 @@
 //! Difficulty. Each seal opens after a dawn on the one before it.
 
+#[derive(Debug)]
 pub struct SealDef {
     pub name: &'static str,
     pub text: &'static str,

@@ -236,9 +236,7 @@ impl RelicDef {
 }
 
 use RelicId as R;
-use Stat::{
-    Fortune, Grace, Haste, Heka, Keen, Linen, Mending, Might, Reach, Siphon, Stride, Ward,
-};
+use Stat::{Fortune, Grace, Haste, Heka, Keen, Linen, Mending, Might, Reach, Siphon, Stride, Ward};
 use Tier::{Boon, Clay, Divine, Faience, Gold};
 
 pub static RELICS: [RelicDef; 73] = [
@@ -342,8 +340,7 @@ pub static RELICS: [RelicDef; 73] = [
     relic(R::TaxScales, "Tax Collector's Scales", '\u{1335D}', Faience, 22, &[])
         .power(Power::Interest)
         .heavy(1),
-    relic(R::HarvestSickle, "Harvest Sickle", '\u{13333}', Faience, 27, &[])
-        .power(Power::Harvest),
+    relic(R::HarvestSickle, "Harvest Sickle", '\u{13333}', Faience, 27, &[]).power(Power::Harvest),
     relic(
         R::BullsForeleg,
         "Bull's Foreleg",
@@ -358,22 +355,8 @@ pub static RELICS: [RelicDef; 73] = [
         .cap(3),
     relic(R::BurningPitch, "Burning Pitch", '\u{133BF}', Faience, 25, &[(Heka, 7.0)])
         .power(Power::LongFire),
-    relic(
-        R::FalconHood,
-        "Falcon's Hood",
-        '\u{13143}',
-        Faience,
-        28,
-        &[(Keen, 9.0), (Reach, 5.0)],
-    ),
-    relic(
-        R::BarbedPoint,
-        "Barbed Point",
-        '\u{1331F}',
-        Faience,
-        27,
-        &[(Might, 7.0), (Siphon, 3.0)],
-    ),
+    relic(R::FalconHood, "Falcon's Hood", '\u{13143}', Faience, 28, &[(Keen, 9.0), (Reach, 5.0)]),
+    relic(R::BarbedPoint, "Barbed Point", '\u{1331F}', Faience, 27, &[(Might, 7.0), (Siphon, 3.0)]),
     relic(R::BindingRope, "Binding Rope", '\u{13362}', Faience, 28, &[(Reach, 4.0)])
         .power(Power::Snare),
     // Gold

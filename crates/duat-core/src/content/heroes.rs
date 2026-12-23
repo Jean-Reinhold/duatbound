@@ -120,12 +120,7 @@ pub static HEROES: [HeroDef; 10] = [
         title: "Bull of the Quarry",
         gift: Gift::Bull,
         gift_text: "Close weapons gain 20% range and double knockback. He holds no others.",
-        mods: &[
-            (Stat::Linen, 12.0),
-            (Stat::Might, 15.0),
-            (Stat::Ward, 3.0),
-            (Stat::Stride, -8.0),
-        ],
+        mods: &[(Stat::Linen, 12.0), (Stat::Might, 15.0), (Stat::Ward, 3.0), (Stat::Stride, -8.0)],
         strips: 4,
         heart: 0,
         arms: &[
@@ -142,12 +137,7 @@ pub static HEROES: [HeroDef; 10] = [
         title: "Cat of the Temple",
         gift: Gift::NineLives,
         gift_text: "Three times each night, a killing blow leaves her at half linen.",
-        mods: &[
-            (Stat::Linen, -10.0),
-            (Stat::Stride, 15.0),
-            (Stat::Grace, 12.0),
-            (Stat::Keen, 8.0),
-        ],
+        mods: &[(Stat::Linen, -10.0), (Stat::Stride, 15.0), (Stat::Grace, 12.0), (Stat::Keen, 8.0)],
         strips: 3,
         heart: 0,
         arms: &[
@@ -218,12 +208,7 @@ pub static HEROES: [HeroDef; 10] = [
         mods: &[(Stat::Might, -15.0), (Stat::Heka, 5.0), (Stat::Stride, 4.0)],
         strips: 4,
         heart: 0,
-        arms: &[
-            WeaponId::IvoryDarts,
-            WeaponId::Sistrum,
-            WeaponId::RedBeer,
-            WeaponId::LionessClaws,
-        ],
+        arms: &[WeaponId::IvoryDarts, WeaponId::Sistrum, WeaponId::RedBeer, WeaponId::LionessClaws],
         unlock: Unlock::SlayAmmit,
     },
     HeroDef {
