@@ -67,7 +67,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         realm: Realm::Desert,
         omen: None,
         seconds: 40.0,
-        rate: 0.5,
+        rate: 0.58,
         crowd: 40,
         elites: 0,
         boss: FoeKind::GateBaboon,
@@ -79,7 +79,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         realm: Realm::River,
         omen: Some(Omen::Flood),
         seconds: 45.0,
-        rate: 0.8,
+        rate: 1.1,
         crowd: 50,
         elites: 0,
         boss: FoeKind::RedHippo,
@@ -91,7 +91,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         realm: Realm::River,
         omen: None,
         seconds: 50.0,
-        rate: 0.92,
+        rate: 1.2,
         crowd: 60,
         elites: 1,
         boss: FoeKind::Double,
@@ -108,7 +108,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         realm: Realm::Tomb,
         omen: Some(Omen::Darkness),
         seconds: 55.0,
-        rate: 1.02,
+        rate: 1.24,
         crowd: 70,
         elites: 1,
         boss: FoeKind::WalkingSerpent,
@@ -290,7 +290,7 @@ pub fn life_scale(number: u8) -> f32 {
 /// armor and dodge need some hours to add up.
 pub fn damage_scale(number: u8) -> f32 {
     let (past, beyond) = split(number);
-    (1.0 + 0.24 * past + 0.0075 * past * past * past) * 1.12_f32.powf(beyond)
+    (1.0 + 0.32 * past + 0.0085 * past * past * past) * 1.12_f32.powf(beyond)
 }
 
 /// Hours since the first one, up to the twelfth, and hours after the twelfth.
