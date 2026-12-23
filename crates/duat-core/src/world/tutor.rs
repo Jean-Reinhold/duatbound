@@ -55,7 +55,7 @@ impl Lesson {
 /// Lights of the first lesson. All of them fit on a narrow screen.
 const LIGHTS: [Vec2; 3] =
     [Vec2::new(225.0, 20.0), Vec2::new(30.0, -170.0), Vec2::new(-205.0, 70.0)];
-const LIGHT_RADIUS: f32 = 46.0;
+pub const LIGHT_RADIUS: f32 = 46.0;
 
 /// Seconds between a lesson and the next one.
 const REST: f32 = 1.7;

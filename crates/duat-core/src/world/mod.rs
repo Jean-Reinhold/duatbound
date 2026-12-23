@@ -24,7 +24,7 @@ pub use player::{DASH_COOLDOWN, Player};
 pub use servants::Servant;
 pub use shots::{Bolt, BoltLook, Shot, ShotMotion};
 pub use spawner::Mark;
-pub use tutor::{Lesson, Tutor};
+pub use tutor::{LIGHT_RADIUS, Lesson, Tutor};
 
 use crate::content::difficulties::{DifficultyDef, difficulty};
 use crate::content::foes::FoeKind;

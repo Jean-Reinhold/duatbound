@@ -6,8 +6,8 @@ use duat_core::content::foes::FoeKind;
 use duat_core::content::hours::{LAST_HOUR, Omen};
 use duat_core::content::weapons::Pattern;
 use duat_core::world::{
-    Arm, Foe, Loot, Mark, Mood as FoeMood, Phase, Player, Ring, Servant, ThreatKind, World,
-    ZoneKind,
+    Arm, Foe, LIGHT_RADIUS, Lesson, Loot, Mark, Mood as FoeMood, Phase, Player, Ring, Servant,
+    ThreatKind, World, ZoneKind,
 };
 use glam::Vec2;
 
@@ -91,6 +91,7 @@ impl Scene {
         self.draw_flying(world, blend, layers, view);
         self.fx.draw_air(layers, view);
         self.fx.draw_numbers(layers);
+        self.draw_lesson(world, player, layers, view);
         self.draw_lights(world, player, layers, taste);
         self.mood(world, dt)
     }
@@ -616,6 +617,27 @@ impl Scene {
         }
     }
 
+    /// Shows the place that the ferryman talks about.
+    fn draw_lesson(&mut self, world: &World, player: Vec2, layers: &mut Layers, view: &View) {
+        let (Some(tutor), Some(at)) = (world.tutor(), world.lesson_target()) else { return };
+        if tutor.lesson == Lesson::Walk {
+            let beat = 1.0 + 0.05 * (self.time * 4.0).sin();
+            let half = Vec2::splat(LIGHT_RADIUS * 1.25 * beat);
+            layers.ground.shape(at, half, 0.0, SUN, [shape::SUNLIGHT, 0.0, 0.0, 0.0]);
+            layers.light(at, 230.0, SUN, 1.1);
+            if self.fx.chance(0.3) {
+                self.fx.trail(at, SUN, 3.2, true);
+            }
+        }
+        let bob = (self.time * 6.0).sin() * 5.0;
+        if view.sees(at, -30.0) {
+            draw_arrow(at - Vec2::new(0.0, 44.0 + bob), Vec2::Y, layers);
+        } else {
+            let dir = (at - player).normalize_or(Vec2::X);
+            draw_arrow(player + dir * (104.0 + bob), dir, layers);
+        }
+    }
+
     fn draw_lights(&self, world: &World, player: Vec2, layers: &mut Layers, taste: &Taste) {
         let eclipse = world.eclipse.min(1.0);
         if !world.is_lost() {
@@ -764,6 +786,13 @@ fn draw_bar(at: Vec2, width: f32, share: f32, layers: &mut Layers) {
     layers.text.band(&[left - edge, right + edge], |_| 4.0, INK.alpha(0.85), 0.0);
     let color = if share < 0.35 { CARNELIAN } else { look::LINEN };
     layers.text.band(&[left, filled], |_| 2.3, color, 0.0);
+}
+
+/// A gold arrow head with its tip at a point.
+fn draw_arrow(tip: Vec2, dir: Vec2, layers: &mut Layers) {
+    let rim = dir * 5.0;
+    layers.text.band(&[tip + rim, tip - dir * 30.0], |along| 20.0 * along, INK.alpha(0.9), 0.0);
+    layers.text.band(&[tip, tip - dir * 26.0], |along| 14.0 * along, SUN, 0.0);
 }
 
 /// The pool of light under the sun boat.
