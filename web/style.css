@@ -2500,6 +2500,10 @@ noscript {
 /* Phones, upright */
 
 @media (max-width: 640px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
   #page > .title {
     grid-template-rows: auto auto auto 1fr auto;
     padding-top: 7vh;
@@ -2577,8 +2581,8 @@ noscript {
     gap: 0.2rem 1rem;
   }
 
-  .wares header {
-    flex-wrap: wrap;
+  .wares header p {
+    display: none;
   }
 
   .bench .upgrade,
@@ -2596,8 +2600,12 @@ noscript {
   }
 
   .ferryman {
-    width: 3.4rem;
-    height: 3.4rem;
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .balance {
+    flex-wrap: wrap;
   }
 
   .onward {
@@ -2649,7 +2657,12 @@ noscript {
   }
 
   #hud .body {
-    width: 38vw;
+    width: 33vw;
+  }
+
+  #hud .bar span {
+    padding: 0 0.4rem;
+    font-size: 0.9rem;
   }
 
   #hud .clock {
