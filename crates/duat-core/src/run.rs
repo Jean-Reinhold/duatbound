@@ -14,7 +14,7 @@ use crate::content::relics::{Power, RELICS, RelicId, Tier};
 use crate::content::weapons::{RANKS, WeaponDef, WeaponId};
 use crate::rng::Rng;
 use crate::stats::{Stat, Stats};
-use crate::world::{Held, Input, Loadout, World};
+use crate::world::{Healing, Held, Input, Loadout, World};
 
 /// Weapon slots that no relic can exceed.
 pub const MOST_SLOTS: u8 = 6;
@@ -126,7 +126,9 @@ pub struct Tally {
     pub earned: i32,
     pub most_gold: i32,
     pub health_lost: f32,
-    pub health_recovered: f32,
+    /// Health restored, by its source.
+    #[serde(default)]
+    pub healed: [f32; Healing::COUNT],
     pub seconds: f32,
     pub damage: Vec<(WeaponId, f32)>,
     /// Foes slain, by kind.
@@ -369,7 +371,9 @@ impl Run {
         let gains = &world.gains;
         self.tally.slain += gains.slain;
         self.tally.health_lost += gains.health_lost;
-        self.tally.health_recovered += gains.health_recovered;
+        for (sum, healed) in self.tally.healed.iter_mut().zip(gains.healed) {
+            *sum += healed;
+        }
         self.tally.seconds += world.time;
         for (held, dealt) in self.arms.iter().zip(&gains.damage) {
             match self.tally.damage.iter_mut().find(|(weapon, _)| *weapon == held.weapon) {

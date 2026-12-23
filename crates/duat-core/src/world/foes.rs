@@ -5,7 +5,7 @@ use glam::Vec2;
 use super::arms::{Blow, turn_toward};
 use super::hazards::{Threat, ThreatKind};
 use super::shots::{BoltLook, Shot};
-use super::{BurstKind, DT, Event, HitKind, Loot, World, player};
+use super::{BurstKind, DT, Event, Healing, HitKind, Loot, World, player};
 use crate::content::difficulties::DifficultyDef;
 use crate::content::foes::{FoeDef, FoeKind, MAX_RADIUS};
 use crate::content::heroes::Gift;
@@ -242,11 +242,11 @@ impl World {
         if blow.slot.is_some() {
             if self.steal_left >= 1.0 && self.rng.chance(blow.life_steal) {
                 self.steal_left -= 1.0;
-                self.heal(1.0);
+                self.heal(1.0, Healing::LifeSteal);
             }
             if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 0.5 {
                 self.clocks.feast -= 0.5;
-                self.heal(1.0);
+                self.heal(1.0, Healing::Critical);
             }
         }
     }

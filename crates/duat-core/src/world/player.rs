@@ -23,6 +23,25 @@ const GUARD_SECONDS: f32 = 0.55;
 const SCRAP_SECONDS: f32 = 4.5;
 const BREATH_SECONDS: f32 = 9.0;
 
+/// Where health comes from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Healing {
+    Linen,
+    Regeneration,
+    Sunlight,
+    LifeSteal,
+    Critical,
+    Bread,
+    Dodge,
+}
+
+impl Healing {
+    pub const COUNT: usize = Self::Dodge as usize + 1;
+
+    pub const NAMES: [&'static str; Self::COUNT] =
+        ["linen", "regeneration", "sunlight", "life steal", "criticals", "bread", "dodges"];
+}
+
 #[derive(Clone, Debug)]
 pub struct Player {
     pub pos: Vec2,
@@ -144,9 +163,9 @@ impl World {
     }
 
     fn regenerate(&mut self) {
-        let rate = self.load.stats.regeneration_rate() + 1.2 * self.sunlight();
+        self.heal(self.load.stats.regeneration_rate() * DT, Healing::Regeneration);
+        self.heal(1.2 * self.sunlight() * DT, Healing::Sunlight);
         let player = &mut self.player;
-        player.health = (player.health + rate * DT).min(player.max_health);
         if self.load.jar(Jar::Hapi, 2) && !player.breath {
             player.breath_wait -= DT;
             if player.breath_wait <= 0.0 {
@@ -156,16 +175,17 @@ impl World {
         }
     }
 
-    pub(super) fn heal(&mut self, amount: f32) {
+    pub(super) fn heal(&mut self, amount: f32, source: Healing) {
         let player = &mut self.player;
         if player.health > 0.0 {
-            player.health = (player.health + amount).min(player.max_health);
+            let healed = amount.min(player.max_health - player.health);
+            player.health += healed;
+            self.gains.healed[source as usize] += healed;
         }
     }
 
     pub(super) fn rewrap(&mut self, amount: f32) {
-        self.heal(amount);
-        self.gains.health_recovered += amount;
+        self.heal(amount, Healing::Linen);
         if self.load.has(Power::LotusSpeed) {
             self.player.lotus = 4.0;
         }
@@ -190,7 +210,7 @@ impl World {
             self.events.push(Event::Dodged);
             self.quicken();
             if self.load.has(Power::DodgeHeals) {
-                self.heal(2.0);
+                self.heal(2.0, Healing::Dodge);
             }
             if self.load.has(Power::MirrorDarts) {
                 self.loose_mirror_darts();

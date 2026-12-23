@@ -20,7 +20,7 @@ pub use arms::{Arm, Swing};
 pub use event::{BurstKind, Event, HitKind, Loot};
 pub use foes::{Foe, Mood};
 pub use hazards::{Ring, Stream, Threat, ThreatKind, Zone, ZoneKind};
-pub use player::{DASH_COOLDOWN, Player};
+pub use player::{DASH_COOLDOWN, Healing, Player};
 pub use servants::Servant;
 pub use shots::{Bolt, BoltLook, Shot, ShotMotion};
 pub use spawner::Mark;
@@ -110,7 +110,8 @@ pub struct Gains {
     pub ankh_broken: bool,
     pub damage: Vec<f32>,
     pub health_lost: f32,
-    pub health_recovered: f32,
+    /// Health restored, by its source.
+    pub healed: [f32; Healing::COUNT],
 }
 
 /// The boat of the sun. Standing in its light speeds attacks and mends linen.
@@ -545,7 +546,7 @@ impl World {
     fn take(&mut self, pickup: Pickup) {
         match pickup.loot {
             Loot::Gold(value) => self.gains.gold += value,
-            Loot::Bread => self.heal(6.0),
+            Loot::Bread => self.heal(6.0, Healing::Bread),
             Loot::Chest => self.gains.chests = self.gains.chests.saturating_add(1),
         }
         self.events.push(Event::Picked { loot: pickup.loot, at: pickup.pos });

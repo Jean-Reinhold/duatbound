@@ -443,7 +443,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
                 div { dt { "Gold" } dd { (tally.earned) } }
                 div { dt { "Time" } dd { (minutes(tally.seconds as u32)) } }
                 div { dt { "Health lost" } dd { (tally.health_lost.round()) } }
-                div { dt { "Health picked up" } dd { (tally.health_recovered.round()) } }
+                div { dt { "Health healed" } dd { (tally.healed.iter().sum::<f32>().round()) } }
             }
             section.damage aria-label="Damage of your weapons" {
                 h2 { "Damage by weapon" }

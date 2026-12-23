@@ -12,6 +12,7 @@ use std::time::Instant;
 use duat_bot::play;
 use duat_core::content::heroes::HeroId;
 use duat_core::run::{Run, Stage};
+use duat_core::world::Healing;
 
 struct Options {
     runs: u64,
@@ -63,11 +64,13 @@ fn main() -> ExitCode {
     let start = Instant::now();
     let mut weapons: BTreeMap<&str, (u32, u32)> = BTreeMap::new();
     let mut falls = [0_u32; 13];
+    let mut healed = [0.0_f32; Healing::COUNT];
+    let mut minutes = 0.0;
     println!(
         "difficulty {}  skill {}  {} runs each",
         options.difficulty, options.skill, options.runs
     );
-    println!("mummy         wins   hour  level  slain  gold  lost  rewrapped");
+    println!("mummy         wins   hour  level  slain  gold  lost    healed");
     for hero in heroes {
         let runs = play_many(hero, &options);
         let count = runs.len() as f32;
@@ -82,10 +85,15 @@ fn main() -> ExitCode {
             mean(&|run| run.tally.slain as f32),
             mean(&|run| run.tally.earned as f32),
             mean(&|run| run.tally.health_lost),
-            mean(&|run| run.tally.health_recovered) / mean(&|run| run.tally.health_lost).max(1.0)
+            mean(&|run| run.tally.healed.iter().sum())
+                / mean(&|run| run.tally.health_lost).max(1.0)
                 * 100.0,
         );
         for run in &runs {
+            minutes += run.tally.seconds / 60.0;
+            for (sum, amount) in healed.iter_mut().zip(run.tally.healed) {
+                *sum += amount;
+            }
             let won = run.stage == Stage::Over(true);
             if !won {
                 falls[usize::from(run.hour.min(12))] += 1;
@@ -102,6 +110,10 @@ fn main() -> ExitCode {
         print!("{count:>4}");
     }
     println!();
+    println!("\nhealth healed in a minute");
+    for (name, amount) in Healing::NAMES.iter().zip(healed) {
+        println!("  {name:<22} {:>5.1}", amount / minutes);
+    }
     println!("\nwins of runs that used a weapon");
     let mut rows: Vec<_> = weapons.into_iter().collect();
     rows.sort_by(|(_, a), (_, b)| (b.0 * a.1).cmp(&(a.0 * b.1)));
