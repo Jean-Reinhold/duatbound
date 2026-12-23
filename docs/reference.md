@@ -27,7 +27,7 @@ After a change to the tables, run `cargo reference`.
 
 ## Mummies
 
-| | Mummy | Special | Compared with others | Slots | Unlock |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Mummy | Special | Compared with others | Slots | Unlock |
 | --- | --- | --- | --- | ---: | --- |
 | <img src="media/heroes/ankhu.webp" width="64" alt=""> | **Ankhu**<br>First of the Wrapped | Linen scraps give back 35% of the health you lost, instead of 20%. | +4 Health, +3% Speed | 4 | From the start |
 | <img src="media/heroes/merit.webp" width="64" alt=""> | **Merit**<br>Lamplighter of the River | The light of the sun boat is 40% wider and helps her twice as much. | +10% Magic, −10% Strength, +10% Luck | 4 | From the start |
@@ -59,7 +59,7 @@ A weapon has four ranks. Damage per second counts one target and no stats. Weapo
 hit crowds do more. Every weapon belongs to a god. The second and every further weapon of
 the same god adds the bonus of that god.
 
-| | Weapon | Scales with | Damage, rank I to IV | Damage per second | Range | Price |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Weapon | Scales with | Damage, rank I to IV | Damage per second | Range | Price |
 | --- | --- | --- | --- | --- | ---: | ---: |
 | 𓅃 | **Horus**, the falcon | | Bonus: +6% Range, +4% Critical chance | | | |
 | <img src="media/weapons/falcon_bow.webp" width="40" alt=""> | Falcon Bow<br><sub>Shoots one arrow at the nearest enemy.</sub> | Strength | 12 / 18 / 27 / 41 | 14 / 23 / 38 / 65 | 380 | 18 |
@@ -253,7 +253,7 @@ fights, and what to do about it, is in the [boss guide](bosses.md).
 
 Health and damage are those of the first hour in which the enemy appears.
 
-| | Enemy | First hour | Health | Damage | Speed |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Enemy | First hour | Health | Damage | Speed |
 | --- | --- | ---: | ---: | ---: | ---: |
 | <img src="media/foes/scarab.webp" width="56" alt=""> | **Tomb Scarab**<br>It rolled the sun once. Now it rolls whatever it finds. | 1 | 9 | 2 | 96 |
 | <img src="media/foes/locust.webp" width="56" alt=""> | **Locust**<br>One is a nuisance. There is never one. | 1 | 5 | 1 | 142 |

@@ -43,6 +43,12 @@ macro_rules! line {
     ($text:expr, $($part:tt)*) => { let _ = writeln!($text, $($part)*); };
 }
 
+/// Head of a column of pictures. GitHub shrinks a picture to the width of its
+/// column, and spaces that do not break keep the column open.
+fn picture_head(pixels: usize) -> String {
+    "&nbsp;".repeat(pixels / 4)
+}
+
 /// `FalconBow` as `falcon_bow`, the name of its drawing.
 fn file_name(id: impl std::fmt::Debug) -> String {
     let mut name = String::new();
@@ -77,7 +83,8 @@ fn stats(text: &mut String) {
 
 fn mummies(text: &mut String) {
     line!(text, "\n## Mummies\n");
-    line!(text, "| | Mummy | Special | Compared with others | Slots | Unlock |");
+    let head = picture_head(64);
+    line!(text, "| {head} | Mummy | Special | Compared with others | Slots | Unlock |");
     line!(text, "| --- | --- | --- | --- | ---: | --- |");
     for &hero in HeroId::ALL {
         let def = hero.def();
@@ -112,9 +119,10 @@ fn weapons(text: &mut String) {
          hit crowds do more. Every weapon belongs to a god. The second and every further weapon of\n\
          the same god adds the bonus of that god.\n"
     );
+    let head = picture_head(40);
     line!(
         text,
-        "| | Weapon | Scales with | Damage, rank I to IV | Damage per second | Range | Price |"
+        "| {head} | Weapon | Scales with | Damage, rank I to IV | Damage per second | Range | Price |"
     );
     line!(text, "| --- | --- | --- | --- | --- | ---: | ---: |");
     let bare = Stats::default();
@@ -271,10 +279,9 @@ fn bosses(text: &mut String) {
 fn enemies(text: &mut String) {
     line!(text, "\n## Enemies\n");
     line!(text, "Health and damage are those of the first hour in which the enemy appears.\n");
-    line!(
-        text,
-        "| | Enemy | First hour | Health | Damage | Speed |\n| --- | --- | ---: | ---: | ---: | ---: |"
-    );
+    let head = picture_head(56);
+    line!(text, "| {head} | Enemy | First hour | Health | Damage | Speed |");
+    line!(text, "| --- | --- | ---: | ---: | ---: | ---: |");
     for &kind in FoeKind::ALL.iter().filter(|kind| !kind.def().boss) {
         let def = kind.def();
         let first = HOURS.iter().position(|hour| hour.foes.iter().any(|(foe, _)| *foe == kind));
