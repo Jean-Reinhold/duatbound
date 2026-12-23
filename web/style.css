@@ -782,12 +782,13 @@ h2 small {
   transform: scale(1.22);
 }
 
+/* A feather marks the hours after which the heart is judged. */
 .trail i {
   position: absolute;
   z-index: 2;
-  top: 1.35rem;
-  right: calc(50% - 1.35rem);
-  font-size: 0.72rem;
+  top: -0.6rem;
+  right: calc(50% - 1.7rem);
+  font-size: 1.3rem;
 }
 
 .trail.fell li.now::before {
