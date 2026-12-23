@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f47b8"/>
+      <stop offset="0.55" stop-color="#1f2f86"/>
+      <stop offset="1" stop-color="#141b52" stop-opacity="0.15"/>
+    </linearGradient>
+    <path id="star" d="M0 -11L2.6 -3.4L10.6 -3.4L4.2 1.4L6.6 9L0 4.4L-6.6 9L-4.2 1.4L-10.6 -3.4L-2.6 -3.4Z" fill="#ffe08a"/>
+  </defs>
+  <!-- Legs, back, shoulders and arms in one arch, from the east to the west. -->
+  <path d="M1508 900C1512 740 1506 560 1470 420C1444 318 1408 236 1336 190C1262 144 1150 128 1010 122C850 114 700 112 560 124C448 134 352 152 282 200C214 248 176 330 152 440C128 556 112 720 104 900L156 900C168 736 186 584 214 474C236 386 268 322 326 288C388 252 470 240 570 232C700 222 850 222 1000 230C1130 236 1226 248 1286 286C1340 322 1366 392 1386 470C1412 584 1420 740 1420 900Z"
+    fill="url(#skin)" stroke="#f4b83a" stroke-opacity="0.75" stroke-width="4"/>
+  <!-- Second arm and leg, behind. -->
+  <path d="M250 250C196 340 176 470 160 620C152 716 148 810 148 900" stroke="#f4b83a" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M1376 250C1436 340 1454 470 1462 620C1466 716 1468 810 1468 900" stroke="#f4b83a" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- Dress of net, collar and bands. -->
+  <path d="M700 118C712 152 714 190 704 224M940 118C954 152 956 192 946 228M1160 134C1176 168 1174 210 1158 246" stroke="#f4b83a" stroke-opacity="0.6" stroke-width="4"/>
+  <path d="M452 136C474 168 482 206 474 242" stroke="#7fe3cf" stroke-opacity="0.8" stroke-width="9"/>
+  <path d="M430 139C452 172 460 210 450 246" stroke="#f4b83a" stroke-opacity="0.85" stroke-width="5"/>
+  <!-- Head, looking down at the barque. Hair falls behind it. -->
+  <path d="M392 246C360 250 330 278 324 322C318 366 334 402 362 416C358 380 372 344 404 326C436 308 446 276 434 252Z" fill="#141b52" stroke="#f4b83a" stroke-opacity="0.75" stroke-width="4"/>
+  <path d="M404 262C440 268 462 298 460 334C459 350 470 362 466 370C462 376 452 374 450 382C446 400 428 412 406 408C378 402 362 376 366 340C368 304 380 270 404 262Z" fill="#2f47b8" stroke="#f4b83a" stroke-opacity="0.85" stroke-width="4"/>
+  <path d="M410 330C422 320 440 322 450 332C438 340 420 340 410 330Z" fill="#fff6dc"/>
+  <circle cx="433" cy="331" r="4.6" fill="#141b52"/>
+  <path d="M404 330C418 312 442 314 456 328M404 330L392 338" stroke="#141b52" stroke-width="4" stroke-linecap="round"/>
+  <!-- The sun she swallows at dusk. -->
+  <circle cx="520" cy="394" r="25" fill="#e8543a" fill-opacity="0.9"/>
+  <circle cx="520" cy="394" r="38" stroke="#f4b83a" stroke-opacity="0.5" stroke-width="3"/>
+  <g>
+    <use href="#star" x="560" y="178"/><use href="#star" x="636" y="160"/><use href="#star" x="652" y="204"/>
+    <use href="#star" x="752" y="166"/><use href="#star" x="800" y="200"/><use href="#star" x="862" y="158"/>
+    <use href="#star" x="904" y="200"/><use href="#star" x="1010" y="164"/><use href="#star" x="1060" y="206"/>
+    <use href="#star" x="1112" y="170"/><use href="#star" x="1222" y="190"/><use href="#star" x="1272" y="240"/>
+    <use href="#star" x="1330" y="232"/><use href="#star" x="1370" y="300"/><use href="#star" x="1412" y="372"/>
+    <use href="#star" x="1424" y="462"/><use href="#star" x="1448" y="548"/><use href="#star" x="1450" y="650"/>
+    <use href="#star" x="1466" y="742"/><use href="#star" x="246" y="290"/><use href="#star" x="214" y="372"/>
+    <use href="#star" x="184" y="464"/><use href="#star" x="170" y="560"/><use href="#star" x="150" y="664"/>
+    <use href="#star" x="140" y="760"/><use href="#star" x="330" y="222"/><use href="#star" x="516" y="222"/>
+  </g>
+</svg>

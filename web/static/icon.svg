@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The star in a circle is the old sign for the Duat. -->
+  <rect width="512" height="512" rx="112" fill="#12122e"/>
+  <circle cx="256" cy="256" r="178" fill="#1d2a6b" stroke="#f4b83a" stroke-width="22"/>
+  <path d="M256 96L289 206L404 208L312 277L346 387L256 321L166 387L200 277L108 208L223 206Z" fill="#f3e6c4" stroke="#1a1224" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M196 262C222 232 290 232 316 262C290 290 222 290 196 262Z" fill="#1a1224"/>
+  <circle cx="256" cy="260" r="19" fill="#7fe3cf"/>
+</svg>

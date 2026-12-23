@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Stats. Each has one colour, which the style sheet repeats as -stat-name. -->
+  <symbol id="health" viewBox="0 0 48 48">
+    <path d="M24 43C10 33 4 25 4 16.500C4 9.500 9.500 5 15 5C19 5 22.300 7.300 24 11C25.700 7.300 29 5 33 5C38.500 5 44 9.500 44 16.500C44 25 38 33 24 43Z" fill="#f0604a" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M7 26L31 7M14 34L42 13" fill="none" stroke="#f3e6c4" stroke-width="4.500"/>
+    <path d="M24 43C10 33 4 25 4 16.500C4 9.500 9.500 5 15 5C19 5 22.300 7.300 24 11C25.700 7.300 29 5 33 5C38.500 5 44 9.500 44 16.500C44 25 38 33 24 43Z" fill="none" stroke="#1a1224" stroke-width="3.500"/>
+  </symbol>
+  <symbol id="regeneration" viewBox="0 0 48 48">
+    <path d="M24 43C10 33 4 25 4 16.500C4 9.500 9.500 5 15 5C19 5 22.300 7.300 24 11C25.700 7.300 29 5 33 5C38.500 5 44 9.500 44 16.500C44 25 38 33 24 43Z" fill="#ff9db4" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M24 15V33M15 24H33" fill="none" stroke="#1a1224" stroke-width="10"/>
+    <path d="M24 15V33M15 24H33" fill="none" stroke="#fff6dc" stroke-width="5.500"/>
+  </symbol>
+  <symbol id="armor" viewBox="0 0 48 48">
+    <path d="M8 44V20C8 10 15 4 24 4C33 4 40 10 40 20V44Z" fill="#94b2e6" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M24 6V42" stroke="#1a1224" stroke-width="3"/>
+    <path d="M10 42V20C10 12 16 7 22 6V42Z" fill="#6c8bc8"/>
+    <circle cx="24" cy="24" r="6" fill="#f4b83a" stroke="#1a1224" stroke-width="3"/>
+  </symbol>
+  <symbol id="dodge" viewBox="0 0 48 48">
+    <g fill="none">
+      <path d="M5 17H30C38 17 38 6 30.500 6C27 6 25 8.500 25.500 11.500M5 26H37C46 26 46 38 37.500 38C33.500 38 31.500 35 32.500 31.500M5 35H19C26 35 26 44 19.500 44C17 44 15.500 42.500 15.500 40.500" stroke="#1a1224" stroke-width="8.500"/>
+      <path d="M5 17H30C38 17 38 6 30.500 6C27 6 25 8.500 25.500 11.500M5 26H37C46 26 46 38 37.500 38C33.500 38 31.500 35 32.500 31.500M5 35H19C26 35 26 44 19.500 44C17 44 15.500 42.500 15.500 40.500" stroke="#ecd29a" stroke-width="4.500"/>
+    </g>
+  </symbol>
+  <symbol id="speed" viewBox="0 0 48 48">
+    <path d="M3 14H15M1 23H11M4 32H12" stroke="#a9e58c" stroke-width="4"/>
+    <path d="M17 8H29L30 23C34 28 44 28 46 35V40H16Z" fill="#7fd36b" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M17 40H46" stroke="#1a1224" stroke-width="6"/>
+    <path d="M18 15H29M18 23H29" stroke="#1a1224" stroke-width="3"/>
+  </symbol>
+  <symbol id="strength" viewBox="0 0 48 48">
+    <path d="M19 29L35 6L43 4L42 13L26 34Z" fill="#ffb25c" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M24 29L40 7" stroke="#fff6dc" stroke-width="2.500"/>
+    <path d="M12 24L30 40" stroke="#1a1224" stroke-width="8"/>
+    <path d="M12 24L30 40" stroke="#f4b83a" stroke-width="3.500"/>
+    <path d="M18 33L7 43" stroke="#1a1224" stroke-width="9"/>
+    <path d="M18 33L7 43" stroke="#c9402f" stroke-width="4.500"/>
+  </symbol>
+  <symbol id="magic" viewBox="0 0 48 48">
+    <path d="M21 3L26.500 18.500L42 24L26.500 29.500L21 45L15.500 29.500L3 24L15.500 18.500Z" fill="#b48cf0" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M21 14L24 21L31 24L24 27L21 34L18 27L12 24L18 21Z" fill="#f0e2ff"/>
+    <path d="M39 4L41 9L46 11L41 13L39 18L37 13L32 11L37 9Z" fill="#ffe08a" stroke="#1a1224" stroke-width="2.500"/>
+  </symbol>
+  <symbol id="attack-speed" viewBox="0 0 48 48">
+    <path d="M3 14H15M1 24H11M3 34H15" stroke="#ffd95e" stroke-width="4.500"/>
+    <path d="M19 17H33L46 24L33 31H19Z" fill="#ffd95e" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M22 24H42" stroke="#fff6dc" stroke-width="2.500"/>
+    <path d="M20 10V38" stroke="#1a1224" stroke-width="7.500"/>
+    <path d="M20 11V37" stroke="#f0933a" stroke-width="3"/>
+  </symbol>
+  <symbol id="critical" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19.500" fill="#ff6fa8" stroke="#1a1224" stroke-width="3.500"/>
+    <circle cx="24" cy="24" r="12.500" fill="#fff6dc" stroke="#1a1224" stroke-width="3"/>
+    <circle cx="24" cy="24" r="5.500" fill="#ff6fa8" stroke="#1a1224" stroke-width="3"/>
+    <path d="M24 1V9M24 39V47M1 24H9M39 24H47" stroke="#1a1224" stroke-width="4"/>
+  </symbol>
+  <symbol id="range" viewBox="0 0 48 48">
+    <g fill="none">
+      <path d="M7 24H41M15 13L4 24L15 35M33 13L44 24L33 35" stroke="#1a1224" stroke-width="10.500"/>
+      <path d="M7 24H41M15 13L4 24L15 35M33 13L44 24L33 35" stroke="#66cbff" stroke-width="5.500"/>
+    </g>
+  </symbol>
+  <symbol id="life-steal" viewBox="0 0 48 48">
+    <path d="M24 3C21 11 9 22 9 31.500C9 39.500 15.500 45 24 45C32.500 45 39 39.500 39 31.500C39 22 27 11 24 3Z" fill="#d8384e" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M24 24V38M17 31H31" stroke="#fff6dc" stroke-width="5"/>
+  </symbol>
+  <symbol id="luck" viewBox="0 0 48 48">
+    <path d="M10 20L3 14M8 29H1M11 38L5 44M38 20L45 14M40 29H47M37 38L43 44" stroke="#1a1224" stroke-width="4"/>
+    <path d="M24 14C35 14 40 22 40 30C40 39 33 45 24 45C15 45 8 39 8 30C8 22 13 14 24 14Z" fill="#4fc995" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M15 14C15 7 19 3 24 3C29 3 33 7 33 14C30 17 18 17 15 14Z" fill="#2c8f68" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M24 18V43M10 25C18 21 30 21 38 25" fill="none" stroke="#1a1224" stroke-width="3"/>
+  </symbol>
+
+  <!-- Things of a run. -->
+  <symbol id="gold" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#1a1224" stroke-width="16"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#f4b83a" stroke-width="9.500"/>
+    <path d="M12 17C15 12 19 10 24 9.500" fill="none" stroke="#fff1c4" stroke-width="3.500"/>
+  </symbol>
+  <symbol id="sin" viewBox="0 0 48 48">
+    <path d="M24 43C10 33 4 25 4 16.500C4 9.500 9.500 5 15 5C19 5 22.300 7.300 24 11C25.700 7.300 29 5 33 5C38.500 5 44 9.500 44 16.500C44 25 38 33 24 43Z" fill="#4b2a63" stroke="#d7b6f0" stroke-width="3"/>
+    <path d="M25 11L19 19L28 24L21 33" fill="none" stroke="#f0604a" stroke-width="3.500"/>
+  </symbol>
+  <symbol id="feather" viewBox="0 0 48 48">
+    <path d="M16 45V14C16 6 22 3 28 3C35 3 39 9 36 16C34 24 27 30 21 32" fill="#fff6dc" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M18 44V30C20 22 25 15 31 10M20 25L31 20" fill="none" stroke="#1a1224" stroke-width="2.500"/>
+  </symbol>
+  <symbol id="boss" viewBox="0 0 48 48">
+    <path d="M24 4C35 4 43 11 43 22C43 28 40 32 36 34V43H12V34C8 32 5 28 5 22C5 11 13 4 24 4Z" fill="#f3e6c4" stroke="#1a1224" stroke-width="3.500"/>
+    <circle cx="16" cy="23" r="5" fill="#1a1224"/><circle cx="32" cy="23" r="5" fill="#1a1224"/>
+    <path d="M24 28L21 33H27ZM19 38V43M24 38V43M29 38V43" fill="#1a1224" stroke="#1a1224" stroke-width="2.500"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 48 48">
+    <path d="M24 2V10M24 38V46M2 24H10M38 24H46M8.500 8.500L14 14M34 34L39.500 39.500M39.500 8.500L34 14M14 34L8.500 39.500" stroke="#f4b83a" stroke-width="4.500"/>
+    <circle cx="24" cy="24" r="11" fill="#ffe08a" stroke="#1a1224" stroke-width="3"/>
+  </symbol>
+  <symbol id="slot" viewBox="0 0 48 48">
+    <path d="M6 30C14 20 20 38 28 28C34 20 38 22 43 18" fill="none" stroke="#1a1224" stroke-width="12"/>
+    <path d="M6 30C14 20 20 38 28 28C34 20 38 22 43 18" fill="none" stroke="#f3e6c4" stroke-width="7"/>
+  </symbol>
+
+  <!-- Controls. They take the colour of the text. -->
+  <g fill="none" stroke="currentColor" stroke-width="4.500">
+    <symbol id="back" viewBox="0 0 48 48"><path d="M29 9L14 24L29 39" fill="none" stroke="currentColor" stroke-width="5.500"/></symbol>
+    <symbol id="next" viewBox="0 0 48 48"><path d="M19 9L34 24L19 39" fill="none" stroke="currentColor" stroke-width="5.500"/></symbol>
+    <symbol id="lock" viewBox="0 0 48 48"><path d="M14 22V15C14 9 18 5 24 5C30 5 34 9 34 15V22" fill="none" stroke="currentColor" stroke-width="4.500"/><rect x="9" y="21" width="30" height="22" rx="4" fill="currentColor"/></symbol>
+    <symbol id="reroll" viewBox="0 0 48 48"><path d="M39 19C36 11 29 7 22 8C13 9 7 16 7 24C7 33 14 41 24 41C31 41 36 37 39 32M40 8V20H28" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
+    <symbol id="up" viewBox="0 0 48 48"><path d="M24 41V9M10 22L24 8L38 22" fill="none" stroke="currentColor" stroke-width="5.500"/></symbol>
+    <symbol id="step" viewBox="0 0 48 48"><path d="M5 33C11 25 17 41 24 33C31 25 37 41 43 33" fill="none" stroke="currentColor" stroke-width="4.500"/><path d="M11 20H33M25 11L35 20L25 29" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
+  </g>
+</svg>

@@ -1,0 +1,429 @@
+//! Pages around a run: title, hero choice, settings, help and collection.
+
+use duat_core::content::difficulties::{DIFFICULTIES, difficulty};
+use duat_core::content::foes::FoeKind;
+use duat_core::content::heroes::{HeroId, Unlock};
+use duat_core::content::hours::LAST_HOUR;
+use duat_core::content::relics::RelicId;
+use duat_core::content::weapons::WeaponId;
+use duat_core::progress::Progress;
+use duat_core::run::Run;
+use duat_core::stats::{Stat, Stats};
+use duat_core::world::Held;
+use maud::{Html, html};
+
+use super::parts::{
+    back, button, change_lines, figure, glyph, hero_art, icon, main_button, order, relic_lines,
+    relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name, weapon_art, weapon_lines,
+    weapon_power,
+};
+use super::{Command, Page, Slider, Switch, Tab};
+use crate::save::Settings;
+
+const SOURCE: &str = env!("CARGO_PKG_REPOSITORY");
+
+/// What the player picked for the next run.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Choice {
+    pub hero: HeroId,
+    pub weapon: WeaponId,
+    pub difficulty: u8,
+}
+
+/// Things found, and things there are to find.
+fn found(progress: &Progress) -> (usize, usize) {
+    let have = progress.foes.len() + progress.relics.len() + progress.weapons.len();
+    // The coils of Apep are part of Apep.
+    (have, FoeKind::ALL.len() - 1 + RelicId::ALL.len() + WeaponId::ALL.len())
+}
+
+pub fn title(saved: Option<&Run>, progress: &Progress) -> Html {
+    let (have, all) = found(progress);
+    let entry = |name: &str, note: Option<String>, command: Command, first: bool| {
+        html! {
+            button.entry .first[first] type="button" data-first=[first.then_some("")]
+                data-do=(order(command)) {
+                span { (name) }
+                @if let Some(note) = note { small { (note) } }
+            }
+        }
+    };
+    html! {
+        main.title {
+            h1.logo { "Duatbound" }
+            p.motto { "Survive the twelve hours of the Egyptian night." }
+            nav aria-label="Main menu" {
+                @if let Some(run) = saved {
+                    @let note = format!("{}, hour {} of {LAST_HOUR}", run.hero.def().name, run.hour);
+                    (entry("Continue", Some(note), Command::Continue, true))
+                }
+                (entry(
+                    if saved.is_some() { "New run" } else { "Play" },
+                    None,
+                    Command::Open(Page::Choose),
+                    saved.is_none(),
+                ))
+                (entry(
+                    "Collection",
+                    Some(format!("{have} of {all} found")),
+                    Command::Open(Page::Collection(Tab::Foes)),
+                    false,
+                ))
+                (entry("How to play", None, Command::Open(Page::Help), false))
+                (entry("Settings", None, Command::Open(Page::Settings), false))
+            }
+            footer {
+                @if progress.runs > 0 {
+                    span { "Runs " b { (progress.runs) } }
+                    span { "Wins " b { (progress.wins) } }
+                    span { "Best hour " b { (progress.best_hour) } }
+                }
+                a href=(SOURCE) target="_blank" rel="noopener" {
+                    "Version " (env!("CARGO_PKG_VERSION")) " on GitHub"
+                }
+            }
+        }
+    }
+}
+
+/// How far the player is on the way to a locked mummy.
+fn unlock_progress(unlock: Unlock, progress: &Progress) -> Option<(u32, u32)> {
+    match unlock {
+        Unlock::ReachHour(hour) => Some((progress.best_hour.into(), hour.into())),
+        Unlock::SlayTotal(count) => Some((progress.slain, count)),
+        _ => None,
+    }
+}
+
+pub fn choose(choice: Choice, progress: &Progress) -> Html {
+    let hero = choice.hero.def();
+    let open = progress.is_unlocked(choice.hero);
+    let start = Stats::of(hero.mods);
+    let neighbour = |step: usize| HeroId::ALL[(choice.hero as usize + step) % HeroId::ALL.len()];
+    html! {
+        main.choose {
+            header { (back(Command::Back)) h1 { "Choose your mummy" } }
+
+            ul.roster {
+                @for &id in HeroId::ALL {
+                    @let unlocked = progress.is_unlocked(id);
+                    li {
+                        button.face type="button" .locked[!unlocked]
+                            aria-pressed=(id == choice.hero)
+                            aria-label=(if unlocked { id.def().name } else { "Locked mummy" })
+                            data-first=[(id == choice.hero).then_some("")]
+                            data-key=(format!("face{}", id as usize))
+                            data-do=(order(Command::Choose(id))) {
+                            (hero_art(id, false))
+                            @if !unlocked { (icon("lock")) }
+                            @if progress.won.contains_key(&id) { span.won { (icon("sun")) } }
+                        }
+                    }
+                }
+            }
+
+            section.stage .locked[!open] {
+                button.turn type="button" aria-label="Previous mummy" data-key="previous"
+                    data-do=(order(Command::Choose(neighbour(HeroId::ALL.len() - 1)))) { (icon("back")) }
+                div.pedestal { (hero_art(choice.hero, open)) }
+                button.turn type="button" aria-label="Next mummy" data-key="next"
+                    data-do=(order(Command::Choose(neighbour(1)))) { (icon("next")) }
+                h2 { @if open { (hero.name) } @else { "Locked" } }
+                p { @if open { (hero.title) } @else { "This mummy still sleeps." } }
+            }
+
+            section.facts aria-live="polite" {
+                @if open {
+                    h3 { "Special" }
+                    p.special { (hero.gift_text) }
+                    h3 { "Compared with others" }
+                    ul.lines {
+                        (change_lines(hero.mods, 1.0, None))
+                        li.change { (icon("slot")) span { b { (hero.slots) } " weapon slots" } }
+                        @if hero.sin > 0 {
+                            li.change.loss { (icon("sin")) span { "Starts with " b { (hero.sin) } " Sin" } }
+                        }
+                    }
+                } @else {
+                    h3 { "How to unlock" }
+                    p.special { (hero.unlock.text()) }
+                    @if let Some((have, need)) = unlock_progress(hero.unlock, progress) {
+                        p.goal {
+                            meter min="0" max=(need) value=(have.min(need)) {}
+                            (have.min(need)) " of " (need)
+                        }
+                    }
+                }
+            }
+
+            @if open {
+                section.loadout {
+                    h3 { "Starting weapon" }
+                    ul {
+                        @for &weapon in hero.arms {
+                            li {
+                                button.arm type="button" aria-pressed=(weapon == choice.weapon)
+                                    data-do=(order(Command::Arm(weapon))) {
+                                    (weapon_art(weapon))
+                                    span { (weapon.def().name) }
+                                }
+                            }
+                        }
+                    }
+                    div.weapon {
+                        (weapon_power(Held { weapon: choice.weapon, rank: 0 }, &start))
+                        p { (choice.weapon.def().blurb) }
+                    }
+                }
+                section.level {
+                    h3 { "Difficulty" }
+                    div {
+                        button.turn type="button" aria-label="Easier" data-key="easier"
+                            disabled[choice.difficulty == 0]
+                            data-do=(order(Command::Difficulty(choice.difficulty.saturating_sub(1)))) {
+                            (icon("back"))
+                        }
+                        b { (difficulty(choice.difficulty).name) }
+                        button.turn type="button" aria-label="Harder" data-key="harder"
+                            disabled[choice.difficulty >= progress.open_difficulty]
+                            data-do=(order(Command::Difficulty(choice.difficulty + 1))) {
+                            (icon("next"))
+                        }
+                    }
+                    p {
+                        (difficulty(choice.difficulty).text)
+                        @if choice.difficulty == progress.open_difficulty
+                            && usize::from(choice.difficulty) + 1 < DIFFICULTIES.len() {
+                            " Win to unlock " (difficulty(choice.difficulty + 1).name) "."
+                        }
+                    }
+                }
+                footer {
+                    button.main type="button" data-key="start" data-do=(order(Command::Start)) { "Start" }
+                }
+            }
+        }
+    }
+}
+
+pub fn settings(settings: &Settings) -> Html {
+    let slider = |name: &str, slider: Slider, value: f32| {
+        html! {
+            label.slide {
+                span { (name) }
+                input type="range" min="0" max="100" step="5" value=((value * 100.0).round())
+                    data-key=(name)
+                    data-slide=(serde_json::to_string(&slider).unwrap_or_default());
+            }
+        }
+    };
+    let switch = |name: &str, note: &str, switch: Switch, on: bool| {
+        html! {
+            button.switch type="button" role="switch" aria-checked=(on)
+                data-do=(order(Command::Flip(switch))) {
+                span { (name) small { (note) } }
+                i aria-hidden="true" {}
+            }
+        }
+    };
+    html! {
+        main.settings {
+            header { (back(Command::Back)) h1 { "Settings" } }
+            section {
+                h2 { "Sound" }
+                (slider("Music", Slider::Music, settings.music))
+                (slider("Effects", Slider::Effects, settings.effects))
+                (switch("Mute", "Key M", Switch::Muted, settings.muted))
+            }
+            section {
+                h2 { "Picture" }
+                (switch("Damage numbers", "Show the damage of every hit", Switch::Numbers, settings.numbers))
+                (switch("Camera shake", "Shake the view on heavy hits", Switch::Shake, settings.shake > 0.0))
+                (switch("Fewer flashes", "Dim bright bursts of light", Switch::Calm, settings.calm))
+                button.switch type="button" data-do=(order(Command::Fullscreen)) {
+                    span { "Full screen" small { "Key F" } }
+                }
+            }
+        }
+    }
+}
+
+pub fn help() -> Html {
+    let card = |art: Html, title: &str, text: &str| {
+        html! { li { div.picture { (art) } h2 { (title) } p { (text) } } }
+    };
+    let picture = |path: &str| html! { span.art { img src=(path) alt=""; } };
+    html! {
+        main.help {
+            header { (back(Command::Back)) h1 { "How to play" } }
+            ul {
+                (card(
+                    hero_art(HeroId::Ankhu, true),
+                    "Walk",
+                    "W A S D, arrow keys, gamepad, or drag a thumb. Your weapons attack on their own.",
+                ))
+                (card(
+                    html! { span.big { (icon("step")) } },
+                    "Dash",
+                    "Space, or the round button. You turn to sand, and nothing can hurt you for a moment.",
+                ))
+                (card(
+                    picture("art/loot/scrap.svg"),
+                    "Pick up your linen",
+                    "A hit tears a scrap of linen off you. Grab it before it fades, and you heal.",
+                ))
+                (card(
+                    picture("art/props/barque.svg"),
+                    "Follow the sun boat",
+                    "It crosses the arena twice every hour. In its light you attack faster and heal.",
+                ))
+                (card(
+                    picture("art/loot/deben_20.svg"),
+                    "Spend your gold",
+                    "Enemies drop gold rings. Between the hours you buy weapons and relics with them.",
+                ))
+                (card(
+                    figure("bosses", "Ammit", false),
+                    "Watch your sin",
+                    "Some strong relics add Sin. After hours 3, 6 and 9 it is judged. Too much, and Ammit hunts you.",
+                ))
+            }
+        }
+    }
+}
+
+pub fn pause(run: &Run) -> Html {
+    html! {
+        main.pause role="dialog" aria-label="Paused" {
+            nav {
+                h1 { "Paused" }
+                p.faint { (run.hero.def().name) ", hour " (run.hour) " of " (LAST_HOUR) }
+                (main_button("Resume", Command::Resume))
+                (button("How to play", Command::Open(Page::Help)))
+                (button("Settings", Command::Open(Page::Settings)))
+                (button("Quit run", Command::Open(Page::Quit)))
+            }
+            div {
+                (super::stages::weapon_shelf(run))
+                (relic_shelf(run))
+            }
+            (stat_panel(run))
+        }
+    }
+}
+
+pub fn quit(run: &Run) -> Html {
+    html! {
+        main.quit role="dialog" aria-label="Quit this run?" {
+            h1 { "Quit this run?" }
+            p { "You are in hour " (run.hour) ". The run is lost, but everything you unlocked stays." }
+            nav {
+                (main_button("Keep playing", Command::Back))
+                (button("Quit run", Command::Quit))
+            }
+        }
+    }
+}
+
+pub fn collection(tab: Tab, progress: &Progress) -> Html {
+    let tabs = [
+        (Tab::Foes, "Enemies", progress.foes.len(), FoeKind::ALL.len() - 1),
+        (Tab::Relics, "Relics", progress.relics.len(), RelicId::ALL.len()),
+        (Tab::Weapons, "Weapons", progress.weapons.len(), WeaponId::ALL.len()),
+    ];
+    html! {
+        main.collection {
+            header { (back(Command::Back)) h1 { "Collection" } }
+            div.tabs role="tablist" {
+                @for (which, name, have, all) in tabs {
+                    button type="button" role="tab" aria-selected=(which == tab)
+                        data-first=[(which == tab).then_some("")]
+                        data-do=(order(Command::Open(Page::Collection(which)))) {
+                        (name) small { (have) " / " (all) }
+                    }
+                }
+            }
+            ul.entries {
+                @match tab {
+                    Tab::Foes => {
+                        @for &kind in FoeKind::ALL.iter().filter(|kind| **kind != FoeKind::ApepCoil) {
+                            (foe_entry(kind, progress.foes.contains(&kind)))
+                        }
+                    }
+                    Tab::Relics => {
+                        @for &relic in RelicId::ALL {
+                            (relic_entry(relic, progress.relics.contains(&relic)))
+                        }
+                    }
+                    Tab::Weapons => {
+                        @for &weapon in WeaponId::ALL {
+                            (weapon_entry(weapon, progress.weapons.contains(&weapon)))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn foe_entry(kind: FoeKind, known: bool) -> Html {
+    let def = kind.def();
+    let art = match kind {
+        FoeKind::Apep => figure("bosses", "ApepHead", false),
+        _ => figure(if def.boss { "bosses" } else { "foes" }, kind, false),
+    };
+    html! {
+        li .unknown[!known] {
+            (art)
+            div {
+                h2 { @if known { (def.name) } @else { "Unknown enemy" } }
+                p { @if known { (def.lore) } @else { "Defeat it to see it here." } }
+            }
+        }
+    }
+}
+
+fn relic_entry(relic: RelicId, known: bool) -> Html {
+    let def = relic.def();
+    html! {
+        li class=(tier_class(def.tier)) .unknown[!known] {
+            span.sign { (glyph(def.glyph)) }
+            div {
+                h2 { @if known { (def.name) } @else { "Unknown relic" } }
+                p.tier { (tier_name(def.tier)) }
+                @if known { ul.lines { (relic_lines(def, 1.0, None)) } }
+            }
+        }
+    }
+}
+
+fn weapon_entry(weapon: WeaponId, known: bool) -> Html {
+    let def = weapon.def();
+    let school: Stat = def.school;
+    html! {
+        li .unknown[!known] {
+            (weapon_art(weapon))
+            div {
+                h2 { @if known { (def.name) } @else { "Unknown weapon" } }
+                @if known {
+                    p { (def.blurb) }
+                    p.faint { (icon(stat_key(school))) (school.name()) " weapon of " (def.god.def().name) }
+                }
+            }
+        }
+    }
+}
+
+/// Full facts of a weapon, for tooltips.
+pub fn weapon_tip(held: Held, stats: &Stats, devotion: u8) -> Html {
+    let def = held.weapon.def();
+    html! {
+        template {
+            h3 { (def.name) " " (super::parts::numeral(held.rank)) }
+            p { (def.blurb) }
+            (weapon_power(held, stats))
+            (weapon_lines(held, stats))
+            (set_line(def.god, devotion))
+        }
+    }
+}
