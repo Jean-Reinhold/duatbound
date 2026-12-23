@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- claws, one for each toe -->
+    <path d="M66 30C84 12 110 20 121 46C108 36 96 36 82 46Z" fill="#c9c3cf"/>
+    <path d="M70 27C86 14 108 22 118 40C104 28 90 26 74 34Z" fill="#fff6dc" stroke="none"/>
+    <path d="M66 30C84 12 110 20 121 46C108 36 96 36 82 46Z" fill="none"/>
+    <path d="M80 54C98 40 116 50 121 76C110 65 100 63 86 70Z" fill="#c9c3cf"/>
+    <path d="M84 53C98 44 112 52 119 70C108 58 98 54 86 60Z" fill="#fff6dc" stroke="none"/>
+    <path d="M80 54C98 40 116 50 121 76C110 65 100 63 86 70Z" fill="none"/>
+    <path d="M70 80C88 68 106 78 111 103C100 93 90 91 76 97Z" fill="#c9c3cf"/>
+    <path d="M74 79C88 72 102 80 109 97C98 86 88 82 76 87Z" fill="#fff6dc" stroke="none"/>
+    <path d="M70 80C88 68 106 78 111 103C100 93 90 91 76 97Z" fill="none"/>
+    <!-- paw -->
+    <path d="M38 42C46 28 68 22 80 32C87 38 87 46 82 50C93 54 95 68 86 74C89 84 82 96 70 99C56 103 44 98 38 86Z" fill="#b5741c"/>
+    <path d="M46 38C54 28 68 26 77 34C82 39 82 45 77 48C86 54 88 62 82 68C82 56 70 46 46 46Z" fill="#f4b83a" stroke="none"/>
+    <path d="M38 78C48 90 64 94 80 86C76 94 66 100 56 100C48 98 42 94 38 86Z" fill="#8a5f35" stroke="none"/>
+    <path d="M38 42C46 28 68 22 80 32C87 38 87 46 82 50C93 54 95 68 86 74C89 84 82 96 70 99C56 103 44 98 38 86Z" fill="none"/>
+    <path d="M82 50C76 52 70 52 64 49M86 74C80 76 72 76 66 72" fill="none" stroke-width="4"/>
+    <!-- cuff -->
+    <path d="M9 41C20 46 32 45 44 37L44 91C32 83 20 82 9 87Z" fill="#c9402f"/>
+    <path d="M9 74C20 71 32 72 44 78L44 91C32 83 20 82 9 87Z" fill="#7d1f22" stroke="none"/>
+    <path d="M9 41L18 44L18 84L9 87Z" fill="#f4b83a"/>
+    <path d="M35 42L46 36L46 92L35 86Z" fill="#f4b83a"/>
+  </g>
+</svg>

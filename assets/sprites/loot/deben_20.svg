@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A thick ring of gold. The hole is open. -->
+  <defs>
+    <path id="ring" d="M32 6A26 26 0 0 1 32 58A26 26 0 0 1 32 6ZM32 23A9 9 0 0 0 32 41A9 9 0 0 0 32 23Z"/>
+    <clipPath id="in"><use href="#ring"/></clipPath>
+  </defs>
+  <use href="#ring" fill="#f4b83a"/>
+  <g clip-path="url(#in)">
+    <path d="M28 4C42 12 50 22 60 38L60 4Z" fill="#ffe08a"/>
+    <path d="M4 28C10 46 26 54 46 52L46 60L4 60Z" fill="#b5741c"/>
+    <path d="M21 35C23 42 29 45 37 43L32 32Z" fill="#ffe08a"/>
+  </g>
+  <use href="#ring" fill="none" stroke="#1a1224" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <radialGradient id="halo">
+      <stop offset=".6" stop-color="#ffe08a" stop-opacity=".9"/>
+      <stop offset=".78" stop-color="#f4b83a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f4b83a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".6" cy=".38" r=".7">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset=".45" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#f4b83a"/>
+    </radialGradient>
+    <clipPath id="hull"><path d="M90 60C80 52 68 54 60 68C50 88 52 118 76 144C96 172 152 184 256 186C360 184 416 172 440 142C460 122 466 94 458 60L474 56C484 96 480 130 456 160C428 204 342 224 256 224C170 224 84 204 58 160C30 130 26 88 40 58C52 34 80 26 98 44Z"/></clipPath>
+    <!-- papyrus flower, opens upward -->
+    <g id="umbel">
+      <path d="M-8 2C-8 -12 -18 -26 -28 -34C-12 -44 12 -44 28 -34C18 -26 8 -12 8 2Z" fill="#2aa79b" stroke="none"/>
+      <path d="M8 2C8 -12 18 -26 28 -34C22 -38 12 -41 4 -41C8 -26 4 -10 0 2Z" fill="#7fe3cf" stroke="none"/>
+      <path d="M-23 -31C-10 -38 10 -38 23 -31" fill="none" stroke="#f4b83a" stroke-width="6" stroke-linecap="butt"/>
+      <path d="M-8 2C-8 -12 -18 -26 -28 -34C-12 -44 12 -44 28 -34C18 -26 8 -12 8 2Z" fill="none"/>
+      <path d="M-10 5C-10 -6 -12 -13 -17 -20C-8 -18 -4 -14 0 -8C4 -14 8 -18 17 -20C12 -13 10 -6 10 5Z" fill="#f4b83a" stroke-width="5"/>
+    </g>
+    <!-- half of the winged scarab -->
+    <g id="wing">
+      <path d="M6 -8C28 -16 54 -18 84 -18C76 0 50 12 6 10Z" fill="#f4b83a" stroke="none"/>
+      <path d="M6 2C34 2 60 -4 80 -12C70 2 46 12 6 10Z" fill="#2aa79b" stroke="none"/>
+      <path d="M24 -11L22 9M42 -14L42 6M60 -16L62 0" fill="none" stroke-width="3.5"/>
+      <path d="M6 -8C28 -16 54 -18 84 -18C76 0 50 12 6 10Z" fill="none" stroke-width="4.5"/>
+    </g>
+  </defs>
+  <circle cx="256" cy="96" r="90" fill="url(#halo)"/>
+  <g transform="translate(0 12)" stroke="#1a1224" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#umbel" transform="translate(93 48) rotate(118)"/>
+    <use href="#umbel" transform="translate(466 60) rotate(14)"/>
+    <!-- hull of papyrus, light under the rail and shade along the keel -->
+    <path d="M90 60C80 52 68 54 60 68C50 88 52 118 76 144C96 172 152 184 256 186C360 184 416 172 440 142C460 122 466 94 458 60L474 56C484 96 480 130 456 160C428 204 342 224 256 224C170 224 84 204 58 160C30 130 26 88 40 58C52 34 80 26 98 44Z" fill="#2746a8" stroke="none"/>
+    <path d="M90 60C80 52 68 54 60 68C50 88 52 118 76 144C96 172 152 184 256 186C360 184 416 172 440 142C460 122 466 94 458 60L464.4 58.4C473.2 94.8 468 125.2 446.4 149.2C420.8 184.8 352.8 200 256 201.2C159.2 200 91.2 184.8 68.8 150.4C43.2 122.8 40.4 88 52 64C61.6 46 80 41.6 93.2 53.6Z" fill="#4f7be0" stroke="none"/>
+    <path d="M95.8 48.5C80 33.3 56.5 39.6 45.6 60.8C32.7 88 36.2 126.6 63 155.5C87.4 195 165 212.8 256 213.4C347 212.8 424.6 195 451.5 155C474.4 127.8 479 95.4 469.5 57.1L474 56C484 96 480 130 456 160C428 204 342 224 256 224C170 224 84 204 58 160C30 130 26 88 40 58C52 34 80 26 98 44Z" fill="#152461" stroke="none"/>
+    <!-- lashings -->
+    <g clip-path="url(#hull)" fill="none" stroke-linecap="butt">
+      <path d="M82.2 55.9Q88.5 47 83 35.2M54.5 88.3Q43.9 82 32.4 87.6M81.5 150.4Q69.3 156 65.4 170.1M146 177Q139 193 148 213M366 177Q371 193 363 213M434.5 148Q445.9 154 449.3 168.9M460.3 102.1Q470.1 98.3 478.4 106.5" stroke-width="17"/>
+      <path d="M82.2 55.9Q88.5 47 83 35.2M54.5 88.3Q43.9 82 32.4 87.6M81.5 150.4Q69.3 156 65.4 170.1M146 177Q139 193 148 213M366 177Q371 193 363 213M434.5 148Q445.9 154 449.3 168.9M460.3 102.1Q470.1 98.3 478.4 106.5" stroke="#f4b83a" stroke-width="9"/>
+    </g>
+    <path d="M90 60C80 52 68 54 60 68C50 88 52 118 76 144C96 172 152 184 256 186C360 184 416 172 440 142C460 122 466 94 458 60L474 56C484 96 480 130 456 160C428 204 342 224 256 224C170 224 84 204 58 160C30 130 26 88 40 58C52 34 80 26 98 44Z" fill="none"/>
+    <!-- winged scarab -->
+    <use href="#wing" transform="translate(256 207)"/>
+    <use href="#wing" transform="translate(256 207) scale(-1 1)"/>
+    <ellipse cx="256" cy="207" rx="10.5" ry="12" fill="#c9402f" stroke-width="4.5"/>
+    <path d="M249 203L263 203M256 203L256 216" fill="none" stroke-width="3.5"/>
+    <!-- eye of the boat -->
+    <g transform="translate(404 185) rotate(-27) scale(1.15)">
+      <path d="M-26 -1C-14 -10 6 -11 18 1C6 9 -10 9 -26 -1Z" fill="#1a1224" stroke="none"/>
+      <path d="M-13 0C-6 -6 4 -6 11 1C4 5 -6 5 -13 0Z" fill="#fff6dc" stroke="none"/>
+      <circle cx="1" cy="0" r="3.5" fill="#1a1224" stroke="none"/>
+    </g>
+    <!-- rail -->
+    <path d="M76 144C96 172 152 184 256 186C360 184 416 172 440 142" fill="none" stroke-width="15"/>
+    <path d="M76 144C96 172 152 184 256 186C360 184 416 172 440 142" fill="none" stroke="#f4b83a" stroke-width="6"/>
+    <!-- steering oar -->
+    <path d="M160 122L98 208" fill="none" stroke-width="13"/>
+    <path d="M160 122L98 208" fill="none" stroke="#f4b83a" stroke-width="5"/>
+    <path d="M110 188C116 206 100 230 72 237C68 212 84 190 110 188Z" fill="#2aa79b"/>
+    <path d="M106 194L80 229" fill="none" stroke="#f4b83a" stroke-width="5"/>
+    <!-- sun -->
+    <circle cx="256" cy="84" r="54" fill="none" stroke-width="18"/>
+    <circle cx="256" cy="84" r="54" fill="none" stroke="#2746a8" stroke-width="8"/>
+    <circle cx="256" cy="84" r="54" fill="none" stroke="#f4b83a" stroke-width="8" stroke-dasharray="7 14.2" stroke-linecap="butt"/>
+    <circle cx="256" cy="84" r="47" fill="url(#sun)" stroke-width="5"/>
+    <!-- shrine -->
+    <path d="M208 146L304 146L304 184L208 184Z" fill="#152461"/>
+    <path d="M247 171L265 171M256 171L256 179" fill="none" stroke="#f4b83a" stroke-width="5"/>
+    <path d="M256 170C249 164 251 158 256 158C261 158 263 164 256 170Z" fill="none" stroke="#f4b83a" stroke-width="4.5"/>
+    <path d="M208 160L222 160L222 184L208 184ZM290 160L304 160L304 184L290 184Z" fill="#f4b83a" stroke-width="5"/>
+    <path d="M205 150L225 150L222 162L208 162ZM287 150L307 150L304 162L290 162Z" fill="#2aa79b" stroke-width="5"/>
+    <path d="M196 128C214 144 298 144 316 128C315 141 311 148 305 153L207 153C201 148 197 141 196 128Z" fill="#f4b83a" stroke="none"/>
+    <path d="M196 128C214 144 298 144 316 128C315 133 314 137 312 140C292 150 220 150 200 140C198 137 197 133 196 128Z" fill="#ffe08a" stroke="none"/>
+    <path d="M196 128C214 144 298 144 316 128C315 141 311 148 305 153L207 153C201 148 197 141 196 128Z" fill="none"/>
+    <!-- cobra, its body is the ring around the sun -->
+    <path d="M299 128C307 138 325 138 335 128C351 112 353 90 341 77C337 73 335 69 335 65C343 68 352 68 359 63C361 57 354 51 345 49C334 46 324 50 320 60C318 68 311 75 305 85C296 100 292 116 299 128Z" fill="#f4b83a" stroke="none"/>
+    <path d="M299 128C292 116 296 100 305 85C311 75 318 68 320 60C324 72 312 88 309 104C307 116 309 126 314 134C308 134 303 132 299 128Z" fill="#b5741c" stroke="none"/>
+    <path d="M325 80L338 81M319 92L342 93M316 104L341 105M315 116L336 117" fill="none" stroke="#2746a8" stroke-width="7"/>
+    <path d="M299 128C307 138 325 138 335 128C351 112 353 90 341 77C337 73 335 69 335 65C343 68 352 68 359 63C361 57 354 51 345 49C334 46 324 50 320 60C318 68 311 75 305 85C296 100 292 116 299 128Z" fill="none"/>
+    <path d="M335 58C339 54 345 54 349 58C345 61 339 61 335 58Z" fill="#1a1224" stroke="none"/>
+    <!-- feather of Maat -->
+    <path d="M374 178C358 152 356 120 369 104C381 91 400 99 398 117C395 112 390 111 388 115C394 138 390 160 382 178Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M374 178C358 152 356 120 369 104C366 124 370 152 378 178Z" fill="#dcc797" stroke="none"/>
+    <path d="M374 178C358 152 356 120 369 104C381 91 400 99 398 117C395 112 390 111 388 115C394 138 390 160 382 178Z" fill="none"/>
+    <path d="M378 176C378 154 375 134 378 118M364 142L374 149M391 134L380 143" fill="none" stroke-width="4"/>
+  </g>
+</svg>

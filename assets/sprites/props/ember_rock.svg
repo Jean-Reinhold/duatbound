@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="rock" d="M12 104L20 70L38 58L46 36L74 26L98 44L104 66L118 86L114 108L88 116L34 116Z"/>
+    <path id="crack" d="M58 32L62 52L48 66L56 84L44 114M62 52L82 62L80 80L98 92L104 110M82 62L100 56"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#rock" fill="#3f3c52" stroke="#1a1224" stroke-width="4.5"/>
+    <path d="M74 26L98 44L104 66L118 86L98 82L86 62L68 48Z" fill="#6d6a80"/>
+    <g fill="none">
+      <use href="#crack" stroke="#1a1224" stroke-width="9" stroke-linecap="butt"/>
+      <use href="#crack" stroke="#c9402f" stroke-width="5"/>
+      <use href="#crack" stroke="#f4b83a" stroke-width="2"/>
+    </g>
+    <use href="#rock" fill="none" stroke="#1a1224" stroke-width="4.5"/>
+  </g>
+</svg>

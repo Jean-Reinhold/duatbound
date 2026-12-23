@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="torso" d="M46 62C40 74 42 92 48 105L83 105C89 90 91 74 85 62C75 56 56 56 46 62Z"/>
+    <path id="head" d="M44 36C44 20 54 10 68 10C82 10 90 20 90 33C90 37 94 40 93 43C92 45 89 45 89 47C89 56 80 62 68 62C53 62 44 52 44 36Z"/>
+    <g id="shroud" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- torn shroud, and torn ends of the wraps on the head -->
+      <path d="M60 56C40 58 30 71 27 86C25 95 22 101 17 107L29 104L32 112L41 103L46 111L58 100Z" fill="#4b2a63"/>
+      <path d="M43 69C36 77 34 88 32 98" fill="none" stroke="#2a1640" stroke-width="3"/>
+      <path d="M56 22L36 12L41 22L27 25L46 38Z" fill="#4b2a63"/>
+    </g>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- torso -->
+      <use href="#torso" fill="#8a5cb0"/>
+      <path d="M46 62C40 74 42 92 48 105L61 105C55 91 54 76 57 58Z" fill="#4b2a63" stroke="none"/>
+      <use href="#torso" fill="none"/>
+      <path d="M44 86C48 89 52 91 56 92M82 90C84 89 86 88 88 86" fill="none" stroke="#2a1640" stroke-width="3"/>
+      <!-- broken cartouche on a cord -->
+      <path d="M51 60C55 68 62 71 68 72C74 71 80 68 84 60" fill="none" stroke-width="8"/>
+      <path d="M51 60C55 68 62 71 68 72C74 71 80 68 84 60" fill="none" stroke="#dcc797" stroke-width="3"/>
+      <g transform="translate(68 84) rotate(6)">
+        <path d="M-3 -15.500C-9 -15 -12 -10 -12 -3L-12 3C-12 6 -11 9 -10 11.500L-14 11.500L-14 17.500L0 17.500L-3 11.500L2 5.500L-4 -0.500L1 -7.500Z" fill="#b5741c"/>
+        <path d="M-3 -17C6 -19 12 -14 12 -5L12 2C12 5 11 8 10 10L14 10L14 16L1 16L-2 10L3 4L-3 -2L2 -9Z" fill="#f4b83a"/>
+      </g>
+      <!-- head -->
+      <use href="#head" fill="#8a5cb0"/>
+      <path d="M44 36C44 22 52 12 63 10C56 24 55 47 66 62C53 61 44 51 44 36Z" fill="#4b2a63" stroke="none"/>
+      <use href="#head" fill="none"/>
+      <path d="M52 19C57 22 62 23 67 23M45 45C49 49 53 51 57 53" fill="none" stroke="#2a1640" stroke-width="3"/>
+      <!-- face, scratched away -->
+      <path d="M79 17C87 21 91 29 91 38L92 44L88 47L70 40Z" fill="#1a1224" stroke="none"/>
+      <path d="M82 20L68 26M87 27L55 41M88 35L58 49M87 44L67 54" fill="none" stroke-width="8.5"/>
+      <!-- the one eye that is left -->
+      <path d="M68 35C73 29 82 30 88 35C82 40 73 40 68 35Z" fill="#fff6dc" stroke="none"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 -20L8 -20L9 -4C15 -4 19 -1 19 4L-8 4Z" fill="#4b2a63"/>
+      <path d="M-6 -7L8 -8" stroke="#8a5cb0" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#shroud"/>
+  <use href="#leg" transform="translate(54 114)"/>
+  <use href="#leg" transform="translate(77 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#shroud" transform="translate(0 -3) rotate(4 56 50)"/>
+    <use href="#leg" transform="translate(74 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(55 112.5) rotate(16)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

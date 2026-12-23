@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="foot" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round">
+      <path d="M-7 -14L5 -14L6 -4C12 -4 16 -1 16 3L-7 3Z" fill="#cf9f62"/>
+    </g>
+    <g id="robe" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M45 56C37 74 33 92 31 107C47 112 70 112 88 107C87 90 84 72 78 56Z" fill="#fff6dc"/>
+      <path d="M45 56C37 74 33 92 31 107C37 109 43 110 49 110.500C49 92 51 74 57 56Z" fill="#c9c3cf" stroke="none"/>
+      <path d="M65 92L64 108M77 92L78 106" fill="none" stroke="#c9c3cf" stroke-width="3.500"/>
+      <path d="M45 56C37 74 33 92 31 107C47 112 70 112 88 107C87 90 84 72 78 56Z" fill="none"/>
+      <!-- sash -->
+      <path d="M37 84C49 90 70 90 84 84" fill="none" stroke-width="11"/>
+      <path d="M37 84C49 90 70 90 84 84" fill="none" stroke="#2746a8" stroke-width="5"/>
+    </g>
+    <g id="head" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <!-- beak -->
+      <path d="M78 26C99 21 118 35 120 60C120 65 115 65 114 61C109 47 98 39 78 40Z" fill="#f4b83a"/>
+      <path d="M120 60C120 65 115 65 114 61C109 47 98 39 78 40L78 34C99 32 113 42 119 57Z" fill="#b5741c" stroke="none"/>
+      <path d="M78 26C99 21 118 35 120 60C120 65 115 65 114 61C109 47 98 39 78 40Z" fill="none"/>
+      <!-- face -->
+      <path d="M54 20C62 10 78 12 84 23C87 32 84 42 78 47C70 51 60 49 56 43Z" fill="#fff6dc"/>
+      <!-- wig -->
+      <path d="M41 63C32 45 34 22 48 13C58 7 70 9 76 15C66 18 60 28 62 40C63 48 66 55 67 63C59 67 49 67 41 63Z" fill="#2746a8"/>
+      <path d="M41 63C32 45 34 22 48 13C52 11 56 10 60 10C50 20 46 42 52 65.500C48 65 44.500 64.500 41 63Z" fill="#152461" stroke="none"/>
+      <path d="M58 14C63 12 68 12.500 71 14" fill="none" stroke="#4f7be0" stroke-width="3.500"/>
+      <path d="M41 63C32 45 34 22 48 13C58 7 70 9 76 15C66 18 60 28 62 40C63 48 66 55 67 63C59 67 49 67 41 63Z" fill="none"/>
+      <!-- eye -->
+      <path d="M64 31C68 24 77 24 82 30C77 36 68 37 64 31Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="74" cy="30" r="3.300" fill="#c9402f" stroke="none"/>
+    </g>
+    <g id="arms" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <!-- palette with two wells of ink -->
+      <path d="M95 68L112 66L116 101L99 103Z" fill="#cf9f62"/>
+      <circle cx="104.500" cy="76" r="4" fill="#c9402f" stroke="none"/>
+      <circle cx="106" cy="87" r="4" fill="#1a1224" stroke="none"/>
+      <!-- far hand -->
+      <path d="M82 88C89 93 95 95 101 93C108 93 108 102 101 103C92 104 84 101 78 97Z" fill="#cf9f62"/>
+      <!-- near arm with the pen -->
+      <path d="M80 91L97 58" fill="none" stroke-width="9"/>
+      <path d="M80 91L97 58" fill="none" stroke="#ffe08a" stroke-width="3.500"/>
+      <path d="M48 66C42 76 46 87 57 88L82 84C90 82 89 71 81 72L64 74C66 69 64 63 60 61Z" fill="#fff6dc"/>
+      <path d="M74 73L82 72C89 71 90 82 82 84L75 85Z" fill="#cf9f62"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#foot" transform="translate(46 114)"/>
+  <use href="#foot" transform="translate(73 114)"/>
+  <use href="#robe"/>
+  <use href="#arms"/>
+  <use href="#head"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#foot" transform="translate(68 111) rotate(-18)"/>
+    <use href="#foot" transform="translate(52 113)"/>
+    <use href="#robe" transform="translate(0 -3)"/>
+    <use href="#arms" transform="translate(0 -4)"/>
+    <use href="#head" transform="translate(0 -2)"/>
+  </g>
+</svg>

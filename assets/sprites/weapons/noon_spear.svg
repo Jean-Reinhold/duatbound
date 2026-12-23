@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The blade is a ray that leaves the disk of the sun. -->
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- short rays -->
+    <path d="M60 58L75 25L86 58Z" fill="#ffe08a"/>
+    <path d="M71 53L108 34L93 64Z" fill="#ffe08a"/>
+    <path d="M60 70L75 103L86 70Z" fill="#b5741c"/>
+    <path d="M71 75L108 94L93 64Z" fill="#b5741c"/>
+    <!-- shaft -->
+    <path d="M12 58.5L62 58.5L62 69.5L12 69.5C6 69.5 6 58.5 12 58.5Z" fill="#c9402f"/>
+    <path d="M12 65L62 65L62 69.5L12 69.5Z" fill="#7d1f22" stroke="none"/>
+    <path d="M12 58.5L62 58.5L62 69.5L12 69.5C6 69.5 6 58.5 12 58.5Z" fill="none"/>
+    <path d="M19 58.5L19 69.5M28 58.5L28 69.5M37 58.5L37 69.5" stroke="#f4b83a" stroke-width="4" stroke-linecap="butt"/>
+    <!-- long ray -->
+    <path d="M74 50L121 64L74 78Z" fill="#f4b83a"/>
+    <path d="M76 52.5L116 64L76 64Z" fill="#ffe08a" stroke="none"/>
+    <!-- disk -->
+    <circle cx="71" cy="64" r="14" fill="#f4b83a"/>
+    <path d="M71 52A12 12 0 0 1 83 64A12 12 0 0 0 71 52Z" fill="#ffe08a" stroke="none"/>
+    <circle cx="71" cy="64" r="6.5" fill="#c9402f" stroke="none"/>
+  </g>
+</svg>

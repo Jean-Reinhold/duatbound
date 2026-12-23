@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="reed" d="M13 53L76 53C94 53 98 66 121 72C119 76 112 76 106 76L13 76C6 76 6 53 13 53Z"/>
+    <clipPath id="in"><use href="#reed"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- drops -->
+    <path d="M105 72C104 80 101 83 101 88C101 96 113 96 113 88C113 83 111 80 113 72Z" fill="#4f7be0"/>
+    <path d="M92 90C99 100 103 105 101 111C98 120 85 120 82 111C80 105 85 100 92 90Z" fill="#4f7be0"/>
+    <path d="M92 111C89 111 87 109 88 106" fill="none" stroke="#7fe3cf" stroke-width="3.5"/>
+    <!-- reed -->
+    <use href="#reed" fill="#dcc797" stroke="none"/>
+    <g clip-path="url(#in)" stroke="none">
+      <path d="M0 50L90 50L90 61L0 61Z" fill="#f3e6c4"/>
+      <path d="M0 70L128 70L128 80L0 80Z" fill="#b0956a"/>
+      <!-- the cut nib, dark with ink -->
+      <path d="M76 50C86 58 86 70 76 80L128 80L128 50Z" fill="#b0956a"/>
+      <path d="M88 50L88 80L128 80L128 50Z" fill="#2746a8"/>
+      <path d="M88 50L88 64C98 67 110 72 122 73L122 50Z" fill="#4f7be0"/>
+      <!-- bands -->
+      <path d="M40 50L40 80" stroke="#c9402f" stroke-width="12"/>
+      <path d="M29 50L29 80M51 50L51 80" stroke="#f4b83a" stroke-width="4"/>
+    </g>
+    <use href="#reed" fill="none"/>
+  </g>
+</svg>

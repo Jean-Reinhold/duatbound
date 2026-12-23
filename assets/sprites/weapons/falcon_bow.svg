@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Two falcon wings are the limbs. The strip holds the nock at the left end. -->
+  <defs>
+    <path id="inner" d="M94 62C88 46 70 38 42 42C50 55 66 57 84 64Z"/>
+    <path id="outer" d="M96 60C92 36 74 22 48 24C54 38 70 43 86 60Z"/>
+    <path id="bone" d="M99 58C101 32 81 11 46 7C72 18 87 36 87 58Z" fill="#f4b83a"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M47 9L17 64L47 119" fill="none" stroke-width="7"/>
+    <path d="M47 9L17 64L47 119" fill="none" stroke="#f3e6c4" stroke-width="3"/>
+    <!-- upper wing in the light -->
+    <use href="#inner" fill="#7fe3cf"/>
+    <use href="#outer" fill="#4f7be0"/>
+    <use href="#bone"/>
+    <path d="M96 50C95 33 83 18 63 12" fill="none" stroke="#ffe08a" stroke-width="3.5"/>
+    <!-- lower wing in the shade -->
+    <g transform="matrix(1 0 0 -1 0 128)">
+      <use href="#inner" fill="#2aa79b"/>
+      <use href="#outer" fill="#2746a8"/>
+      <use href="#bone"/>
+      <path d="M96 50C95 33 83 18 63 12" fill="none" stroke="#b5741c" stroke-width="3.5"/>
+    </g>
+    <!-- grip -->
+    <path d="M82 53L102 53L102 75L82 75Z" fill="#c9402f"/>
+    <!-- arrow -->
+    <path d="M20 64L104 64" fill="none" stroke-width="9"/>
+    <path d="M20 64L104 64" fill="none" stroke="#f3e6c4" stroke-width="4"/>
+    <path d="M100 53L121 64L100 75L104 64Z" fill="#c9c3cf"/>
+    <path d="M102 55L119 64L105 64Z" fill="#fff6dc" stroke="none"/>
+    <path d="M15 64L9 53L26 53L37 64Z" fill="#f0785a" stroke-width="4"/>
+    <path d="M15 64L9 75L26 75L37 64Z" fill="#c9402f" stroke-width="4"/>
+  </g>
+</svg>

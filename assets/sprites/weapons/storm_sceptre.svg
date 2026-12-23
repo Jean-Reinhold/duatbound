@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="staff" d="M13 53L24 64L13 75M24 64L66 64"/>
+    <path id="sparks" d="M42 20L33 31L42 34L34 45M100 88L90 98L99 101L90 112"/>
+    <path id="head" d="M58 78C53 62 57 49 69 43L61 13L76 9L81 38L85 38L86 9L101 13L93 43C104 46 115 57 120 70C122 78 117 83 110 81C103 78 97 74 90 74C83 84 70 86 58 78Z"/>
+    <clipPath id="fur"><use href="#head"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none">
+      <use href="#sparks" stroke-width="12"/>
+      <use href="#sparks" stroke="#ffe08a" stroke-width="5"/>
+      <!-- staff with a forked foot -->
+      <use href="#staff" stroke-width="16"/>
+      <use href="#staff" stroke="#f4b83a" stroke-width="7.5"/>
+      <path d="M26 66L64 66" stroke="#b5741c" stroke-width="3.5"/>
+    </g>
+    <!-- head of the Set animal: square ears, long curved snout -->
+    <use href="#head" fill="#8a5cb0" stroke="none"/>
+    <g clip-path="url(#fur)" fill="#4b2a63" stroke="none">
+      <path d="M50 40L70 40C62 56 72 72 90 70C102 72 112 78 122 76L122 90L50 90Z"/>
+      <path d="M64 8L70 8L76 36L72 38ZM89 8L95 8L89 38L87 36Z"/>
+    </g>
+    <use href="#head" fill="none"/>
+    <path d="M77 55C81 49 90 49 95 55C90 60 81 60 77 55Z" fill="#fff6dc" stroke-width="3.5"/>
+    <circle cx="88" cy="54.5" r="2.8" fill="#2aa79b" stroke="none"/>
+    <path d="M46 54L58 54L58 74L46 74Z" fill="#c9402f"/>
+  </g>
+</svg>

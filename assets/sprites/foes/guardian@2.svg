@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="fist" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-13 -10L10 -12L14 -6L14 9L9 13L-10 13L-14 8Z" fill="#9a98ad"/>
+      <path d="M-13 -10L-14 8L-10 13L9 13L14 9L13 4C4 7 -4 4 -6 -11Z" fill="#6d6a80" stroke="none"/>
+      <path d="M2 -2L14 -3M2 5L14 4" fill="none" stroke-width="3.500"/>
+      <path d="M-13 -10L10 -12L14 -6L14 9L9 13L-10 13L-14 8Z" fill="none"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="5" stroke-linejoin="round">
+      <path d="M-12 -22L11 -22L12 -6L20 -3L20 4L-12 4Z"/>
+    </g>
+    <g id="bulk" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- kilt -->
+      <path d="M38 78L92 78L98 99L33 99Z" fill="#9a98ad"/>
+      <path d="M38 78L58 78L51 99L33 99Z" fill="#6d6a80" stroke="none"/>
+      <path d="M67 82L65 97M80 82L83 97" fill="none" stroke="#6d6a80" stroke-width="4"/>
+      <path d="M38 78L92 78L98 99L33 99Z" fill="none"/>
+      <!-- chest -->
+      <path d="M22 50L34 42L96 42L108 50L94 80L38 80Z" fill="#6d6a80"/>
+      <path d="M22 50L34 42L48 42C44 56 46 70 54 80L38 80Z" fill="#3f3c52" stroke="none"/>
+      <path d="M66 78L72 70L66 64L73 58" fill="none" stroke-width="3.500"/>
+      <path d="M22 50L34 42L96 42L108 50L94 80L38 80Z" fill="none"/>
+      <path d="M37 79L93 79" fill="none" stroke-width="11"/>
+      <path d="M37 79L93 79" fill="none" stroke="#f4b83a" stroke-width="4.500"/>
+    </g>
+    <g id="head" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- striped wig -->
+      <path d="M34 55L38 26C40 13 50 7 62 7C70 7 77 9 82 12L78 55Z" fill="#6d6a80"/>
+      <path d="M34 55L38 26C40 13 50 7 62 7C52 14 50 30 52 55Z" fill="#3f3c52" stroke="none"/>
+      <path d="M38 36C46 40 52 40 58 38M36 46C46 50 54 50 62 48M41 25C46 29 52 29 56 27" fill="none" stroke-width="4"/>
+      <path d="M34 55L38 26C40 13 50 7 62 7C70 7 77 9 82 12L78 55Z" fill="none"/>
+      <!-- falcon face -->
+      <path d="M57 30C57 16 70 9 84 12C89 13 93 16 96 20L94 40C90 48 78 52 69 49C60 46 57 39 57 30Z" fill="#9a98ad"/>
+      <path d="M57 30C57 39 60 46 69 49C78 52 90 48 94 40C84 44 68 42 62 18C58 21 57 25 57 30Z" fill="#6d6a80" stroke="none"/>
+      <path d="M73 34C71 39 72 44 76 48" fill="none" stroke-width="5"/>
+      <path d="M57 30C57 16 70 9 84 12C89 13 93 16 96 20L94 40C90 48 78 52 69 49C60 46 57 39 57 30Z" fill="none"/>
+      <!-- hooked beak -->
+      <path d="M90 16C102 17 112 27 113 39C113 45 111 49 107 52C107 45 102 41 91 41C93 32 93 24 90 16Z" fill="#f4b83a"/>
+      <path d="M91 41C102 41 107 45 107 52C111 49 113 45 113 39C108 34 100 33 92.500 34Z" fill="#b5741c" stroke="none"/>
+      <path d="M90 16C102 17 112 27 113 39C113 45 111 49 107 52C107 45 102 41 91 41C93 32 93 24 90 16Z" fill="none"/>
+      <!-- eye -->
+      <path d="M65 28C69 21 80 21 85 27C80 34 69 34 65 28Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="76" cy="27.500" r="3.500" fill="#c9402f" stroke="none"/>
+    </g>
+    <g id="arm" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M18 47L30 43L36 64L34 86L12 86L12 66Z" fill="#6d6a80"/>
+      <path d="M18 47L23 45.500C18 58 18 74 22 86L12 86L12 66Z" fill="#3f3c52" stroke="none"/>
+      <path d="M18 47L30 43L36 64L34 86L12 86L12 66Z" fill="none"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#leg" transform="translate(84 113)" fill="#3f3c52"/>
+  <use href="#leg" transform="translate(46 113)" fill="#6d6a80"/>
+  <use href="#bulk"/>
+  <path d="M112 47L100 43L94 64L96 86L118 86L118 66Z" fill="#6d6a80" stroke="#1a1224" stroke-width="5" stroke-linejoin="round"/>
+  <use href="#arm"/>
+  <use href="#fist" transform="translate(107 90)"/>
+  <use href="#fist" transform="translate(23 90)"/>
+  <use href="#head"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#leg" transform="translate(54 113)" fill="#3f3c52"/>
+    <use href="#leg" transform="translate(74 109) rotate(-8)" fill="#6d6a80"/>
+    <use href="#bulk" transform="translate(0 -2)"/>
+    <path d="M112 44L100 40L94 60L96 80L118 80L118 62Z" fill="#6d6a80" stroke="#1a1224" stroke-width="5" stroke-linejoin="round"/>
+    <use href="#arm" transform="translate(2 1)"/>
+    <use href="#fist" transform="translate(107 83)"/>
+    <use href="#fist" transform="translate(27 93)"/>
+    <use href="#head"/>
+  </g>
+</svg>

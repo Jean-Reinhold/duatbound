@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- One throw stick: flat light side above, round dark side below. -->
+  <defs>
+    <path id="stick" d="M13 23L51 23C60 23 60 41 51 41L13 41C4 41 4 23 13 23Z"/>
+    <clipPath id="in"><use href="#stick"/></clipPath>
+  </defs>
+  <use href="#stick" fill="#fff6dc"/>
+  <g clip-path="url(#in)">
+    <path d="M4 32L60 32L60 42L4 42Z" fill="#8a5f35"/>
+    <path d="M42 22L42 42M49 22L49 42" stroke="#c9402f" stroke-width="3.5"/>
+  </g>
+  <use href="#stick" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

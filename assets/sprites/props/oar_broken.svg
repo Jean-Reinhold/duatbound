@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="oar" d="M-64 0C-56 -16 -34 -20 -14 -8L-4 -5L30 -5L38 -7L33 -1L42 2L31 5L-4 5L-14 8C-34 20 -56 16 -64 0Z"/>
+  </defs>
+  <!-- the rest of the shaft, with its grip -->
+  <g transform="translate(94 86) rotate(-14)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-34 1L-26 -5L-30 -9L-18 -5L18 -5L18 5L-22 5L-28 7Z" fill="#8a5f35"/>
+    <path d="M16 -8L25 -8L25 8L16 8Z" fill="#b5741c"/>
+  </g>
+  <!-- blade and splintered shaft -->
+  <g transform="translate(66 68) rotate(-38)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#oar" fill="#8a5f35"/>
+    <path d="M-64 0C-56 16 -34 20 -14 8L-4 5L30 5L30 1L-64 0Z" fill="#b0956a" stroke="none"/>
+    <path d="M-15 -7L-15 7M-22 -10L-22 10" fill="none" stroke="#152461" stroke-width="4" stroke-linecap="butt"/>
+    <path d="M-58 0L-30 0" fill="none" stroke-width="3"/>
+    <use href="#oar" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="torso" d="M55 62C50 74 53 92 55 105L82 105C84 92 88 74 83 62C76 57 62 57 55 62Z"/>
+    <path id="head" d="M49 34C49 19 57 10 69 10C82 10 89 19 89 32C89 36 93 39 92 42C91 44 88 44 88 46C88 55 80 60 69 60C56 60 49 49 49 34Z"/>
+    <path id="cap" d="M89 28C80 23 70 23 62 26C61 31 58 34 53 36C52 42 53 46 54 51C50 46 49 40 49 34C49 19 57 10 69 10C81 10 88 18 89 28Z"/>
+    <!-- loose end of the papyrus behind the shoulder -->
+    <g id="loose" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 65C47 58 37 71 23 62L17 76C31 86 46 75 60 84Z" fill="#ecc98a"/>
+      <path d="M29 70L31.500 74L35 70L38 74M46 70L45 76" fill="none" stroke="#152461" stroke-width="3.500"/>
+    </g>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- torso -->
+      <use href="#torso" fill="#f3e6c4"/>
+      <path d="M55 62C50 74 53 92 55 105L67 105C62 96 61 84 63 70Z" fill="#dcc797" stroke="none"/>
+      <use href="#torso" fill="none"/>
+      <path d="M53 90C62 95 74 96 84 91M55 99C62 103 74 103 83 99" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- papyrus sash with ink marks -->
+      <path d="M53 72L63 60L88 80L85 98Z" fill="#ecc98a"/>
+      <path d="M62 74L67 68M70 80L75 73M78 86L82 80" fill="none" stroke="#152461" stroke-width="4"/>
+      <!-- lapis collar -->
+      <path d="M53 61C57 74 81 74 85 61C78 55 60 55 53 61Z" fill="#2746a8"/>
+      <path d="M59 65C64 70 75 70 80 65" fill="none" stroke="#4f7be0" stroke-width="3"/>
+      <!-- head -->
+      <use href="#head" fill="#f3e6c4"/>
+      <path d="M49 34C49 49 56 59 67 60C61 54 58 46 58 36Z" fill="#dcc797" stroke="none"/>
+      <use href="#head" fill="none"/>
+      <path d="M56 52C65 56 78 55 87 49" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- eye in the gap of the wraps -->
+      <path d="M60 30C68 27 81 28 90 33L91 42C79 45 68 44 60 41Z" fill="#1a1224" stroke="none"/>
+      <path d="M67 36C72 30 81 31 87 36C81 41 72 41 67 36Z" fill="#4f7be0" stroke="none"/>
+      <circle cx="78" cy="36" r="3.2" fill="#ffffff" stroke="none"/>
+      <!-- close cap of lapis -->
+      <use href="#cap" fill="#2746a8"/>
+      <path d="M62 11C54 14 49 22 49 34C49 40 50 46 54 51C53 46 52 42 53 36C54 27 57 18 62 11Z" fill="#152461" stroke="none"/>
+      <use href="#cap" fill="none"/>
+      <path d="M74 15C79 16 82 18 84 22" fill="none" stroke="#4f7be0" stroke-width="4"/>
+      <!-- reed pen behind the ear -->
+      <path d="M56 44L28.500 21.500C25 18.500 23 14 22 9C27 9.500 31 11 34 14L62 37Z" fill="#cf9f62"/>
+      <path d="M29.500 19.500C27 17.500 25.500 14.500 24.500 11.500C28 12.500 30.500 13.500 33 16Z" fill="#4f7be0" stroke="none"/>
+      <!-- ear -->
+      <path d="M53 39C58 34 65 38 63 45C62 51 55 53 54 48Z" fill="#f3e6c4"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-7 -20L7 -20L8 -4C14 -4 17 -1 17 4L-7 4Z" fill="#dcc797"/>
+      <path d="M-5 -8L7 -9" stroke="#b0956a" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#loose"/>
+  <use href="#leg" transform="translate(61 114)"/>
+  <use href="#leg" transform="translate(78 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#loose" transform="translate(0 -3) rotate(8 58 74)"/>
+    <use href="#leg" transform="translate(75 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(58 112.5) rotate(16)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

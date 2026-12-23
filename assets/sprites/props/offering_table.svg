@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- foot -->
+    <path d="M52 80L76 80C75 95 80 107 90 117L38 117C48 107 53 95 52 80Z" fill="#6d6a80"/>
+    <path d="M54 84L63 84C63 98 59 109 53 115L43 115C51 106 54 96 54 84Z" fill="#3f3c52" stroke="none"/>
+    <!-- table -->
+    <path d="M12 68L116 68L116 81C100 94 28 94 12 81Z" fill="#3f3c52"/>
+    <ellipse cx="64" cy="68" rx="52" ry="12.500" fill="#6d6a80"/>
+    <!-- tall loaf and a round one -->
+    <path d="M22 66C20 48 26 32 33 26C41 32 47 48 45 67C38 72 28 71 22 66Z" fill="#8a5f35"/>
+    <path d="M33 26C41 32 47 48 45 67C42 69 39 70 35 70C40 56 39 40 33 26Z" fill="#b0956a" stroke="none"/>
+    <path d="M33 26C41 32 47 48 45 67C38 72 28 71 22 66C20 48 26 32 33 26Z" fill="none"/>
+    <!-- jar -->
+    <path d="M53 70C44 60 47 47 57 42L56 30L74 30L73 42C83 47 86 60 77 70C70 74 60 74 53 70Z" fill="#14605f"/>
+    <path d="M50 55C58 59 72 59 80 55" fill="none" stroke="#b5741c" stroke-width="4" stroke-linecap="butt"/>
+    <!-- grapes -->
+    <path d="M98 54L104 41" fill="none" stroke-width="10"/>
+    <path d="M98 54L104 41" fill="none" stroke="#4f7d1e" stroke-width="4"/>
+    <g fill="#4b2a63" stroke-width="3.500">
+      <circle cx="104" cy="58" r="6"/>
+      <circle cx="93" cy="56" r="6"/>
+      <circle cx="99" cy="65" r="6"/>
+      <circle cx="88" cy="65" r="6"/>
+      <circle cx="93" cy="73" r="6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A small copy of the cracked canopic jar. It leans into its flight. -->
+  <defs>
+    <path id="jar" d="M21 30C13 34 9 40 10 46C11 52 16 55 23 55L41 55C48 55 53 52 54 46C55 40 51 34 43 30Z"/>
+    <clipPath id="in"><use href="#jar"/></clipPath>
+  </defs>
+  <g transform="rotate(20 32 32)" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#jar" fill="#f3e6c4" stroke="none"/>
+    <g clip-path="url(#in)" stroke="none">
+      <path d="M22 28C15 38 17 50 28 58L6 58L6 28Z" fill="#b0956a"/>
+    </g>
+    <use href="#jar" fill="none"/>
+    <path d="M37 30L28 38L37 42L31 51L46 41L38 37L45 30Z" fill="#7fe3cf" stroke-width="3"/>
+    <!-- lid -->
+    <path d="M36 11L44 11C46 14 46 16 47 17L50 21L47 23C47 27 44 28 40 28L34 28Z" fill="#cf9f62"/>
+    <path d="M20 27C16 18 18 9 27 7C35 5 42 7 44 11C38 11 36 14 37 18L38 27Z" fill="#2746a8"/>
+    <path d="M20.5 15L36 11.5M20.5 22L36 19" stroke="#f4b83a" stroke-width="3.5" stroke-linecap="butt"/>
+    <path d="M20 26L44 26L45 32L19 32Z" fill="#dcc797" stroke-width="3"/>
+  </g>
+</svg>

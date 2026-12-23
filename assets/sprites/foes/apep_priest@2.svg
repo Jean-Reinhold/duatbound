@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="foot" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round">
+      <path d="M-7 -12L5 -12L6 -4C12 -4 16 -1 16 3L-7 3Z" fill="#3f3c52"/>
+    </g>
+    <path id="cloth" d="M40 56C30 74 24 92 22 108L34 112L44 107L56 112L68 107L78 112L88 107C87 90 84 72 76 56Z"/>
+    <path id="hood" d="M36 66C28 47 34 27 52 17C58 14 60 12 62 8C72 10 84 20 88 33C90 44 86 58 78 66C64 72 48 72 36 66Z"/>
+    <g id="priest" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#cloth" fill="#4b2a63"/>
+      <path d="M40 56C30 74 24 92 22 108L34 112L42 108C42 92 46 74 54 56Z" fill="#2a1640" stroke="none"/>
+      <path d="M62 78L61 104M74 78L76 105" fill="none" stroke="#2a1640" stroke-width="4"/>
+      <use href="#cloth" fill="none"/>
+      <!-- hood -->
+      <use href="#hood" fill="#4b2a63"/>
+      <path d="M36 66C28 47 34 27 52 17C58 14 60 12 62 8C64 8.500 66 9.500 68 11C52 26 44 46 50 70C45 69 40 68 36 66Z" fill="#2a1640" stroke="none"/>
+      <path d="M72 16C78 20 83 26 85 33" fill="none" stroke="#8a5cb0" stroke-width="4"/>
+      <use href="#hood" fill="none"/>
+      <path d="M66 28C76 26 86 34 87 44C86 54 80 60 72 61C62 56 59 38 66 28Z" fill="#1a1224"/>
+      <!-- eye -->
+      <path d="M66 44C70 37 80 37 85 43C80 50 70 50 66 44Z" fill="#d3f07a" stroke="none"/>
+      <circle cx="77" cy="43.500" r="3" fill="#1a1224" stroke="none"/>
+    </g>
+    <g id="staff" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M113 27C116 29 118 32 118 37" fill="none" stroke-width="8"/>
+      <path d="M113 27C116 29 118 32 118 37" fill="none" stroke="#c9402f" stroke-width="3"/>
+      <path d="M103 114L103 44C103 36 94 34 95 24C96 13 106 8 114 12C120 15 122 21 121 26L111 28C109 30 112 36 111 44L111 114Z" fill="#9bd13b"/>
+      <path d="M103 114L103 44C103 36 94 34 95 24C95 21 96 18 98 16C99 26 107 32 107 42L107 114Z" fill="#4f7d1e" stroke="none"/>
+      <path d="M103 60L111 56M103 98L111 94M103 108L111 104" fill="none" stroke="#4f7d1e" stroke-width="3.500"/>
+      <path d="M103 114L103 44C103 36 94 34 95 24C96 13 106 8 114 12C120 15 122 21 121 26L111 28C109 30 112 36 111 44L111 114Z" fill="none"/>
+      <circle cx="110" cy="19" r="3" fill="#c9402f" stroke="none"/>
+      <!-- sleeve and hand -->
+      <path d="M66 66C78 66 90 70 98 76L96 90C84 94 72 92 62 86Z" fill="#8a5cb0"/>
+      <path d="M62 86C72 92 84 94 96 90L97 84C86 86 74 84 63 78Z" fill="#4b2a63" stroke="none"/>
+      <path d="M66 66C78 66 90 70 98 76L96 90C84 94 72 92 62 86Z" fill="none"/>
+      <path d="M98 74L112 73C116 76 116 86 112 88L97 89Z" fill="#cf9f62"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#foot" transform="translate(42 114)"/>
+  <use href="#foot" transform="translate(70 114)"/>
+  <use href="#priest"/>
+  <use href="#staff"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#foot" transform="translate(64 111) rotate(-16)"/>
+    <use href="#foot" transform="translate(50 113)"/>
+    <use href="#priest" transform="translate(0 -1)"/>
+    <use href="#staff" transform="translate(-1 -2)"/>
+  </g>
+</svg>

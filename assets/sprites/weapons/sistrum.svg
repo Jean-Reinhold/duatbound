@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="hoop" d="M56 44C76 30 115 32 115 64C115 96 76 98 56 84"/>
+    <path id="rods" d="M68 25L75 25L75 103L68 103M86 23L93 23L93 105L86 105"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none">
+      <!-- rods with bent ends -->
+      <use href="#rods" stroke-width="12"/>
+      <use href="#rods" stroke="#c9c3cf" stroke-width="5"/>
+      <!-- hoop -->
+      <use href="#hoop" stroke-width="16"/>
+      <use href="#hoop" stroke="#b5741c" stroke-width="7.5"/>
+      <use href="#hoop" stroke="#f4b83a" stroke-width="5" transform="translate(.8 -1.2)"/>
+    </g>
+    <!-- rings that slide on the rods -->
+    <circle cx="75" cy="56" r="6.5" fill="#ffe08a"/>
+    <circle cx="93" cy="73" r="6.5" fill="#ffe08a"/>
+    <!-- Hathor: cow ears, wig and face. The top of the head is to the right. -->
+    <path d="M46 48C36 44 30 34 33 25C44 27 54 34 56 46Z" fill="#f4b83a"/>
+    <path d="M46 80C36 84 30 94 33 103C44 101 54 94 56 82Z" fill="#b5741c"/>
+    <path d="M30 48C36 40 50 38 60 40C66 54 66 74 60 88C50 90 36 88 30 80Z" fill="#2746a8"/>
+    <path d="M27 64C28 54 40 49 54 51C58 58 58 70 54 77C40 79 28 74 27 64Z" fill="#f4b83a" stroke-width="4"/>
+    <path d="M48 54C51 57 51 60 48 62C45 60 45 57 48 54ZM48 66C51 68 51 71 48 74C45 71 45 68 48 66Z" fill="#1a1224" stroke-width="2"/>
+    <path d="M36 61L36 67" stroke="#7d1f22" stroke-width="4"/>
+    <!-- handle -->
+    <path d="M13 56L28 56L28 72L13 72C6 72 6 56 13 56Z" fill="#2aa79b"/>
+    <path d="M13 58L26 58L26 63L11 63Z" fill="#7fe3cf" stroke="none"/>
+    <path d="M20 58L20 70" stroke="#f4b83a" stroke-width="4" stroke-linecap="butt"/>
+  </g>
+</svg>

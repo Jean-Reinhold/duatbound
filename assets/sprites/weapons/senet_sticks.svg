@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Four throw sticks. Two show the flat light side, two the round dark side. -->
+  <defs>
+    <path id="stick" d="M-29 -7.5L62 -7.5C71 -7.5 71 7.5 62 7.5L-29 7.5C-38 7.5 -38 -7.5 -29 -7.5Z"/>
+    <clipPath id="in"><use href="#stick"/></clipPath>
+    <g id="light">
+      <use href="#stick" fill="#f3e6c4" stroke="none"/>
+      <path d="M-40 2L74 2L74 9L-40 9Z" fill="#dcc797" stroke="none" clip-path="url(#in)"/>
+      <path d="M46 -5L46 5M55 -5L55 5" stroke-width="4"/>
+      <use href="#stick" fill="none"/>
+    </g>
+    <g id="dark">
+      <use href="#stick" fill="#8a5f35" stroke="none"/>
+      <path d="M-40 -9L74 -9L74 -1L-40 -1Z" fill="#cf9f62" stroke="none" clip-path="url(#in)"/>
+      <use href="#stick" fill="none"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#dark" transform="translate(46 86) rotate(13)"/>
+    <use href="#light" transform="translate(48 71.5) rotate(4.5)"/>
+    <use href="#dark" transform="translate(48 56.5) rotate(-4.5)"/>
+    <use href="#light" transform="translate(46 42) rotate(-13)"/>
+    <!-- cord -->
+    <path d="M37 31L53 29L53 99L37 97Z" fill="#c9402f"/>
+    <path d="M39 48L51 45M39 65L51 62M39 82L51 79" stroke="#7d1f22" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <g id="panel">
+      <path d="M-15 66L15 66L15 102L-15 102Z" fill="#2746a8"/>
+      <!-- sign of life -->
+      <path d="M0 86C-8 80 -7 71 0 71C7 71 8 80 0 86ZM-8 87L8 87M0 87L0 97" fill="none" stroke="#ffe08a"/>
+    </g>
+    <path id="lid" d="M11 54C9 30 24 15 64 15C104 15 119 30 117 54Z"/>
+    <clipPath id="in"><use href="#lid"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- box -->
+    <path d="M18 106L32 106L32 117L18 117ZM96 106L110 106L110 117L96 117Z" fill="#b5741c"/>
+    <path d="M14 54L114 54L112 110L16 110Z" fill="#f3e6c4"/>
+    <path d="M16 56L25 56L25 108L18 108Z" fill="#dcc797" stroke="none"/>
+    <use href="#panel" x="42"/>
+    <use href="#panel" x="86"/>
+    <!-- barrel lid -->
+    <use href="#lid" fill="#c9402f" stroke="none"/>
+    <g clip-path="url(#in)" stroke="none">
+      <path d="M50 10C86 14 104 24 110 50L122 50L122 10Z" fill="#f0785a"/>
+      <path d="M36 10L30 54M92 10L98 54" stroke="#f4b83a" stroke-width="9"/>
+    </g>
+    <use href="#lid" fill="none"/>
+    <path d="M8 46L120 46L120 58L8 58Z" fill="#f4b83a"/>
+    <path d="M64 48L118 48L118 51L64 51Z" fill="#ffe08a" stroke="none"/>
+    <!-- knobs and cord -->
+    <path d="M64 38L64 74" stroke-width="9.5"/>
+    <path d="M64 38L64 74" stroke="#f3e6c4" stroke-width="4.5"/>
+    <circle cx="64" cy="34" r="10" fill="#f4b83a"/>
+    <circle cx="66.5" cy="31" r="3.5" fill="#fff6dc" stroke="none"/>
+    <circle cx="64" cy="74" r="8" fill="#f4b83a"/>
+  </g>
+</svg>

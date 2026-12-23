@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- the giant scale, tip at the left as on the coils of Apep -->
+    <path id="scale" d="M-58 0C-46 -20 -24 -32 2 -32L30 -30L30 30L2 32C-24 32 -46 20 -58 0Z"/>
+    <!-- neighbours, torn off at the right -->
+    <path id="over" d="M-6 -22C4 -38 20 -46 40 -46L52 -44L46 -35L57 -28L48 -17L56 -8L47 0C24 0 6 -8 -6 -22Z"/>
+    <path id="under" d="M-6 22C6 8 24 0 47 0L55 9L46 17L54 27L44 34L48 43L36 45C18 45 4 37 -6 22Z"/>
+  </defs>
+  <g transform="translate(63 68) rotate(-14) scale(.97)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- thickness of the hide -->
+    <path d="M-58 0C-46 20 -24 32 2 32C10 41 22 45 36 45L48 43L47 54L36 56C20 56 8 51 0 42C-26 42 -48 30 -58 10Z" fill="#2a1640"/>
+    <use href="#scale" fill="#4b2a63"/>
+    <path d="M-58 0C-46 20 -24 32 2 32L30 30L30 2C0 6 -30 6 -58 0Z" fill="#2a1640" stroke="none"/>
+    <path d="M-40 -13C-28 -21 -16 -25 -2 -25" fill="none" stroke="#8a5cb0" stroke-width="5"/>
+    <use href="#scale" fill="none"/>
+    <use href="#over" fill="#4b2a63"/>
+    <path d="M-6 -22C6 -8 24 0 47 0L56 -8L50 -15C30 -14 10 -16 -6 -22Z" fill="#2a1640" stroke="none"/>
+    <path d="M12 -33C20 -38 28 -40 38 -40" fill="none" stroke="#8a5cb0" stroke-width="5"/>
+    <use href="#over" fill="none"/>
+    <use href="#under" fill="#4b2a63"/>
+    <path d="M-6 22C4 37 18 45 36 45L48 43L44 34L50 29C30 30 10 28 -6 22Z" fill="#2a1640" stroke="none"/>
+    <path d="M12 12C20 8 28 6 38 6" fill="none" stroke="#8a5cb0" stroke-width="5"/>
+    <use href="#under" fill="none"/>
+  </g>
+</svg>

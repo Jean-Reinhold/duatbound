@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="loop" d="M22 106C22 96 36 94 62 94C88 94 104 96 104 106C104 116 88 118 62 118C36 118 22 116 22 106Z"/>
+    <path id="hood" d="M48 94C48 82 27 73 27 52C27 35 42 25 60 25C78 25 93 35 93 52C93 73 74 82 74 94Z"/>
+    <g id="cobra" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- tail -->
+      <path d="M30 113C17 113 9 105 8 92C16 98 24 101 34 100Z" fill="#f4b83a"/>
+      <!-- lower and upper loop -->
+      <use href="#loop" fill="#f4b83a"/>
+      <path d="M22 106C22 116 36 118 62 118C88 118 104 116 104 106C92 113 40 113 22 106Z" fill="#b5741c" stroke="none"/>
+      <use href="#loop" fill="none"/>
+      <path d="M34 92C34 84 46 82 62 82C78 82 90 84 90 92C90 100 78 102 62 102C46 102 34 100 34 92Z" fill="#f4b83a"/>
+      <path d="M37 95C46 99 78 99 87 95C84 100 74 100 62 100C50 100 40 100 37 95Z" fill="#b5741c" stroke="none"/>
+      <!-- hood with two red panels -->
+      <use href="#hood" fill="#f4b83a"/>
+      <path d="M48 94C48 82 27 73 27 52C27 42 32 35 40 30C36 44 40 66 54 78L56 94Z" fill="#b5741c" stroke="none"/>
+      <path d="M36 52C36 42 42 37 50 35L51 70C43 66 36 61 36 52Z" fill="#c9402f" stroke="none"/>
+      <path d="M85 52C85 42 79 37 72 35L71 70C78 66 85 61 85 52Z" fill="#c9402f" stroke="none"/>
+      <!-- throat -->
+      <path d="M51 34L72 34C73 60 70 78 72 94L51 94C52 78 50 60 51 34Z" fill="#ffe08a" stroke="none"/>
+      <path d="M52 48L71 48M52 59L70.500 59M53 70L70 70M53 81L70 81" fill="none" stroke-width="3.500"/>
+      <use href="#hood" fill="none"/>
+    </g>
+    <g id="eye">
+      <path d="M61 22C65 15 76 15 81 21C76 28 65 28 61 22Z" fill="#fff6dc" stroke="#1a1224" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="72" cy="21.500" r="3.300" fill="#c9402f"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#cobra"/>
+  <g stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 27C39 14 52 7 67 9C80 10 91 16 94 24C96 31 92 35 85 36L64 41C50 42 41 37 40 27Z" fill="#ffe08a"/>
+    <path d="M40 27C41 37 50 42 64 41L85 36C92 35 96 31 94 24C82 34 56 34 45 14C41 17.500 39.500 22 40 27Z" fill="#f4b83a" stroke="none"/>
+    <path d="M40 27C39 14 52 7 67 9C80 10 91 16 94 24C96 31 92 35 85 36L64 41C50 42 41 37 40 27Z" fill="none"/>
+    <path d="M94 27C87 31 79 32 72 32" fill="none" stroke-width="3.500"/>
+  </g>
+  <use href="#eye"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#cobra"/>
+    <g stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- open mouth -->
+      <path d="M46 34L92 24L84 50L56 46Z" fill="#c9402f"/>
+      <path d="M43 30C49 40 58 42 66 42L83 49C86 54 82 58 76 56L60 51C48 49 42 41 43 30Z" fill="#f4b83a"/>
+      <!-- fire -->
+      <path d="M78 38C86 36 90 29 97 27C101 25 103 19 102 13C109 17 112 22 111 27C114 26 116 23 116 20C122 28 122 39 116 45C107 52 91 48 78 38Z" fill="#f0785a"/>
+      <path d="M88 38C95 36 99 33 104 31C107 30 109 33 110 35C112 35 113 34 114 33C116 38 113 42 109 43C102 45 95 42 88 38Z" fill="#ffe08a" stroke="none"/>
+      <path d="M40 26C39 13 52 6 67 8C80 9 90 14 93 21C95 27 91 30 85 29L70 30C62 34 42 38 40 26Z" fill="#ffe08a"/>
+      <path d="M40 26C42 38 62 34 70 30L78 29.500C64 30 52 26 45 13C41 16.500 39.500 21 40 26Z" fill="#f4b83a" stroke="none"/>
+      <path d="M40 26C39 13 52 6 67 8C80 9 90 14 93 21C95 27 91 30 85 29L70 30C62 34 42 38 40 26Z" fill="none"/>
+    </g>
+    <use href="#eye" transform="translate(0 -2)"/>
+  </g>
+</svg>

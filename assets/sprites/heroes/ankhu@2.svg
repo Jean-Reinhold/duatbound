@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- loose end at the back of the head -->
+      <path d="M46 34C34 30 26 36 18 30C20 40 30 44 45 43Z" fill="#dcc797"/>
+      <!-- torso -->
+      <path d="M46 62C40 74 42 92 48 104L82 104C88 90 90 74 84 62C74 56 56 56 46 62Z" fill="#f3e6c4"/>
+      <path d="M46 62C40 74 42 92 48 104L60 104C54 90 53 74 58 58C53 58 49 60 46 62Z" fill="#dcc797" stroke="none"/>
+      <path d="M44 88C56 95 74 95 86 87M46 98C58 104 72 104 83 97" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- crossed arms -->
+      <path d="M46 68L78 84C84 87 88 80 83 76L54 61Z" fill="#dcc797"/>
+      <path d="M86 68L56 85C50 88 46 81 51 77L78 61Z" fill="#f3e6c4"/>
+      <path d="M62 71L68 79M70 66L76 74" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- collar -->
+      <path d="M46 62C54 72 76 72 85 62C80 56 52 56 46 62Z" fill="#f4b83a"/>
+      <path d="M52 64C60 69 72 69 79 64" fill="none" stroke="#2aa79b" stroke-width="3.5"/>
+      <!-- head -->
+      <path d="M44 36C44 20 54 10 68 10C82 10 90 20 90 33C90 37 94 40 93 43C92 45 89 45 89 47C89 56 80 62 68 62C53 62 44 52 44 36Z" fill="#f3e6c4"/>
+      <path d="M44 36C44 20 54 10 68 10C58 16 54 26 55 38C56 50 60 57 66 62C52 61 44 52 44 36Z" fill="#dcc797" stroke="none"/>
+      <path d="M52 19C62 24 76 23 86 18M45 45C56 54 74 56 88 50M60 11C58 17 60 21 64 23" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- eye in the gap of the wraps -->
+      <path d="M58 29C68 26 82 27 91 32L92 41C80 44 68 43 57 39Z" fill="#1a1224" stroke="none"/>
+      <path d="M68 35C73 29 82 30 88 35C82 40 73 40 68 35Z" fill="#7fe3cf" stroke="none"/>
+      <circle cx="79" cy="35" r="3.2" fill="#ffffff" stroke="none"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 -20L8 -20L9 -4C15 -4 19 -1 19 4L-8 4Z" fill="#dcc797"/>
+      <path d="M-7 -8L8 -9" stroke="#b0956a" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#leg" transform="translate(51 114)"/>
+  <use href="#leg" transform="translate(77 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#leg" transform="translate(74 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(55 113) rotate(16)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

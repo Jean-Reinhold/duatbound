@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A torn strip with a curl at one end. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M43 26C39 18 31 18 28 21C26 25 30 27 37 28C50 31 60 38 58 54L51 51L45 58L38 51C41 45 34 44 25 42C11 39 4 29 9 18C15 7 34 5 46 14Z" fill="#f3e6c4"/>
+    <path d="M9 18C15 7 34 5 46 14L43 26C39 18 31 16 24 18C16 20 11 24 9 30C7 26 7 22 9 18Z" fill="#dcc797"/>
+    <path d="M17 32C26 37 44 34 48 46" fill="none" stroke="#b0956a" stroke-width="3.5"/>
+  </g>
+</svg>

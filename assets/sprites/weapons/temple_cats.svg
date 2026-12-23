@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The strip holds the raised tail at the left. -->
+  <defs>
+    <path id="tail" d="M42 98C24 102 13 90 14 74C15 62 22 56 27 60"/>
+    <path id="cat" d="M63 32L64 10C71 12 76 16 79 20L87 19L96 9C99 16 99 23 98 28C102 32 105 36 104 40C102 46 96 48 92 48C95 58 98 70 98 82L98 98C104 98 108 101 108 106L44 106C33 100 31 86 37 75C43 64 58 58 63 48C61 43 61 37 63 32Z"/>
+    <clipPath id="bronze"><use href="#cat"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none">
+      <use href="#tail" stroke-width="16"/>
+      <use href="#tail" stroke="#8a5f35" stroke-width="7.5"/>
+      <use href="#tail" stroke="#b5741c" stroke-width="5" transform="translate(1 -1)"/>
+    </g>
+    <!-- base -->
+    <path d="M32 106L112 106L112 119L32 119Z" fill="#2746a8"/>
+    <path d="M36 112L108 112" stroke="#f4b83a" stroke-width="4" stroke-linecap="butt"/>
+    <!-- cat -->
+    <use href="#cat" fill="#b5741c" stroke="none"/>
+    <g clip-path="url(#bronze)" stroke="none">
+      <path d="M86 46C90 60 92 74 90 106L112 106L112 8L92 8C94 24 98 40 86 46Z" fill="#f4b83a"/>
+      <path d="M60 48C44 62 40 86 56 108L28 108L28 60Z" fill="#8a5f35"/>
+    </g>
+    <use href="#cat" fill="none"/>
+    <path d="M60 104C78 104 80 86 68 80M82 78L82 104" fill="none" stroke-width="4"/>
+    <!-- collar -->
+    <path d="M63 47C72 54 84 54 92 48L95 57C84 64 68 62 57 54Z" fill="#c9402f"/>
+    <!-- eye and earring -->
+    <path d="M81 34C84 29 92 29 96 33C92 38 85 38 81 34Z" fill="#7fe3cf" stroke-width="3.5"/>
+    <circle cx="90" cy="33.5" r="2.4" fill="#1a1224" stroke="none"/>
+    <circle cx="60" cy="28" r="6" fill="none" stroke-width="7.5"/>
+    <circle cx="60" cy="28" r="6" fill="none" stroke="#ffe08a" stroke-width="3.5"/>
+  </g>
+</svg>

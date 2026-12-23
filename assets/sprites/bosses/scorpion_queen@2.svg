@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- one joint of the tail, light on the right -->
+    <g id="seg">
+      <path d="M-15 -15C-20 -6 -20 6 -15 15L15 15C20 6 20 -6 15 -15Z" fill="#c9402f" stroke="none"/>
+      <path d="M6 -15L15 -15C20 -6 20 6 15 15L6 15C11 6 11 -6 6 -15Z" fill="#f0785a" stroke="none"/>
+      <path d="M-15 -15C-20 -6 -20 6 -15 15L-7 15C-11 6 -11 -6 -7 -15Z" fill="#7d1f22" stroke="none"/>
+      <path d="M-17 10L17 10" fill="none" stroke="#f4b83a" stroke-width="5" stroke-linecap="butt"/>
+      <path d="M-15 -15C-20 -6 -20 6 -15 15L15 15C20 6 20 -6 15 -15Z" fill="none"/>
+    </g>
+    <g id="sting">
+      <path d="M-15 12C-22 -4 -14 -20 2 -20C12 -20 20 -28 22 -42C34 -22 30 2 15 12Z" fill="#f4b83a" stroke="none"/>
+      <path d="M-15 12C-22 -4 -14 -20 2 -20C-6 -12 -8 0 -4 12Z" fill="#b5741c" stroke="none"/>
+      <path d="M-15 12C-22 -4 -14 -20 2 -20C12 -20 20 -28 22 -42C34 -22 30 2 15 12Z" fill="none"/>
+    </g>
+    <g id="claw">
+      <path d="M0 0C-4 -20 10 -36 34 -36C52 -36 64 -28 70 -14C58 -20 46 -20 36 -12C32 -6 36 0 42 2C50 4 58 4 66 0C62 16 46 28 26 24C10 20 2 12 0 0Z" fill="#c9402f" stroke="none"/>
+      <path d="M12 -28C28 -40 58 -40 70 -14C56 -28 34 -32 12 -28Z" fill="#f0785a" stroke="none"/>
+      <path d="M0 0C2 12 10 20 26 24C46 28 62 16 66 0C54 14 36 16 22 10C12 6 4 4 0 0Z" fill="#7d1f22" stroke="none"/>
+      <path d="M0 0C-4 -20 10 -36 34 -36C52 -36 64 -28 70 -14C58 -20 46 -20 36 -12C32 -6 36 0 42 2C50 4 58 4 66 0C62 16 46 28 26 24C10 20 2 12 0 0Z" fill="none"/>
+    </g>
+    <g id="farclaw">
+      <path d="M0 0C-4 -20 10 -36 34 -36C52 -36 64 -28 70 -14C58 -20 46 -20 36 -12C32 -6 36 0 42 2C50 4 58 4 66 0C62 16 46 28 26 24C10 20 2 12 0 0Z" fill="#7d1f22" stroke="none"/>
+      <path d="M12 -28C28 -40 58 -40 70 -14C56 -28 34 -32 12 -28Z" fill="#c9402f" stroke="none"/>
+      <path d="M0 0C-4 -20 10 -36 34 -36C52 -36 64 -28 70 -14C58 -20 46 -20 36 -12C32 -6 36 0 42 2C50 4 58 4 66 0C62 16 46 28 26 24C10 20 2 12 0 0Z" fill="none"/>
+    </g>
+    <!-- one plate of the back, the next plate covers its right end -->
+    <g id="plate">
+      <path d="M58 -26C50 -35 38 -39 26 -38C8 -32 -2 -16 0 6C2 24 12 32 30 34C42 35 52 32 58 26Z" fill="#c9402f" stroke="none"/>
+      <path d="M58 -26C50 -35 38 -39 26 -38C16 -34 10 -29 6 -22C20 -30 38 -30 58 -16Z" fill="#f0785a" stroke="none"/>
+      <path d="M0 6C2 24 12 32 30 34C42 35 52 32 58 26L58 16C34 22 12 18 0 6Z" fill="#7d1f22" stroke="none"/>
+      <path d="M31 -32C17 -24 10 -8 12 10C13 18 16 24 22 29" fill="none" stroke="#f4b83a" stroke-width="5"/>
+      <path d="M58 -26C50 -35 38 -39 26 -38C8 -32 -2 -16 0 6C2 24 12 32 30 34C42 35 52 32 58 26" fill="none"/>
+    </g>
+    <g id="back">
+      <use href="#plate" transform="translate(40 178) scale(.8)"/>
+      <use href="#plate" transform="translate(62 174) scale(.95)"/>
+      <use href="#plate" transform="translate(92 172)"/>
+      <use href="#plate" transform="translate(124 174) scale(.94)"/>
+    </g>
+    <!-- front of the body with the ring that the woman grows from -->
+    <g id="front">
+      <path d="M160 142C152 152 150 166 152 182C154 196 166 203 180 201C194 199 202 188 200 176C198 162 194 150 200 140Z" fill="#c9402f" stroke="none"/>
+      <path d="M152 182C154 196 166 203 180 201C194 199 202 188 200 176C190 190 168 194 152 182Z" fill="#7d1f22" stroke="none"/>
+      <path d="M156 148C152 158 150 168 152 182C154 196 166 203 180 201C194 199 202 188 200 176C199 164 197 154 200 146" fill="none"/>
+      <path d="M154 146C168 156 188 156 203 142" fill="none" stroke-width="15"/>
+      <path d="M154 146C168 156 188 156 203 142" fill="none" stroke="#f4b83a" stroke-width="6"/>
+    </g>
+    <g id="legs" fill="#c9402f" stroke-width="5.5">
+      <path d="M74 188L44 194L28 212L24 236L40 216L54 206L74 204Z"/>
+      <path d="M106 194L80 198L68 212L68 236L82 216L106 210Z"/>
+      <path d="M126 194L148 200L158 214L156 236L144 216L124 210Z"/>
+      <path d="M152 190L178 196L192 212L196 236L182 218L170 208L152 206Z"/>
+    </g>
+    <g id="queen">
+      <!-- veil down the back -->
+      <path d="M156 50C140 60 142 80 138 98C134 120 116 134 86 140C95 147 98 156 97 167C116 160 136 164 152 176L170 140L172 70Z" fill="#dcc797" stroke="none"/>
+      <path d="M138 98C134 120 116 134 86 140C95 147 98 156 97 167C100 166 103 165 106 164.5C108 156 106 150 102 146C126 142 142 128 146 112Z" fill="#b0956a" stroke="none"/>
+      <path d="M100 164C117 158 137 162 152 173" fill="none" stroke="#f4b83a" stroke-width="7" stroke-linecap="butt"/>
+      <path d="M156 50C140 60 142 80 138 98C134 120 116 134 86 140C95 147 98 156 97 167C116 160 136 164 152 176L170 140" fill="none"/>
+      <!-- dress -->
+      <path d="M154 108C152 124 160 134 157 154L196 152C190 138 204 128 200 108Z" fill="#7d1f22"/>
+      <!-- sheer veil from the crown to the breast -->
+      <path d="M148 50C140 70 146 94 138 114C158 128 192 130 216 118C210 102 212 84 206 68C204 60 203 54 199 48C184 40 162 40 148 50Z" fill="#f3e6c4" stroke="none"/>
+      <path d="M152 52C146 70 150 94 146 114L164 118C164 100 158 86 158 72C158 62 162 54 170 48Z" fill="#dcc797" stroke="none"/>
+      <path d="M164 56C174 48 190 48 195 54C196 60 197 64 202 71C203 74 199 75 198 77C200 79 200 82 198 84C199 88 197 95 188 95C184 96 183 102 188 122L162 122C167 102 159 86 159 72C159 64 160 60 164 56Z" fill="#ecc98a" stroke="none"/>
+      <path d="M190 80C194 77 199 79 201 81C198 86 193 85 190 80Z" fill="#c9402f" stroke="none"/>
+      <path d="M140 111C160 124 192 126 214 115" fill="none" stroke="#f4b83a" stroke-width="7" stroke-linecap="butt"/>
+      <path d="M148 50C140 70 146 94 138 114C158 128 192 130 216 118C210 102 212 84 206 68C204 60 203 54 199 48C184 40 162 40 148 50Z" fill="none"/>
+      <!-- eye -->
+      <path d="M156 60C170 52 188 52 200 66C190 73 170 73 156 60Z" fill="#1a1224" stroke="none"/>
+      <path d="M171 63C178 58 188 59 193 65C187 69 178 69 171 63Z" fill="#fff6dc" stroke="none"/>
+      <circle cx="184" cy="64" r="3.5" fill="#c9402f" stroke="none"/>
+      <!-- crown: a red disk held by two pincers -->
+      <circle cx="173" cy="23" r="11" fill="#c9402f"/>
+      <path d="M164 42C148 34 146 16 160 8C158 18 160 28 172 36ZM184 40C200 32 200 14 186 7C188 17 186 27 174 35Z" fill="#f4b83a" stroke-width="5.5"/>
+      <path d="M150 56C162 42 184 38 200 50L198 40C184 32 162 34 148 46Z" fill="#f4b83a"/>
+    </g>
+    <!-- arm raised with an open hand -->
+    <g id="arm">
+      <path d="M198 124L218 134L230 110" fill="none" stroke-width="20"/>
+      <path d="M198 124L218 134L230 110" fill="none" stroke="#cf9f62" stroke-width="9"/>
+      <path d="M222 106C212 101 208 92 212 88C216 85 220 90 224 94C222 82 222 72 228 71C231 70 233 73 234 76C236 71 242 72 243 78C245 92 242 104 236 112Z" fill="#cf9f62" stroke-width="5.5"/>
+      <path d="M234 78L234 92" fill="none" stroke-width="4"/>
+      <path d="M221 104L238 111L235 119L218 112Z" fill="#f4b83a" stroke-width="5"/>
+    </g>
+    <!-- arm that points at the prey -->
+    <g id="point">
+      <path d="M198 124L216 128L232 120" fill="none" stroke-width="20"/>
+      <path d="M198 124L216 128L232 120" fill="none" stroke="#cf9f62" stroke-width="9"/>
+      <path d="M226 114C230 108 236 108 240 110L248 108C250 111 249 114 246 116L240 118C242 122 238 128 232 128Z" fill="#cf9f62" stroke-width="5.5"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <use href="#sting" transform="translate(102 88) rotate(168)"/>
+    <use href="#seg" transform="translate(90 63) rotate(120) scale(-.8 .8)"/>
+    <use href="#seg" transform="translate(67 54) rotate(90) scale(-.85 .85)"/>
+    <use href="#seg" transform="translate(43 63) rotate(48) scale(-.9 .9)"/>
+    <use href="#seg" transform="translate(30 85) rotate(16) scale(.95)"/>
+    <use href="#seg" transform="translate(27 112) rotate(-10)"/>
+    <use href="#seg" transform="translate(34 138) rotate(-32) scale(1.05)"/>
+    <use href="#seg" transform="translate(52 160) rotate(-50) scale(1.1)"/>
+    <use href="#farclaw" transform="translate(192 156) scale(.8)"/>
+    <use href="#legs"/>
+    <use href="#back"/>
+    <use href="#arm"/>
+    <use href="#queen"/>
+    <use href="#front"/>
+    <use href="#claw" transform="translate(178 198)"/>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail over her head -->
+    <use href="#sting" transform="translate(211 40) rotate(126)"/>
+    <use href="#seg" transform="translate(178 26) rotate(101) scale(-.82 1.12)"/>
+    <use href="#seg" transform="translate(140 23.5) rotate(84) scale(-.86 1.2)"/>
+    <use href="#seg" transform="translate(103 30) rotate(73) scale(-.9 1.2)"/>
+    <use href="#seg" transform="translate(68 46) rotate(55) scale(-.95 1.2)"/>
+    <use href="#seg" transform="translate(40 73) rotate(30) scale(.98 1.2)"/>
+    <use href="#seg" transform="translate(28 107) rotate(4) scale(1.02 1.2)"/>
+    <use href="#seg" transform="translate(34 142) rotate(-24) scale(1.06 1.2)"/>
+    <use href="#seg" transform="translate(54 169) rotate(-52) scale(1.1)"/>
+    <use href="#farclaw" transform="translate(190 158) rotate(-14) scale(.8)"/>
+    <use href="#legs" transform="translate(-6 35.4) scale(1.05 .85)"/>
+    <g transform="translate(0 7)">
+      <use href="#back"/>
+      <use href="#point" transform="translate(-3 14)"/>
+      <use href="#queen" transform="translate(-3 31)"/>
+      <use href="#front"/>
+    </g>
+    <use href="#claw" transform="translate(178 204) rotate(-10)"/>
+  </g>
+</svg>

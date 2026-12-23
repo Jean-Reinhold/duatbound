@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <!-- one joint of the tail, 10 px in radius -->
+    <g id="joint" stroke="#1a1224" stroke-width="5">
+      <circle r="10" fill="#c9402f" stroke="none"/>
+      <path d="M-9 -3C-10 6 -2 12 6 8C-1 7 -6 3 -5 -8C-7 -7 -8 -5 -9 -3Z" fill="#7d1f22" stroke="none"/>
+      <circle r="10" fill="none"/>
+    </g>
+    <!-- bulb and thorn, the joint before it sits at 0,0 -->
+    <g id="sting" stroke="#1a1224" stroke-width="5" stroke-linejoin="round">
+      <path d="M2 -7C10 -14 24 -13 29 -3C31 3 34 8 39 12C31 15 23 13 18 8C11 10 3 7 1 1Z" fill="#f4b83a"/>
+      <path d="M1 1C3 7 11 10 18 8C23 13 31 15 39 12C31 10 26 6 23 0C16 4 8 3 1 1Z" fill="#b5741c" stroke="none"/>
+      <path d="M2 -7C10 -14 24 -13 29 -3C31 3 34 8 39 12C31 15 23 13 18 8C11 10 3 7 1 1Z" fill="none"/>
+    </g>
+    <!-- claw, the wrist sits at 0,0 -->
+    <g id="claw" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-3 5C-9 -4 -4 -16 8 -18C17 -19 24 -15 27 -8L14 -5C11 -4 11 -1 14 0L25 3C21 11 6 14 -3 5Z" fill="#f0785a"/>
+      <path d="M-3 5C-6 1 -7 -4 -5 -9C-3 -1 6 4 25 3C21 11 6 14 -3 5Z" fill="#c9402f" stroke="none"/>
+      <path d="M-3 5C-9 -4 -4 -16 8 -18C17 -19 24 -15 27 -8L14 -5C11 -4 11 -1 14 0L25 3C21 11 6 14 -3 5Z" fill="none"/>
+    </g>
+    <g id="body" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- back plates -->
+      <path d="M22 82C24 70 38 64 52 64L72 64L72 100L42 100C30 99 22 92 22 82Z" fill="#c9402f"/>
+      <path d="M22 82C22 92 30 99 42 100L72 100L72 92C54 94 38 92 32 72C26 74 23 78 22 82Z" fill="#7d1f22" stroke="none"/>
+      <path d="M40 67C35 78 36 90 42 99M54 65C50 76 50 88 56 99" fill="none" stroke-width="4"/>
+      <path d="M22 82C24 70 38 64 52 64L72 64L72 100L42 100C30 99 22 92 22 82Z" fill="none"/>
+      <!-- head plate -->
+      <path d="M66 62C82 60 95 68 97 82C98 93 88 101 74 101C64 91 61 74 66 62Z" fill="#c9402f"/>
+      <path d="M74 101C88 101 98 93 97 82C92 91 80 94 67 91C69 95 71 98 74 101Z" fill="#7d1f22" stroke="none"/>
+      <path d="M73 67C80 67 86 70 89 74" fill="none" stroke="#f0785a" stroke-width="4"/>
+      <path d="M66 62C82 60 95 68 97 82C98 93 88 101 74 101C64 91 61 74 66 62Z" fill="none"/>
+      <!-- eye -->
+      <path d="M71 82C75 75 85 75 90 81C85 87 76 88 71 82Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="81" cy="81" r="3.300" fill="#f4b83a" stroke="none"/>
+    </g>
+    <path id="legs0" d="M36 98L24 104L20 116M50 100L42 107L42 116M62 100L66 108L62 116M76 100L88 106L90 116"/>
+    <path id="legs1" d="M36 98L30 107L34 116M50 100L56 108L54 116M62 100L74 107L76 116M44 100L42 110L46 116"/>
+  </defs>
+  <!-- frame 0: tail curled over the back -->
+  <use href="#legs0" fill="none" stroke="#1a1224" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 74L96 62" fill="none" stroke="#1a1224" stroke-width="15" stroke-linecap="round"/>
+  <path d="M82 74L96 62" fill="none" stroke="#7d1f22" stroke-width="6" stroke-linecap="round"/>
+  <use href="#claw" transform="translate(95 58) rotate(-28) scale(.84)"/>
+  <use href="#sting" transform="translate(44 23)"/>
+  <use href="#joint" transform="translate(43 23) scale(.86)"/>
+  <use href="#joint" transform="translate(29 30) scale(.92)"/>
+  <use href="#joint" transform="translate(19 42)"/>
+  <use href="#joint" transform="translate(18 58) scale(1.040)"/>
+  <use href="#joint" transform="translate(25 73) scale(1.100)"/>
+  <use href="#body"/>
+  <use href="#claw" transform="translate(94 92)"/>
+  <!-- frame 1: tail thrown forward -->
+  <g transform="translate(128 0)">
+    <use href="#legs1" fill="none" stroke="#1a1224" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 76L97 70" fill="none" stroke="#1a1224" stroke-width="15" stroke-linecap="round"/>
+    <path d="M82 76L97 70" fill="none" stroke="#7d1f22" stroke-width="6" stroke-linecap="round"/>
+    <use href="#claw" transform="translate(97 71) rotate(-6) scale(.84)"/>
+    <use href="#sting" transform="translate(72 29) rotate(6)"/>
+    <use href="#joint" transform="translate(71 29) scale(.86)"/>
+    <use href="#joint" transform="translate(56 30) scale(.92)"/>
+    <use href="#joint" transform="translate(41 37)"/>
+    <use href="#joint" transform="translate(30 51) scale(1.040)"/>
+    <use href="#joint" transform="translate(28 69) scale(1.100)"/>
+    <use href="#body"/>
+    <use href="#claw" transform="translate(94 95)"/>
+  </g>
+</svg>

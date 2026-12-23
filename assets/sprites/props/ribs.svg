@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="bone" d="M-8 6L-8 -4L-3 -6L1 -12L5 -6L8 -4L8 6Z"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ribs, one snapped -->
+    <path d="M25 58C9 74 7 95 19 112C18 95 23 80 37 66Z" fill="#b0956a"/>
+    <path d="M42 44C24 64 22 95 37 117C36 95 42 70 56 51Z" fill="#b0956a"/>
+    <path d="M63 38C47 62 45 95 60 117C59 95 63 68 77 45Z" fill="#b0956a"/>
+    <path d="M85 40C73 56 69 73 71 88L78 83L83 91C82 75 86 60 97 48Z" fill="#b0956a"/>
+    <path d="M102 53C92 70 91 91 102 108C102 91 104 76 114 62Z" fill="#b0956a"/>
+    <path d="M75 114L92 102L99 107L84 118Z" fill="#b0956a"/>
+    <path d="M17 72C12 84 13 98 17 105M34 60C27 78 28 98 34 109M55 56C49 74 51 98 57 109M98 66C95 78 96 92 100 100" fill="none" stroke="#8a5f35" stroke-width="3.500"/>
+    <!-- spine -->
+    <g fill="#b0956a">
+      <use href="#bone" transform="translate(19 67) rotate(-54)"/>
+      <use href="#bone" transform="translate(110 60) rotate(50)"/>
+      <use href="#bone" transform="translate(30 54) rotate(-42)"/>
+      <use href="#bone" transform="translate(100 47) rotate(36)"/>
+      <use href="#bone" transform="translate(43 44) rotate(-28)"/>
+      <use href="#bone" transform="translate(87 39) rotate(20)"/>
+      <use href="#bone" transform="translate(58 37) rotate(-13)"/>
+      <use href="#bone" transform="translate(73 36) rotate(3)"/>
+    </g>
+  </g>
+</svg>

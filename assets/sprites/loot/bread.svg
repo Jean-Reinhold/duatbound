@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <path id="loaf" d="M33 6C39 6 41 12 43 19C46 29 57 37 57 48C57 56 48 58 32 58C16 58 7 56 7 48C7 37 18 29 22 19C25 11 27 6 33 6Z"/>
+    <clipPath id="in"><use href="#loaf"/></clipPath>
+  </defs>
+  <use href="#loaf" fill="#cf9f62"/>
+  <g clip-path="url(#in)">
+    <path d="M35 4C36 24 52 34 50 60L62 60L62 4Z" fill="#ecc98a"/>
+    <path d="M28 4C24 28 8 34 16 48C24 56 44 54 60 50L60 62L4 62L4 4Z" fill="#8a5f35"/>
+    <!-- cuts in the crust -->
+    <path d="M26 24C30 18 35 16 39 17C38 22 32 26 26 24Z" fill="#fff6dc"/>
+    <path d="M21 38C27 30 36 27 43 29C40 36 30 41 21 38Z" fill="#fff6dc"/>
+    <path d="M22 51C29 43 40 39 49 42C44 49 32 54 22 51Z" fill="#fff6dc"/>
+  </g>
+  <use href="#loaf" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

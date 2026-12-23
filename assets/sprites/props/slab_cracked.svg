@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far half -->
+    <path d="M8 70L58 40L76 46L64 56L74 64L52 72L48 84L48 98L8 84Z" fill="#3f3c52"/>
+    <path d="M8 70L58 40L76 46L64 56L74 64L52 72L48 84Z" fill="#6d6a80"/>
+    <!-- near half, slipped away -->
+    <path d="M84 52L120 64L120 78L74 108L54 101L54 87L60 78L82 69L73 60Z" fill="#3f3c52"/>
+    <path d="M84 52L120 64L74 94L54 87L60 78L82 69L73 60Z" fill="#6d6a80"/>
+    <path d="M74 94L74 108" fill="none"/>
+    <!-- worn carving -->
+    <path d="M22 70L34 74M30 66C26 58 40 50 46 55C50 60 40 66 30 66L26 76" fill="none" stroke="#3f3c52" stroke-width="4"/>
+    <path d="M88 60L108 66M80 82L100 72" fill="none" stroke="#3f3c52" stroke-width="4"/>
+    <!-- chips -->
+    <path d="M22 103L36 97L45 106L33 113Z" fill="#6d6a80"/>
+    <path d="M90 107L104 98L116 105L105 114Z" fill="#6d6a80"/>
+  </g>
+</svg>

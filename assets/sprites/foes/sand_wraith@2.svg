@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <!-- three talons, the wrist sits at 0,0 and they point right -->
+    <g id="claw" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-12 -8C-6 -12 5 -14 12 -12L26 -15C23 -9 18 -5 12 -4L27 2C21 6 15 6 10 4L17 16C9 15 3 11 -1 8L-12 9.500Z" fill="#ecc98a" stroke="none"/>
+      <path d="M-12 9.500L-1 8C3 11 9 15 17 16L10 4C4 5 -5 5 -12 9.500Z" fill="#cf9f62" stroke="none"/>
+      <path d="M-13 -8C-6 -12 5 -14 12 -12L26 -15C23 -9 18 -5 12 -4L27 2C21 6 15 6 10 4L17 16C9 15 3 11 -1 8L-10 9" fill="none"/>
+    </g>
+    <g id="head" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M46 54C36 42 39 26 53 18C47 18 39 16 35 10C51 5 75 5 85 18C90 25 90 32 89 37L91 51C85 58 74 60 46 54Z" fill="#cf9f62"/>
+      <path d="M46 54C36 42 39 26 53 18C47 18 39 16 35 10C41 8 47 7 53 7C61 14 52 25 52 36C52 45 56 52 62 57C56 56.500 51 55.500 46 54Z" fill="#8a5f35" stroke="none"/>
+      <path d="M68 12C75 13 80 16 83 22" fill="none" stroke="#ecc98a" stroke-width="4.500"/>
+      <path d="M46 54C36 42 39 26 53 18C47 18 39 16 35 10C51 5 75 5 85 18C90 25 90 32 89 37L91 51C85 58 74 60 46 54Z" fill="none"/>
+      <!-- hollow eye and mouth -->
+      <path d="M61 30C65 21 79 21 84 29C80 37 66 38 61 30Z" fill="#1a1224" stroke="none"/>
+      <circle cx="74" cy="29.500" r="3.600" fill="#ffe08a" stroke="none"/>
+      <path d="M67 42C74 39 83 39 89 40L90 50C82 56 70 53 67 42Z" fill="#1a1224" stroke="none"/>
+    </g>
+    <!-- the whirl, every turn runs from low on the left to high on the right -->
+    <path id="turn1" d="M27 58C22 70 28 80 42 82C62 85 86 80 96 68C102 60 100 50 92 46C74 42 34 44 27 58Z"/>
+    <path id="turn2" d="M34 78C30 88 36 97 48 98C64 100 80 95 86 86C90 79 88 73 84 70Z"/>
+    <path id="turn3" d="M46 96C43 104 48 110 57 110C67 110 75 105 77 98C79 93 77 89 74 87Z"/>
+    <path id="turn4" d="M54 107C51 112 54 116 62 118.500C61 114 66 111 70 107.500C73 105 73 102 71 100Z"/>
+    <g id="whirl" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#turn4" fill="#cf9f62"/>
+      <use href="#turn3" fill="#ecc98a"/>
+      <path d="M46 101C52 105 66 103 76 97C75 105 67 110 57 110C50 110 46 107 46 101Z" fill="#cf9f62" stroke="none"/>
+      <use href="#turn3" fill="none"/>
+      <use href="#turn2" fill="#cf9f62"/>
+      <path d="M34 86C44 92 68 92 87 80C87 90 64 100 48 98C38 97 33 92 34 86Z" fill="#8a5f35" stroke="none"/>
+      <use href="#turn2" fill="none"/>
+      <use href="#turn1" fill="#ecc98a"/>
+      <path d="M26 68C44 78 78 74 98 58C98 74 62 85 42 82C32 80 26 75 26 68Z" fill="#cf9f62" stroke="none"/>
+      <path d="M40 62C50 66 62 66 72 63" fill="none" stroke="#cf9f62" stroke-width="4"/>
+      <use href="#turn1" fill="none"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#whirl"/>
+  <use href="#claw" transform="translate(28 66) rotate(106) scale(.92 -.92)"/>
+  <path d="M24 53L30 55" stroke="#1a1224" stroke-width="4.500" stroke-linecap="round"/>
+  <use href="#claw" transform="translate(94 62) rotate(12) scale(.92)"/>
+  <use href="#head"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#claw" transform="translate(28 50) scale(-1 1) rotate(-38) scale(.92)"/>
+    <use href="#claw" transform="translate(99 50) rotate(-38) scale(.92)"/>
+    <use href="#whirl" transform="translate(126 0) scale(-1 1)"/>
+    <use href="#head" transform="translate(0 1)"/>
+  </g>
+</svg>

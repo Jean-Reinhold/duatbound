@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f4b83a" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#f0785a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#c9402f" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hillclip"><path d="M78 206L42 194L20 164L12 126L18 90L36 70L42 48L72 38L88 22L126 20L150 32L176 42L186 92L186 140L170 206Z"/></clipPath>
+    <!-- the hill: back, hood and chest in one piece of cut stone -->
+    <g id="hill">
+      <path d="M78 206L42 194L20 164L12 126L18 90L36 70L42 48L72 38L88 22L126 20L150 32L176 42L186 92L186 140L170 206Z" fill="#6d6a80" stroke="none"/>
+      <path d="M72 38L88 22L126 20L150 32L176 42L160 56L130 44L126 66L112 72L104 48L84 60Z" fill="#9a98ad" stroke="none"/>
+      <path d="M42 48L58 43L50 74L30 100L34 132L52 168L96 188L176 186L170 206L78 206L42 194L20 164L12 126L18 90L36 70Z" fill="#3f3c52" stroke="none"/>
+      <!-- crack -->
+      <ellipse cx="94" cy="58" rx="54" ry="46" fill="url(#glow)" stroke="none" clip-path="url(#hillclip)"/>
+      <g stroke-width="5">
+        <path d="M93 22L86 42L66 52L52 70L74 61L89 55L98 61L89 77L101 100L100 79L111 61L128 70L122 56L112 50L100 42L106 22Z" fill="#f4b83a" stroke="#c9402f"/>
+        <path d="M99 24L93 45L106 56L95 77M93 47L70 59M106 55L117 59" fill="none" stroke="#ffe08a" stroke-width="3"/>
+      </g>
+      <path d="M78 206L42 194L20 164L12 126L18 90L36 70L42 48L72 38L88 22L126 20L150 32L176 42L186 92L186 140L170 206Z" fill="none"/>
+      <!-- inlaid beads of the collar -->
+      <path d="M127 78L139 82L136 93L125 91ZM122 102L134 103L136 114L124 116ZM127 126L138 122L144 132L134 138ZM140 148L149 140L158 148L150 158Z" fill="#f4b83a" stroke="none"/>
+      <!-- belt -->
+      <path d="M96 188L178 184L173 206L92 208Z" fill="#f4b83a"/>
+    </g>
+    <g id="head">
+      <!-- face of a falcon -->
+      <path d="M176 45C192 42 208 50 216 64L210 98C202 116 186 130 164 134L150 120L148 84Z" fill="#9a98ad"/>
+      <path d="M208 62C226 62 240 76 238 98C237 108 231 109 227 102C223 95 216 94 206 98Z" fill="#f4b83a" stroke="none"/>
+      <path d="M206 98L207 88C216 86 224 89 228 94L230 105C222 95 216 94 206 98Z" fill="#b5741c" stroke="none"/>
+      <path d="M208 62C226 62 240 76 238 98C237 108 231 109 227 102C223 95 216 94 206 98Z" fill="none"/>
+      <!-- eye -->
+      <path d="M160 82C172 70 194 70 214 84C208 94 198 97 190 97C189 106 184 116 175 122C176 110 177 102 179 95C171 93 164 88 160 80Z" fill="#1a1224" stroke="none"/>
+      <path d="M172 83C184 79 194 80 205 86C196 93 182 93 172 83Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="192" cy="86" r="4.5" fill="#c9402f" stroke="none"/>
+      <path d="M166 60C182 60 197 65 208 74" fill="none"/>
+      <!-- rim of the hood -->
+      <path d="M182 43C154 44 138 68 140 96C142 122 154 138 176 146C160 132 155 114 155 96C155 74 164 56 182 43Z" fill="#f4b83a"/>
+    </g>
+    <g id="crackB" stroke-width="5">
+      <ellipse cx="78" cy="136" rx="32" ry="30" fill="url(#glow)" stroke="none"/>
+      <path d="M58 110L80 121L76 135L92 145L104 164L84 152L66 142L70 128Z" fill="#f4b83a" stroke="#c9402f"/>
+      <path d="M66 117L75 124L71 138L88 148" fill="none" stroke="#ffe08a" stroke-width="3"/>
+    </g>
+    <g id="fist">
+      <path d="M-28 -20L24 -20L36 0L28 24L0 30L-26 22L-36 0Z" fill="#6d6a80" stroke="none"/>
+      <path d="M-28 -20L24 -20L36 0L30 14L18 -6L-20 -8Z" fill="#9a98ad" stroke="none"/>
+      <path d="M-36 0L-28 -20L-20 -8L-16 12L4 18L28 24L0 30L-26 22Z" fill="#3f3c52" stroke="none"/>
+      <path d="M-28 -20L24 -20L36 0L28 24L0 30L-26 22L-36 0Z" fill="none"/>
+      <path d="M-14 26L-13 8M2 28L3 8M18 25L18 8" fill="none" stroke-width="5"/>
+    </g>
+    <g id="foot">
+      <path d="M-34 -26L-36 0L34 0C34 -12 28 -20 14 -22L10 -26Z" fill="#6d6a80" stroke="none"/>
+      <path d="M-34 -26L-36 0L-14 0L-14 -26Z" fill="#3f3c52" stroke="none"/>
+      <path d="M-34 -26L-36 0L34 0C34 -12 28 -20 14 -22L10 -26Z" fill="none"/>
+      <path d="M10 0L10 -8M23 0L23 -8" fill="none" stroke-width="5"/>
+    </g>
+    <g id="leg">
+      <path d="M-36 -40L-32 -22L-36 0L34 0C34 -12 28 -20 14 -22L16 -40Z" fill="#6d6a80" stroke="none"/>
+      <path d="M-36 -40L-32 -22L-36 0L-14 0L-14 -40Z" fill="#3f3c52" stroke="none"/>
+      <path d="M-36 -40L-32 -22L-36 0L34 0C34 -12 28 -20 14 -22L16 -40Z" fill="none"/>
+      <path d="M10 0L10 -8M23 0L23 -8" fill="none" stroke-width="5"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far arm and far leg -->
+    <path d="M168 128L204 126L224 146L228 168L188 172L170 158Z" fill="#3f3c52"/>
+    <use href="#fist" transform="translate(212 198) scale(.9)"/>
+    <path d="M186 164L230 160L232 178L186 182Z" fill="#b5741c"/>
+    <path d="M84 196L74 234L112 234L124 196Z" fill="#3f3c52"/>
+    <use href="#leg" transform="translate(158 236)"/>
+    <use href="#hill"/>
+    <use href="#head"/>
+    <!-- near arm -->
+    <path d="M56 106L82 88L112 94L126 118L118 146L98 170L46 164L46 130Z" fill="#6d6a80" stroke="none"/>
+    <path d="M82 88L112 94L126 118L108 116L86 104Z" fill="#9a98ad" stroke="none"/>
+    <path d="M56 106L66 100L62 132L72 156L98 170L46 164L46 130Z" fill="#3f3c52" stroke="none"/>
+    <use href="#crackB"/>
+    <path d="M56 106L82 88L112 94L126 118L118 146L98 170L46 164L46 130Z" fill="none"/>
+    <use href="#fist" transform="translate(64 202) rotate(6)"/>
+    <path d="M44 160L98 166L94 184L38 178Z" fill="#f4b83a"/>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far arm, raised -->
+    <path d="M176 132L202 126L204 98L200 66L238 66L243 96L237 128L212 158L180 168Z" fill="#3f3c52"/>
+    <use href="#fist" transform="translate(216 36) rotate(180) scale(.88)"/>
+    <path d="M196 58L236 56L240 72L198 75Z" fill="#b5741c"/>
+    <path d="M66 200L52 234L112 234L116 206Z" fill="#3f3c52"/>
+    <use href="#foot" transform="translate(172 236)"/>
+    <g transform="translate(1 22) rotate(-3 100 206)">
+      <use href="#hill"/>
+      <use href="#head"/>
+    </g>
+    <!-- near arm, raised -->
+    <path d="M58 176L102 170L124 144L118 114L128 78L80 72L54 104L42 142Z" fill="#6d6a80" stroke="none"/>
+    <path d="M80 72L128 78L118 114L106 104L88 100Z" fill="#9a98ad" stroke="none"/>
+    <path d="M54 104L64 96L58 138L72 160L102 170L58 176L42 142Z" fill="#3f3c52" stroke="none"/>
+    <use href="#crackB" transform="translate(-2 6)"/>
+    <path d="M58 176L102 170L124 144L118 114L128 78L80 72L54 104L42 142Z" fill="none"/>
+    <use href="#fist" transform="translate(104 39) rotate(186)"/>
+    <path d="M78 60L130 66L128 84L74 78Z" fill="#f4b83a"/>
+  </g>
+</svg>

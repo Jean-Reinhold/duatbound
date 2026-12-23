@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Weapons point right. The strip holds them at the left end. -->
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M44 58L62 58C66 40 82 30 98 34C112 38 120 50 118 66C112 56 104 52 96 54C86 56 82 66 72 70L44 70Z" fill="#c9c3cf"/>
+    <path d="M62 58C66 40 82 30 98 34C112 38 120 50 118 66C114 50 104 42 94 44C82 46 76 56 68 62L44 62L44 58Z" fill="#fff6dc" stroke="none"/>
+    <path d="M44 58L62 58C66 40 82 30 98 34C112 38 120 50 118 66C112 56 104 52 96 54C86 56 82 66 72 70L44 70Z" fill="none"/>
+    <path d="M40 52L50 52L50 76L40 76Z" fill="#f4b83a"/>
+    <path d="M14 57L40 57L40 71L14 71C8 71 8 57 14 57Z" fill="#2746a8"/>
+    <path d="M20 57L20 71M28 57L28 71" stroke="#f4b83a" stroke-width="4"/>
+    <path d="M14 57L40 57L40 71L14 71C8 71 8 57 14 57Z" fill="none"/>
+  </g>
+</svg>

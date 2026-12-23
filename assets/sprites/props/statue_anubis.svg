@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="192" viewBox="0 0 160 192">
+  <defs>
+    <path id="jackal" d="M86 54C78 66 58 76 48 95C42 107 44 116 54 118L128 118C128 111 122 108 113 108L111 86C115 77 115 68 111 60C117 57 126 57 136 55C142 53 143 46 138 43C126 40 119 33 109 31C96 29 85 38 86 54Z"/>
+    <path id="tail" d="M54 104C40 104 32 118 34 136C35 150 40 157 45 154C50 150 47 136 54 122Z"/>
+    <path id="house" d="M30 136L130 136L136 182L24 182Z"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shrine -->
+    <use href="#house" fill="#8a5f35"/>
+    <path d="M108 136L130 136L136 182L112 182Z" fill="#b0956a" stroke="none"/>
+    <path d="M42 146L42 174M54 146L53 174M110 146L111 174M121 146L123 174" fill="none" stroke-width="3.500"/>
+    <use href="#house" fill="none"/>
+    <path d="M69 182L71 149L93 149L95 182Z" fill="#3f3c52"/>
+    <path d="M22 118L32 107L128 107L138 118C134 125 130 131 130 139L30 139C30 131 26 125 22 118Z" fill="#b0956a"/>
+    <path d="M22 118L138 118" fill="none"/>
+    <path d="M44 124L44 133M56 124L56 133M68 124L68 133M80 124L80 133M92 124L92 133M104 124L104 133M116 124L116 133" fill="none" stroke="#152461" stroke-width="4"/>
+    <g transform="translate(-5 0)">
+      <!-- far ear -->
+      <path d="M99 34L109 7L115 36Z" fill="#3f3c52"/>
+      <!-- jackal of black stone -->
+      <use href="#jackal" fill="#3f3c52"/>
+      <path d="M113 69C114 75 113 81 111 86L113 108C122 108 128 111 128 118L104 118L101 88C104 82 105 76 105 70ZM109 31C119 33 126 40 138 43C141 45 142 48 140 51C126 50 114 46 106 38Z" fill="#6d6a80" stroke="none"/>
+      <path d="M58 116C50 100 60 84 74 86C86 88 88 102 82 112M100 90L103 116" fill="none" stroke-width="4"/>
+      <use href="#jackal" fill="none"/>
+      <!-- collar -->
+      <path d="M84 57C92 65 104 67 113 62L114 71C104 77 88 74 78 65Z" fill="#b5741c"/>
+      <!-- near ear -->
+      <path d="M87 46L82 8L105 33Z" fill="#3f3c52"/>
+      <path d="M91 38L88 19L99 31Z" fill="#b5741c" stroke="none"/>
+      <!-- eye -->
+      <path d="M100 43C104 38 111 39 115 43C110 47 104 47 100 43Z" fill="#b0956a" stroke-width="3.500"/>
+      <!-- tail over the edge of the shrine -->
+      <use href="#tail" fill="#3f3c52"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="hook" d="M44 58L92 58C112 58 122 72 120 87C118 104 100 112 87 104C79 99 76 90 77 78L89 89C96 99 108 94 109 85C110 75 103 70 92 70L44 70Z"/>
+    <clipPath id="in"><use href="#hook"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hook" fill="#b5741c" stroke="none"/>
+    <g clip-path="url(#in)" stroke="none">
+      <path d="M44 56L92 56C116 56 124 76 118 96C118 80 112 64 92 64L44 64Z" fill="#f4b83a"/>
+      <path d="M54 54L62 74M65 54L73 74M76 54L84 74" stroke="#8a5f35" stroke-width="4"/>
+    </g>
+    <use href="#hook" fill="none"/>
+    <!-- linen grip -->
+    <path d="M14 55L44 55L44 73L14 73C7 73 7 55 14 55Z" fill="#dcc797"/>
+    <path d="M14 57L42 57L42 63L12 63Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M18 57L24 71M29 57L35 71" stroke="#b0956a" stroke-width="4"/>
+    <path d="M14 55L44 55L44 73L14 73C7 73 7 55 14 55Z" fill="none"/>
+    <path d="M40 52L50 52L50 76L40 76Z" fill="#f4b83a"/>
+  </g>
+</svg>

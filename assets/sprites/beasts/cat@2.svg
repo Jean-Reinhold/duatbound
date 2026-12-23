@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <!-- A spotted temple cat in the middle of a leap. -->
+  <defs>
+    <g id="head">
+      <path d="M78 46C73 41 73 34 75 28L75 9C82 11 87 14 90 18L97 17L105 7C109 13 109 20 108 25C114 28 117 33 116 38C114 44 108 46 102 47C95 53 85 53 78 46Z" fill="#7fe3cf"/>
+      <path d="M103 34C109 33 114 34 114 38C112 43 107 44 101 45C97 48 92 49 88 48C96 46 98 38 103 34Z" fill="#f3e6c4" stroke="none"/>
+      <path d="M79.5 23L79.5 16C83 17 85 19 86.5 21ZM101 18L104 14C105 17 105 20 104 22Z" fill="#14605f" stroke="none"/>
+      <path d="M92 33C95 27 103 27 107 32C103 37 96 38 92 33Z" fill="#ffffff" stroke-width="3.5"/>
+      <circle cx="101" cy="32" r="2.6" fill="#1a1224" stroke="none"/>
+      <!-- collar and earring -->
+      <path d="M74 44C80 53 90 56 101 53L101 62C88 65 76 60 68 51Z" fill="#c9402f"/>
+      <circle cx="73" cy="25" r="5" fill="none" stroke-width="7"/>
+      <circle cx="73" cy="25" r="5" fill="none" stroke="#f4b83a" stroke-width="3.2"/>
+    </g>
+  </defs>
+  <!-- stretched -->
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 68C20 64 14 52 18 40C20 32 14 29 11 34" fill="none" stroke-width="12"/>
+    <path d="M34 68C20 64 14 52 18 40C20 32 14 29 11 34" fill="none" stroke="#7fe3cf" stroke-width="5"/>
+    <path d="M84 64C92 58 99 61 103 65C108 68 113 68 116 67C122 68 121 76 116 77C104 80 92 78 84 72Z" fill="#2aa79b"/>
+    <path d="M42 74L54 80C49 91 40 97 33 103C27 107 20 101 24 96C31 90 38 84 42 74Z" fill="#2aa79b"/>
+    <path d="M28 70C28 58 42 54 56 54C67 53 73 46 78 40L99 54C98 65 92 73 83 76C70 79 58 75 46 80C36 84 28 80 28 70Z" fill="#7fe3cf"/>
+    <path d="M44 78C56 73 68 77 82 73C90 70 95 65 97 58C97 66 91 72 83 74C70 77 58 73 46 78Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M55 62L61 62M67 65L72 64" stroke="#2aa79b" stroke-width="5.5"/>
+    <path d="M71 74C73 63 86 61 90 69C97 78 105 83 113 85C120 87 118 96 111 96C95 95 79 88 71 74Z" fill="#7fe3cf"/>
+    <path d="M30 62C44 56 54 66 49 78C41 88 28 95 18 106C12 111 5 104 10 98C17 89 26 83 29 74Z" fill="#7fe3cf"/>
+    <path d="M37 68L41 71M33 81L37 84" stroke="#2aa79b" stroke-width="5.5"/>
+    <use href="#head"/>
+  </g>
+  <!-- gathered -->
+  <g transform="translate(128 0)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 72C20 70 14 58 18 46C20 38 14 35 11 40" fill="none" stroke-width="12"/>
+    <path d="M34 72C20 70 14 58 18 46C20 38 14 35 11 40" fill="none" stroke="#7fe3cf" stroke-width="5"/>
+    <path d="M92 74C100 70 106 76 104 85C103 94 103 99 104 104C109 106 111 109 109 113C106 117 99 116 94 114C92 104 96 96 92 74Z" fill="#2aa79b"/>
+    <path d="M48 84C56 92 64 95 74 97C81 99 79 108 73 109C60 109 48 102 44 90Z" fill="#2aa79b"/>
+    <path d="M28 78C26 60 42 47 58 47C70 47 76 50 82 48L102 64C100 75 94 83 84 84C72 84 64 77 54 80C44 87 30 89 28 78Z" fill="#7fe3cf"/>
+    <path d="M52 79C64 74 72 82 84 82C91 81 97 76 99 68C99 77 93 83 84 84C72 84 64 77 54 81Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M52 56L58 55M66 58L71 59M60 67L65 68" stroke="#2aa79b" stroke-width="5.5"/>
+    <path d="M75 76C77 65 92 63 95 74C97 86 94 95 90 104C95 106 98 109 97 113C95 117 86 117 80 116C75 114 77 108 80 103C82 93 78 86 75 76Z" fill="#7fe3cf"/>
+    <path d="M28 72C40 61 57 68 53 82C52 91 58 98 66 101C73 104 71 114 66 116L52 116C39 109 29 95 28 82Z" fill="#7fe3cf"/>
+    <path d="M37 78L42 80M38 91L42 94" stroke="#2aa79b" stroke-width="5.5"/>
+    <use href="#head" transform="translate(4 13)"/>
+  </g>
+</svg>

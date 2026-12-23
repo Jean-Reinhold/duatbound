@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <!-- An intact shabti. It answers when it is called, and it brings its own hoe. -->
+  <defs>
+    <path id="foot" d="M-9 -12L7 -12C8 -6 18 -7 19 1C19 4 17 4 15 4L-9 4Z"/>
+    <path id="wrap" d="M48 60C40 74 44 94 51 106L87 106C94 94 98 74 90 60C80 54 58 54 48 60Z"/>
+    <clipPath id="glaze"><use href="#wrap"/></clipPath>
+    <g id="upper">
+      <!-- wrapped body -->
+      <use href="#wrap" fill="#4f7be0" stroke="none"/>
+      <g clip-path="url(#glaze)" stroke="none">
+        <path d="M56 54C50 74 54 92 62 108L38 108L38 54Z" fill="#2746a8"/>
+        <!-- written spell -->
+        <path d="M40 98L96 98" fill="none" stroke="#7fe3cf" stroke-width="5"/>
+      </g>
+      <use href="#wrap" fill="none"/>
+      <!-- hoe over the shoulder, blade behind -->
+      <path d="M100 86L12 44" stroke-width="12"/>
+      <path d="M100 86L12 44" stroke="#cf9f62" stroke-width="5.5"/>
+      <path d="M9 36L22 38C30 50 34 64 33 80C20 78 10 62 9 36Z" fill="#f4b83a"/>
+      <path d="M12 40L20 41C25 50 28 58 29 66C20 62 14 52 12 40Z" fill="#ffe08a" stroke="none"/>
+      <!-- arm and hand on the handle -->
+      <path d="M56 68C54 80 58 91 68 92L86 90C96 90 98 76 88 75L75 79C73 75 73 71 73 66Z" fill="#7fe3cf"/>
+      <path d="M58 72C58 82 62 88 69 89L84 87C74 86 66 82 64 70Z" fill="#2aa79b" stroke="none"/>
+      <!-- collar -->
+      <path d="M48 60C56 72 82 72 91 60C84 54 56 54 48 60Z" fill="#f4b83a"/>
+      <path d="M56 63C64 68 76 68 83 63" fill="none" stroke="#c9402f" stroke-width="3.5"/>
+      <!-- head: face, then the long wig -->
+      <path d="M66 14L86 16C92 20 94 26 94 30L100 38L95 41C96 50 90 56 80 56L66 54Z" fill="#7fe3cf"/>
+      <path d="M85 47C88 49 92 48 94 45" fill="none" stroke-width="3.5"/>
+      <path d="M48 62C40 48 40 26 50 16C60 6 80 6 89 16C90 19 90 21 89 23C80 21 74 25 74 33C74 44 76 54 70 64C62 68 52 67 48 62Z" fill="#2746a8"/>
+      <path d="M50 57C45 45 47 29 54 19M61 61C57 48 59 31 66 19" fill="none" stroke="#4f7be0" stroke-width="4"/>
+      <path d="M78 34C81 28 89 28 93 33C89 38 82 39 78 34Z" fill="#ffffff" stroke-width="3.5"/>
+      <circle cx="87" cy="33.5" r="2.8" fill="#1a1224" stroke="none"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#foot" transform="translate(58 112)" fill="#2aa79b"/>
+    <use href="#foot" transform="translate(80 112)" fill="#7fe3cf"/>
+    <use href="#upper"/>
+  </g>
+  <g transform="translate(128 0)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#foot" transform="translate(76 111) rotate(-18)" fill="#2aa79b"/>
+    <use href="#foot" transform="translate(61 111) rotate(14)" fill="#7fe3cf"/>
+    <use href="#upper" transform="translate(0 -2)"/>
+  </g>
+</svg>

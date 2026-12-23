@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="vase" d="M0 -12L7 -12C9 -7 13 -6 18 -7C32 -9 42 -18 57 -18C68 -18 70 -9 75 -8C79 -8 81 -12 85 -13L85 13C81 12 79 8 75 8C70 9 68 18 57 18C42 18 32 9 18 7C13 6 9 7 7 12L0 12Z"/>
+    <clipPath id="glaze"><use href="#vase"/></clipPath>
+    <path id="water" d="M90 58C109 53 119 67 119 88L119 108L82 108C87 99 89 90 86 79Z"/>
+    <clipPath id="fall"><use href="#water"/></clipPath>
+    <path id="foam" d="M72 113C68 106 74 99 81 101C82 94 92 92 96 98C100 91 111 92 112 100C119 98 124 107 119 113C115 119 108 117 105 114C101 121 91 121 88 115C83 120 75 119 72 113Z"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- water -->
+    <use href="#water" fill="#2aa79b" stroke="none"/>
+    <g clip-path="url(#fall)" fill="none" stroke="#7fe3cf" stroke-width="7">
+      <path d="M84 58C106 56 115 70 115 90L115 108M84 72C98 72 102 84 100 104"/>
+    </g>
+    <use href="#water" fill="none"/>
+    <use href="#foam" fill="#ffffff"/>
+    <path d="M74 112C79 114 84 112 86 108C90 114 98 115 103 109C107 114 114 114 119 109C119 116 110 118 105 114C101 121 91 121 88 115C83 120 75 118 74 112Z" fill="#7fe3cf" stroke="none"/>
+    <!-- vase -->
+    <g transform="translate(9 54) rotate(10)">
+      <use href="#vase" fill="#2746a8" stroke="none"/>
+      <g clip-path="url(#glaze)" stroke="none">
+        <path d="M0 -24L90 -24L90 -5C72 -3 64 -9 52 -9C36 -8 28 -2 0 -3Z" fill="#4f7be0"/>
+        <path d="M0 14C24 8 38 13 56 13C70 13 72 6 90 9L90 24L0 24Z" fill="#152461"/>
+        <path d="M66 -24C69 -8 69 8 66 24" fill="none" stroke="#f4b83a" stroke-width="6"/>
+        <path d="M20 -12L20 12" stroke="#f4b83a" stroke-width="5"/>
+      </g>
+      <use href="#vase" fill="none"/>
+    </g>
+  </g>
+</svg>

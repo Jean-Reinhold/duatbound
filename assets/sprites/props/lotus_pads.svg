@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="leaf" d="M4 2L30 14C22 20 12 22 0 22C-22 22 -38 13 -38 2C-38 -9 -22 -18 0 -18C22 -18 38 -9 38 2C38 5 37 8 35 10Z"/>
+    <!-- pad with a notch, seen from a raised angle -->
+    <g id="pad" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#leaf" fill="#14605f"/>
+      <path d="M-2 0L-25 -4M-2 0L-18 13M-2 0L-2 -12M-2 0L21 -8" fill="none" stroke="#2aa79b" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#pad" transform="translate(82 50) scale(.84)"/>
+  <use href="#pad" transform="translate(48 76)"/>
+  <use href="#pad" transform="matrix(-.74 0 0 .74 93 101)"/>
+  <!-- closed lotus -->
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M36 72C24 68 18 56 20 42C30 46 38 56 40 70Z" fill="#152461"/>
+    <path d="M36 72C48 68 54 56 52 42C42 46 34 56 32 70Z" fill="#2746a8"/>
+    <path d="M36 74C26 62 26 44 36 30C46 44 46 62 36 74Z" fill="#2746a8"/>
+    <path d="M27 68C30 76 42 76 45 68L36 64Z" fill="#4f7d1e"/>
+  </g>
+</svg>

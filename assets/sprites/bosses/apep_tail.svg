@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The last coil of Apep. The right end has the size and the scales of
+       apep_coil.svg and lies under the coil in front of it. -->
+  <defs>
+    <clipPath id="body">
+      <path d="M115 14C98 8 80 10 68 21C60 29 57 36 50 41L50 89C57 93 60 99 68 107C80 118 98 120 115 114C121 98 124 81 124 64C124 47 121 30 115 14Z"/>
+    </clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- thorn -->
+    <path d="M56 36C42 50 24 54 7 47C16 70 32 86 56 94Z" fill="#d3f07a" stroke="none"/>
+    <path d="M7 47C16 70 32 86 56 94L56 78C36 74 20 64 7 47Z" fill="#9bd13b" stroke="none"/>
+    <path d="M56 36C42 50 24 54 7 47C16 70 32 86 56 94Z" fill="none"/>
+    <g clip-path="url(#body)">
+      <path d="M40 0H128V128H40Z" fill="#8a5cb0" stroke="none"/>
+      <path d="M128 66L40 60L40 90L128 90Z" fill="#4b2a63" stroke="none"/>
+      <!-- belly -->
+      <path d="M128 84L70 84C60 83 52 80 40 76L40 128L128 128Z" fill="#d3f07a"/>
+      <path d="M128 109C100 112 76 108 50 92L50 128L128 128Z" fill="#9bd13b" stroke="none"/>
+      <path d="M79 84C71 92 71 106 80 118M111 84C103 92 103 106 112 118" fill="none"/>
+      <!-- scales -->
+      <path d="M128 0L100 11C87 15 77 23 73 31C77 40 86 48 98 49L128 49Z" fill="#8a5cb0"/>
+      <path d="M128 49L98 49C85 51 76 59 72 67C76 75 85 82 98 84L128 84Z" fill="#8a5cb0" stroke="none"/>
+      <path d="M128 73C108 76 90 74 73 69C77 76 86 82 98 84L128 84Z" fill="#4b2a63" stroke="none"/>
+      <path d="M128 49L98 49C85 51 76 59 72 67C76 75 85 82 98 84L128 84" fill="none"/>
+    </g>
+  </g>
+  <path d="M115 14C98 8 80 10 68 21C60 29 57 36 50 41L50 89C57 93 60 99 68 107C80 118 98 120 115 114" fill="none" stroke="#1a1224" stroke-width="6" stroke-linejoin="round"/>
+</svg>

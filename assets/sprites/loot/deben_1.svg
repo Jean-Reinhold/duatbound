@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A ring of copper wire. One end lies over the other. -->
+  <defs>
+    <path id="turn" d="M48.5 29.5A17 17 0 1 1 26 18"/>
+    <path id="end" d="M21 21C32 12 48 13 53.5 26"/>
+  </defs>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#turn" stroke="#1a1224" stroke-width="13"/>
+    <use href="#turn" stroke="#b5741c" stroke-width="6.5"/>
+    <path d="M15 34A17 17 0 0 0 40 49" stroke="#7d1f22" stroke-width="3"/>
+    <use href="#end" stroke="#1a1224" stroke-width="13"/>
+    <use href="#end" stroke="#b5741c" stroke-width="6.5"/>
+    <path d="M30 15.5C40 13.5 48 16 52.5 25" stroke="#f0785a" stroke-width="3.5"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The jug flies with its base in front and trails foam. -->
+  <defs>
+    <path id="jug" d="M25 25L32 23C44 16 58 23 58 35C58 47 44 54 32 47L25 45Z"/>
+    <clipPath id="clay"><use href="#jug"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 25C28 9 48 6 51 23" fill="none" stroke-width="8.5"/>
+    <path d="M30 25C28 9 48 6 51 23" fill="none" stroke="#cf9f62" stroke-width="4.5"/>
+    <use href="#jug" fill="#ecc98a" stroke="none"/>
+    <g clip-path="url(#clay)" stroke="none">
+      <path d="M22 40C34 47 48 47 60 37L60 58L22 58Z" fill="#cf9f62"/>
+      <path d="M44 12L44 58" stroke="#2746a8" stroke-width="6"/>
+      <path d="M39 12L39 58M49 12L49 58" stroke="#f4b83a" stroke-width="3"/>
+    </g>
+    <use href="#jug" fill="none"/>
+    <path d="M28 24C28 15 20 13 17 18C11 14 5 20 9 27C5 31 5 38 10 41C7 48 14 53 19 50C23 55 30 52 28 46C25 40 25 30 28 24Z" fill="#c9402f"/>
+    <circle cx="17.5" cy="25" r="4" fill="#f0785a" stroke="none"/>
+    <circle cx="13.5" cy="34.5" r="3" fill="#f0785a" stroke="none"/>
+    <circle cx="19.5" cy="43.5" r="3.5" fill="#f0785a" stroke="none"/>
+  </g>
+</svg>

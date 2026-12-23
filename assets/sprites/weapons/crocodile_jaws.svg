@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- throat -->
+    <path d="M44 64L82 40L74 64L82 90Z" fill="#c9402f"/>
+    <!-- teeth -->
+    <path d="M118 28L117 49L103 37L101 58L86 45L84 65L68 54Z" fill="#fff6dc" stroke-width="4"/>
+    <path d="M119 96L113 73L102 88L95 67L85 81L77 62L68 75Z" fill="#fff6dc" stroke-width="4"/>
+    <!-- lower jaw -->
+    <path d="M42 62L56 65L112 89C121 93 121 105 111 106C88 109 60 104 46 90C40 84 40 70 42 62Z" fill="#2aa79b"/>
+    <path d="M44 82C60 96 88 100 118 97C118 102 115 106 111 106C88 109 60 104 46 90Z" fill="#14605f" stroke="none"/>
+    <path d="M42 62L56 65L112 89C121 93 121 105 111 106C88 109 60 104 46 90C40 84 40 70 42 62Z" fill="none"/>
+    <!-- upper jaw with eye and nostril -->
+    <path d="M40 66C38 50 44 37 56 35C58 25 72 23 77 30L103 17C106 9 118 9 120 18C122 27 118 31 111 33L56 65Z" fill="#2aa79b"/>
+    <path d="M60 36C62 28 71 27 75 34L104 20C108 13 116 13 117 19L78 40C70 42 62 42 56 46Z" fill="#7fe3cf" stroke="none"/>
+    <path d="M60 39C63 33 70 32 74 37C70 42 64 43 60 39Z" fill="#fff6dc" stroke-width="3.5"/>
+    <circle cx="68" cy="37" r="2.6" fill="#1a1224" stroke="none"/>
+    <!-- handle -->
+    <path d="M13 56L36 56L36 72L13 72C6 72 6 56 13 56Z" fill="#2746a8"/>
+    <path d="M21 56L21 72" stroke="#f4b83a" stroke-width="4" stroke-linecap="butt"/>
+    <path d="M30 50L42 50L42 78L30 78Z" fill="#f4b83a"/>
+  </g>
+</svg>

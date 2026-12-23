@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="dry" d="M50 112C48 78 40 50 22 29C46 47 58 76 60 112ZM70 112C74 80 84 56 105 37C94 58 86 82 80 112ZM62 112C64 80 70 54 80 27C83 54 80 82 72 112Z"/>
+    <path id="green" d="M54 112C52 72 50 44 43 14C61 42 67 74 64 112ZM41 113C37 90 28 73 10 63C36 66 50 86 52 113ZM74 113C80 90 93 75 118 71C100 83 90 97 85 113Z"/>
+    <path id="pale" d="M35 114C31 102 24 95 11 91C31 90 44 100 46 114ZM84 114C89 104 99 98 115 99C104 104 98 109 95 114ZM60 114C66 95 77 82 96 73C86 88 77 101 71 114Z"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="8" stroke-linejoin="round">
+    <use href="#dry"/>
+    <use href="#green"/>
+  </g>
+  <use href="#dry" fill="#8a5f35"/>
+  <use href="#green" fill="#4f7d1e"/>
+  <use href="#pale" stroke="#1a1224" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#pale" fill="#b0956a"/>
+  <!-- sand at the root -->
+  <path d="M22 117C32 107 46 108 60 111C76 106 96 108 108 117Z" fill="#8a5f35" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

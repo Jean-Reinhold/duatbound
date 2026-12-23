@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <!-- A spirit that hunts for the mummy. Pale faience, so nobody takes it for a foe. -->
+  <defs>
+    <g id="body">
+      <!-- ghost fire: tail and mane -->
+      <path d="M40 54C28 47 19 49 8 36C7 48 15 54 9 63C20 62 25 72 39 70Z" fill="#7fe3cf"/>
+      <path d="M68 50C60 46 55 40 45 38C50 44 49 50 43 54L66 60Z" fill="#7fe3cf"/>
+      <!-- torso -->
+      <path d="M32 65C32 53 47 50 59 51C69 51 75 44 80 36L101 56C101 70 97 80 88 84C76 88 64 79 52 82C42 86 32 79 32 65Z" fill="#7fe3cf"/>
+      <path d="M34 68C46 77 58 73 70 75C82 77 92 74 99 62C98 74 94 81 87 82C76 85 64 77 52 80C43 83 35 78 34 68Z" fill="#2aa79b" stroke="none"/>
+      <!-- head -->
+      <path d="M91 28L101 10C105 18 105 28 101 34Z" fill="#2aa79b"/>
+      <path d="M77 48C74 36 79 26 89 25C96 24 101 28 104 33L118 42C122 45 121 51 116 51L104 53C97 62 83 62 77 48Z" fill="#7fe3cf"/>
+      <path d="M77 36L78 10C88 15 94 23 94 32Z" fill="#7fe3cf"/>
+      <path d="M82 29L83 19C87 22 88 25 89 28Z" fill="#14605f" stroke="none"/>
+      <path d="M114 39.5L118 42C121 44 121 47 120 48C116 48 113 44 114 39.5Z" fill="#1a1224" stroke-width="3"/>
+      <path d="M90 41C93 35 101 35 105 40C101 45 94 45 90 41Z" fill="#ffffff" stroke-width="3.5"/>
+      <circle cx="99" cy="40" r="2.6" fill="#1a1224" stroke="none"/>
+      <!-- collar -->
+      <path d="M75 47C79 57 87 62 98 62L95 72C82 72 71 63 66 53Z" fill="#f4b83a"/>
+    </g>
+  </defs>
+  <!-- stretched -->
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M86 74C92 64 100 67 103 74C107 79 112 81 116 81C122 82 121 91 115 91C102 91 92 87 86 74Z" fill="#2aa79b"/>
+    <path d="M46 74L57 80C51 92 41 98 33 105C28 110 20 104 24 98C31 91 40 85 46 74Z" fill="#2aa79b"/>
+    <use href="#body"/>
+    <path d="M73 80C71 69 84 63 91 71C97 83 105 91 115 94C122 96 120 106 113 106C97 105 81 97 73 80Z" fill="#7fe3cf"/>
+    <path d="M34 61C48 57 56 69 50 81C42 93 29 99 19 109C13 114 5 107 9 101C16 93 26 85 32 73Z" fill="#7fe3cf"/>
+  </g>
+  <!-- gathered -->
+  <g transform="translate(128 0)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M86 70C96 62 103 70 102 81C101 91 97 97 93 102C99 104 102 107 100 111C98 115 88 114 83 113C81 104 88 92 86 70Z" fill="#2aa79b"/>
+    <path d="M48 76C56 86 64 91 75 93C83 95 82 104 76 105C62 105 50 96 44 82Z" fill="#2aa79b"/>
+    <use href="#body" transform="translate(0 -3)"/>
+    <path d="M71 76C70 64 87 60 92 71C95 84 89 94 81 101C87 103 91 106 90 111C88 116 78 116 70 115C63 113 65 105 70 100C75 92 73 84 71 76Z" fill="#7fe3cf"/>
+    <path d="M32 59C46 53 58 64 53 78C53 88 59 94 65 98C72 102 71 110 67 115L54 115C42 107 33 92 32 73Z" fill="#7fe3cf"/>
+  </g>
+</svg>

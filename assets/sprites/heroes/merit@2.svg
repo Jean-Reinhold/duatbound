@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0785a"/>
+      <stop offset="0.5" stop-color="#f4b83a"/>
+      <stop offset="1" stop-color="#ffe08a"/>
+    </linearGradient>
+    <g id="flame">
+      <path d="M74 9C74 17 82 21 82 29C82 36 77 39 70 39C63 39 58 36 58 29C58 20 71 19 74 9Z" fill="url(#fire)" stroke="#1a1224" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M72 20C73 24 77 26 77 31C77 35 74 36 70 36C66 36 63 35 63 31C63 26 70 26 72 20Z" fill="#fff6dc"/>
+    </g>
+    <path id="torso" d="M50 77C46 86 55 91 55 96C54 100 49 102 49 105L87 105C87 102 82 100 81 96C80 91 83 86 83 77Z"/>
+    <path id="hair" d="M93 49C84 46 74 46 66 49C61 57 62 67 66 75C59 81 49 80 43 75C37 66 37 53 43 44C49 36 58 32 69 32C82 32 92 39 93 49Z"/>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- hair behind the shoulder, ends bound in gold -->
+      <path d="M44 58C36 67 37 80 31 91L57 98L64 74Z" fill="#8a5f35"/>
+      <path d="M34 84L59 91L57 98L31 91Z" fill="#f4b83a"/>
+      <!-- torso, narrow at the waist -->
+      <use href="#torso" fill="#f3e6c4"/>
+      <path d="M50 77C46 86 55 91 55 96C54 100 49 102 49 105L64 105C61 100 63 92 61 77Z" fill="#dcc797" stroke="none"/>
+      <use href="#torso" fill="none"/>
+      <!-- folded arms -->
+      <path d="M52 83C46 88 47 98 55 98L78 98C84 98 84 88 78 88L64 89L61 82Z" fill="#f3e6c4"/>
+      <!-- broad faience collar -->
+      <path d="M46 75C48 94 86 94 89 75Z" fill="#2aa79b"/>
+      <path d="M52 82C59 90 77 90 83 82" fill="none" stroke="#7fe3cf" stroke-width="3"/>
+      <!-- head -->
+      <path d="M46 55C46 42 55 33 68 33C82 33 90 41 90 53C90 57 94 59 93 62C92 64 89 64 89 66C89 73 80 77 68 77C54 77 46 68 46 55Z" fill="#f3e6c4"/>
+      <path d="M64 70C72 74 81 73 88 69" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- eye in the gap of the wraps -->
+      <path d="M62 47L91 47L92 60C80 63 70 62 61 59Z" fill="#1a1224" stroke="none"/>
+      <path d="M68 55C73 49 82 50 88 55C82 60 73 60 68 55Z" fill="#7fe3cf" stroke="none"/>
+      <circle cx="79" cy="55" r="3.2" fill="#ffffff" stroke="none"/>
+      <!-- hair, cut straight over the brow -->
+      <use href="#hair" fill="#8a5f35"/>
+      <!-- blue lotus over the ear -->
+      <g transform="translate(54 67) rotate(-50)">
+        <path d="M0 3C-10 3 -18 -5 -19 -16C-9 -14 -2 -8 0 3ZM0 3C10 3 18 -5 19 -16C9 -14 2 -8 0 3Z" fill="#2746a8"/>
+        <path d="M0 4C-8 -3 -8 -14 0 -24C8 -14 8 -3 0 4Z" fill="#4f7be0"/>
+      </g>
+      <!-- clay lamp -->
+      <path d="M53 31L87 31C89 31 89 34 88 36C84 41 78 42 70 42C62 42 56 41 52 36C51 34 51 31 53 31Z" fill="#cf9f62"/>
+      <path d="M55 33C58 38 64 40 72 40C66 38 62 36 61 33Z" fill="#8a5f35" stroke="none"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 -20L8 -20L9 -4C15 -4 19 -1 19 4L-8 4Z" fill="#dcc797"/>
+      <path d="M-6 -8L8 -9" stroke="#b0956a" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#leg" transform="translate(57 114)"/>
+  <use href="#leg" transform="translate(77 114)"/>
+  <use href="#flame"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#leg" transform="translate(74 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(56 112.5) rotate(16)"/>
+    <!-- the flame leans the other way -->
+    <use href="#flame" transform="matrix(-1 0 0 1 140 -3)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

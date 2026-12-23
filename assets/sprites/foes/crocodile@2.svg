@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="hide" d="M7 76L16 84L21 74L28 84L35 71L42 80L50 67L57 78L63 73L70 80L84 86L82 104C68 110 44 111 32 107C15 104 5 93 7 76Z"/>
+    <g id="trunk" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- far legs -->
+      <path d="M44 100L54 100L56 116L44 116Z" fill="#3f3c52"/>
+      <!-- grey plates, green flank, grey belly -->
+      <use href="#hide" fill="#9a98ad"/>
+      <path d="M7 80L11 85C18 92 28 92 36 90C48 86 58 86 66 88L84 94L82 104C68 110 44 111 32 107C16 104 6 94 7 80Z" fill="#4f7d1e" stroke="none"/>
+      <path d="M15 98C20 103 25 106 32 107C44 111 68 110 82 104L82 99C68 104 48 104 34 101Z" fill="#9a98ad" stroke="none"/>
+      <path d="M11 85C18 92 28 92 36 90C48 86 58 86 66 88" fill="none" stroke-width="3.500"/>
+      <use href="#hide" fill="none"/>
+      <!-- near legs -->
+      <path d="M22 97C27 89 41 91 43 100C43 104 40 108 41 111L47 116L25 116C20 110 18 103 22 97Z" fill="#4f7d1e"/>
+      <path d="M58 98C63 90 76 92 78 101C78 104 76 108 77 111L83 116L61 116C56 110 54 104 58 98Z" fill="#4f7d1e"/>
+    </g>
+    <!-- upper jaw, turns on 72,94 -->
+    <g id="snout" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 92C57 78 66 67 78 69C87 70 90 77 97 80C105 83 112 79 117 81C123 84 122 93 117 94L78 98C69 99 62 97 60 92Z" fill="#4f7d1e"/>
+      <path d="M100 85C105 86.500 110 84 115 85.500" fill="none" stroke="#9a98ad" stroke-width="4"/>
+      <path d="M68 82C72 75 82 75 87 81C82 87 72 88 68 82Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="78.500" cy="81" r="3.300" fill="#f4b83a" stroke="none"/>
+    </g>
+    <path id="lower" d="M68 94L114 97C120 98 120 105 114 106L88 111C76 112 66 106 68 94Z"/>
+  </defs>
+  <!-- frame 0: jaws closed -->
+  <use href="#trunk"/>
+  <use href="#lower" fill="#9a98ad" stroke="#1a1224" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M77 92L87 108L97 92ZM91 92L100.500 107L110 92ZM104 90L112.500 105.500L121 90Z" fill="#fff6dc" stroke="#1a1224" stroke-width="2.500" stroke-linejoin="round"/>
+  <use href="#snout"/>
+  <!-- frame 1: jaws open -->
+  <g transform="translate(128 0)">
+    <use href="#trunk"/>
+    <g stroke="#1a1224" stroke-linejoin="round" stroke-width="2.500">
+      <path d="M72 94L99 62C95 76 100 90 112 99L78 102Z" fill="#c9402f" stroke-width="5"/>
+      <path d="M90 101L98.500 84L107 101ZM101 102L109.500 86L118 101Z" fill="#fff6dc"/>
+      <use href="#lower" fill="#9a98ad" stroke-width="5"/>
+      <path d="M91 92L101 109L110 92ZM104 90L114 107L122 89Z" transform="rotate(-48 72 94)" fill="#fff6dc"/>
+    </g>
+    <use href="#snout" transform="rotate(-48 72 94)"/>
+  </g>
+</svg>

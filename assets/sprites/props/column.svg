@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 128 256">
+  <defs>
+    <path id="shaft" d="M32 230C25 212 28 194 30 178C32 150 35 128 37 106L91 106C93 128 96 150 98 178C100 194 103 212 96 230Z"/>
+    <path id="bud" d="M38 88C26 78 22 62 26 46L36 56L44 44L54 50L62 34L72 40L82 26L90 32L97 22C105 44 106 74 90 88Z"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- base -->
+    <path d="M12 230L116 230L116 239C116 251 12 251 12 239Z" fill="#8a5f35"/>
+    <ellipse cx="64" cy="230" rx="52" ry="10" fill="#b0956a"/>
+    <!-- bundle of papyrus stalks in stone -->
+    <use href="#shaft" fill="#b0956a"/>
+    <path d="M32 230C25 212 28 194 30 178C32 150 35 128 37 106L50 106C46 140 42 196 48 230ZM58 106C55 144 55 196 58 230L64 230L64 106ZM76 106C80 144 80 196 76 230L82 230C86 196 84 140 81 106Z" fill="#8a5f35" stroke="none"/>
+    <path d="M50 108C46 140 42 196 48 230M64 108L64 232M78 108C82 140 86 196 80 230" fill="none" stroke-width="4"/>
+    <use href="#shaft" fill="none"/>
+    <!-- sheath leaves at the foot -->
+    <path d="M31 230C30 218 34 208 39 202C44 210 47 220 48 231C50 218 53 208 56 202C60 210 63 220 64 232C65 220 68 210 72 202C75 208 78 218 80 231C81 220 84 210 89 202C94 208 98 218 97 230C88 236 40 236 31 230Z" fill="#8a5f35"/>
+    <!-- bud, broken off; the stone inside is pale -->
+    <path d="M26 46L40 34L56 30L70 20L84 18L97 22L90 32L82 26L72 40L62 34L54 50L44 44L36 56Z" fill="#dcc797"/>
+    <use href="#bud" fill="#b0956a"/>
+    <path d="M38 88C26 78 22 62 26 46L36 56L42 48C38 62 42 78 50 88Z" fill="#8a5f35" stroke="none"/>
+    <path d="M50 88C43 76 42 62 45 46M64 88L64 40M78 88C85 74 87 54 84 32" fill="none" stroke-width="4"/>
+    <use href="#bud" fill="none"/>
+    <!-- painted bands -->
+    <path d="M35 84L93 84L93 111L35 111Z" fill="#b0956a"/>
+    <path d="M37 90L91 90" stroke="#7d1f22" stroke-width="6" stroke-linecap="butt"/>
+    <path d="M37 105L91 105" stroke="#152461" stroke-width="6" stroke-linecap="butt"/>
+    <path d="M35 84L93 84L93 111L35 111ZM35 97.500L93 97.500" fill="none" stroke-width="4"/>
+    <!-- crack and chip -->
+    <path d="M95 140L88 148L92 158L86 167" fill="none" stroke-width="3.500"/>
+    <path d="M95 243L103 231L116 234L118 244L107 249Z" fill="#b0956a"/>
+  </g>
+</svg>

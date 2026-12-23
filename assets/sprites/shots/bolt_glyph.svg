@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A written curse: the crossed strokes that mean "break", in violet smoke. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M38 12C50 12 58 21 58 32C58 43 50 52 38 52C29 52 22 48 9 53C12 48 14 45 15 41C12 39 9 38 6 38C9 35 12 32 13 29C11 22 9 16 7 11C18 16 27 12 38 12Z" fill="#8a5cb0"/>
+    <circle cx="38" cy="32" r="14" fill="#2a1640" stroke="none"/>
+    <path d="M30 21C36 26 43 32 50 39C48 41 46 43 44 43C39 37 33 31 27 26Z" fill="#f0785a" stroke="none"/>
+    <path d="M46 21C40 26 33 32 26 39C28 41 30 43 32 43C37 37 43 31 49 26Z" fill="#f0785a" stroke="none"/>
+  </g>
+</svg>

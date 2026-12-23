@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <path id="drop" d="M58 32C58 43 50 48 42 48C29 48 21 38 6 32C21 26 29 16 42 16C50 16 58 21 58 32Z"/>
+    <clipPath id="in"><use href="#drop"/></clipPath>
+  </defs>
+  <use href="#drop" fill="#4f7be0"/>
+  <g clip-path="url(#in)" fill="none">
+    <path d="M6 33C24 40 46 42 60 32L60 52L6 52Z" fill="#2746a8"/>
+    <path d="M40 22.5C47 21.5 51 25 52 30" stroke="#7fe3cf" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use href="#drop" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

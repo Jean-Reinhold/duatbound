@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The eye looks right. The strip holds the gold ring at the left end. -->
+  <defs>
+    <path id="brow" d="M117 34C98 10 52 8 20 34C14 40 20 48 28 45C56 30 90 30 110 46C118 48 121 41 117 34Z"/>
+    <path id="lids" d="M16 60L30 59C46 38 98 36 119 64C102 86 58 90 36 72L16 72Z"/>
+    <path id="drop" d="M80 76L102 74C102 92 98 106 92 115C90 119 84 119 83 114C83 102 82 90 80 76Z"/>
+    <path id="curl" d="M66 80C60 98 46 110 31 107C15 103 17 84 32 85C42 86 43 97 35 97"/>
+  </defs>
+  <g stroke="#1a1224" stroke-linejoin="round" stroke-linecap="round">
+    <!-- one contour for the whole amulet -->
+    <g stroke-width="9">
+      <use href="#brow"/>
+      <use href="#lids"/>
+      <use href="#drop"/>
+      <use href="#curl" fill="none" stroke-width="17"/>
+    </g>
+    <g stroke="none">
+      <use href="#curl" fill="none" stroke="#14605f" stroke-width="8"/>
+      <use href="#curl" fill="none" stroke="#2aa79b" stroke-width="5.5" transform="translate(.9 -1.1)"/>
+      <use href="#drop" fill="#2aa79b"/>
+      <path d="M80 76L89 76C90 92 89 106 86 118C84 117 83 116 83 114C83 102 82 90 80 76Z" fill="#14605f"/>
+      <use href="#lids" fill="#2aa79b"/>
+      <path d="M16 60L30 59C46 38 98 36 119 64C100 46 56 42 34 64L16 64Z" fill="#7fe3cf"/>
+      <use href="#brow" fill="#2746a8"/>
+      <path d="M115 35C96 12 54 11 23 35C50 21 92 18 115 35Z" fill="#4f7be0"/>
+    </g>
+    <path d="M42 64C56 49 92 48 109 64C94 78 60 80 42 64Z" fill="#fff6dc" stroke-width="4"/>
+    <circle cx="78" cy="63" r="13" fill="#f4b83a" stroke-width="4"/>
+    <circle cx="79" cy="63" r="6" stroke="none" fill="#1a1224"/>
+    <circle cx="83" cy="58" r="3.2" stroke="none" fill="#ffffff"/>
+    <!-- ring -->
+    <circle cx="14" cy="66" r="7.5" fill="#f4b83a" stroke-width="4.5"/>
+    <circle cx="14" cy="66" r="2.5" fill="#1a1224" stroke="none"/>
+  </g>
+</svg>

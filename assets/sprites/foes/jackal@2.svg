@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="head" stroke="#1a1224" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round">
+      <!-- collar -->
+      <path d="M71 57C75 69 90 73 101 61" fill="none" stroke-width="14"/>
+      <path d="M71 57C75 69 90 73 101 61" fill="none" stroke="#f4b83a" stroke-width="6"/>
+      <!-- far ear -->
+      <path d="M89 31C88 22 91 14 97 8C103 15 105 24 101 33Z" fill="#3f3c52"/>
+      <!-- skull and snout -->
+      <path d="M75 51C71 38 78 28 90 28C97 28 101 31 104 35L118 40C122 42 122 47 118 49L101 53C97 61 86 65 77 61Z" fill="#3f3c52"/>
+      <path d="M94 30C98 31 101 33 103 37L116 42" fill="none" stroke="#9a98ad" stroke-width="3.500"/>
+      <path d="M75 51C71 38 78 28 90 28C97 28 101 31 104 35L118 40C122 42 122 47 118 49L101 53C97 61 86 65 77 61Z" fill="none"/>
+      <!-- near ear -->
+      <path d="M77 38C71 27 71 15 76 8C86 13 92 22 93 33Z" fill="#3f3c52"/>
+      <path d="M81 33C77 26 77 19 78 15C84 19 88 25 89 31Z" fill="#f4b83a" stroke="none"/>
+      <!-- eye -->
+      <path d="M85 43C89 37 97 37 102 42C97 48 89 49 85 43Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="94" cy="42.500" r="3" fill="#f4b83a" stroke="none"/>
+    </g>
+    <!-- stretched: far legs, then trunk with near legs and tail -->
+    <path id="far0" d="M86 66C98 69 108 73 115 79C119 82 117 87 112 86L102 84C92 82 86 80 80 78ZM40 76C40 84 36 92 30 98L28 110C27 115 21 115 20 111L21 97C24 92 26 86 28 78Z"/>
+    <path id="run0" d="M84 50C76 57 64 60 52 59C42 58 38 58 34 56C28 50 20 48 9 52C10 60 18 64 25 65C24 74 20 80 14 87L9 102C7 107 13 109 16 105L23 92C33 88 41 84 46 77C52 72 60 74 66 77C72 80 76 82 79 83C88 88 96 93 102 98L112 102C117 104 120 99 117 96L109 90C102 82 98 76 98 68L100 54Z"/>
+    <!-- gathered -->
+    <path id="far1" d="M86 66C86 80 78 90 70 101L64 109C61 114 66 117 70 114L79 105C88 95 96 84 98 70ZM30 68C36 84 46 92 60 99L71 110C76 114 80 109 77 105L67 93C60 85 52 78 48 66Z"/>
+    <path id="run1" d="M84 48C74 51 64 46 52 48C42 50 34 54 30 60C24 64 17 71 8 74C9 83 21 84 29 79C31 88 37 95 42 102L49 112C53 117 59 113 56 108L52 98C50 92 50 86 52 81C58 75 66 77 73 82C74 88 73 94 73 100L76 111C78 116 84 115 84 110L83 100C90 92 97 82 99 68L100 54Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- frame 0 -->
+    <use href="#far0" fill="#1a1224" stroke="#1a1224" stroke-width="8"/>
+    <use href="#far0" fill="#2a1640"/>
+    <use href="#run0" fill="#1a1224" stroke="#1a1224" stroke-width="8"/>
+    <use href="#run0" fill="#3f3c52"/>
+    <path d="M45 67C47.500 71 47.500 74 46 76.500M82 71C79 75 77 78 76 81" fill="none" stroke="#1a1224" stroke-width="3.500"/>
+    <path d="M71 61C62 63 52 62 43 62C37 62 32 64 30 69" fill="none" stroke="#9a98ad" stroke-width="3.500"/>
+    <use href="#head"/>
+    <!-- frame 1 -->
+    <g transform="translate(128 0)">
+      <use href="#far1" fill="#1a1224" stroke="#1a1224" stroke-width="8"/>
+      <use href="#far1" fill="#2a1640"/>
+      <use href="#run1" fill="#1a1224" stroke="#1a1224" stroke-width="8"/>
+      <use href="#run1" fill="#3f3c52"/>
+      <path d="M50 66C52.500 70 53 75 52 79.500M80 70C77 73 75 77 74 81" fill="none" stroke="#1a1224" stroke-width="3.500"/>
+      <path d="M71 52C64 51 58 50 51 52C43 54 36 58 32 65" fill="none" stroke="#9a98ad" stroke-width="3.500"/>
+      <use href="#head" transform="translate(0 -1)"/>
+    </g>
+  </g>
+</svg>

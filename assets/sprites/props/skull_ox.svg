@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="skull" d="M0 -26C10 -28 19 -25 22 -17C28 -12 29 -2 24 5C19 12 17 20 15 28C14 38 9 42 0 42C-9 42 -14 38 -15 28C-17 20 -19 12 -24 5C-29 -2 -28 -12 -22 -17C-19 -25 -10 -28 0 -26Z"/>
+  </defs>
+  <g transform="translate(65 72) rotate(-10)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- horns -->
+    <path d="M-14 -21C-28 -18 -42 -24 -45 -44C-60 -26 -48 -3 -20 -6Z" fill="#8a5f35"/>
+    <path d="M14 -21C28 -18 42 -24 45 -44C60 -26 48 -3 20 -6Z" fill="#b0956a"/>
+    <path d="M-32 -19L-34 -8M32 -19L34 -8" fill="none" stroke-width="3"/>
+    <!-- skull -->
+    <use href="#skull" fill="#b0956a"/>
+    <path d="M-4 -27C-14 -28 -20 -23 -22 -17C-28 -12 -29 -2 -24 5C-19 12 -17 20 -15 28C-14 38 -9 42 0 42C-8 30 -10 -4 -4 -27Z" fill="#8a5f35" stroke="none"/>
+    <path d="M9 -22C15 -22 18 -19 20 -15" fill="none" stroke="#dcc797" stroke-width="4"/>
+    <use href="#skull" fill="none"/>
+    <!-- hollows -->
+    <path d="M-21 -6C-21 -14 -8 -14 -7 -4C-7 4 -19 4 -21 -6ZM21 -6C21 -14 8 -14 7 -4C7 4 19 4 21 -6Z" fill="#1a1224" stroke="none"/>
+    <path d="M0 13C-7 17 -10 26 -8 33L-2 30L0 22L2 30L8 33C10 26 7 17 0 13Z" fill="#1a1224" stroke="none"/>
+    <path d="M2 -26L5 -19L1 -13" fill="none" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="pot" d="M38 71C27 76 24 90 30 103C33 109 38 113 42 117L86 117C90 113 95 109 98 103C104 90 101 76 90 71Z"/>
+    <g id="jar" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#pot" fill="#ecc98a"/>
+      <path d="M38 71C27 76 24 90 30 103C33 109 38 113 42 117L56 117C45 106 42 87 50 71Z" fill="#cf9f62" stroke="none"/>
+      <!-- painted band, sun and water -->
+      <path d="M27 84C48 91 80 91 101 84" fill="none" stroke="#2746a8" stroke-width="6" stroke-linecap="butt"/>
+      <circle cx="68" cy="99.500" r="4.500" fill="#c9402f" stroke="none"/>
+      <path d="M57 110.500L62.500 107L68 110.500L73.500 107L79 110.500" fill="none" stroke="#2746a8" stroke-width="3.500"/>
+      <use href="#pot" fill="none"/>
+    </g>
+    <g id="lid" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- far ear -->
+      <path d="M69 38C68 32 70 27 75 23C80 28 82 34 80 40Z" fill="#3f3c52"/>
+      <!-- wig, face and snout -->
+      <path d="M41 63C39 49 44 38 54 35C64 32 75 34 81 40L95 46C99 48 99 53 95 55L82 58L84 63Z" fill="#3f3c52"/>
+      <path d="M84 43.500L93 48" fill="none" stroke="#9a98ad" stroke-width="3.500"/>
+      <path d="M48 61C46 51 49 44 55 40M58 61C56 53 57 49 61 46" fill="none" stroke="#f4b83a" stroke-width="4"/>
+      <path d="M41 63C39 49 44 38 54 35C64 32 75 34 81 40L95 46C99 48 99 53 95 55L82 58L84 63Z" fill="none"/>
+      <!-- near ear -->
+      <path d="M54 40C49 32 49 24 53 19C62 23 67 30 68 39Z" fill="#3f3c52"/>
+      <path d="M58 37C55 32 55 28 56 25.500C60 28 63 32 64 36Z" fill="#f4b83a" stroke="none"/>
+      <!-- painted eye -->
+      <path d="M65 49C68 43 76 43 81 48C76 54 68 54 65 49Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="74" cy="48.500" r="3" fill="#1a1224" stroke="none"/>
+      <!-- plug -->
+      <path d="M36 62L92 62L92 72L36 72Z" fill="#ecc98a"/>
+      <path d="M38.500 64.500L50 64.500L50 69.500L38.500 69.500Z" fill="#cf9f62" stroke="none"/>
+    </g>
+  </defs>
+  <!-- frame 0: a jar like any other -->
+  <use href="#jar"/>
+  <use href="#lid"/>
+  <!-- frame 1: the lid lifts -->
+  <g transform="translate(128 0)" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M38 74L38 66L80 34C92 42 97 58 92 74Z" fill="#2a1640"/>
+    <!-- the one that lives inside -->
+    <path d="M63 56C67 45 83 44 90 53C86 64 69 66 63 56Z" fill="#ffe08a" stroke-width="3.500"/>
+    <path d="M78 50L78 59" fill="none" stroke-width="5.500"/>
+    <use href="#lid" transform="rotate(-40 38 72)"/>
+    <!-- teeth of the rim -->
+    <path d="M40 74L47 56L54 74ZM54 74L61 58L68 74Z" fill="#fff6dc" stroke-width="3.500"/>
+    <use href="#jar"/>
+    <!-- tongue -->
+    <path d="M70 73C74 67 89 67 93 73C99 82 100 94 93 99C85 103 79 95 80 84C79 79 75 76 70 73Z" fill="#c9402f"/>
+    <path d="M81 75C87 79 89 85 89 91" fill="none" stroke="#7d1f22" stroke-width="3.500"/>
+  </g>
+</svg>

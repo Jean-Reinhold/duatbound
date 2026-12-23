@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="roll" d="M9 22L35 22L35 106C35 113 9 113 9 106Z"/>
+    <clipPath id="in"><use href="#roll"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- open sheet -->
+    <path d="M24 28L104 28C118 28 122 36 121 44L110 44L110 104L24 104Z" fill="#f3e6c4"/>
+    <path d="M24 30L42 30L42 102L24 102Z" fill="#dcc797" stroke="none"/>
+    <path d="M24 95L108 95L108 102L24 102Z" fill="#dcc797" stroke="none"/>
+    <path d="M110 44C110 36 114 34 121 44Z" fill="#b0956a"/>
+    <!-- signs: sun, water, eye, life, reed -->
+    <circle cx="54" cy="49" r="7" fill="#c9402f" stroke="none"/>
+    <path d="M68 53L74 45L80 53L86 45L92 53L98 45" fill="none" stroke="#2746a8" stroke-width="5"/>
+    <path d="M46 78C52 69 64 69 70 78C64 87 52 87 46 78Z" fill="#1a1224" stroke="none"/>
+    <circle cx="58" cy="78" r="3" fill="#7fe3cf" stroke="none"/>
+    <path d="M84 90L84 78M77 80L91 80" fill="none" stroke="#c9402f" stroke-width="5"/>
+    <circle cx="84" cy="72" r="4.5" fill="none" stroke="#c9402f" stroke-width="4.5"/>
+    <path d="M99 68L99 90" stroke="#2746a8" stroke-width="5"/>
+    <!-- roll -->
+    <use href="#roll" fill="#dcc797"/>
+    <g clip-path="url(#in)" stroke="none">
+      <path d="M27 20L37 20L37 114L27 114Z" fill="#f3e6c4"/>
+      <path d="M7 20L16 20L16 114L7 114Z" fill="#b0956a"/>
+    </g>
+    <use href="#roll" fill="none"/>
+    <ellipse cx="22" cy="21" rx="13" ry="7" fill="#f3e6c4"/>
+    <path d="M27 21C25 24 18 24 18 21C19 19 23 19 24 20" fill="none" stroke="#b0956a" stroke-width="3"/>
+    <path d="M9 57C14 61 30 61 35 57L35 72C30 76 14 76 9 72Z" fill="#c9402f"/>
+  </g>
+</svg>

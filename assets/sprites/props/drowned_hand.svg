@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="fingers" d="M48 64L38 42L43 25M58 60L55 34L64 16M69 60L75 37L86 23M80 68L94 54L106 48M46 84L27 74L23 58" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="palm" d="M43 62C52 54 74 54 85 66C88 78 84 88 78 94L80 116L46 116L50 98C42 90 40 74 43 62Z"/>
+  </defs>
+  <!-- contour first, so the fingers and the palm are one piece of stone -->
+  <use href="#fingers" stroke="#1a1224" stroke-width="20"/>
+  <use href="#palm" stroke="#1a1224" stroke-width="9" stroke-linejoin="round"/>
+  <use href="#fingers" stroke="#3f3c52" stroke-width="11"/>
+  <use href="#palm" fill="#3f3c52"/>
+  <!-- lit side -->
+  <path d="M60 72L39.500 42L44.500 25M64 72L56.500 34L65 17M70 72L76.500 37L86.500 24M76 74L94.500 55L106 49M60 90L29 74L24.500 58" fill="none" stroke="#6d6a80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 64C62 56 76 56 85 66C88 78 84 88 78 94L80 116L62 116L62 100C52 90 48 76 52 64Z" fill="#6d6a80"/>
+  <!-- joints and cracks -->
+  <path d="M35 43L42 41M52 35L59 33M72 35L79 38M91 51L95 57M25 77L30 71M83 70L75 75L77 81L69 86" fill="none" stroke="#1a1224" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- carved bracelet -->
+  <path d="M46 98C56 103 70 103 81 97L82 108C70 113 56 113 45 108Z" fill="#152461" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M57 103.500L56.500 109.500M69 103.500L69.500 109.500" fill="none" stroke="#b5741c" stroke-width="4"/>
+</svg>

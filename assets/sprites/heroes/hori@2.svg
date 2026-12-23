@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="sack" d="M56 66C49 58 40 55 33 59C16 63 8 76 8 90C8 102 18 109 32 109C48 109 57 101 60 88Z"/>
+    <path id="torso" d="M50 62C44 74 46 92 52 105L87 105C93 90 95 74 89 62C79 56 60 56 50 62Z"/>
+    <path id="scarf" d="M47 43C60 50 82 50 95 43C98 45 97 49 94 50C93 61 84 67 71 67C57 67 47 57 47 43Z"/>
+    <path id="head" d="M47 37C47 21 57 11 71 11C85 11 93 21 93 34C93 38 97 41 96 44C95 46 92 46 92 48L48 48C47 44 47 41 47 37Z"/>
+    <g id="loot" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- golden ankh that will not fit in the sack -->
+      <g transform="translate(26 64) rotate(-24)" fill="none">
+        <path d="M0 2L0 -10M-9 -10L9 -10M0 -10C-9 -16 -9 -27 0 -27C9 -27 9 -16 0 -10" stroke-width="9.5"/>
+        <path d="M0 2L0 -10M-9 -10L9 -10M0 -10C-9 -16 -9 -27 0 -27C9 -27 9 -16 0 -10" stroke="#f4b83a" stroke-width="4"/>
+      </g>
+      <use href="#sack" fill="#cf9f62"/>
+      <path d="M20 68C12 74 8 82 8 90C8 102 18 109 32 109C44 109 52 104 56 97C46 102 31 100 24 92C18 86 17 76 20 68Z" fill="#8a5f35" stroke="none"/>
+      <use href="#sack" fill="none"/>
+      <path d="M24 76L37 73L40 86L27 89Z" fill="#8a5f35" stroke-width="3.5"/>
+    </g>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- torso -->
+      <use href="#torso" fill="#f3e6c4"/>
+      <path d="M50 62C44 74 46 92 52 105L66 105C60 92 59 76 62 60Z" fill="#dcc797" stroke="none"/>
+      <use href="#torso" fill="none"/>
+      <path d="M50 98C60 103 77 103 89 97" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- necklaces, all of them stolen -->
+      <path d="M53 64C54 97 86 97 87 64" fill="none" stroke-width="9.5"/>
+      <path d="M53 64C54 97 86 97 87 64" fill="none" stroke="#f4b83a" stroke-width="4.5"/>
+      <path d="M56 62C59 80 81 80 84 62" fill="none" stroke-width="9.5"/>
+      <path d="M56 62C59 80 81 80 84 62" fill="none" stroke="#ffe08a" stroke-width="4.5"/>
+      <circle cx="71" cy="90" r="7.500" fill="#f4b83a"/>
+      <circle cx="71" cy="90" r="3" fill="#c9402f" stroke="none"/>
+      <!-- arm with a gold ring -->
+      <path d="M89 66C99 71 102 84 99 95C97 103 86 102 86 94L86 80Z" fill="#dcc797"/>
+      <path d="M86 79L101 80L101 87L86 86Z" fill="#f4b83a" stroke-width="3.5"/>
+      <!-- head -->
+      <use href="#head" fill="#f3e6c4"/>
+      <path d="M47 37C47 24 54 15 64 12C58 24 57 38 60 48L48 48C47 44 47 41 47 37Z" fill="#dcc797" stroke="none"/>
+      <use href="#head" fill="none"/>
+      <path d="M54 20C64 25 79 24 89 19" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- eye in the gap of the wraps -->
+      <path d="M61 28C71 25 85 26 94 31L95 40C83 43 71 42 60 38Z" fill="#1a1224" stroke="none"/>
+      <path d="M71 34C76 28 85 29 91 34C85 39 76 39 71 34Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="82" cy="34" r="3.2" fill="#ffffff" stroke="none"/>
+      <!-- dark scarf over the lower face -->
+      <use href="#scarf" fill="#3f3c52"/>
+      <path d="M54 53C64 59 80 59 90 53M60 61C67 64 76 64 83 61" fill="none" stroke="#6d6a80" stroke-width="3"/>
+      <!-- hand on the neck of the sack -->
+      <path d="M59 90C51 97 42 92 43 84L45 72L58 74Z" fill="#dcc797"/>
+      <path d="M43 76L58 78L58 85L42 83Z" fill="#f4b83a" stroke-width="3.5"/>
+      <path d="M42 66C41 58 56 56 59 64C61 72 55 77 50 77C45 76 42 72 42 66Z" fill="#f3e6c4"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 -20L8 -20L9 -4C15 -4 19 -1 19 4L-8 4Z" fill="#dcc797"/>
+      <path d="M-6 -8L8 -9" stroke="#b0956a" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#loot"/>
+  <use href="#leg" transform="translate(58 114)"/>
+  <use href="#leg" transform="translate(80 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#loot" transform="translate(0 -3) rotate(-3 54 66)"/>
+    <use href="#leg" transform="translate(78 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(59 112.5) rotate(16)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

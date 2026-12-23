@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="224" viewBox="0 0 96 224">
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- plinth -->
+    <path d="M8 196L18 190L84 188L88 192L66 198Z" fill="#6d6a80"/>
+    <path d="M8 196L66 198L66 215L8 213Z" fill="#3f3c52"/>
+    <path d="M66 198L88 191L88 206L66 215Z" fill="#6d6a80"/>
+    <!-- shaft -->
+    <path d="M24 42L56 43L62 198L16 196Z" fill="#3f3c52"/>
+    <path d="M56 43L69 38L79 110L74 120L80 126L82 191L62 198Z" fill="#6d6a80"/>
+    <!-- cap, its gold leaf long dull -->
+    <path d="M24 42L46 9L56 43Z" fill="#8a5f35"/>
+    <path d="M46 9L69 38L56 43Z" fill="#b5741c"/>
+    <!-- carved signs: sun, water, reed, eye, life -->
+    <g fill="none" stroke="#6d6a80" stroke-width="4">
+      <circle cx="40" cy="60" r="6.500"/>
+      <path d="M30 80L34 76L38 81L42 76L46 81L50 77"/>
+      <path d="M30 88L34 84L38 89L42 84L46 89L50 85"/>
+      <path d="M36 114L36 98C44 98 46 106 42 114"/>
+      <path d="M28 130C34 122 46 122 52 130C46 137 34 137 28 130ZM40 130L40.500 130M36 138L33 144"/>
+      <path d="M40 182L40 166M31 166L49 166M40 165C32 159 34 150 40 150C46 150 48 159 40 165"/>
+    </g>
+    <!-- crack -->
+    <path d="M20 122L27 116L25 106M80 160L72 154L70 144" fill="none" stroke-width="3.500"/>
+  </g>
+</svg>

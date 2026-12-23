@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A hot coal with its trail on the left. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M42 15C52 15 58 23 58 32C58 41 52 49 42 49C32 49 26 46 14 52C17 46 16 42 6 39C12 36 13 32 8 25C17 28 20 24 20 13C27 19 33 15 42 15Z" fill="#c9402f"/>
+    <path d="M42 19C50 19 54 25 54 32C54 39 50 45 42 45C34 45 28 43 21 46C22 41 20 39 15 37C20 34 21 31 18 28C24 29 26 27 26 21C31 23 36 19 42 19Z" fill="#f0785a" stroke="none"/>
+    <circle cx="42" cy="32" r="10" fill="#f4b83a" stroke="none"/>
+    <circle cx="44" cy="30" r="6" fill="#fff6dc" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="head" d="M58 26C56 14 63 8 72 9C80 10 85 15 84 22C84 25 87 27 87 29C86 32 84 31 84 33C83 39 78 42 72 41C64 40 59 35 58 26Z"/>
+    <!-- arms, trunk and legs of frame 0 -->
+    <path id="figure0" d="M64 38L63 47C57 49 53 52 51 57L45 58L49 63L47 70L35 74L46 77L44 84L38 86L42 91L33 98L20 98L28 103L12 109L24 111L18 119L32 112L42 103L51 93L56 100L52 108L44 111L51 113L47 120L58 116L63 120L67 108L69 97L67 86L68 74L71 69L80 83L92 88L104 86L111 94L111 85L120 85L113 79L118 73L106 76L94 78L86 73L79 60L87 60L99 58L107 54L114 58L112 51L120 48L112 45L115 38L105 44L95 49L86 51C82 48 79 46 76 45L76 38Z"/>
+    <!-- the same, half a drift later -->
+    <path id="figure1" d="M64 38L63 47C57 49 53 52 51 57L41 61L49 65L47 73L41 76L46 79L45 87L34 93L43 95L37 103L25 106L34 109L26 119L39 114L42 120L49 108L55 93L63 102L62 110L56 113L62 115L61 120L74 117L74 104L69 90L69 75L72 70L79 84L89 92L99 93L104 101L107 92L116 94L109 87L116 82L105 83L95 83L87 77L80 62L88 59L99 54L106 49L115 53L111 46L120 42L111 39L113 32L104 39L95 45L86 49C82 47 79 46 76 45L76 38Z"/>
+    <g id="eyes">
+      <path d="M62 26C65 19 74 19 77 25C74 31 65 31 62 26Z" fill="#7fe3cf"/>
+      <path d="M78.500 25.500C79.500 20 83 20 85 24C83.500 29 80.500 29 78.500 25.500Z" fill="#7fe3cf"/>
+      <circle cx="71" cy="25" r="2.500" fill="#ffffff"/>
+    </g>
+  </defs>
+  <!-- frame 0 -->
+  <g transform="translate(2 1) scale(.95)">
+    <g fill="#1a1224" stroke="#8a5cb0" stroke-width="8.400" stroke-linejoin="round">
+      <use href="#figure0"/>
+      <use href="#head"/>
+    </g>
+    <use href="#figure0" fill="#1a1224"/>
+    <use href="#head" fill="#1a1224"/>
+    <use href="#eyes"/>
+  </g>
+  <!-- frame 1 -->
+  <g transform="translate(130 1) scale(.95)">
+    <g fill="#1a1224" stroke="#8a5cb0" stroke-width="8.400" stroke-linejoin="round">
+      <use href="#figure1"/>
+      <use href="#head" transform="translate(0 1)"/>
+    </g>
+    <use href="#figure1" fill="#1a1224"/>
+    <use href="#head" transform="translate(0 1)" fill="#1a1224"/>
+    <use href="#eyes" transform="translate(0 1)"/>
+  </g>
+</svg>

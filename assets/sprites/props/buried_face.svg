@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="128" viewBox="0 0 192 128">
+  <defs>
+    <path id="nemes" d="M0 -60C24 -60 40 -50 44 -32C52 -12 66 6 76 26C78 38 72 48 66 54L-56 34C-70 34 -78 32 -76 26C-66 6 -52 -12 -44 -32C-40 -50 -24 -60 0 -60Z"/>
+    <path id="face" d="M-33 -26C-18 -36 18 -36 33 -26C37 -2 34 24 24 48L-28 34C-34 18 -36 -4 -33 -26Z"/>
+  </defs>
+  <g transform="translate(94 70) rotate(-9)" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- striped headcloth -->
+    <use href="#nemes" fill="#6d6a80"/>
+    <path d="M0 -60C-24 -60 -40 -50 -44 -32C-52 -12 -66 6 -76 26C-78 32 -70 34 -56 34L-30 38L-34 -24L-10 -34Z" fill="#3f3c52" stroke="none"/>
+    <path d="M40 -14L55 -6M39 2L65 14M36 20L73 34M-40 -14L-55 -6M-40 2L-65 14M-37 20L-70 28" fill="none" stroke-width="3.5"/>
+    <use href="#nemes" fill="none"/>
+    <!-- face -->
+    <use href="#face" fill="#6d6a80"/>
+    <path d="M-33 -26C-26 -31 -16 -33 -8 -34C-20 -14 -18 16 -12 40L-28 36C-34 18 -36 -4 -33 -26Z" fill="#3f3c52" stroke="none"/>
+    <use href="#face" fill="none"/>
+    <!-- blind eyes -->
+    <path d="M-29 -4C-22 -12 -12 -11 -7 -3C-13 3 -22 3 -29 -4ZM29 -4C22 -12 12 -11 7 -3C13 3 22 3 29 -4Z" fill="#9a98ad" stroke-width="4"/>
+    <path d="M-30 -16C-22 -22 -12 -21 -6 -15M30 -16C22 -22 12 -21 6 -15" fill="none" stroke-width="4"/>
+    <!-- broken nose and mouth -->
+    <path d="M5 -8L9 14L3 18L-3 14L-8 17" fill="none" stroke-width="3.5"/>
+    <path d="M-12 29C-4 27 6 28 13 31" fill="none" stroke-width="4"/>
+    <!-- brow band and cobra -->
+    <path d="M-36 -30C-18 -41 18 -41 36 -30L35 -22C18 -32 -18 -32 -35 -22Z" fill="#9a98ad"/>
+    <path d="M-6 -32C-10 -44 -7 -54 0 -56C7 -54 10 -44 6 -32Z" fill="#9a98ad"/>
+    <!-- crack -->
+    <path d="M35 4L27 9L26 17L17 21" fill="none" stroke-width="3"/>
+  </g>
+  <!-- drift -->
+  <path d="M8 117C18 104 40 98 62 104C80 110 100 110 118 107C142 100 170 102 184 117Z" fill="#8a5f35" stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M30 109C38 106 46 106 54 108M134 109C144 106 154 106 164 110" fill="none" stroke="#cf9f62" stroke-width="3" stroke-linecap="round"/>
+</svg>

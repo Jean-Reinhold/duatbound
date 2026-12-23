@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A tongue of fire. Its tip points right. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M20 14C30 10 36 16 47 9C44 18 48 23 58 31C49 34 46 37 48 46C42 43 38 47 39 55C29 57 18 55 12 49C2 39 6 20 20 14Z" fill="#c9402f"/>
+    <path d="M22 18C30 15 35 20 41 17C40 24 44 27 51 31C44 34 42 37 42 41C37 40 34 44 34 50C27 51 19 50 15 46C7 37 11 22 22 18Z" fill="#f0785a" stroke="none"/>
+    <path d="M22 24C29 21 32 26 44 31C35 34 34 38 30 45C24 46 19 44 17 41C12 35 15 27 22 24Z" fill="#ffe08a" stroke="none"/>
+    <path d="M22 30C27 28 30 30 35 31.5C30 34 29 36 26 39C22 40 19 37 19 34.5C19 32 20 31 22 30Z" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

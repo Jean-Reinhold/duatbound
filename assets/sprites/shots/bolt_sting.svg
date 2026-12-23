@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The end of a scorpion tail: two joints, the bulb and the hooked sting. -->
+  <g stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 18C46 10 57 20 58 39C51 32 44 33 37 43Z" fill="#fff6dc"/>
+    <circle cx="11" cy="44" r="5" fill="#7d1f22"/>
+    <circle cx="17.5" cy="38" r="8" fill="#c9402f"/>
+    <circle cx="31" cy="31" r="14.5" fill="#c9402f"/>
+    <path d="M22 25C26 17 35 17 40 22C43 25 44 29 43 33C38 25 30 22 22 25Z" fill="#f0785a" stroke="none"/>
+    <path d="M19.5 36C27 42 36 42 43 36C41 41 36 44 30 43.5C25 43 21 40 19.5 36Z" fill="#7d1f22" stroke="none"/>
+  </g>
+</svg>

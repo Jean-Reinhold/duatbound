@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="body" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- wing cases -->
+      <path d="M22 78C18 52 36 34 62 34C84 34 98 50 98 74C98 86 90 94 76 96L40 96C30 94 24 88 22 78Z" fill="#2746a8"/>
+      <path d="M26 72C26 54 40 40 62 40C52 46 46 58 46 74C46 82 48 90 52 95L40 95C32 92 26 84 26 72Z" fill="#152461" stroke="none"/>
+      <path d="M66 42C78 44 88 54 90 68" fill="none" stroke="#7fe3cf" stroke-width="5"/>
+      <path d="M50 38C42 54 42 78 52 96" fill="none" stroke-width="4"/>
+      <!-- gold rim -->
+      <path d="M22 78C24 88 30 94 40 96L76 96C90 94 98 86 98 74" fill="none" stroke="#f4b83a" stroke-width="5"/>
+      <path d="M22 80C24 92 30 99 40 100L76 100C91 98 99 89 100 76" fill="none" stroke-width="4"/>
+      <!-- head with digging teeth -->
+      <path d="M88 60C100 56 114 62 117 74L112 76L115 82L108 82L108 88C98 92 88 88 86 80Z" fill="#f4b83a"/>
+      <path d="M88 78C94 84 101 85 108 82L108 88C98 92 88 88 86 80Z" fill="#b5741c" stroke="none"/>
+      <!-- eye -->
+      <path d="M94 72C98 66 105 66 109 71C105 76 98 77 94 72Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="103" cy="71" r="3" fill="#c9402f" stroke="none"/>
+    </g>
+    <path id="legs" d="M42 96L32 108L36 116M62 98L60 110L66 116M80 96L88 107L84 116" fill="none" stroke="#1a1224" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <use href="#legs"/>
+  <use href="#body"/>
+  <g transform="translate(128 0)">
+    <path d="M42 96L42 108L50 116M62 98L70 108L64 116M80 96L78 108L88 116" fill="none" stroke="#1a1224" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#body" transform="translate(0 -3)"/>
+  </g>
+</svg>

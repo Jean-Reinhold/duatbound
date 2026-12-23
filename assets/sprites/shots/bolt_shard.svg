@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A sharp piece of the Hungry Jar. -->
+  <defs>
+    <path id="shard" d="M58 33L38 12L28 17L16 9L18 24L6 32L16 41L17 54L34 48Z"/>
+    <clipPath id="in"><use href="#shard"/></clipPath>
+  </defs>
+  <use href="#shard" fill="#c9402f"/>
+  <g clip-path="url(#in)">
+    <path d="M60 33L38 8L10 4L16 26L30 31Z" fill="#f0785a"/>
+    <path d="M60 33L30 39L10 44L14 58L36 50Z" fill="#7d1f22"/>
+    <path d="M30 10L22 30L33 56" fill="none" stroke="#8a5cb0" stroke-width="6"/>
+  </g>
+  <use href="#shard" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

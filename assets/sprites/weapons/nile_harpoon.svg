@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="under" d="M62 72C66 92 58 106 44 104C30 102 32 84 45 86"/>
+    <path id="over" d="M45 86C58 89 50 114 32 112C16 110 14 92 20 74"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- rope -->
+    <g fill="none" stroke-linecap="butt">
+      <use href="#under" stroke-width="13"/>
+      <use href="#under" stroke="#dcc797" stroke-width="6"/>
+      <use href="#under" stroke="#8a5f35" stroke-width="6" stroke-dasharray="3 6"/>
+      <use href="#over" stroke-width="13"/>
+      <use href="#over" stroke="#dcc797" stroke-width="6"/>
+      <use href="#over" stroke="#8a5f35" stroke-width="6" stroke-dasharray="3 6"/>
+    </g>
+    <!-- shaft -->
+    <path d="M13 58L72 58L72 70L13 70C7 70 7 58 13 58Z" fill="#8a5f35"/>
+    <path d="M13 60L70 60L70 64L11 64Z" fill="#cf9f62" stroke="none"/>
+    <!-- barbed head -->
+    <path d="M121 64L91 45L96 58L86 58L68 42L74 58L66 58L66 70L74 70L68 86L86 70L96 70L91 83Z" fill="#c9c3cf"/>
+    <path d="M118 63L94 48L98 59L85 60L72 47L77 60L68 60L68 64Z" fill="#fff6dc" stroke="none"/>
+    <path d="M121 64L91 45L96 58L86 58L68 42L74 58L66 58L66 70L74 70L68 86L86 70L96 70L91 83Z" fill="none"/>
+    <!-- binding -->
+    <path d="M54 54L68 54L68 74L54 74Z" fill="#c9402f"/>
+    <path d="M56 61L66 58M56 69L66 66" stroke="#7d1f22" stroke-width="3.5"/>
+  </g>
+</svg>

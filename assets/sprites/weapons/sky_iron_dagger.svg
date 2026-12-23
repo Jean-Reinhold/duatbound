@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="blade" d="M48 50C62 53 76 48 88 49C102 50 113 57 121 64C113 71 102 78 88 79C76 80 62 75 48 78Z"/>
+    <clipPath id="iron"><use href="#blade"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- blade of meteoric iron -->
+    <use href="#blade" fill="#6d6a80" stroke="none"/>
+    <g clip-path="url(#iron)" stroke="none">
+      <path d="M46 64L124 64L124 84L46 84Z" fill="#3f3c52"/>
+      <path d="M46 44L124 44L124 66C112 58 102 55 88 54C76 53 62 58 46 55Z" fill="#9a98ad"/>
+    </g>
+    <use href="#blade" fill="none"/>
+    <!-- star gleam -->
+    <path d="M88 25L93 43L111 48L93 53L88 71L83 53L65 48L83 43Z" fill="#fff6dc" stroke-width="4"/>
+    <!-- hilt -->
+    <path d="M20 56L46 56L46 72L20 72Z" fill="#f4b83a"/>
+    <path d="M22 58L44 58L44 62L22 62Z" fill="#ffe08a" stroke="none"/>
+    <path d="M28 58L28 70M36 58L36 70" stroke="#c9402f" stroke-width="4" stroke-linecap="butt"/>
+    <path d="M42 42C50 42 54 48 54 54L54 74C54 80 50 86 42 86Z" fill="#f4b83a"/>
+    <circle cx="16" cy="64" r="9" fill="#f4b83a"/>
+    <circle cx="17" cy="62" r="4" fill="#fff6dc" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="body" d="M27 76C26 62 38 56 52 58C66 60 80 58 90 63C99 69 101 83 95 94C85 98 76 92 64 91C54 91 46 100 36 97C29 94 27 85 27 76Z"/>
+    <path id="head" d="M61 47C61 33 72 27 86 27C99 27 108 34 110 43C114 46 119 48 119 52C119 57 112 59 108 61C102 67 93 69 85 68C70 67 61 60 61 47Z"/>
+    <g id="tail" fill="none" stroke-linecap="round">
+      <path d="M38 74C20 76 8 63 14 47C18 36 31 33 29 19" stroke="#1a1224" stroke-width="16"/>
+      <path d="M38 74C20 76 8 63 14 47C18 36 31 33 29 19" stroke="#dcc797" stroke-width="8"/>
+      <path d="M38 74C20 76 8 63 14 47C18 36 31 33 29 19" stroke="#b0956a" stroke-width="8" stroke-linecap="butt" stroke-dasharray="3 9"/>
+    </g>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- body -->
+      <use href="#body" fill="#f3e6c4"/>
+      <path d="M27 76C26 64 34 58 45 58C38 68 40 82 48 92C44 96 40 98 36 97C29 94 27 85 27 76Z" fill="#dcc797" stroke="none"/>
+      <use href="#body" fill="none"/>
+      <path d="M53 58C48 68 50 81 57 92M70 60C66 70 67 81 73 92" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- gold collar -->
+      <path d="M68 64C78 81 97 82 105 71L98 60L72 54Z" fill="#f4b83a"/>
+      <!-- far ear -->
+      <path d="M88 32L101 10L109 38Z" fill="#dcc797"/>
+      <!-- head -->
+      <use href="#head" fill="#f3e6c4"/>
+      <path d="M61 47C61 37 67 30 76 28C68 40 70 57 82 68C69 66 61 59 61 47Z" fill="#dcc797" stroke="none"/>
+      <use href="#head" fill="none"/>
+      <path d="M65 58C76 65 92 66 106 60" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <!-- near ear with the gold ring -->
+      <path d="M65 40L64 10L89 30Z" fill="#f3e6c4"/>
+      <path d="M71 34L70 22L80 30Z" fill="#b0956a" stroke="none"/>
+      <circle cx="62" cy="38" r="5" fill="none" stroke-width="8.5"/>
+      <circle cx="62" cy="38" r="5" fill="none" stroke="#f4b83a" stroke-width="3.5"/>
+      <!-- eye in the gap of the wraps -->
+      <path d="M79 39C89 36 101 37 109 43L112 51C101 54 89 53 78 50Z" fill="#1a1224" stroke="none"/>
+      <path d="M86 46C91 40 100 41 106 46C100 51 91 51 86 46Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="97" cy="46" r="3.2" fill="#ffffff" stroke="none"/>
+    </g>
+    <path id="paw" d="M-7 -28L8 -28L8 -4C13 -4 16 -1 16 4L-7 4Z" stroke="#1a1224" stroke-width="4" stroke-linejoin="round"/>
+    <g id="near" fill="#dcc797">
+      <use href="#paw"/>
+      <path d="M-5 -9L6 -10" stroke="#b0956a" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#tail"/>
+  <use href="#paw" fill="#b0956a" transform="translate(50 114)"/>
+  <use href="#paw" fill="#b0956a" transform="translate(87 114)"/>
+  <use href="#near" transform="translate(35 114)"/>
+  <use href="#near" transform="translate(72 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <use href="#tail" transform="translate(0 -3) rotate(5 38 74)"/>
+    <use href="#paw" fill="#b0956a" transform="translate(48 114) rotate(-20)"/>
+    <use href="#paw" fill="#b0956a" transform="translate(74 112.5) rotate(16)"/>
+    <use href="#near" transform="translate(34 112.5) rotate(16)"/>
+    <use href="#near" transform="translate(88 114) rotate(-20)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

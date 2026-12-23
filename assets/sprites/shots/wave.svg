@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The crest moves right. It is even above and below, so it can turn freely. -->
+  <defs>
+    <path id="crest" d="M12 8C21 5 31 7 35 13C43 12 49 17 49 24C56 24 59 29 58 32C59 35 56 40 49 40C49 47 43 52 35 51C31 57 21 59 12 56C23 50 28 42 28 32C28 22 23 14 12 8Z"/>
+    <clipPath id="in"><use href="#crest"/></clipPath>
+  </defs>
+  <use href="#crest" fill="#ffffff"/>
+  <g clip-path="url(#in)">
+    <path d="M8 7C28 9 48 20 48 32C48 44 28 55 8 57L20 32Z" fill="#7fe3cf"/>
+    <path d="M8 7C26 11 42 21 42 32C42 43 26 53 8 57L20 32Z" fill="#4f7be0"/>
+    <path d="M8 7C22 14 35 22 35 32C35 42 22 50 8 57L20 32Z" fill="#2746a8"/>
+  </g>
+  <use href="#crest" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

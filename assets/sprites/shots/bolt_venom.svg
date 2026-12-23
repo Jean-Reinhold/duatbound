@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <path id="glob" d="M58 32C58 44 50 51 40 51C32 51 29 45 23 46C18 47 17 54 11 52C5 50 8 43 15 40C11 36 6 37 6 32C6 27 12 28 17 25C12 21 7 17 11 13C15 9 19 16 24 17C29 18 32 13 40 13C50 13 58 20 58 32Z"/>
+    <clipPath id="in"><use href="#glob"/></clipPath>
+  </defs>
+  <use href="#glob" fill="#9bd13b"/>
+  <g clip-path="url(#in)">
+    <path d="M4 44C18 38 24 38 32 41C42 45 52 42 60 32L60 56L4 56Z" fill="#4f7d1e"/>
+    <path d="M34 19C44 14 54 21 55 31C49 26 42 25 36 27C31 28 29 22 34 19Z" fill="#d3f07a"/>
+    <path d="M14 30L22 30M16 18L20 21" stroke="#d3f07a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use href="#glob" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

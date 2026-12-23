@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="post" d="M42 114L46 70L41 40L52 50L58 14L68 38L79 24L80 62L86 114Z"/>
+    <path id="beam" d="M76 64L108 54L105 63L114 70L104 75L82 82Z"/>
+    <path id="crack" d="M68 38L58 50L65 62L56 72L59 84M65 62L73 66L77 64"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- stub of a crossbeam -->
+    <use href="#beam" fill="#8a5f35"/>
+    <path d="M94 58L108 54L105 63L114 70L104 75L97 77L101 67Z" fill="#3f3c52" stroke="none"/>
+    <use href="#beam" fill="none"/>
+    <!-- post, wood below and char above -->
+    <use href="#post" fill="#8a5f35"/>
+    <path d="M41 40L52 50L58 14L68 38L79 24L80 62L83 92L74 82L68 96L58 84L52 98L43 88L46 70Z" fill="#3f3c52" stroke="none"/>
+    <path d="M79 24L80 62L82 82L76 84L72 50L69 38Z" fill="#6d6a80" stroke="none"/>
+    <path d="M56 100L55 112M72 98L73 110" fill="none" stroke-width="3"/>
+    <!-- ember still alive in the crack -->
+    <use href="#crack" fill="none" stroke-width="9"/>
+    <use href="#crack" fill="none" stroke="#c9402f" stroke-width="4.5"/>
+    <use href="#post" fill="none"/>
+    <!-- ash -->
+    <path d="M26 117C34 107 50 108 62 112C78 104 96 106 104 117Z" fill="#6d6a80"/>
+  </g>
+</svg>

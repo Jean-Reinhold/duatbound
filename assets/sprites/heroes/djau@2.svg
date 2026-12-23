@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <path id="torso" d="M48 62C42 74 44 92 50 105L83 105C88 92 91 76 86 62C76 56 58 56 48 62Z"/>
+    <path id="skull" d="M46 34C46 19 56 10 69 10C82 10 90 18 90 30C90 34 88 36 90 39C91 42 90 44 88 45L88 54C85 60 78 62 71 61C56 60 46 49 46 34Z"/>
+    <g id="upper" stroke="#1a1224" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- dried body, faint glow between the ribs -->
+      <use href="#torso" fill="#3f3c52"/>
+      <path d="M58 67C70 63 82 65 88 70L85 94C76 96 66 94 58 88Z" fill="#c9402f" stroke="none"/>
+      <path d="M66 72C74 70 80 72 84 76L82 89C76 90 71 89 66 86Z" fill="#f0785a" stroke="none"/>
+      <path d="M57 71C68 67 80 69 88 75M57 79C68 75 80 77 87 83M57 87C68 83 78 85 85 91" fill="none" stroke="#3f3c52" stroke-width="4.5"/>
+      <use href="#torso" fill="none"/>
+      <!-- linen that is left -->
+      <path d="M45 85C56 95 74 99 87 92C86 97 85 101 83 105L50 105C47 99 45 92 45 85Z" fill="#f3e6c4"/>
+      <path d="M47 98C58 104 73 104 84 99" fill="none" stroke="#b0956a" stroke-width="3"/>
+      <path d="M48 62C44 70 43 78 45 86L58 91C57 80 60 70 66 60C58 58 52 59 48 62Z" fill="#f3e6c4"/>
+      <!-- bare arm -->
+      <path d="M55 68C51 76 50 84 53 90C57 95 64 95 72 93C78 91 76 84 70 85L62 86C61 80 62 76 64 71Z" fill="#6d6a80"/>
+      <!-- skull -->
+      <use href="#skull" fill="#3f3c52"/>
+      <path d="M70 13C77 14 82 16 85 20" fill="none" stroke="#6d6a80" stroke-width="3.500"/>
+      <!-- eye -->
+      <path d="M58 29C68 26 82 27 90 32L90 41C80 44 68 43 57 39Z" fill="#1a1224" stroke="none"/>
+      <path d="M67 35C72 29 81 30 87 35C81 40 72 40 67 35Z" fill="#f0785a" stroke="none"/>
+      <circle cx="78" cy="35" r="3.2" fill="#ffffff" stroke="none"/>
+      <!-- teeth -->
+      <path d="M73 51.500L88 50.500" fill="none" stroke="#dcc797" stroke-width="6.500" stroke-linecap="butt" stroke-dasharray="4 1.600"/>
+      <!-- last bands on the head -->
+      <path d="M46 36C49 45 57 51 69 51L68 62C54 61 46 51 46 36Z" fill="#dcc797"/>
+      <path d="M46 31C55 20 74 15 89 21L90 31C76 25 59 28 47 42C46 38 46 34 46 31Z" fill="#f3e6c4"/>
+      <path d="M46 31C49 27 52 25 56 23L57 32C53 35 50 38 47 42C46 38 46 34 46 31Z" fill="#dcc797" stroke="none"/>
+      <path d="M46 31C55 20 74 15 89 21L90 31C76 25 59 28 47 42C46 38 46 34 46 31Z" fill="none"/>
+    </g>
+    <g id="leg" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 -20L8 -20L9 -4C15 -4 19 -1 19 4L-8 4Z" fill="#dcc797"/>
+      <path d="M-6 -8L8 -9" stroke="#b0956a" stroke-width="3"/>
+    </g>
+    <path id="bare" d="M-6 -20L6 -20L7 -4C14 -4 18 -1 18 4L-7 4Z" fill="#6d6a80" stroke="#1a1224" stroke-width="4" stroke-linejoin="round"/>
+  </defs>
+  <!-- strips that fly behind him -->
+  <g fill="#dcc797" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+    <path d="M56 24C42 14 34 30 21 21C17 18 11 18 7 22C12 24 14 29 18 32C31 41 42 28 56 42Z"/>
+    <path d="M56 61C42 52 31 69 18 60C14 57 10 58 7 62C12 64 13 69 17 72C30 80 40 66 56 78Z"/>
+    <path d="M54 88C43 82 35 96 25 90C21 88 16 90 13 94C18 95 20 99 24 101C35 106 42 97 54 103Z"/>
+  </g>
+  <use href="#leg" transform="translate(56 114)"/>
+  <use href="#bare" transform="translate(77 114)"/>
+  <use href="#upper"/>
+  <g transform="translate(128 0)">
+    <g fill="#dcc797" stroke="#1a1224" stroke-width="4" stroke-linejoin="round">
+      <path d="M56 38C42 47 34 23 20 34C16 37 11 36 7 32C12 31 14 26 18 23C31 14 41 31 56 20Z"/>
+      <path d="M56 74C42 83 31 60 18 70C14 73 10 72 7 68C12 67 13 62 17 59C30 50 40 70 56 58Z"/>
+      <path d="M54 100C43 106 35 90 25 98C21 101 16 100 13 96C18 95 20 90 24 87C35 80 42 93 54 85Z"/>
+    </g>
+    <use href="#bare" transform="translate(74 114) rotate(-20)"/>
+    <use href="#leg" transform="translate(56 112.5) rotate(16)"/>
+    <use href="#upper" transform="translate(0 -3)"/>
+  </g>
+</svg>

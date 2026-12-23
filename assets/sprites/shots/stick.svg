@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <path id="stick" d="M9 38C18 34 21 13 35 13C49 13 55 29 58 42C58 50 47 52 45 45C42 36 40 27 35 27C29 27 27 46 14 50C6 52 3 41 9 38Z"/>
+    <clipPath id="wood"><use href="#stick"/></clipPath>
+  </defs>
+  <use href="#stick" fill="#ecc98a"/>
+  <g clip-path="url(#wood)">
+    <path d="M18 54C26 42 27 23 35 23C43 23 44 36 48 50L36 50L34 32L28 50Z" fill="#cf9f62"/>
+    <path d="M38 34L62 25L62 56L40 56Z" fill="#f4b83a"/>
+    <path d="M40 40L62 31L62 56L40 56Z" fill="#c9402f"/>
+    <path d="M0 30L17 28L25 46L20 56L0 56Z" fill="#fff6dc"/>
+    <path d="M16 28L24 46" stroke="#2746a8" stroke-width="4"/>
+  </g>
+  <use href="#stick" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

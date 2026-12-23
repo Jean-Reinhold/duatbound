@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- an ostrich plume that points right -->
+    <path id="plume" d="M6 0C20 -8 36 -15 52 -15C68 -15 75 -6 73 2C71 12 62 15 52 14C36 14 20 8 6 0Z"/>
+    <path id="tip" d="M52 -15C68 -15 75 -6 73 2C71 12 62 15 52 14C58 9 54 5 58 0C54 -4 58 -10 52 -15Z"/>
+    <path id="quill" d="M10 0L46 0"/>
+  </defs>
+  <g stroke="#1a1224" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(44 64)">
+      <g transform="rotate(80) scale(.72 .8)">
+        <use href="#plume" fill="#dcc797"/><use href="#tip" fill="#4b2a63"/>
+      </g>
+      <g transform="rotate(-80) scale(.72 .8)">
+        <use href="#plume" fill="#dcc797"/><use href="#tip" fill="#8a5cb0"/>
+      </g>
+      <g transform="rotate(53) scale(.86 .95)">
+        <use href="#plume" fill="#dcc797"/><use href="#tip" fill="#4b2a63"/><use href="#quill" stroke="#b0956a"/>
+      </g>
+      <g transform="rotate(-53) scale(.86 .95)">
+        <use href="#plume" fill="#f3e6c4"/><use href="#tip" fill="#8a5cb0"/><use href="#quill" stroke="#b0956a"/>
+      </g>
+      <g transform="rotate(26) scale(.98 1)">
+        <use href="#plume" fill="#dcc797"/><use href="#tip" fill="#8a5cb0"/><use href="#quill" stroke="#b0956a"/>
+      </g>
+      <g transform="rotate(-26) scale(.98 1)">
+        <use href="#plume" fill="#f3e6c4"/><use href="#tip" fill="#8a5cb0"/><use href="#quill" stroke="#b0956a"/>
+      </g>
+      <use href="#plume" fill="#f3e6c4"/><use href="#tip" fill="#8a5cb0"/><use href="#quill" stroke="#b0956a"/>
+    </g>
+    <!-- lotus holder -->
+    <path d="M36 60C38 50 44 46 50 45C58 55 58 73 50 83C44 82 38 78 36 68Z" fill="#f4b83a"/>
+    <!-- handle -->
+    <path d="M13 57L40 57L40 71L13 71C6 71 6 57 13 57Z" fill="#c9402f"/>
+    <path d="M21 57L21 71M31 57L31 71" stroke="#f4b83a" stroke-width="4" stroke-linecap="butt"/>
+  </g>
+</svg>

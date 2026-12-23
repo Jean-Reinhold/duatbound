@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="head" stroke="#1a1224" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- tongue -->
+      <path d="M108 77C113 79 116 82 118 89" fill="none" stroke-width="9"/>
+      <path d="M108 77C113 79 116 82 118 89" fill="none" stroke="#c9402f" stroke-width="3.500"/>
+      <!-- flat skull, broad at the jaw -->
+      <path d="M66 73C64 63 70 55 80 53C94 50 110 57 118 66C121 70 119 75 115 77L92 84C79 87 68 83 66 73Z" fill="#ecc98a"/>
+      <path d="M66 73C72 79 84 79 95 78C104 76 112 74 119 71C119 74 118 76 115 77L92 84C79 87 68 83 66 73Z" fill="#cf9f62" stroke="none"/>
+      <path d="M71 66C73 60 78 58 84 58" fill="none" stroke="#c9402f" stroke-width="5"/>
+      <path d="M66 73C64 63 70 55 80 53C94 50 110 57 118 66C121 70 119 75 115 77L92 84C79 87 68 83 66 73Z" fill="none"/>
+      <path d="M118 72C111 76 102 77 94 77" fill="none" stroke-width="3.500"/>
+      <!-- eye -->
+      <path d="M87 67C91 60 102 60 107 66C102 72 92 73 87 67Z" fill="#fff6dc" stroke-width="3"/>
+      <circle cx="98" cy="66" r="3.300" fill="#c9402f" stroke="none"/>
+      <!-- the horn stands on the brow -->
+      <path d="M88 57C86 47 91 37 102 32C100 41 100 49 101 58Z" fill="#fff6dc"/>
+      <path d="M88 57C86 47 91 37 102 32C95 40 93 48 94 57Z" fill="#c9c3cf" stroke="none"/>
+      <path d="M88 57C86 47 91 37 102 32C100 41 100 49 101 58Z" fill="none"/>
+    </g>
+    <path id="wave0" d="M27 93C30 85 34 81 40 81C54 81 48 105 62 105C76 105 72 86 79 75"/>
+    <path id="tail0" d="M19.500 90.200C16.500 98 14 105 9 112C19 113.500 30 108 34.500 95.800L30 84L24 84Z"/>
+    <path id="wave1" d="M25 103C31 107 38 106 42 101C49 92 50 81 62 81C72 81 73 90 82 79"/>
+    <path id="tail1" d="M29.400 96.400C21 91 16 90 12 82C7 93 9.500 104 20.600 109.600L32 110L34 98Z"/>
+  </defs>
+  <!-- frame 0 -->
+  <use href="#tail0" fill="#1a1224" stroke="#1a1224" stroke-width="10" stroke-linejoin="round"/>
+  <use href="#wave0" fill="none" stroke="#1a1224" stroke-width="26"/>
+  <use href="#tail0" fill="#cf9f62"/>
+  <use href="#wave0" fill="none" stroke="#cf9f62" stroke-width="16"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M32 80C36 76 43 76 47 81" stroke="#ecc98a" stroke-width="4"/>
+    <path d="M52 105C57 112 68 112 73 103" stroke="#8a5f35" stroke-width="4"/>
+  </g>
+  <use href="#wave0" fill="none" stroke="#c9402f" stroke-width="16" stroke-dasharray="6 13" stroke-dashoffset="13"/>
+  <path d="M17.500 97L26.500 107L21 110.500L14 103.500Z" fill="#c9402f"/>
+  <use href="#head"/>
+  <!-- frame 1 -->
+  <g transform="translate(128 0)">
+    <use href="#tail1" fill="#1a1224" stroke="#1a1224" stroke-width="10" stroke-linejoin="round"/>
+    <use href="#wave1" fill="none" stroke="#1a1224" stroke-width="26"/>
+    <use href="#tail1" fill="#cf9f62"/>
+    <use href="#wave1" fill="none" stroke="#cf9f62" stroke-width="16"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M64 77.500C67 77.500 69 79 71 82" stroke="#ecc98a" stroke-width="4"/>
+      <path d="M22 106C30 111 40 110 46 103" stroke="#8a5f35" stroke-width="4"/>
+    </g>
+    <use href="#wave1" fill="none" stroke="#c9402f" stroke-width="16" stroke-dasharray="6 13" stroke-dashoffset="15"/>
+    <path d="M18 90L23.500 93L15 104.500L10.500 98.500Z" fill="#c9402f"/>
+    <use href="#head" transform="translate(1 2)"/>
+  </g>
+</svg>

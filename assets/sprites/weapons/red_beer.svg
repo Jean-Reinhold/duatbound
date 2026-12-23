@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The strip holds the handle at the left. -->
+  <defs>
+    <path id="jug" d="M50 40L52 28L88 28L90 40C110 54 116 82 100 106C92 118 50 118 42 106C26 82 30 54 50 40Z"/>
+    <clipPath id="clay"><use href="#jug"/></clipPath>
+    <path id="loop" d="M48 45C24 38 11 50 14 66C17 80 27 88 40 88"/>
+  </defs>
+  <g stroke="#1a1224" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#loop" fill="none" stroke-width="17"/>
+    <use href="#loop" fill="none" stroke="#8a5f35" stroke-width="8"/>
+    <use href="#loop" fill="none" stroke="#cf9f62" stroke-width="5.5" transform="translate(.6 -1.2)"/>
+    <use href="#jug" fill="#cf9f62" stroke="none"/>
+    <g clip-path="url(#clay)" stroke="none">
+      <path d="M82 30C102 50 106 84 88 116L120 116L120 30Z" fill="#ecc98a"/>
+      <path d="M50 30C36 56 38 96 64 120L20 120L20 30Z" fill="#8a5f35"/>
+      <!-- painted water -->
+      <path d="M20 66L120 66L120 86L20 86Z" fill="#2746a8"/>
+      <path d="M20 66L120 66M20 86L120 86" stroke="#f4b83a" stroke-width="4"/>
+      <path d="M26 82L36 71L46 82L56 71L66 82L76 71L86 82L96 71L106 82L116 71" fill="none" stroke="#7fe3cf" stroke-width="4"/>
+    </g>
+    <use href="#jug" fill="none" stroke-width="4.5"/>
+    <!-- foam -->
+    <path d="M42 39C32 35 34 21 46 21C48 9 64 7 70 14C80 6 96 11 97 22C109 22 112 37 102 41C103 49 102 60 95 60C88 60 88 50 88 45C83 41 78 43 77 48C75 54 66 53 66 47C60 42 50 44 42 39Z" fill="#c9402f" stroke-width="4.5"/>
+    <path d="M74 18C82 12 92 15 92 25C100 25 104 31 100 36C92 35 80 33 74 18Z" fill="#f0785a" stroke="none"/>
+    <circle cx="60" cy="21" r="6" fill="#f0785a" stroke="none"/>
+    <circle cx="48" cy="30" r="4" fill="#f0785a" stroke="none"/>
+  </g>
+</svg>
