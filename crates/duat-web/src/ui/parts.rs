@@ -111,6 +111,11 @@ pub fn plain(amount: f32) -> String {
     if size.fract() < 0.05 { format!("{sign}{size:.0}") } else { format!("{sign}{size:.1}") }
 }
 
+/// `6:05` for 365 seconds.
+pub fn minutes(seconds: u32) -> String {
+    format!("{}:{:02}", seconds / 60, seconds % 60)
+}
+
 /// The value of a stat as the player reads it. A chance is `5%`, a bonus on top
 /// of the normal value is `+5%`.
 fn reading(stat: Stat, stats: &Stats) -> String {

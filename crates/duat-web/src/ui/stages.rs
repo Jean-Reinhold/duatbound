@@ -11,9 +11,9 @@ use maud::{Html, html};
 use super::Command;
 use super::pages::weapon_tip;
 use super::parts::{
-    before_and_after, button, figure, glyph, gold, hero_art, icon, main_button, numeral, order,
-    plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line, signed, stat_key,
-    stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines, weapon_power,
+    before_and_after, button, figure, glyph, gold, hero_art, icon, main_button, minutes, numeral,
+    order, plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line, signed,
+    stat_key, stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines, weapon_power,
 };
 
 /// News for the last page of a run.
@@ -392,8 +392,6 @@ fn weapon_bench(run: &Run) -> Html {
 
 fn over(run: &Run, won: bool, ending: &Ending) -> Html {
     let tally = &run.tally;
-    let minutes = (tally.seconds / 60.0) as u32;
-    let seconds = tally.seconds as u32 % 60;
     let mut damage = tally.damage.clone();
     damage.sort_by(|(_, a), (_, b)| b.total_cmp(a));
     let most = damage.first().map_or(1.0, |(_, most)| most.max(1.0));
@@ -425,7 +423,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
                 div { dt { "Enemies" } dd { (tally.slain) } }
                 div { dt { "Level" } dd { (run.level) } }
                 div { dt { "Gold" } dd { (tally.earned) } }
-                div { dt { "Time" } dd { (minutes) ":" (format!("{seconds:02}")) } }
+                div { dt { "Time" } dd { (minutes(tally.seconds as u32)) } }
                 div { dt { "Health lost" } dd { (tally.health_lost.round()) } }
                 div { dt { "Health picked up" } dd { (tally.health_recovered.round()) } }
             }

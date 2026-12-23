@@ -18,6 +18,7 @@ use super::parts::{
     relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name, weapon_art,
     weapon_lines, weapon_power,
 };
+use super::records::records;
 use super::{Command, Page, Slider, Switch, Tab};
 use crate::save::Settings;
 
@@ -65,9 +66,9 @@ pub fn title(saved: Option<&Run>, progress: &Progress, keeps: bool) -> Html {
                     saved.is_none(),
                 ))
                 (entry(
-                    "Collection",
+                    "Progress",
                     Some(format!("{have} of {all} found")),
-                    Command::Open(Page::Collection(Tab::Foes)),
+                    Command::Open(Page::Collection(Tab::Records)),
                     false,
                 ))
                 (entry("How to play", None, Command::Open(Page::Help), false))
@@ -94,11 +95,15 @@ pub fn title(saved: Option<&Run>, progress: &Progress, keeps: bool) -> Html {
 }
 
 /// How far the player is on the way to a locked mummy.
-fn unlock_progress(unlock: Unlock, progress: &Progress) -> Option<(u32, u32)> {
-    match unlock {
-        Unlock::ReachHour(hour) => Some((progress.best_hour.into(), hour.into())),
-        Unlock::SlayTotal(count) => Some((progress.slain, count)),
-        _ => None,
+pub fn unlock_goal(unlock: Unlock, progress: &Progress) -> Html {
+    let (have, need) = match unlock {
+        Unlock::ReachHour(hour) => (progress.best_hour.into(), hour.into()),
+        Unlock::SlayTotal(count) => (progress.slain, count),
+        _ => return Html::default(),
+    };
+    let have = have.min(need);
+    html! {
+        p.goal { meter min="0" max=(need) value=(have) {} (have) " of " (need) }
     }
 }
 
@@ -154,12 +159,7 @@ pub fn choose(choice: Choice, progress: &Progress) -> Html {
                 } @else {
                     h3 { "How to unlock" }
                     p.special { (hero.unlock.text()) }
-                    @if let Some((have, need)) = unlock_progress(hero.unlock, progress) {
-                        p.goal {
-                            meter min="0" max=(need) value=(have.min(need)) {}
-                            (have.min(need)) " of " (need)
-                        }
-                    }
+                    (unlock_goal(hero.unlock, progress))
                 }
             }
 
@@ -347,40 +347,41 @@ pub fn quit(run: &Run) -> Html {
 
 pub fn collection(tab: Tab, progress: &Progress) -> Html {
     let tabs = [
-        (Tab::Foes, "Enemies", progress.foes.len(), FoeKind::ALL.len() - 1),
-        (Tab::Relics, "Relics", progress.relics.len(), RelicId::ALL.len()),
-        (Tab::Weapons, "Weapons", progress.weapons.len(), WeaponId::ALL.len()),
+        (Tab::Records, "Records", None),
+        (Tab::Foes, "Enemies", Some((progress.foes.len(), FoeKind::ALL.len() - 1))),
+        (Tab::Relics, "Relics", Some((progress.relics.len(), RelicId::ALL.len()))),
+        (Tab::Weapons, "Weapons", Some((progress.weapons.len(), WeaponId::ALL.len()))),
     ];
     html! {
         main.collection {
-            header { (back(Command::Back)) h1 { "Collection" } }
+            header { (back(Command::Back)) h1 { "Progress" } }
             div.tabs role="tablist" {
-                @for (which, name, have, all) in tabs {
+                @for (which, name, count) in tabs {
                     button type="button" role="tab" aria-selected=(which == tab)
                         data-first=[(which == tab).then_some("")]
                         data-do=(order(Command::Open(Page::Collection(which)))) {
-                        (name) small { (have) " / " (all) }
+                        (name)
+                        @if let Some((have, all)) = count { small { (have) " / " (all) } }
                     }
                 }
             }
-            ul.entries {
-                @match tab {
-                    Tab::Foes => {
-                        @for &kind in FoeKind::ALL.iter().filter(|kind| **kind != FoeKind::ApepCoil) {
-                            (foe_entry(kind, progress.foes.contains(&kind)))
-                        }
+            @match tab {
+                Tab::Records => (records(progress)),
+                Tab::Foes => ul.entries {
+                    @for &kind in FoeKind::ALL.iter().filter(|kind| **kind != FoeKind::ApepCoil) {
+                        (foe_entry(kind, progress.foes.contains(&kind)))
                     }
-                    Tab::Relics => {
-                        @for &relic in RelicId::ALL {
-                            (relic_entry(relic, progress.relics.contains(&relic)))
-                        }
+                },
+                Tab::Relics => ul.entries {
+                    @for &relic in RelicId::ALL {
+                        (relic_entry(relic, progress.relics.contains(&relic)))
                     }
-                    Tab::Weapons => {
-                        @for &weapon in WeaponId::ALL {
-                            (weapon_entry(weapon, progress.weapons.contains(&weapon)))
-                        }
+                },
+                Tab::Weapons => ul.entries {
+                    @for &weapon in WeaponId::ALL {
+                        (weapon_entry(weapon, progress.weapons.contains(&weapon)))
                     }
-                }
+                },
             }
         }
     }

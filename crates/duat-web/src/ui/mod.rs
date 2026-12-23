@@ -7,6 +7,7 @@ mod focus;
 mod hud;
 mod pages;
 mod parts;
+mod records;
 mod stages;
 mod tips;
 
@@ -29,6 +30,7 @@ use crate::input::{Device, Wish, listen};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Tab {
+    Records,
     Foes,
     Relics,
     Weapons,
