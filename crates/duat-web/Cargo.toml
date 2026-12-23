@@ -65,6 +65,7 @@ features = [
     "ScrollLogicalPosition",
     "StereoPannerNode",
     "Storage",
+    "StorageEvent",
     "StorageManager",
     "WebGl2RenderingContext",
     "WebGlBuffer",

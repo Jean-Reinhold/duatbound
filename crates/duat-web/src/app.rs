@@ -19,7 +19,7 @@ use web_sys::{Document, HtmlCanvasElement, Window};
 use crate::audio::{Place, Speaker};
 use crate::input::{Controls, Device, Wish, listen};
 use crate::render::{Renderer, Scene, View};
-use crate::save::{Settings, Vault};
+use crate::save::{PROGRESS, Settings, Vault};
 use crate::ui::{self, Choice, Command, Ending, Page, Reading, Slider, Switch, Ui};
 
 /// Longest time that one frame may simulate. A slow device then runs slower
@@ -167,6 +167,17 @@ fn watch_page(app: &Rc<RefCell<App>>) {
             app.speaker.iter().for_each(Speaker::sleep);
         } else {
             app.speaker.iter().for_each(Speaker::wake);
+        }
+    });
+    // Only the other tabs of the game get this event.
+    let held = Rc::clone(app);
+    listen::<web_sys::StorageEvent>(&window, "storage", true, move |event| {
+        let mut app = held.borrow_mut();
+        if event.key().is_none_or(|key| key == PROGRESS) {
+            app.progress = app.vault.progress();
+        }
+        if app.run.is_none() {
+            app.refresh(false);
         }
     });
     for name in ["pointerdown", "keydown", "touchend"] {

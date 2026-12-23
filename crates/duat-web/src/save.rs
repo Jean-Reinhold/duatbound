@@ -9,7 +9,7 @@ use web_sys::{Navigator, Storage};
 use crate::render::Taste;
 use crate::ui::Choice;
 
-const PROGRESS: &str = "duatbound.progress";
+pub const PROGRESS: &str = "duatbound.progress";
 const SETTINGS: &str = "duatbound.settings";
 const CHOICE: &str = "duatbound.choice";
 const RUN: &str = "duatbound.run";
