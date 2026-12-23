@@ -65,8 +65,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "The sun goes down behind you. The gate closes.",
         realm: Realm::Desert,
         omen: None,
-        seconds: 30.0,
-        rate: 0.55,
+        seconds: 40.0,
+        rate: 0.5,
         crowd: 40,
         elites: 0,
         boss: Some(FoeKind::GateBaboon),
@@ -77,8 +77,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "A river without a far bank.",
         realm: Realm::River,
         omen: Some(Omen::Flood),
-        seconds: 35.0,
-        rate: 0.65,
+        seconds: 45.0,
+        rate: 0.8,
         crowd: 50,
         elites: 0,
         boss: Some(FoeKind::RedHippo),
@@ -89,8 +89,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Something with your face waits on the shore.",
         realm: Realm::River,
         omen: None,
-        seconds: 40.0,
-        rate: 0.72,
+        seconds: 50.0,
+        rate: 0.92,
         crowd: 60,
         elites: 1,
         boss: Some(FoeKind::Double),
@@ -106,8 +106,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "The boat is dragged over sand. Nobody speaks.",
         realm: Realm::Tomb,
         omen: Some(Omen::Darkness),
-        seconds: 45.0,
-        rate: 0.82,
+        seconds: 55.0,
+        rate: 1.02,
         crowd: 70,
         elites: 1,
         boss: Some(FoeKind::WalkingSerpent),
@@ -123,8 +123,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "The hill breathes.",
         realm: Realm::Tomb,
         omen: None,
-        seconds: 45.0,
-        rate: 0.8,
+        seconds: 55.0,
+        rate: 0.84,
         crowd: 60,
         elites: 0,
         boss: Some(FoeKind::Colossus),
@@ -135,8 +135,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "At the bottom of the night, the sun finds its own body.",
         realm: Realm::Abyss,
         omen: None,
-        seconds: 50.0,
-        rate: 0.98,
+        seconds: 60.0,
+        rate: 1.0,
         crowd: 85,
         elites: 1,
         boss: Some(FoeKind::BlackSun),
@@ -152,8 +152,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "The serpent drank the river here.",
         realm: Realm::Desert,
         omen: Some(Omen::Gale),
-        seconds: 55.0,
-        rate: 1.05,
+        seconds: 60.0,
+        rate: 1.28,
         crowd: 95,
         elites: 2,
         boss: Some(FoeKind::Khamsin),
@@ -169,20 +169,26 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Ten doors. She is behind all of them.",
         realm: Realm::Tomb,
         omen: None,
-        seconds: 50.0,
-        rate: 1.05,
+        seconds: 60.0,
+        rate: 1.34,
         crowd: 80,
         elites: 0,
         boss: Some(FoeKind::ScorpionQueen),
-        foes: &[(FoeKind::Scorpion, 5.0), (FoeKind::Asp, 4.0), (FoeKind::Locust, 4.0)],
+        foes: &[
+            (FoeKind::Scorpion, 5.0),
+            (FoeKind::Asp, 4.0),
+            (FoeKind::JarMimic, 3.0),
+            (FoeKind::Guardian, 1.5),
+            (FoeKind::Locust, 3.0),
+        ],
     },
     HourDef {
         name: "The Oarsmen's Rest",
         line: "Twelve oars, laid down. Nobody to lift them.",
         realm: Realm::Abyss,
         omen: Some(Omen::Darkness),
-        seconds: 60.0,
-        rate: 1.15,
+        seconds: 65.0,
+        rate: 1.42,
         crowd: 105,
         elites: 2,
         boss: Some(FoeKind::LastOarsman),
@@ -199,8 +205,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "They float face down and wish you well.",
         realm: Realm::River,
         omen: Some(Omen::Flood),
-        seconds: 60.0,
-        rate: 1.25,
+        seconds: 65.0,
+        rate: 1.45,
         crowd: 115,
         elites: 2,
         boss: Some(FoeKind::Drowned),
@@ -217,8 +223,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Here the enemies of the sun burn, and hold no grudge against you in particular.",
         realm: Realm::Fire,
         omen: Some(Omen::FirePits),
-        seconds: 60.0,
-        rate: 1.32,
+        seconds: 70.0,
+        rate: 0.98,
         crowd: 125,
         elites: 3,
         boss: Some(FoeKind::PitKeeper),
@@ -235,16 +241,18 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Hold until dawn.",
         realm: Realm::Spine,
         omen: None,
-        seconds: 50.0,
-        rate: 1.1,
+        seconds: 60.0,
+        rate: 1.9,
         crowd: 70,
         elites: 0,
         boss: Some(FoeKind::Apep),
         foes: &[
-            (FoeKind::Asp, 5.0),
-            (FoeKind::ApepPriest, 1.0),
+            (FoeKind::Jackal, 4.0),
+            (FoeKind::Asp, 4.0),
+            (FoeKind::Uraeus, 3.0),
             (FoeKind::Shade, 3.0),
-            (FoeKind::Locust, 4.0),
+            (FoeKind::Guardian, 2.0),
+            (FoeKind::ApepPriest, 1.5),
         ],
     },
 ];
@@ -270,16 +278,22 @@ pub fn hour(number: u8) -> &'static HourDef {
     if index < last { &HOURS[index] } else { &HOURS[last / 2 + (index - last) % (last / 2)] }
 }
 
-/// Factor on the life of foes at an hour.
+/// Factor on the life of foes at an hour. It grows about as fast as the damage
+/// of a good set of weapons.
 pub fn life_scale(number: u8) -> f32 {
-    let past = f32::from(number) - 1.0;
-    let beyond = (f32::from(number) - f32::from(LAST_HOUR)).max(0.0);
-    (1.0 + 0.30 * past + 0.062 * past * past) * 1.18_f32.powf(beyond)
+    let (past, beyond) = split(number);
+    (1.0 + 0.42 * past + 0.1 * past * past + 0.018 * past * past * past) * 1.25_f32.powf(beyond)
 }
 
-/// Factor on the damage of foes at an hour.
+/// Factor on the damage of foes at an hour. It starts flat, because health,
+/// armor and dodge need some hours to add up.
 pub fn damage_scale(number: u8) -> f32 {
-    let past = f32::from(number) - 1.0;
-    let beyond = (f32::from(number) - f32::from(LAST_HOUR)).max(0.0);
-    (1.0 + 0.13 * past) * 1.06_f32.powf(beyond)
+    let (past, beyond) = split(number);
+    (1.0 + 0.24 * past + 0.0075 * past * past * past) * 1.12_f32.powf(beyond)
+}
+
+/// Hours since the first one, up to the twelfth, and hours after the twelfth.
+fn split(number: u8) -> (f32, f32) {
+    let past = f32::from(number.clamp(1, LAST_HOUR)) - 1.0;
+    (past, f32::from(number.saturating_sub(LAST_HOUR)))
 }

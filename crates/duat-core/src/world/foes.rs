@@ -222,7 +222,7 @@ impl World {
                 return;
             };
             index = head;
-            share = 0.55;
+            share = 0.35;
         }
         if !self.foes[index].can_be_hit() {
             return;

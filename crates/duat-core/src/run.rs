@@ -587,7 +587,7 @@ impl Run {
     // Market
 
     fn inflation(&self) -> f32 {
-        1.0 + 0.1 * (f32::from(self.hour) - 1.0)
+        1.0 + 0.14 * (f32::from(self.hour) - 1.0)
     }
 
     fn market_factor(&self) -> f32 {

@@ -70,16 +70,14 @@ impl World {
         if foe.plan == SPIT && foe.clock >= 0.5 + f32::from(foe.link) * 0.6 {
             foe.link += 1;
             let aim = std::mem::replace(&mut foe.aim, dir);
-            let count = if foe.raged { 7 } else { 5 };
+            let count = if foe.raged { 9 } else { 7 };
             self.fan(foe, BoltLook::Poison, count, 0.95, 230.0);
             foe.aim = aim;
         }
-        if foe.raged {
-            self.clocks.pits += DT;
-            if self.clocks.pits > 1.0 {
-                self.clocks.pits = 0.0;
-                self.open_pit(30.0, 260.0);
-            }
+        self.clocks.pits += DT;
+        if self.clocks.pits > if foe.raged { 0.7 } else { 1.4 } {
+            self.clocks.pits = 0.0;
+            self.open_pit(30.0, 260.0);
         }
         self.leave_trail(foe.pos);
     }

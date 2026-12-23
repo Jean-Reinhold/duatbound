@@ -11,7 +11,7 @@ const LEAP: u8 = 0;
 const HOWL: u8 = 1;
 
 const RHYTHM: Rhythm =
-    Rhythm { walk: 1.4, warning: 0.6, rest: 1.1, range: (0.0, 60.0), attacks: &[LEAP, HOWL] };
+    Rhythm { walk: 1.7, warning: 0.65, rest: 1.4, range: (0.0, 60.0), attacks: &[LEAP, HOWL] };
 
 impl World {
     pub(in crate::world) fn think_baboon(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
