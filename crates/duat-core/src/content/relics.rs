@@ -190,7 +190,7 @@ impl Power {
             Self::ExtraLevelUp => "One more level-up after every hour.",
             Self::BossBane => "You deal 25% more damage to bosses and golden enemies.",
             Self::Tempest => "Every 4 seconds, lightning strikes five enemies.",
-            Self::DodgeHeals => "When you dodge, you heal 2 health.",
+            Self::DodgeHeals => "When you dodge, you heal 1 health.",
         }
     }
 }

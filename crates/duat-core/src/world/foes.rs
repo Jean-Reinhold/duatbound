@@ -244,8 +244,8 @@ impl World {
                 self.steal_left -= 1.0;
                 self.heal(1.0, Healing::LifeSteal);
             }
-            if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 0.5 {
-                self.clocks.feast -= 0.5;
+            if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 1.0 {
+                self.clocks.feast = 0.0;
                 self.heal(1.0, Healing::Critical);
             }
         }
@@ -768,7 +768,7 @@ impl World {
         if foe.gilded || self.rng.chance(0.0025 * fortune) {
             self.drop_loot(Loot::Chest, foe.pos);
         }
-        if self.rng.chance(0.012 * fortune.sqrt()) {
+        if self.rng.chance(0.008 * fortune.sqrt()) {
             self.drop_loot(Loot::Bread, foe.pos);
         }
     }

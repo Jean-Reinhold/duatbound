@@ -546,7 +546,7 @@ impl World {
     fn take(&mut self, pickup: Pickup) {
         match pickup.loot {
             Loot::Gold(value) => self.gains.gold += value,
-            Loot::Bread => self.heal(6.0, Healing::Bread),
+            Loot::Bread => self.heal(4.0, Healing::Bread),
             Loot::Chest => self.gains.chests = self.gains.chests.saturating_add(1),
         }
         self.events.push(Event::Picked { loot: pickup.loot, at: pickup.pos });
@@ -590,7 +590,7 @@ impl World {
     }
 }
 
-const STEAL_PER_SECOND: f32 = 6.0;
+const STEAL_PER_SECOND: f32 = 1.0;
 
 impl Barque {
     fn hidden() -> Self {

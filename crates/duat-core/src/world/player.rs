@@ -21,6 +21,11 @@ const DASH_SPEED: f32 = 860.0;
 /// Seconds without harm after a hit.
 const GUARD_SECONDS: f32 = 0.55;
 const SCRAP_SECONDS: f32 = 4.5;
+/// Share of the lost health in a scrap of linen.
+const SCRAP_SHARE: f32 = 0.3;
+const EMBALMED_SHARE: f32 = 0.5;
+/// Health restored per second in the light of the sun.
+const SUN_MENDS: f32 = 0.5;
 const BREATH_SECONDS: f32 = 9.0;
 
 /// Where health comes from.
@@ -164,7 +169,7 @@ impl World {
 
     fn regenerate(&mut self) {
         self.heal(self.load.stats.regeneration_rate() * DT, Healing::Regeneration);
-        self.heal(1.2 * self.sunlight() * DT, Healing::Sunlight);
+        self.heal(SUN_MENDS * self.sunlight() * DT, Healing::Sunlight);
         let player = &mut self.player;
         if self.load.jar(Jar::Hapi, 2) && !player.breath {
             player.breath_wait -= DT;
@@ -210,7 +215,7 @@ impl World {
             self.events.push(Event::Dodged);
             self.quicken();
             if self.load.has(Power::DodgeHeals) {
-                self.heal(2.0, Healing::Dodge);
+                self.heal(1.0, Healing::Dodge);
             }
             if self.load.has(Power::MirrorDarts) {
                 self.loose_mirror_darts();
@@ -241,7 +246,8 @@ impl World {
     }
 
     fn tear_scrap(&mut self, amount: f32, from: Vec2) {
-        let mut share = if self.load.gift() == Gift::Embalmed { 0.8 } else { 0.5 };
+        let embalmed = self.load.gift() == Gift::Embalmed;
+        let mut share = if embalmed { EMBALMED_SHARE } else { SCRAP_SHARE };
         let mut span = SCRAP_SECONDS;
         if self.load.jar(Jar::Imsety, 1) {
             share += 0.2;
@@ -255,7 +261,7 @@ impl World {
         self.scraps.push(Scrap {
             pos,
             prev: self.player.pos,
-            amount: (amount * share).max(1.0),
+            amount: amount * share,
             age: 0.0,
             span,
         });

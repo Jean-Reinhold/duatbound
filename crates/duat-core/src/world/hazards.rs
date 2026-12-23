@@ -321,7 +321,7 @@ impl World {
     /// Relics that act on their own.
     pub(super) fn run_powers(&mut self) {
         let hour = f32::from(self.hour);
-        self.clocks.feast = (self.clocks.feast + 2.0 * DT).min(1.0);
+        self.clocks.feast += DT;
         if self.load.has(Power::SpitFire) {
             self.clocks.spit += DT;
             if self.clocks.spit >= 2.0

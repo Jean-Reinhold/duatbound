@@ -50,7 +50,7 @@ pub static JARS: [JarDef; 4] = [
         glyph: '\u{130E5}',
         stats: [Stat::Strength, Stat::Critical, Stat::LifeSteal],
         powers: [
-            "Critical hits heal 1 health, up to twice a second.",
+            "Critical hits heal 1 health, at most once a second.",
             "Normal enemies below 15% health die at once.",
         ],
     },
