@@ -288,6 +288,9 @@ const GROUPS: [(&str, &[Stat]); 3] = [
 fn meaning(stat: Stat, stats: &Stats) -> String {
     let value = plain(stats[stat]);
     match stat {
+        Stat::Armor if stats[stat] == 0.0 => "makes hits hurt less".into(),
+        Stat::Dodge if stats[stat] == 0.0 => "chance that a hit misses you".into(),
+        Stat::LifeSteal if stats[stat] == 0.0 => "chance to heal when you hit".into(),
         Stat::Health => "damage you can take".into(),
         Stat::Regeneration if stats[stat] <= 0.0 => "no healing over time".into(),
         Stat::Regeneration => format!("heals {value} every 10 seconds"),
