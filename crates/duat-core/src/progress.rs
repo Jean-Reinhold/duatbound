@@ -15,6 +15,34 @@ use crate::content::relics::RelicId;
 use crate::content::weapons::WeaponId;
 use crate::run::{Run, Stage};
 
+/// Runs in the list of the last ones.
+const MOST_PAST: usize = 10;
+
+/// What stays of a run when it is over.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Past {
+    pub hero: HeroId,
+    pub difficulty: u8,
+    /// The hour in which the run ended.
+    pub hour: u8,
+    pub won: bool,
+    pub slain: u32,
+    pub seconds: u32,
+}
+
+impl Past {
+    fn of(run: &Run) -> Self {
+        Self {
+            hero: run.hero,
+            difficulty: run.difficulty,
+            hour: run.hour,
+            won: is_won(run),
+            slain: run.tally.slain,
+            seconds: run.tally.seconds as u32,
+        }
+    }
+}
+
 /// A save from another version still loads: unknown fields and unknown entries
 /// are left out, and missing fields start empty.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -34,6 +62,12 @@ pub struct Progress {
     /// Highest difficulty that a mummy has won.
     #[serde(deserialize_with = "known_heroes")]
     pub won: BTreeMap<HeroId, u8>,
+    /// Latest hour that a mummy reached.
+    #[serde(deserialize_with = "known_heroes")]
+    pub reached: BTreeMap<HeroId, u8>,
+    /// The last runs, latest first.
+    #[serde(deserialize_with = "known")]
+    pub past: Vec<Past>,
     #[serde(deserialize_with = "known")]
     pub foes: BTreeSet<FoeKind>,
     #[serde(deserialize_with = "known")]
@@ -44,10 +78,11 @@ pub struct Progress {
 
 /// Reads a list without the entries that this version does not know. A relic
 /// with a new name must not cost the player the whole save.
-fn known<'de, D, T>(deserializer: D) -> Result<BTreeSet<T>, D::Error>
+fn known<'de, D, T, C>(deserializer: D) -> Result<C, D::Error>
 where
     D: Deserializer<'de>,
-    T: Deserialize<'de> + Ord,
+    T: Deserialize<'de>,
+    C: IntoIterator<Item = T> + FromIterator<T>,
 {
     #[derive(Deserialize)]
     #[serde(untagged)]
@@ -98,6 +133,8 @@ impl Progress {
         self.slain += run.tally.slain - run.reported;
         run.reported = run.tally.slain;
         self.best_hour = self.best_hour.max(run.hour);
+        let reached = self.reached.entry(run.hero).or_default();
+        *reached = (*reached).max(run.hour);
         self.foes.extend(run.tally.foes.iter().map(|(kind, _)| *kind));
         self.relics.extend(run.relics.iter().map(|owned| owned.relic));
         self.weapons.extend(run.arms.iter().map(|held| held.weapon));
@@ -128,11 +165,21 @@ impl Progress {
     /// Adds a run to the records when it is over. A run counts once, even if
     /// the mummy goes on after the dawn.
     pub fn close(&mut self, run: &mut Run) {
-        if run.closed || run.is_practice() {
+        if run.is_practice() {
+            return;
+        }
+        if run.closed {
+            // The mummy went on after the dawn. Its run is still on top of the list.
+            let last = self.past.first_mut().filter(|past| past.won && past.hero == run.hero);
+            if let Some(last) = last {
+                *last = Past::of(run);
+            }
             return;
         }
         run.closed = true;
         self.runs += 1;
+        self.past.insert(0, Past::of(run));
+        self.past.truncate(MOST_PAST);
         if is_won(run) {
             self.wins += 1;
             let best = self.won.entry(run.hero).or_default();
@@ -224,6 +271,23 @@ mod tests {
         run.give_up();
         progress.close(&mut run);
         assert_eq!((progress.runs, progress.wins), (1, 1));
+        assert_eq!(progress.past.len(), 1);
+        assert_eq!((progress.past[0].hour, progress.past[0].won), (13, true));
+    }
+
+    #[test]
+    fn the_list_of_runs_starts_with_the_last_one_and_stays_short() {
+        let mut progress = Progress::default();
+        for hour in 1..=12 {
+            let mut run = run(Stage::Over(false));
+            run.hour = hour;
+            progress.observe(&mut run);
+            progress.close(&mut run);
+        }
+        let hours: Vec<u8> = progress.past.iter().map(|past| past.hour).collect();
+        assert_eq!(hours, [12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
+        assert_eq!(progress.reached[&HeroId::Ankhu], 12);
+        assert_eq!(progress.runs, 12);
     }
 
     #[test]
@@ -257,6 +321,7 @@ mod tests {
             "unlocked": ["Senbi", "Somebody"],
             "won": {"Ankhu": 2, "Somebody": 1},
             "relics": ["BarleyLoaf", "Forgotten", {"odd": 1}],
+            "past": [{"hero": "Somebody", "hour": 3}],
             "something_new": 1
         }"#;
         let progress: Progress = serde_json::from_str(old).unwrap();
@@ -264,6 +329,7 @@ mod tests {
         assert!(progress.is_unlocked(HeroId::Senbi));
         assert_eq!(progress.won, BTreeMap::from([(HeroId::Ankhu, 2)]));
         assert_eq!(progress.relics, BTreeSet::from([RelicId::BarleyLoaf]));
+        assert_eq!(progress.past, []);
         let text = serde_json::to_string(&progress).unwrap();
         assert_eq!(serde_json::from_str::<Progress>(&text).unwrap(), progress);
     }
