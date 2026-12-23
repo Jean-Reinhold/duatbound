@@ -1,0 +1,11 @@
+//! Rules and simulation of Duatbound.
+//!
+//! The crate is deterministic and has no platform code: the same seed and the
+//! same inputs always give the same night. The browser shell and the balance
+//! bot both drive it through the same types.
+
+pub mod content;
+pub mod rng;
+pub mod stats;
+
+pub use glam::Vec2;

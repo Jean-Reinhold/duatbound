@@ -1,0 +1,2 @@
+[alias]
+balance = "run --release --package duat-bot --"

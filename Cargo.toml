@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+authors = ["Jean Reinhold"]
+repository = "https://github.com/Jean-Reinhold/duatbound"
+homepage = "https://jean-reinhold.github.io/duatbound/"
+publish = false
+
+[workspace.dependencies]
+duat-audio = { path = "crates/duat-audio" }
+duat-core = { path = "crates/duat-core" }
+glam = "0.34"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Game code converts between counts, pixels and seconds all the time.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# These two fight the short, table-like style of the content modules.
+too_many_lines = "allow"
+unreadable_literal = "allow"
+# The crates are internal to this workspace.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+
+[profile.dev]
+opt-level = 1
+
+# The web crate rasterises the SVG art in its build script.
+[profile.dev.build-override]
+opt-level = 2
+
+[profile.release.build-override]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+strip = "debuginfo"
