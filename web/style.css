@@ -1611,6 +1611,7 @@ h2 small {
   justify-items: center;
   min-height: 2.8rem;
   padding: 0 0.5rem;
+  line-height: 1.2;
   border-radius: 0.45rem;
   color: var(--dim);
   font-size: 0.88rem;
@@ -2469,6 +2470,11 @@ noscript {
     break-inside: avoid;
   }
 
+  /* Two tiles in a row leave room for both buttons. */
+  .bench ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .levelup > .cards {
     gap: 0.6rem;
   }
@@ -2573,6 +2579,20 @@ noscript {
 
   .wares header {
     flex-wrap: wrap;
+  }
+
+  .bench .upgrade,
+  .bench .full,
+  .bench .sell {
+    grid-column: 1 / -1;
+  }
+
+  .bench .sell {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4rem;
   }
 
   .ferryman {
