@@ -11,6 +11,7 @@ use duat_core::run::Run;
 use duat_core::stats::{Stat, Stats};
 use duat_core::world::Held;
 use maud::{Html, html};
+use serde::{Deserialize, Serialize};
 
 use super::parts::{
     back, button, change_lines, figure, file_name, glyph, hero_art, icon, main_button, order,
@@ -23,7 +24,7 @@ use crate::save::Settings;
 const SOURCE: &str = env!("CARGO_PKG_REPOSITORY");
 
 /// What the player picked for the next run.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Choice {
     pub hero: HeroId,
     pub weapon: WeaponId,

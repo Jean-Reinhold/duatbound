@@ -7,9 +7,11 @@ use serde::{Deserialize, Serialize};
 use web_sys::{Navigator, Storage};
 
 use crate::render::Taste;
+use crate::ui::Choice;
 
 const PROGRESS: &str = "duatbound.progress";
 const SETTINGS: &str = "duatbound.settings";
+const CHOICE: &str = "duatbound.choice";
 const RUN: &str = "duatbound.run";
 /// A copy of progress that this version cannot read.
 const UNREADABLE: &str = "duatbound.unreadable";
@@ -112,6 +114,15 @@ impl Vault {
 
     pub fn keep_settings(&self, settings: &Settings) {
         self.store(SETTINGS, settings);
+    }
+
+    /// Mummy, weapon and difficulty of the last run.
+    pub fn choice(&self) -> Option<Choice> {
+        self.load(CHOICE)
+    }
+
+    pub fn keep_choice(&self, choice: Choice) {
+        self.store(CHOICE, &choice);
     }
 
     pub fn run(&self) -> Option<Run> {

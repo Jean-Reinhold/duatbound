@@ -103,7 +103,8 @@ pub fn start() -> Result<(), String> {
         ..Settings::default()
     });
     let progress = vault.progress();
-    let choice = Choice { hero: HeroId::Ankhu, weapon: WeaponId::Khopesh, difficulty: 0 };
+    let first = Choice { hero: HeroId::Ankhu, weapon: WeaponId::Khopesh, difficulty: 0 };
+    let choice = vault.choice().unwrap_or(first);
     let mut app = App {
         controls: Controls::new(&window, &canvas),
         ui: Ui::new(&document)?,
@@ -536,6 +537,7 @@ impl App {
         if !self.progress.is_unlocked(self.choice.hero) {
             return;
         }
+        self.vault.keep_choice(self.choice);
         let Choice { hero, weapon, difficulty } = self.choice;
         let seed = (js_sys::Math::random() * 9e15) as u64;
         self.ending = Ending::default();
