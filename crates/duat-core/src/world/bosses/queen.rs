@@ -15,7 +15,7 @@ impl World {
         const VOLLEY: u8 = 0;
         const BURROW: u8 = 1;
         const BROOD: u8 = 2;
-        self.rage_at_half(foe);
+        self.stir(foe);
         match foe.mood {
             Mood::Roam => {
                 let closing = ((distance - 235.0) / 80.0).clamp(-1.0, 1.0);

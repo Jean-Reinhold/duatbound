@@ -14,6 +14,9 @@ use super::foes::Foe;
 use super::hazards::{Threat, ThreatKind};
 use super::{DT, Event, World};
 
+/// Age at which a boss loses its patience, however healthy it is.
+const RAGE_SECONDS: f32 = 45.0;
+
 /// Seconds a boss spends in the air when it leaps.
 const LEAP_SECONDS: f32 = 0.85;
 
@@ -23,8 +26,9 @@ impl World {
         seconds * self.difficulty.boss_patience * if foe.raged { 0.7 } else { 1.0 }
     }
 
-    fn rage_at_half(&mut self, foe: &mut Foe) {
-        if !foe.raged && foe.life < foe.max_life * 0.5 {
+    /// A boss rages below half life, or when the fight takes too long.
+    fn stir(&mut self, foe: &mut Foe) {
+        if !foe.raged && (foe.life < foe.max_life * 0.5 || foe.age > RAGE_SECONDS) {
             foe.raged = true;
             self.events.push(Event::BossRages(foe.kind));
         }

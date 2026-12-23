@@ -327,6 +327,12 @@ impl App {
                 Event::Risen => self.slow = (0.3, 0.5),
                 Event::BossFalls { .. } => self.slow = (0.25, 0.9),
                 Event::Fell => self.slow = (0.3, 1.1),
+                Event::BossComes(kind) => {
+                    self.ui.hud.announce_boss(*kind);
+                    if let Some(speaker) = &mut self.speaker {
+                        speaker.go(Place::Boss);
+                    }
+                }
                 _ => {}
             }
         }
@@ -793,5 +799,5 @@ impl App {
 }
 
 fn place_of(world: &World, ammit: bool) -> Place {
-    if world.def().boss.is_some() || ammit { Place::Boss } else { Place::Combat }
+    if world.is_boss_time() || ammit { Place::Boss } else { Place::Combat }
 }

@@ -11,7 +11,7 @@ impl World {
         const LEAP: u8 = 0;
         const FISTS: u8 = 1;
         const CALL: u8 = 2;
-        self.rage_at_half(foe);
+        self.stir(foe);
         match foe.mood {
             Mood::Roam => {
                 foe.steer(dir * foe.speed, 5.0);

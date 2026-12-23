@@ -104,8 +104,12 @@ impl Scene {
             ambient = ambient.map(|value| value * 0.46);
         }
         if world.hour == LAST_HOUR {
-            // Dawn comes closer with every second.
-            let near = (world.time / world.def().seconds).clamp(0.0, 1.0).powi(3);
+            // Dawn comes closer with every wound of Apep.
+            let near = match world.boss() {
+                Some(boss) => 1.0 - boss.life / boss.max_life,
+                None if matches!(world.phase, Phase::Dawning(_) | Phase::Done) => 1.0,
+                None => 0.0,
+            };
             let dawn = [1.02, 0.78, 0.60];
             for (value, goal) in ambient.iter_mut().zip(dawn) {
                 *value += (goal - *value) * near;

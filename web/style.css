@@ -2346,6 +2346,11 @@ meter::-moz-meter-bar {
   font: 700 3rem/1 var(--title);
 }
 
+#hud .until {
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
 #hud.urgent .clock {
   color: #ff9a82;
   animation: throb 1s infinite;
@@ -2395,11 +2400,16 @@ meter::-moz-meter-bar {
 
 #hud .boss {
   position: absolute;
-  top: 5.2rem;
+  top: 6.2rem;
   left: 50%;
   width: min(34rem, 74vw);
   transform: translateX(-50%);
   text-align: center;
+}
+
+/* The boss takes the place of the clock. */
+#hud.duel .boss {
+  top: 1.7rem;
 }
 
 #hud .boss p {

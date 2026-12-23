@@ -22,7 +22,7 @@ impl World {
         const COIL: u8 = 2;
         const SWALLOW: u8 = 3;
         const ORDER: [u8; 6] = [HUNT, SPIT, COIL, HUNT, SWALLOW, SPIT];
-        self.rage_at_half(foe);
+        self.stir(foe);
         if foe.age <= DT * 1.5 {
             foe.aim = dir;
         }
@@ -164,6 +164,7 @@ mod tests {
         run.world = None;
         run.resume();
         let world = run.world.as_mut().unwrap();
+        world.seconds = 0.0;
         let mut checked = 0;
         for step in 0..60 * 45 {
             world.step(Input { steer: Vec2::from_angle(step as f32 * 0.01), dash: false });

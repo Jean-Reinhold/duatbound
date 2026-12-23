@@ -1,6 +1,7 @@
 //! The numbers on screen while the mummy fights.
 
-use duat_core::content::hours::LAST_HOUR;
+use duat_core::content::foes::FoeKind;
+use duat_core::content::hours::{LAST_HOUR, Omen};
 use duat_core::run::Run;
 use duat_core::world::{DASH_COOLDOWN, Phase, World};
 use web_sys::{Document, HtmlElement};
@@ -66,6 +67,8 @@ pub struct Hud {
     gold: Label,
     hour: Label,
     clock: Label,
+    /// Says what happens when the clock runs out.
+    until: Label,
     sin: Label,
     boss: HtmlElement,
     boss_name: Label,
@@ -78,6 +81,7 @@ pub struct Hud {
     panel: Panel,
     shown: bool,
     boss_shown: bool,
+    duel: bool,
     stick_shown: bool,
     urgent: bool,
     wounded: bool,
@@ -94,6 +98,7 @@ impl Hud {
             gold: Label::new(document, "gold")?,
             hour: Label::new(document, "hour")?,
             clock: Label::new(document, "clock")?,
+            until: Label::new(document, "until")?,
             sin: Label::new(document, "sin")?,
             boss: element(document, "boss")?,
             boss_name: Label::new(document, "boss-name")?,
@@ -106,6 +111,7 @@ impl Hud {
             panel: Panel::new(document)?,
             shown: false,
             boss_shown: false,
+            duel: false,
             stick_shown: false,
             urgent: false,
             wounded: false,
@@ -151,8 +157,16 @@ impl Hud {
         });
         let left =
             if matches!(world.phase, Phase::Fight) { world.seconds_left().ceil() } else { 0.0 };
-        // The clock of the tutorial starts with its last lesson.
-        self.clock.set(if left.is_finite() { format!("{left}") } else { String::new() });
+        // The clock of the tutorial starts with its last lesson. A boss needs none.
+        let duel = world.is_boss_time();
+        let ticks = left.is_finite() && !duel;
+        self.clock.set(if ticks { format!("{left}") } else { String::new() });
+        let boss_waits = ticks && world.def().boss.is_some();
+        self.until.set(if boss_waits { "until the boss" } else { "" }.to_owned());
+        if duel != self.duel {
+            self.duel = duel;
+            let _ = self.root.class_list().toggle_with_force("duel", duel);
+        }
         self.panel.update(world, device);
         let urgent = left <= 5.0 && left > 0.0;
         if urgent != self.urgent {
@@ -191,23 +205,28 @@ impl Hud {
         self.hint.set(text.to_owned());
     }
 
-    /// Announces an hour. The style sheet fades the text out.
+    /// Announces an hour.
     pub fn announce(&self, world: &World, ammit: bool) {
         let def = world.def();
-        let omen = match (def.boss, ammit, def.omen) {
-            (Some(boss), ..) => format!("Boss: {}", boss.def().name),
-            (None, true, _) => "Ammit hunts you!".to_owned(),
-            (None, false, Some(omen)) => omen.text().to_owned(),
-            (None, false, None) => String::new(),
-        };
+        let practice = world.tutor().is_some();
+        let count = if practice { "Tutorial".into() } else { format!("Hour {}", world.hour) };
+        let news = if ammit { "Ammit hunts you!" } else { def.omen.map_or("", Omen::text) };
+        self.raise_banner(&count, def.name, def.line, news);
+    }
+
+    /// Announces a boss that is about to rise.
+    pub fn announce_boss(&self, kind: FoeKind) {
+        self.raise_banner("Boss", kind.def().name, kind.def().lore, "");
+    }
+
+    /// The style sheet fades the text out.
+    fn raise_banner(&self, count: &str, title: &str, line: &str, news: &str) {
         let banner = maud::html! {
             div {
-                p.count {
-                    @if world.tutor().is_some() { "Tutorial" } @else { "Hour " (world.hour) }
-                }
-                h2 { (def.name) }
-                p { (def.line) }
-                @if !omen.is_empty() { p.omen { (omen) } }
+                p.count { (count) }
+                h2 { (title) }
+                p { (line) }
+                @if !news.is_empty() { p.omen { (news) } }
             }
         };
         self.banner.set_inner_html(&banner.into_string());

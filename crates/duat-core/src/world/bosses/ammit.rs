@@ -12,7 +12,7 @@ const INHALE: u8 = 1;
 
 impl World {
     pub(in crate::world) fn think_ammit(&mut self, foe: &mut Foe, dir: Vec2, distance: f32) {
-        self.rage_at_half(foe);
+        self.stir(foe);
         match foe.mood {
             Mood::Roam => {
                 foe.steer(dir * foe.speed, 6.0);

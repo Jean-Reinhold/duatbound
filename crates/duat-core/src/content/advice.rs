@@ -19,7 +19,7 @@ impl Advice {
             Self::Boat => "The sun boat is here. In its light you attack faster and heal.",
             Self::Golden => "A golden enemy is near. It is tough, but it always drops a chest.",
             Self::Chest => "You found a chest. You can open it after this hour.",
-            Self::Boss => "A boss is here. When you defeat it, the hour ends at once.",
+            Self::Boss => "The boss of this hour is here. Defeat it, and the hour is over.",
         }
     }
 }

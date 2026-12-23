@@ -13,6 +13,10 @@ use crate::rng::Rng;
 const MARK_SECONDS: f32 = 0.85;
 const BOSS_MARK_SECONDS: f32 = 1.6;
 
+/// Share of the packs that still come while the boss fights, and for how long.
+const ESCORT_RATE: f32 = 0.45;
+const ESCORT_SECONDS: f32 = 40.0;
+
 /// A place where a foe is about to rise.
 #[derive(Clone, Copy, Debug)]
 pub struct Mark {
@@ -28,8 +32,10 @@ pub(super) struct Spawner {
     wait: f32,
     /// Times of the gilded foes, latest first.
     gilded: Vec<f32>,
-    /// Bosses that still have to come, with their time.
-    bosses: Vec<(FoeKind, f32)>,
+    /// The boss of the hour, until it comes.
+    boss: Option<FoeKind>,
+    /// When Ammit comes, if she hunts in this hour.
+    ammit: Option<f32>,
 }
 
 impl Spawner {
@@ -40,21 +46,16 @@ impl Spawner {
         ammit: bool,
         rng: &mut Rng,
     ) -> Self {
-        let extra = if hour > 1 && def.boss.is_none() { difficulty.extra_elites } else { 0 };
+        let extra = if hour > 1 { difficulty.extra_elites } else { 0 };
         let mut gilded: Vec<f32> =
             (0..def.elites + extra).map(|_| rng.range(0.2, 0.75) * def.seconds).collect();
         gilded.sort_by(|a, b| b.total_cmp(a));
-        let mut bosses: Vec<(FoeKind, f32)> =
-            def.boss.map(|kind| (kind, 1.2)).into_iter().collect();
-        if ammit {
-            bosses.push((FoeKind::Ammit, def.seconds * 0.16));
-        }
-        Self { wait: 0.3, gilded, bosses }
+        Self { wait: 0.3, gilded, boss: def.boss, ammit: ammit.then_some(def.seconds * 0.16) }
     }
 
     /// Sends nobody until it wakes.
     pub fn asleep() -> Self {
-        Self { wait: f32::INFINITY, gilded: Vec::new(), bosses: Vec::new() }
+        Self { wait: f32::INFINITY, gilded: Vec::new(), boss: None, ammit: None }
     }
 
     pub fn wake(&mut self) {
@@ -68,11 +69,14 @@ impl World {
         let def = self.def();
         let time = self.time;
 
-        if let Some(index) = self.spawner.bosses.iter().position(|(_, at)| time >= *at) {
-            let (kind, _) = self.spawner.bosses.swap_remove(index);
-            let at = self.place(330.0, 460.0);
-            self.events.push(Event::BossComes(kind));
-            self.marks.push(Mark { kind, at, gilded: false, age: 0.0, delay: BOSS_MARK_SECONDS });
+        if time >= self.seconds
+            && let Some(kind) = self.spawner.boss.take()
+        {
+            self.summon(kind);
+        }
+        if self.spawner.ammit.is_some_and(|at| time >= at) {
+            self.spawner.ammit = None;
+            self.summon(FoeKind::Ammit);
         }
         if self.spawner.gilded.last().is_some_and(|at| time >= *at) {
             self.spawner.gilded.pop();
@@ -82,13 +86,15 @@ impl World {
             }
         }
 
-        // The last second brings nobody new.
-        if self.foes.len() + self.marks.len() >= def.crowd || self.seconds_left() < 1.5 {
+        let late = time - self.seconds;
+        let full = self.foes.len() + self.marks.len() >= def.crowd;
+        if full || late > ESCORT_SECONDS {
             return;
         }
         let along = (1.0 - self.seconds_left() / def.seconds).max(0.0);
         let ramp = 0.65 + 0.7 * along;
-        self.spawner.wait -= DT * def.rate * ramp * self.difficulty.spawn_rate;
+        let escort = if late > 0.0 { ESCORT_RATE } else { 1.0 };
+        self.spawner.wait -= DT * def.rate * ramp * escort * self.difficulty.spawn_rate;
         if self.spawner.wait > 0.0 {
             return;
         }
@@ -102,6 +108,12 @@ impl World {
             let at = self.clamp(center + scatter, 26.0);
             self.mark(kind, at, false);
         }
+    }
+
+    fn summon(&mut self, kind: FoeKind) {
+        let at = self.place(330.0, 460.0);
+        self.events.push(Event::BossComes(kind));
+        self.marks.push(Mark { kind, at, gilded: false, age: 0.0, delay: BOSS_MARK_SECONDS });
     }
 
     fn choose(&mut self, def: &HourDef, gilded: bool) -> Option<FoeKind> {

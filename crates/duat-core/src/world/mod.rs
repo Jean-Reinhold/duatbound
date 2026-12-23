@@ -29,7 +29,7 @@ pub use tutor::{LIGHT_RADIUS, Lesson, Tutor};
 use crate::content::difficulties::{DifficultyDef, difficulty};
 use crate::content::foes::FoeKind;
 use crate::content::heroes::{Gift, HeroId};
-use crate::content::hours::{self, HourDef, LAST_HOUR, Omen, PRACTICE};
+use crate::content::hours::{self, HourDef, Omen, PRACTICE};
 use crate::content::jars::Jar;
 use crate::content::relics::Power;
 use crate::content::weapons::WeaponId;
@@ -41,6 +41,12 @@ use spawner::Spawner;
 /// Steps per second. The simulation never sees a different time step.
 pub const STEPS_PER_SECOND: u32 = 60;
 pub const DT: f32 = 1.0 / STEPS_PER_SECOND as f32;
+
+/// When the sun boat comes, as a share of the countdown.
+const BOAT_VISITS: [f32; 2] = [0.12, 0.6];
+/// Seconds from the call of the boss to the boat, and between two more visits.
+const BOAT_WAITS: f32 = 5.0;
+const BOAT_RETURNS: f32 = 30.0;
 
 /// Seconds between the end of an hour and the next screen.
 const DAWN_SECONDS: f32 = 1.7;
@@ -152,7 +158,7 @@ pub struct Scrap {
 pub struct World {
     pub hour: u8,
     pub time: f32,
-    /// Time at which the hour ends. The practice yard sets it late.
+    /// Time at which the boss comes. The practice yard sets it late.
     pub seconds: f32,
     pub phase: Phase,
     /// The arena is the rectangle from `-half` to `half`.
@@ -284,8 +290,14 @@ impl World {
         self.def
     }
 
+    /// Seconds until the boss comes.
     pub fn seconds_left(&self) -> f32 {
         (self.seconds - self.time).max(0.0)
+    }
+
+    /// The clock ran out. The boss of the hour fights, or it is about to rise.
+    pub fn is_boss_time(&self) -> bool {
+        self.def.boss.is_some() && self.time >= self.seconds
     }
 
     pub fn is_done(&self) -> bool {
@@ -349,7 +361,9 @@ impl World {
         self.move_loot(false);
         self.bury_the_slain();
         self.teach();
-        if self.phase == Phase::Fight && self.time >= self.seconds {
+        // A boss ends its hour itself, when it falls.
+        let timed = self.def.boss.is_none();
+        if self.phase == Phase::Fight && timed && self.time >= self.seconds {
             self.end_hour();
         }
     }
@@ -445,12 +459,16 @@ impl World {
             // It comes when the lesson needs it.
             return;
         }
-        let long = self.hour == LAST_HOUR;
-        let visits: &[f32] = if long { &[0.05, 0.36, 0.68] } else { &[0.12, 0.6] };
-        if visits.iter().any(|visit| {
-            let at = visit * self.seconds;
-            self.time >= at && self.time < at + DT
-        }) {
+        let late = self.time - self.seconds - BOAT_WAITS;
+        let due = if late >= 0.0 {
+            late % BOAT_RETURNS < DT
+        } else {
+            BOAT_VISITS.iter().any(|visit| {
+                let at = visit * self.seconds;
+                self.time >= at && self.time < at + DT
+            })
+        };
+        if due {
             let heading = if self.rng.chance(0.5) { 1.0 } else { -1.0 };
             let y = self.rng.range(-0.5, 0.5) * self.half.y;
             self.call_barque(heading, y);

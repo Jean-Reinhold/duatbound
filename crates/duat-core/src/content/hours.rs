@@ -43,8 +43,9 @@ pub struct HourDef {
     pub line: &'static str,
     pub realm: Realm,
     pub omen: Option<Omen>,
+    /// Seconds until the boss comes. Without a boss, the hour is over then.
     pub seconds: f32,
-    /// Packs per second, averaged over the hour.
+    /// Packs per second, averaged over the countdown.
     pub rate: f32,
     /// Living foes at which spawning pauses.
     pub crowd: usize,
@@ -122,8 +123,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "The hill breathes.",
         realm: Realm::Tomb,
         omen: None,
-        seconds: 60.0,
-        rate: 0.55,
+        seconds: 45.0,
+        rate: 0.8,
         crowd: 60,
         elites: 0,
         boss: Some(FoeKind::Colossus),
@@ -168,8 +169,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Ten doors. She is behind all of them.",
         realm: Realm::Tomb,
         omen: None,
-        seconds: 60.0,
-        rate: 0.72,
+        seconds: 50.0,
+        rate: 1.05,
         crowd: 80,
         elites: 0,
         boss: Some(FoeKind::ScorpionQueen),
@@ -234,8 +235,8 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         line: "Hold until dawn.",
         realm: Realm::Spine,
         omen: None,
-        seconds: 90.0,
-        rate: 0.62,
+        seconds: 50.0,
+        rate: 1.1,
         crowd: 70,
         elites: 0,
         boss: Some(FoeKind::Apep),
