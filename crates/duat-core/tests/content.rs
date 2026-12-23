@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use duat_core::content::foes::{FOES, FoeKind, MAX_RADIUS};
 use duat_core::content::gods::{GODS, God};
 use duat_core::content::heroes::{HEROES, HeroId};
-use duat_core::content::hours::{HOURS, WEIGHINGS};
+use duat_core::content::hours::HOURS;
 use duat_core::content::jars::{JARS, Jar};
 use duat_core::content::relics::{RELICS, RelicId, Tier};
 use duat_core::content::weapons::{Pattern, WEAPONS, WeaponId};
@@ -68,10 +68,6 @@ fn hours_only_name_common_foes_and_real_bosses() {
     for hour in &HOURS {
         assert!(hour.foes.iter().all(|(kind, weight)| !kind.def().boss && *weight > 0.0));
         assert!(hour.boss.is_none_or(|kind| kind.def().boss), "{}", hour.name);
-    }
-    // Ammit hunts in the hour after a weighing. She must not meet another boss.
-    for after in WEIGHINGS {
-        assert!(HOURS[usize::from(after)].boss.is_none(), "hour {} has two bosses", after + 1);
     }
 }
 

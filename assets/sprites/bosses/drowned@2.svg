@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#ffe08a" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- head, the eye is at 0 0 -->
+    <path id="face" d="M-40 -16L20 -20C27 -16 33 -9 34 -3C38 0 44 4 44 9C44 14 39 16 35 15.5C38 18 40 20 39 23C38 25.5 37 27 36 28C40 31 39 36 36 38C38 50 24 58 2 58C-26 58 -46 46 -46 22C-46 10 -44 -2 -40 -16Z"/>
+    <clipPath id="inface"><use href="#face"/></clipPath>
+    <path id="gape" d="M-40 -16L20 -20C27 -16 33 -9 34 -3C38 0 44 4 44 9C44 14 39 16 35 15.5C38 18 40 20 39 23C33 34 32 50 36 62C38 74 26 82 4 82C-26 82 -46 56 -46 22C-46 10 -44 -2 -40 -16Z"/>
+    <clipPath id="ingape"><use href="#gape"/></clipPath>
+    <path id="wig" d="M27 -16C28 -34 8 -43 -14 -42C-44 -41 -62 -24 -66 2C-69 24 -72 40 -80 56L-68 54L-65 70L-55 57L-45 66C-43 50 -44 38 -42 24C-41 10 -38 -2 -32 -13C-12 -10 10 -11 27 -16Z"/>
+    <clipPath id="inwig"><use href="#wig"/></clipPath>
+    <!-- lotus, the stem is at 0 0 -->
+    <g id="lotus" stroke-width="5">
+      <path d="M0 4C-15 6 -28 0 -33 -11C-20 -14 -8 -10 0 4ZM0 4C15 6 28 0 33 -11C20 -14 8 -10 0 4Z" fill="#4f7d1e"/>
+      <path d="M0 4C-17 0 -25 -13 -21 -28C-9 -24 -1 -13 0 4ZM0 4C17 0 25 -13 21 -28C9 -24 1 -13 0 4Z" fill="#4f7be0"/>
+      <path d="M0 4C-12 -6 -12 -22 0 -34C12 -22 12 -6 0 4Z" fill="#fff6dc"/>
+    </g>
+    <g id="hair">
+      <!-- reeds behind and over the wig -->
+      <path d="M-36 -36C-62 -28 -80 0 -82 30C-83 46 -88 62 -98 72C-78 70 -68 52 -66 32Z" fill="#4f7d1e"/>
+      <use href="#wig" fill="#3f3c52" stroke="none"/>
+      <g clip-path="url(#inwig)" fill="none">
+        <path d="M6 -42C-8 -34 -14 -24 -14 -12" stroke-width="5"/>
+        <path d="M-62 0C-63 18 -65 32 -70 44M0 -32C6 -32 13 -29 18 -25" stroke="#9a98ad" stroke-width="5"/>
+      </g>
+      <use href="#wig" fill="none"/>
+      <path d="M-6 -41C-36 -34 -52 -4 -53 30C-54 56 -58 76 -70 92C-52 88 -42 64 -41 38C-39 8 -30 -20 -6 -41Z" fill="#9bd13b" stroke-width="5.5"/>
+      <path d="M-52 40C-53 60 -58 76 -70 92C-58 86 -50 72 -47 54Z" fill="#4f7d1e" stroke="none"/>
+      <use href="#lotus" transform="translate(17 -33) rotate(48)"/>
+    </g>
+    <path id="body" d="M92 112C58 114 36 136 36 160C36 186 62 200 96 202C116 203 140 203 158 201C190 198 208 182 208 158C208 134 188 114 158 112Z"/>
+    <clipPath id="inbody"><use href="#body"/></clipPath>
+    <g id="torso">
+      <path d="M58 188L47 209L65 205L77 214L94 206L166 206L177 214L189 204L203 207L194 186Z" fill="#b0956a"/>
+      <!-- feet -->
+      <path d="M90 198L116 198C116 205 124 209 135 212C132 220 114 221 102 216C94 212 90 206 90 198Z" fill="#2aa79b"/>
+      <path d="M134 198L160 198C160 205 167 209 178 211C175 219 156 221 145 216C138 212 134 206 134 198Z" fill="#7fe3cf"/>
+      <use href="#body" fill="#f3e6c4" stroke="none"/>
+      <g clip-path="url(#inbody)" stroke="none">
+        <path d="M80 104C56 122 48 144 56 160C66 186 112 196 214 178L214 208L30 208L30 104Z" fill="#dcc797"/>
+      </g>
+      <g clip-path="url(#inbody)" fill="none" stroke="#b0956a" stroke-width="4">
+        <path d="M60 140C52 164 62 186 80 202M84 140C74 164 84 188 104 202M168 140C180 164 172 188 152 202M192 140C202 162 192 186 174 202"/>
+      </g>
+      <use href="#body" fill="none"/>
+      <path d="M122 191C125 195 131 195 134 191" fill="none" stroke-width="5"/>
+    </g>
+    <!-- broad collar, some beads are lost -->
+    <g id="collar" fill="none" stroke-linecap="butt">
+      <path d="M70 116C88 151 172 151 201 116" stroke-width="34"/>
+      <path d="M72 116C90 149 170 149 194 119" stroke="#f4b83a" stroke-width="5.5"/>
+      <path d="M64 119C84 159 176 159 202 124" stroke="#c9402f" stroke-width="9" stroke-dasharray="9 3 9 3 9 3 9 3 9 15 9 3 9 3 9 3 9 3 9 15 9 3 9 30"/>
+    </g>
+    <path id="pool" d="M50 209C46 201 34 201 29 209C22 220 40 230 70 233C104 237 160 237 192 232C224 228 238 217 230 207C224 200 212 201 208 208C190 204 160 202 128 202C98 202 72 204 50 209Z"/>
+    <clipPath id="inpool"><use href="#pool"/></clipPath>
+    <g id="swirl">
+      <use href="#pool" fill="#2746a8" stroke="none"/>
+      <g clip-path="url(#inpool)" fill="none">
+        <path d="M20 210C50 230 92 230 128 230C168 230 210 228 240 208L240 240L20 240Z" fill="#152461" stroke="none"/>
+        <path d="M34 214C44 208 70 206 96 205M222 212C214 209 204 208 196 207" stroke="#4f7be0" stroke-width="6"/>
+        <path d="M56 220C80 208 180 208 200 219C204 230 152 231 126 228C102 225 102 219 120 218C134 217 146 218 152 221" stroke="#7fe3cf" stroke-width="4.5"/>
+      </g>
+      <use href="#pool" fill="none"/>
+    </g>
+    <!-- open hand, the wrist is at 0 0 -->
+    <g id="palm" fill="none">
+      <path d="M-9 -12L-15 -27M0 -14L0 -33M9 -12L15 -27M10 -2L23 -9M0 -4L0 4" stroke-width="21.5"/>
+      <path d="M-6 -4L6 -4" stroke-width="31"/>
+      <path d="M-9 -12L-15 -27M0 -14L0 -33M9 -12L15 -27M10 -2L23 -9" stroke="#7fe3cf" stroke-width="9"/>
+      <path d="M-6 -4L6 -4M-3 4L3 4" stroke="#7fe3cf" stroke-width="18"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#swirl"/>
+    <use href="#torso"/>
+    <!-- folded hands -->
+    <path d="M174 126C206 128 226 154 210 185L166 183L161 154C168 152 172 146 174 138Z" fill="#f3e6c4"/>
+    <path d="M190 144C200 154 202 166 198 178" fill="none" stroke="#b0956a" stroke-width="4"/>
+    <path d="M168 154L146 149C132 149 126 157 128 166C130 176 140 180 168 180Z" fill="#7fe3cf"/>
+    <path d="M78 126C42 128 20 156 36 187L90 185L95 154C86 152 82 146 80 138Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M62 128C34 136 22 160 36 187L66 186C46 172 44 146 62 128Z" fill="#dcc797" stroke="none"/>
+    <path d="M76 138C66 150 62 166 66 179" fill="none" stroke="#b0956a" stroke-width="4"/>
+    <path d="M78 126C42 128 20 156 36 187L90 185L95 154C86 152 82 146 80 138Z" fill="none"/>
+    <path d="M90 156L122 150C134 146 151 149 148 159C155 161 155 170 149 171C152 177 148 184 136 184L90 183Z" fill="#7fe3cf" stroke="none"/>
+    <path d="M90 174C108 178 124 178 150 173C151 179 146 184 136 184L90 183Z" fill="#2aa79b" stroke="none"/>
+    <path d="M90 156L122 150C134 146 151 149 148 159C155 161 155 170 149 171C152 177 148 184 136 184L90 183Z" fill="none"/>
+    <path d="M148 159L134 160.5M149 171L134 172" fill="none" stroke-width="4.5"/>
+    <use href="#collar"/>
+    <g transform="translate(144 76)">
+      <use href="#face" fill="#7fe3cf" stroke="none"/>
+      <path clip-path="url(#inface)" d="M-50 -20L-36 -14C-42 26 -20 50 38 42L40 64L-50 64Z" fill="#2aa79b" stroke="none"/>
+      <use href="#face" fill="none"/>
+      <path d="M37 25C20 32 -8 31 -28 13C-20 42 22 52 37 30Z" fill="#fff6dc" stroke-width="5.5"/>
+      <path d="M-12 25L-10 35M0 29L1 40M12 30L13 42M24 29L25 39" fill="none" stroke-width="4"/>
+      <!-- closed lid -->
+      <path d="M-20 0C-12 -10 12 -10 21 -2C10 9 -10 10 -20 0Z" fill="#2aa79b" stroke="none"/>
+      <path d="M-24 -3C-12 10 10 10 23 -3" fill="none"/>
+      <use href="#hair"/>
+    </g>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#swirl"/>
+    <!-- sleeves and open hands -->
+    <use href="#palm" transform="matrix(-1 0 0 1 221 93) rotate(-6)"/>
+    <path d="M172 130C192 126 204 114 213 96L232 100C238 116 242 134 242 152C226 152 212 164 200 180Z" fill="#dcc797"/>
+    <path d="M200 134C216 134 226 138 234 144M208 122C216 120 222 116 226 112" fill="none" stroke="#b0956a" stroke-width="4"/>
+    <use href="#torso"/>
+    <use href="#palm" transform="translate(35 93) rotate(-6)"/>
+    <path d="M84 130C64 126 52 114 43 96L24 100C18 116 14 134 14 152C30 152 44 164 56 180Z" fill="#f3e6c4" stroke="none"/>
+    <path d="M24 100C18 116 14 134 14 152C30 152 44 164 56 180L62 168C48 152 36 146 24 142C24 128 26 114 32 99Z" fill="#dcc797" stroke="none"/>
+    <path d="M70 136C54 134 40 136 28 141M62 126C50 124 40 120 32 114" fill="none" stroke="#b0956a" stroke-width="4"/>
+    <path d="M84 130C64 126 52 114 43 96L24 100C18 116 14 134 14 152C30 152 44 164 56 180Z" fill="none"/>
+    <use href="#collar" transform="translate(-6 10)"/>
+    <g transform="translate(142 78)">
+      <use href="#gape" fill="#7fe3cf" stroke="none"/>
+      <g clip-path="url(#ingape)" stroke="none">
+        <path d="M-50 -20L-36 -14C-42 34 -20 70 40 70L40 90L-50 90Z" fill="#2aa79b"/>
+        <ellipse cx="2" cy="-1" rx="34" ry="24" fill="url(#glow)"/>
+      </g>
+      <path d="M39 23C20 29 -8 28 -28 13C-28 44 -4 68 36 62C32 50 33 34 39 23Z" fill="#7d1f22" stroke-width="5.5"/>
+      <path d="M36 25C20 30 -4 29 -22 19L-17 30C0 39 20 39 34 35Z" fill="#fff6dc" stroke-width="4.5"/>
+      <path d="M-9 26L-7 33M4 28L5 36M17 28L18 36" fill="none" stroke-width="4"/>
+      <use href="#gape" fill="none"/>
+      <path d="M-22 1C-12 -13 12 -13 22 -2C10 12 -10 13 -22 1Z" fill="#1a1224" stroke="none"/>
+      <path d="M-13 0C-7 -8 8 -8 14 -1.5C7 7 -7 7 -13 0Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="3.5" cy="-1" r="4" fill="#c9402f" stroke="none"/>
+      <!-- the river -->
+      <path d="M-4 58C6 48 24 42 40 44C62 48 72 70 74 96L78 136L38 136L42 104C42 84 38 70 24 66C12 66 2 66 -4 58Z" fill="#2746a8" stroke="none"/>
+      <path d="M-4 58C2 66 12 66 24 66C38 70 42 84 42 104L38 136L50 136L53 104C54 80 46 62 26 59C14 58 4 60 -4 58Z" fill="#152461" stroke="none"/>
+      <path d="M10 54C26 48 42 50 51 62C61 76 64 100 66 130" fill="none" stroke="#7fe3cf" stroke-width="5"/>
+      <path d="M-4 58C6 48 24 42 40 44C62 48 72 70 74 96L78 136L38 136L42 104C42 84 38 70 24 66C12 66 2 66 -4 58Z" fill="none"/>
+      <use href="#hair"/>
+    </g>
+    <path d="M172 214C166 204 176 197 184 202C188 192 202 192 206 200C212 190 228 193 227 203C238 202 242 213 236 219C228 227 182 226 172 214Z" fill="#7fe3cf"/>
+    <path d="M190 203C193 199 198 199 201 202M213 200C216 197 220 197 222 200M180 210L181 210" fill="none" stroke="#fff6dc" stroke-width="5"/>
+  </g>
+</svg>

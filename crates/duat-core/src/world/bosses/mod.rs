@@ -5,6 +5,7 @@ mod ammit;
 mod apep;
 mod colossus;
 mod double;
+mod drowned;
 mod gate_baboon;
 mod last_oarsman;
 mod queen;

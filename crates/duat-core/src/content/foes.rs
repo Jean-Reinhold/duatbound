@@ -28,6 +28,7 @@ ids!(
         Colossus,
         ScorpionQueen,
         LastOarsman,
+        Drowned,
         Ammit,
         Apep,
         ApepCoil,
@@ -352,6 +353,21 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         ka: 18.0,
         boss: true,
         lore: "Eleven of them got up and left. He is still rowing.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::Drowned,
+        name: "The Smiling Drowned",
+        life: 81.0,
+        damage: 6.0,
+        speed: 76.0,
+        radius: 46.0,
+        mass: 45.0,
+        gold: 19.0,
+        ka: 19.0,
+        flies: true,
+        boss: true,
+        lore: "Come in, he says. The water is lovely.",
         ..BASE
     },
     FoeDef {
