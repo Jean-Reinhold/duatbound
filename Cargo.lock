@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "duat-bot"
+version = "0.1.0"
+dependencies = [
+ "duat-core",
+]
+
+[[package]]
 name = "duat-core"
 version = "0.1.0"
 dependencies = [

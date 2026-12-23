@@ -1,0 +1,140 @@
+//! Prints how far the bot gets with every mummy.
+//!
+//! ```sh
+//! cargo balance --runs 200 --seal 0 --skill 0.6
+//! ```
+
+use std::collections::BTreeMap;
+use std::process::ExitCode;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Instant;
+
+use duat_bot::play;
+use duat_core::content::heroes::HeroId;
+use duat_core::run::{Run, Stage};
+
+struct Options {
+    runs: u64,
+    seal: u8,
+    skill: f32,
+    seed: u64,
+    hero: Option<HeroId>,
+}
+
+const USAGE: &str =
+    "Usage: cargo balance [--runs N] [--seal 0-5] [--skill 0-1] [--seed N] [--hero NAME]";
+
+fn options() -> Result<Options, String> {
+    let mut options = Options { runs: 100, seal: 0, skill: 0.6, seed: 1, hero: None };
+    let mut args = std::env::args().skip(1);
+    while let Some(name) = args.next() {
+        let value = args.next().ok_or_else(|| format!("{name} needs a value"))?;
+        let bad = |_| format!("{name} cannot be {value}");
+        match name.as_str() {
+            "--runs" => {
+                options.runs = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
+            }
+            "--seal" => {
+                options.seal = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
+            }
+            "--seed" => {
+                options.seed = value.parse().map_err(|error: std::num::ParseIntError| bad(error))?
+            }
+            "--skill" => {
+                options.skill = value.parse().map_err(|_| format!("{name} cannot be {value}"))?
+            }
+            "--hero" => {
+                let hero = HeroId::ALL
+                    .iter()
+                    .find(|hero| format!("{hero:?}").eq_ignore_ascii_case(&value))
+                    .ok_or_else(|| format!("no mummy is called {value}"))?;
+                options.hero = Some(*hero);
+            }
+            _ => return Err(format!("unknown option {name}")),
+        }
+    }
+    Ok(options)
+}
+
+fn main() -> ExitCode {
+    let options = match options() {
+        Ok(options) => options,
+        Err(problem) => {
+            eprintln!("{problem}\n{USAGE}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let heroes: Vec<HeroId> = options.hero.map_or_else(|| HeroId::ALL.to_vec(), |hero| vec![hero]);
+    let start = Instant::now();
+    let mut weapons: BTreeMap<&str, (u32, u32)> = BTreeMap::new();
+    let mut falls = [0_u32; 13];
+    println!("seal {}  skill {}  {} runs each", options.seal, options.skill, options.runs);
+    println!("mummy         dawns   hour  level  slain  deben  lost  rewrapped");
+    for hero in heroes {
+        let runs = play_many(hero, &options);
+        let count = runs.len() as f32;
+        let mean = |value: &dyn Fn(&Run) -> f32| runs.iter().map(value).sum::<f32>() / count;
+        let dawns = runs.iter().filter(|run| run.stage == Stage::Over(true)).count();
+        println!(
+            "{:<12} {:>5.1}%  {:>5.1}  {:>5.1}  {:>5.0}  {:>5.0}  {:>4.0}  {:>8.0}%",
+            hero.def().name,
+            dawns as f32 / count * 100.0,
+            mean(&|run| f32::from(run.hour)),
+            mean(&|run| f32::from(run.level)),
+            mean(&|run| run.tally.slain as f32),
+            mean(&|run| run.tally.earned as f32),
+            mean(&|run| run.tally.linen_lost),
+            mean(&|run| run.tally.linen_rewrapped) / mean(&|run| run.tally.linen_lost).max(1.0)
+                * 100.0,
+        );
+        for run in &runs {
+            let won = run.stage == Stage::Over(true);
+            if !won {
+                falls[usize::from(run.hour.min(12))] += 1;
+            }
+            for (weapon, _) in &run.tally.damage {
+                let entry = weapons.entry(weapon.def().name).or_default();
+                entry.0 += u32::from(won);
+                entry.1 += 1;
+            }
+        }
+    }
+    println!(
+        "\nfalls by hour  {}",
+        falls[1..].iter().map(|n| format!("{n:>4}")).collect::<String>()
+    );
+    println!("\ndawns of nights that used a weapon");
+    let mut rows: Vec<_> = weapons.into_iter().collect();
+    rows.sort_by(|(_, a), (_, b)| (b.0 * a.1).cmp(&(a.0 * b.1)));
+    for (name, (won, used)) in rows {
+        println!("  {name:<22} {:>5.1}%  of {used}", won as f32 / used as f32 * 100.0);
+    }
+    eprintln!("\n{:.1} s", start.elapsed().as_secs_f32());
+    ExitCode::SUCCESS
+}
+
+/// Spreads the nights of one mummy over all cores and its starting weapons.
+fn play_many(hero: HeroId, options: &Options) -> Vec<Run> {
+    let next = AtomicU64::new(0);
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    let arms = hero.def().arms;
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut runs = Vec::new();
+                    loop {
+                        let index = next.fetch_add(1, Ordering::Relaxed);
+                        if index >= options.runs {
+                            return runs;
+                        }
+                        let weapon = arms[index as usize % arms.len()];
+                        let seed = options.seed.wrapping_mul(1_000_003).wrapping_add(index);
+                        runs.push(play(hero, weapon, options.seal, seed, options.skill));
+                    }
+                })
+            })
+            .collect();
+        workers.into_iter().flat_map(|worker| worker.join().expect("a night panicked")).collect()
+    })
+}
