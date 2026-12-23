@@ -221,7 +221,7 @@ pub static HOURS: [HourDef; LAST_HOUR as usize] = [
         rate: 1.32,
         crowd: 125,
         elites: 3,
-        boss: None,
+        boss: Some(FoeKind::PitKeeper),
         foes: &[
             (FoeKind::Uraeus, 4.0),
             (FoeKind::Guardian, 2.5),

@@ -115,6 +115,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         FoeKind::Drowned => {
             look(BOSSES_DROWNED, 192.0, [(144.0, 76.0), (142.0, 78.0)], SUN, 3.0, 0.0)
         }
+        FoeKind::PitKeeper => {
+            look(BOSSES_PIT_KEEPER, 176.0, [(136.0, 59.0), (156.0, 108.0)], EMBER, 6.0, 0.0)
+        }
         FoeKind::Ammit => {
             look(BOSSES_AMMIT, 172.0, [(158.0, 104.0), (148.0, 89.0)], CARNELIAN, 5.0, 0.0)
         }

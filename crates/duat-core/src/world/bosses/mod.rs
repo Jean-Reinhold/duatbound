@@ -10,6 +10,7 @@ mod drowned;
 mod gate_baboon;
 mod khamsin;
 mod last_oarsman;
+mod pit_keeper;
 mod queen;
 mod red_hippo;
 mod walking_serpent;

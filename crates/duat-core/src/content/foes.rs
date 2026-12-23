@@ -32,6 +32,7 @@ ids!(
         ScorpionQueen,
         LastOarsman,
         Drowned,
+        PitKeeper,
         Ammit,
         Apep,
         ApepCoil,
@@ -415,6 +416,20 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         flies: true,
         boss: true,
         lore: "Come in, he says. The water is lovely.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::PitKeeper,
+        name: "The Keeper of the Pits",
+        life: 229.0,
+        damage: 4.6,
+        speed: 128.0,
+        radius: 34.0,
+        mass: 16.0,
+        gold: 20.0,
+        ka: 20.0,
+        boss: true,
+        lore: "She keeps the fire. She does not keep prisoners.",
         ..BASE
     },
     FoeDef {
