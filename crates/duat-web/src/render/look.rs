@@ -100,6 +100,9 @@ pub fn foe(kind: FoeKind) -> FoeLook {
         FoeKind::ScorpionQueen => {
             look(BOSSES_SCORPION_QUEEN, 200.0, [(182.0, 64.0), (179.0, 102.0)], CARNELIAN, 6.0, 0.0)
         }
+        FoeKind::LastOarsman => {
+            look(BOSSES_LAST_OARSMAN, 214.0, [(150.0, 62.0), (138.0, 88.5)], EMBER, 3.0, 0.0)
+        }
         FoeKind::Ammit => {
             look(BOSSES_AMMIT, 172.0, [(158.0, 104.0), (148.0, 89.0)], CARNELIAN, 5.0, 0.0)
         }

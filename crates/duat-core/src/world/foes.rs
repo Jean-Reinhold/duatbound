@@ -480,6 +480,7 @@ impl World {
             FoeKind::Double => self.think_double(foe, dir, distance),
             FoeKind::Colossus => self.think_colossus(foe, dir),
             FoeKind::ScorpionQueen => self.think_queen(foe, dir, distance),
+            FoeKind::LastOarsman => self.think_oarsman(foe, dir, distance),
             FoeKind::Ammit => self.think_ammit(foe, dir, distance),
             FoeKind::Apep => self.think_apep(foe, dir, distance),
             FoeKind::ApepCoil => {}

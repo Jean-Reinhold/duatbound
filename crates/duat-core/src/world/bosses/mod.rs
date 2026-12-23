@@ -6,6 +6,7 @@ mod apep;
 mod colossus;
 mod double;
 mod gate_baboon;
+mod last_oarsman;
 mod queen;
 mod red_hippo;
 

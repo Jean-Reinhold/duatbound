@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- oar of the sun boat, the end of the shaft is at 0 0 -->
+    <path id="blade" d="M0 -224C20 -210 31 -192 28 -170C26 -154 16 -142 7 -132L-7 -132C-16 -142 -26 -154 -28 -170C-31 -192 -20 -210 0 -224Z"/>
+    <clipPath id="inblade"><use href="#blade"/></clipPath>
+    <g id="oar">
+      <path d="M-6.5 0L-6.5 -132L6.5 -132L6.5 0Z" fill="#dcc797" stroke="none"/>
+      <path d="M-6.5 0L-6.5 -132L-1 -132L-1 0Z" fill="#b0956a" stroke="none"/>
+      <path d="M-6.5 0L-6.5 -132L6.5 -132L6.5 0Z" fill="none"/>
+      <use href="#blade" fill="#2aa79b" stroke="none"/>
+      <g clip-path="url(#inblade)" stroke="none">
+        <path d="M0 -230C18 -190 14 -150 4 -130L36 -130L36 -230Z" fill="#7fe3cf"/>
+        <path d="M0 -230C-26 -196 -22 -154 -4 -130L-36 -130L-36 -230Z" fill="#14605f"/>
+      </g>
+      <use href="#blade" fill="none"/>
+      <path d="M0 -136L0 -202" fill="none" stroke-width="5"/>
+      <path d="M-11 -138L11 -138L10 -123L-10 -123Z" fill="#f4b83a"/>
+    </g>
+    <!-- head, the eye is at 0 0 -->
+    <path id="face" d="M-22 -9L13 -17C18 -13.5 19 -8 15 -3.5C20 2 28 9 30 15C30 19.5 24 21 18 19C16 21.5 18 23.5 19 25L12.5 27.5C17 29 18 33 15 35C18 40 14.5 47 7 47C-4 47 -12.5 42 -16 33C-21.5 22 -25 5.5 -22 -9Z"/>
+    <path id="shout" d="M-22 -9L13 -17C18 -13.5 19 -8 15 -3.5C20 2 28 9 30 15C30 19.5 24 21 18 19C16 21.5 18 23.5 19 26C14 33 14 40 18 47C19 54 15 60 7 60C-4 59 -12 50 -16 37C-21.5 22 -25 5.5 -22 -9Z"/>
+    <path id="cloth" d="M-29 -16C-25 -31.5 -5.5 -38 6.5 -33.5C14.5 -30 18 -23.5 15.5 -15.5L-18 -6.5C-15.5 9 -17 25 -21 40L-27 34L-32.5 47L-38 38L-47 43C-45 21.5 -43 0 -29 -16Z"/>
+    <clipPath id="incloth"><use href="#cloth"/></clipPath>
+    <g id="look">
+      <path d="M-22 4C-13 -10 4 -13 17 -5C11 8 -7 12 -22 4Z" fill="#1a1224" stroke="none"/>
+      <path d="M-11 0C-5 -8.5 6 -8.5 13 -3C8 5.5 -4 6.5 -11 0Z" fill="#ffe08a" stroke="none"/>
+      <circle cx="3.5" cy="-2" r="4.5" fill="#c9402f" stroke="none"/>
+      <use href="#cloth" fill="#4f7be0" stroke="none"/>
+      <g clip-path="url(#incloth)" stroke="none">
+        <path d="M8 -38C-10 -34 -24 -22 -28 0C-30 18 -31 32 -33 50L-60 56L-60 -40Z" fill="#2746a8"/>
+        <path d="M16 -28C0 -28 -14 -20 -20 -8C-23 6 -24 24 -26 40M-4 -34C-20 -28 -30 -16 -33 2C-35 18 -36 32 -39 46" fill="none" stroke="#9a98ad" stroke-width="4"/>
+      </g>
+      <use href="#cloth" fill="none"/>
+    </g>
+    <g id="head">
+      <use href="#face" fill="#cf9f62" stroke="none"/>
+      <path d="M-22 -9L-10 -12C-14 4 -6 12 6 16C1 20 -1 26 1 32C3 39 6 44 10 46.5C-4 48 -12.5 42 -16 33C-21.5 22 -25 5.5 -22 -9Z" fill="#8a5f35" stroke="none"/>
+      <use href="#face" fill="none"/>
+      <path d="M12.5 27.5L2 29.5" fill="none" stroke-width="5"/>
+      <use href="#look"/>
+    </g>
+    <g id="cry">
+      <use href="#shout" fill="#cf9f62" stroke="none"/>
+      <path d="M-22 -9L-10 -12C-14 4 -6 12 4 16C-4 20 -8 26 -7 32C-6 44 0 53 9 60C-4 59 -12 50 -16 37C-21.5 22 -25 5.5 -22 -9Z" fill="#8a5f35" stroke="none"/>
+      <path d="M19 26L-2 27C-3 38 6 47 18 47C14 40 14 33 19 26Z" fill="#7d1f22" stroke="none"/>
+      <path d="M1 28L2 35L7 35L7 28ZM5 45L7 39L12 40L12 47Z" fill="#fff6dc" stroke="none"/>
+      <path d="M19 26L-2 27C-3 38 6 47 18 47C14 40 14 33 19 26Z" fill="none" stroke-width="5"/>
+      <use href="#shout" fill="none"/>
+      <use href="#look"/>
+    </g>
+    <g id="fist">
+      <path d="M-14 -14C-6 -17 2 -17 8 -16C17 -16 19 -8 14 -5.5C20 -4 20 4 14 5.5C19 8 17 16 8 16C2 17 -6 17 -14 14Z"/>
+      <path d="M14 -5.5L3 -5M14 5.5L3 5" fill="none" stroke-width="4.5"/>
+    </g>
+    <path id="shin" d="M-16 -50L14 -50C24 -44 26 -34 16 -27C10 -22 7 -17 6 -12C20 -13 32 -8 34 0L-16 0C-16 -10 -10 -20 -9 -30C-9 -38 -13 -44 -16 -50Z"/>
+    <path id="toes" d="M14 0L14 -5M24 0L24 -4" fill="none" stroke-width="4.5"/>
+    <!-- trunk with the bones of the back -->
+    <path id="trunk" d="M132 58C124 50 114 44 101 42C102 35.5 85 30.5 82 36.5C80 28.5 62 31 62 39C57 32 41.5 41 45 49C37.5 45 27.5 59.5 34 65C25.5 64 21.5 81.5 30 84C22.5 87.5 28 104.5 36 103C29.5 108 38.5 124 46 121C40 125.5 50 144.5 57 142L66 162L116 162C112 146 120 138 132 128C146 116 152 100 146 82C143 72 138 64 132 58Z"/>
+    <clipPath id="intrunk"><use href="#trunk"/></clipPath>
+    <path id="arm" d="M58 74C58 50 88 42 104 56C116 68 128 96 142 118L198 118L199 133C182 138 166 144 150 146C136 148 126 142 122 131C112 117 98 107 82 104C64 101 58 90 58 74Z"/>
+    <clipPath id="inarm"><use href="#arm"/></clipPath>
+    <path id="kilt" d="M68 164L118 164L140 196L130 192L124 203L112 195L103 206L91 196L80 205L70 197L56 202Z"/>
+    <clipPath id="inkilt"><use href="#kilt"/></clipPath>
+    <path id="raised" d="M61 122C54 106 58 92 68 82C72 71 80 65 90 63L136 35L145 49L104 78C98 88 100 100 104 111C96 127 74 131 61 122Z"/>
+    <clipPath id="inraised"><use href="#raised"/></clipPath>
+    <path id="chest" d="M100 98C80 98 66 106 66 120C70 142 84 156 88 176L140 176C142 162 152 152 158 142C164 130 160 114 150 104Z"/>
+    <clipPath id="inchest"><use href="#chest"/></clipPath>
+    <path id="spread" d="M88 176L140 176L180 200L168 198L160 209L147 201L136 211L122 204L108 211L96 202L83 210L73 201L58 204Z"/>
+    <clipPath id="inspread"><use href="#spread"/></clipPath>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far leg and far arm -->
+    <g transform="translate(132 236)">
+      <use href="#shin" fill="#8a5f35"/>
+      <use href="#toes"/>
+    </g>
+    <path d="M116 126L140 122C152 138 166 150 178 154L202 157L202 172L170 170C146 162 130 150 116 142Z" fill="#8a5f35"/>
+    <path d="M182 151L198 153L198 175L180 174Z" fill="#b0956a"/>
+    <use href="#oar" transform="translate(216 236)"/>
+    <use href="#fist" transform="translate(216 167)" fill="#8a5f35"/>
+    <g transform="translate(94 236)">
+      <use href="#shin" fill="#cf9f62" stroke="none"/>
+      <path d="M-16 -50L2 -50C6 -36 -2 -22 -4 -8L10 0L-16 0C-16 -10 -10 -20 -9 -30C-9 -38 -13 -44 -16 -50Z" fill="#8a5f35" stroke="none"/>
+      <use href="#shin" fill="none"/>
+      <use href="#toes"/>
+    </g>
+    <use href="#trunk" fill="#cf9f62" stroke="none"/>
+    <g clip-path="url(#intrunk)" stroke="none">
+      <path d="M82 20C62 44 46 60 48 82C54 102 74 116 84 134C90 144 90 154 90 166L10 170L10 20Z" fill="#8a5f35"/>
+      <path d="M60 140C84 150 112 146 134 126L134 170L50 170Z" fill="#8a5f35"/>
+    </g>
+    <path d="M47 99C64 109 92 114 124 110M54 113C72 124 98 129 128 123M62 128C78 137 98 140 120 135" fill="none" stroke-width="5"/>
+    <use href="#trunk" fill="none"/>
+    <!-- kilt -->
+    <use href="#kilt" fill="#dcc797" stroke="none"/>
+    <g clip-path="url(#inkilt)" stroke="none">
+      <path d="M60 160L82 160L76 210L50 210ZM92 172L98 172L98 210L88 210ZM108 172L112 172L122 210L112 210Z" fill="#b0956a"/>
+      <path d="M116 170L124 170L144 200L134 200Z" fill="#f3e6c4"/>
+    </g>
+    <use href="#kilt" fill="none"/>
+    <path d="M92 168L106 168L108 190L101 185L94 191Z" fill="#2746a8" stroke-width="5.5"/>
+    <path d="M66 156L118 156L120 170L64 170Z" fill="#2746a8"/>
+    <path d="M69 159.5L115 159.5L115.5 163L68.5 163Z" fill="#4f7be0" stroke="none"/>
+    <circle cx="99" cy="163" r="7" fill="#f4b83a" stroke-width="5.5"/>
+    <!-- near arm -->
+    <use href="#arm" fill="#cf9f62" stroke="none"/>
+    <g clip-path="url(#inarm)" stroke="none">
+      <path d="M50 76C64 92 86 92 102 102C116 112 126 126 142 132C160 136 180 130 202 126L202 160L100 160L40 110Z" fill="#8a5f35"/>
+      <path d="M80 51C96 47 108 58 118 78C108 66 98 58 82 58C78 57 77 52 80 51Z" fill="#ecc98a"/>
+    </g>
+    <path d="M62 60C54 76 60 98 82 104C98 107 112 117 122 131C126 142 136 148 150 146C166 144 182 138 199 133M198 118L142 118C132 102 122 84 114 71" fill="none"/>
+    <path d="M179 115L197 115L198 136L181 141Z" fill="#dcc797"/>
+    <use href="#head" transform="translate(147 64)"/>
+    <use href="#fist" transform="translate(216 126)" fill="#cf9f62"/>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- far leg and far arm -->
+    <path d="M130 184L166 178C186 180 194 192 184 201C176 208 173 216 173 224C188 222 202 228 204 236L156 236C156 222 156 212 150 202Z" fill="#8a5f35"/>
+    <use href="#toes" transform="translate(169 236)"/>
+    <path d="M146 136L156 154C186 148 214 138 230 116C231 88 220 56 209 38L191 42C202 66 209 90 210 104C194 118 170 130 146 136Z" fill="#8a5f35"/>
+    <path d="M215 42L194 49L199 63L220 56Z" fill="#b0956a"/>
+    <use href="#oar" transform="translate(239 20.5) rotate(-100)"/>
+    <use href="#fist" transform="translate(200 27.5) rotate(-10)" fill="#8a5f35"/>
+    <!-- near leg -->
+    <path d="M70 186L112 192C108 206 100 214 86 218C80 220 77 223 76 226C90 224 100 228 102 236L42 236C42 224 50 214 58 208C62 202 66 194 70 186Z" fill="#cf9f62" stroke="none"/>
+    <path d="M70 186L84 190C82 206 66 216 62 228L74 236L42 236C42 224 50 214 58 208C62 202 66 194 70 186Z" fill="#8a5f35" stroke="none"/>
+    <path d="M70 186L112 192C108 206 100 214 86 218C80 220 77 223 76 226C90 224 100 228 102 236L42 236C42 224 50 214 58 208C62 202 66 194 70 186Z" fill="none"/>
+    <use href="#toes" transform="translate(68 236)"/>
+    <!-- chest -->
+    <use href="#chest" fill="#cf9f62" stroke="none"/>
+    <g clip-path="url(#inchest)" stroke="none">
+      <path d="M60 100L84 100C82 126 100 146 106 180L60 180Z" fill="#8a5f35"/>
+      <path d="M80 158C104 168 130 164 152 148L150 180L80 180Z" fill="#8a5f35"/>
+    </g>
+    <path d="M78 129C98 140 128 142 154 137M84 143C102 152 126 154 148 148M91 157C106 163 122 164 138 159" fill="none" stroke-width="5"/>
+    <use href="#chest" fill="none"/>
+    <use href="#spread" fill="#dcc797" stroke="none"/>
+    <g clip-path="url(#inspread)" stroke="none">
+      <path d="M80 170L102 170L88 214L50 214ZM112 184L118 184L118 214L106 214ZM136 184L140 184L156 214L146 214Z" fill="#b0956a"/>
+      <path d="M142 176L150 176L184 204L172 204Z" fill="#f3e6c4"/>
+    </g>
+    <use href="#spread" fill="none"/>
+    <path d="M112 180L126 180L131 203L123 198L116 205Z" fill="#2746a8" stroke-width="5.5"/>
+    <path d="M86 168L142 168L144 182L84 182Z" fill="#2746a8"/>
+    <path d="M89 171.5L139 171.5L139.5 175L88.5 175Z" fill="#4f7be0" stroke="none"/>
+    <circle cx="119" cy="175" r="7" fill="#f4b83a" stroke-width="5.5"/>
+    <use href="#cry" transform="translate(135 91) rotate(-8)"/>
+    <!-- near arm -->
+    <use href="#raised" fill="#cf9f62" stroke="none"/>
+    <g clip-path="url(#inraised)" stroke="none">
+      <path d="M50 96C66 94 74 112 110 104L110 136L44 136Z" fill="#8a5f35"/>
+      <path d="M82 66L138 30L142 40L92 70C84 74 78 80 74 88L66 86C70 76 74 70 82 66Z" fill="#ecc98a"/>
+    </g>
+    <use href="#raised" fill="none"/>
+    <path d="M103 78C97 79 91 82 87 88" fill="none" stroke-width="5"/>
+    <path d="M130 34L142 53L128 62L116 43Z" fill="#dcc797"/>
+    <use href="#fist" transform="translate(152 36) rotate(-10)" fill="#cf9f62"/>
+  </g>
+</svg>

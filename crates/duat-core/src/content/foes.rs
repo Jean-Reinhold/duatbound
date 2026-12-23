@@ -27,6 +27,7 @@ ids!(
         Double,
         Colossus,
         ScorpionQueen,
+        LastOarsman,
         Ammit,
         Apep,
         ApepCoil,
@@ -337,6 +338,20 @@ pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
         ka: 60.0,
         boss: true,
         lore: "Every scorpion in the vaults is her child.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::LastOarsman,
+        name: "The Last Oarsman",
+        life: 125.0,
+        damage: 6.0,
+        speed: 70.0,
+        radius: 42.0,
+        mass: 45.0,
+        gold: 18.0,
+        ka: 18.0,
+        boss: true,
+        lore: "Eleven of them got up and left. He is still rowing.",
         ..BASE
     },
     FoeDef {
