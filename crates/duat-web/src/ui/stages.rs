@@ -90,7 +90,7 @@ fn bonus_card(run: &Run, index: usize, card: &LevelUp) -> Html {
                         small.now { "Unlocks: " (jar.powers[which]) }
                     }
                     Some(which) => {
-                        small { "In " (JAR_OPENS_AT[which] - filled) ": " (jar.powers[which]) }
+                        small { "Unlocks in " (JAR_OPENS_AT[which] - filled) ": " (jar.powers[which]) }
                     }
                     None => small { "Both powers are unlocked." },
                 }
