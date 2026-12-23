@@ -164,7 +164,7 @@ impl Foe {
     }
 
     /// The side on which this foe walks around the player.
-    fn side(&self) -> f32 {
+    pub(super) fn side(&self) -> f32 {
         if self.id.is_multiple_of(2) { 1.0 } else { -1.0 }
     }
 
@@ -476,6 +476,7 @@ impl World {
             FoeKind::SandWraith => self.think_wraith(foe, dir),
             FoeKind::Uraeus => self.think_uraeus(foe, dir, distance),
             FoeKind::GateBaboon => self.think_baboon(foe, dir, distance),
+            FoeKind::Double => self.think_double(foe, dir, distance),
             FoeKind::Colossus => self.think_colossus(foe, dir),
             FoeKind::ScorpionQueen => self.think_queen(foe, dir, distance),
             FoeKind::Ammit => self.think_ammit(foe, dir, distance),

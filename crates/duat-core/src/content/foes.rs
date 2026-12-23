@@ -23,6 +23,7 @@ ids!(
         SandWraith,
         Uraeus,
         GateBaboon,
+        Double,
         Colossus,
         ScorpionQueen,
         Ammit,
@@ -69,7 +70,7 @@ const BASE: FoeDef = FoeDef {
     lore: "",
 };
 
-pub static FOES: [FoeDef; 21] = [
+pub static FOES: [FoeDef; FoeKind::ALL.len()] = [
     FoeDef {
         id: FoeKind::Scarab,
         name: "Tomb Scarab",
@@ -279,6 +280,20 @@ pub static FOES: [FoeDef; 21] = [
         ka: 10.0,
         boss: true,
         lore: "It opens the gate at sunset. Nobody asked it to let you in.",
+        ..BASE
+    },
+    FoeDef {
+        id: FoeKind::Double,
+        name: "The Double",
+        life: 235.0,
+        damage: 5.0,
+        speed: 150.0,
+        radius: 26.0,
+        mass: 9.0,
+        gold: 10.0,
+        ka: 10.0,
+        boss: true,
+        lore: "It has your face. It wears it better.",
         ..BASE
     },
     FoeDef {

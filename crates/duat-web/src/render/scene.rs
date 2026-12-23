@@ -675,17 +675,9 @@ fn arm_place(arm: &Arm, blend: f32) -> Vec2 {
 /// Frame of a foe: its step, or its attack.
 fn pose(foe: &Foe, step: f32) -> usize {
     let attacking = matches!(foe.mood, FoeMood::Windup | FoeMood::Act);
-    match foe.kind {
-        // Their second frame is an open mouth, a raised tail or lifted fists.
-        FoeKind::Crocodile
-        | FoeKind::JarMimic
-        | FoeKind::Uraeus
-        | FoeKind::GateBaboon
-        | FoeKind::Colossus
-        | FoeKind::ScorpionQueen
-        | FoeKind::Ammit => usize::from(attacking),
-        _ => step as usize % 2,
-    }
+    // The second frame of these is an open mouth, a raised tail or lifted fists.
+    let poses = matches!(foe.kind, FoeKind::Crocodile | FoeKind::JarMimic | FoeKind::Uraeus);
+    if poses || foe.def().boss { usize::from(attacking) } else { step as usize % 2 }
 }
 
 fn draw_serpent(foe: &Foe, blend: f32, layers: &mut Layers) {
@@ -762,11 +754,15 @@ fn draw_ring(ring: &Ring, layers: &mut Layers) {
 fn draw_charge(foe: &Foe, layers: &mut Layers) {
     let (length, windup) = match foe.kind {
         FoeKind::Crocodile => (340.0, 0.78),
-        FoeKind::Ammit if foe.is_charging() => (300.0, 0.55),
         FoeKind::Jackal => (215.0, 0.38),
         FoeKind::SandWraith => (170.0, 0.45),
+        _ if !foe.is_charging() => return,
+        FoeKind::Ammit => (300.0, 0.55),
+        FoeKind::Double => (206.0, 0.5),
         _ => return,
     };
+    // The next charge of a boss warns only briefly.
+    let windup = if foe.def().boss && foe.link > 0 { windup * 0.6 } else { windup };
     if foe.mood == FoeMood::Windup {
         let half = Vec2::new(length * 0.5, foe.radius * 0.85);
         let at = foe.pos + foe.aim * length * 0.5;

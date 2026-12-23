@@ -87,6 +87,7 @@ pub enum BoltLook {
     Glyph,
     Shard,
     Poison,
+    Ink,
 }
 
 /// A projectile of a foe.

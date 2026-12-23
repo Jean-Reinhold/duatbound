@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f0785a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#c9402f" stop-opacity="0"/>
+    </radialGradient>
+    <!-- wrapped head with the outline and the wraps of the living one -->
+    <path id="headshape" d="M-41 0C-41 -28 -25 -47 0 -47C25 -47 38 -28 38 -5C38 2 45 7 43 12C41 16 36 16 36 20C36 36 21 47 0 47C-26 47 -41 28 -41 0Z"/>
+    <clipPath id="headclip"><use href="#headshape"/></clipPath>
+    <g id="head">
+      <use href="#headshape" fill="#8a5cb0" stroke="none"/>
+      <g clip-path="url(#headclip)" fill="none">
+        <path d="M-50 -60L4 -60C-16 -40 -20 20 4 60L-50 60Z" fill="#4b2a63" stroke="none"/>
+        <path d="M-46 14C-24 34 12 38 42 24M-34 -36C-14 -23 16 -23 40 -38" stroke-width="8.5"/>
+        <path d="M-16 -48C-20 -38 -18 -32 -13 -27M-30 34C-12 44 10 45 26 39" stroke="#2a1640" stroke-width="5"/>
+      </g>
+      <use href="#headshape" fill="none"/>
+      <!-- torn gap of the wraps, the eye burns in it -->
+      <path d="M40 -8C28 -15 12 -18 -4 -18L-10 -25L-16 -19L-29 -26L-27 -16L-37 -12L-28 -5L-33 4L-19 5C-4 14 20 17 41 10Z" fill="#1a1224" stroke="none"/>
+      <g clip-path="url(#headclip)"><circle cx="14" cy="-1" r="29" fill="url(#glow)" stroke="none"/></g>
+      <path d="M5 -9C0 -12 -5 -14 -10 -20C-11 -15 -15 -14 -24 -21C-21 -14 -21 -12 -31 -11C-24 -8 -21 -7 -22 -4C-22 -1 -24 1 -27 3C-16 3 -4 0 8 4Z" fill="#c9402f" stroke="none"/>
+      <path d="M-10 -5C2 -13 22 -12 36 2C24 11 4 9 -10 -5Z" fill="#f0785a" stroke="none"/>
+      <circle cx="15" cy="-1" r="4.8" fill="#ffe08a" stroke="none"/>
+    </g>
+    <!-- torn ends of the linen, hanging and flying -->
+    <path id="endA" d="M90 42C72 36 60 50 44 48C32 46 22 36 11 40L21 49L11 56L27 60L22 70C38 73 52 70 64 65C74 60 82 60 92 66Z"/>
+    <path id="endB" d="M100 100C84 104 74 122 56 128C42 133 28 130 13 138L28 145L19 155L36 156L36 167C54 162 68 150 78 138C86 128 96 124 106 124Z"/>
+    <path id="endC" d="M106 162C94 172 84 190 66 202C54 210 40 210 26 220L42 224L38 235L55 230L62 236C76 226 88 212 96 200C102 192 108 188 114 186Z"/>
+    <path id="endD" d="M112 150C92 150 76 162 58 160C44 158 32 150 14 156L26 163L15 172L32 174L28 184C48 186 68 180 84 174C94 170 104 170 114 172Z"/>
+    <path id="endE" d="M128 112C108 114 90 128 66 128C50 128 34 120 12 126L25 133L14 142L32 144L30 152C54 152 78 148 96 142C110 138 122 136 132 136Z"/>
+    <path id="endF" d="M112 85C100 88 92 93 80 92C60 90 40 78 14 84L27 92L14 100L32 104L26 114C48 116 72 114 92 110C100 108 108 107 114 107Z"/>
+    <!-- broad collar, bronze and carnelian -->
+    <g id="collar">
+      <path d="M-35 -8C-34 14 -18 27 0 27C18 27 34 14 35 -8C20 -18 -20 -18 -35 -8Z" fill="#b5741c"/>
+      <path d="M-27 -4C-22 9 -12 15 0 15C12 15 22 9 27 -4" fill="none" stroke="#c9402f" stroke-width="6"/>
+    </g>
+    <path id="torsoshape" d="M-25 -82C-31 -58 -27 -30 -21 2L22 2C26 -30 32 -58 25 -82C12 -92 -12 -92 -25 -82Z"/>
+    <clipPath id="torsoclip"><use href="#torsoshape"/></clipPath>
+    <!-- body, the hip is the origin -->
+    <g id="torso">
+      <use href="#torsoshape" fill="#8a5cb0" stroke="none"/>
+      <g clip-path="url(#torsoclip)" fill="none">
+        <path d="M-40 -100H-4C-14 -70 -12 -30 -2 10H-40Z" fill="#4b2a63" stroke="none"/>
+        <path d="M-34 -30C-14 -19 12 -20 34 -34M-34 -4C-14 6 12 5 34 -8" stroke-width="8"/>
+        <path d="M-34 -16C-14 -5 12 -6 34 -20M-34 -46C-14 -35 12 -36 34 -50" stroke="#2a1640" stroke-width="5"/>
+      </g>
+      <use href="#torsoshape" fill="none"/>
+    </g>
+    <!-- bronze sickle sword, the hand is the origin, points right -->
+    <g id="sword">
+      <path d="M18 -7L42 -7C46 -30 66 -46 90 -42C110 -38 122 -20 118 8C110 -10 100 -18 86 -16C70 -14 68 2 52 8L18 8Z" fill="#b5741c" stroke="none"/>
+      <path d="M18 -7L42 -7C46 -30 66 -46 90 -42C110 -38 122 -20 118 8C116 -18 104 -32 88 -33C68 -34 58 -16 48 -1L18 -1Z" fill="#f4b83a" stroke="none"/>
+      <path d="M18 -7L42 -7C46 -30 66 -46 90 -42C110 -38 122 -20 118 8C110 -10 100 -18 86 -16C70 -14 68 2 52 8L18 8Z" fill="none"/>
+      <path d="M-18 -7L14 -7L14 7L-18 7Z" fill="#7d1f22"/>
+      <path d="M12 -13L23 -13L23 13L12 13Z" fill="#f4b83a"/>
+    </g>
+    <!-- fist around the grip, the grip lies along x -->
+    <g id="fist">
+      <path d="M-10 -13L8 -13C14 -12 14 12 8 13L-10 13C-16 10 -16 -10 -10 -13Z" fill="#8a5cb0"/>
+      <path d="M-3 13L-3 3M5 12L5 3" fill="none" stroke-width="4.5"/>
+    </g>
+  </defs>
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- torn ends of the wraps -->
+    <path d="M92 134C82 146 68 162 50 170C40 174 30 173 18 180L33 185L28 196C48 194 66 184 78 172C88 162 96 156 106 154Z" fill="#1a1224"/>
+    <path d="M90 145C80 158 66 172 44 182" fill="none" stroke="#4b2a63" stroke-width="4.5"/>
+    <use href="#endA" fill="#8a5cb0" stroke="none"/>
+    <path d="M25 64L22 70C38 73 52 70 64 65C74 60 82 60 92 66L92 57C82 51 74 52 63 57C51 62 38 65 25 64Z" fill="#4b2a63" stroke="none"/>
+    <use href="#endA" fill="none"/>
+    <use href="#endB" fill="#4b2a63" stroke="none"/>
+    <path d="M36 159L36 167C54 162 68 150 78 138C86 128 96 124 106 124L104 115C94 116 83 120 74 130C64 141 52 154 36 159Z" fill="#2a1640" stroke="none"/>
+    <use href="#endB" fill="none"/>
+    <use href="#endC" fill="#8a5cb0" stroke="none"/>
+    <path d="M55 230L62 236C76 226 88 212 96 200C102 192 108 188 114 186L112 176C103 180 96 185 89 193C80 206 70 219 55 230Z" fill="#4b2a63" stroke="none"/>
+    <use href="#endC" fill="none"/>
+    <!-- legs -->
+    <path d="M97 170C94 190 99 206 96 222L93 236L130 236C130 228 124 222 113 222C112 206 117 190 116 170Z" fill="#4b2a63"/>
+    <path d="M96 206L113 203" fill="none" stroke-width="7"/>
+    <path d="M122 170C119 190 124 206 122 222L119 236L160 236C160 227 153 221 141 221C140 206 146 190 145 170Z" fill="#8a5cb0" stroke="none"/>
+    <path d="M122 170C119 190 124 206 122 222L119 236L130 236C132 214 131 192 132 170Z" fill="#4b2a63" stroke="none"/>
+    <path d="M122 194C129 196 136 194 142 190.5M123 217C129 218 134 217 139 215" fill="none" stroke-width="7.5"/>
+    <path d="M122 205C129 207 136 205 141 202" fill="none" stroke="#2a1640" stroke-width="4.5" stroke-linecap="butt"/>
+    <path d="M122 170C119 190 124 206 122 222L119 236L160 236C160 227 153 221 141 221C140 206 146 190 145 170Z" fill="none"/>
+    <use href="#torso" transform="translate(121 178) scale(1 .9)"/>
+    <use href="#sword" transform="translate(153 170) rotate(33) scale(.86)"/>
+    <!-- near arm -->
+    <path d="M100 112C88 124 86 142 92 155C96 164 104 167 112 169L142 177L146 160L120 153C112 149 112 138 122 118Z" fill="#8a5cb0" stroke="none"/>
+    <path d="M100 112C88 124 86 142 92 155C96 164 104 167 112 169L142 177L143 172L114 163C98 157 95 138 105 114Z" fill="#4b2a63" stroke="none"/>
+    <path d="M90 142L111 141M116.5 168.5L122.5 155" fill="none" stroke-width="7"/>
+    <path d="M100 112C88 124 86 142 92 155C96 164 104 167 112 169L142 177L146 160L120 153C112 149 112 138 122 118Z" fill="none"/>
+    <use href="#fist" transform="translate(153 170) rotate(33)"/>
+    <use href="#collar" transform="translate(123 106)"/>
+    <use href="#head" transform="translate(126 62) rotate(10)"/>
+  </g>
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- torn ends, flying -->
+    <use href="#endD" fill="#8a5cb0" stroke="none"/>
+    <path d="M31 177L28 184C48 186 68 180 84 174C94 170 104 170 114 172L113 163C103 161 93 162 82 166C66 172 49 177 31 177Z" fill="#4b2a63" stroke="none"/>
+    <use href="#endD" fill="none"/>
+    <use href="#endE" fill="#4b2a63" stroke="none"/>
+    <path d="M31 147L30 152C54 152 78 148 96 142C110 138 122 136 132 136L131 127C121 127 109 129 94 134C76 140 54 144 31 147Z" fill="#2a1640" stroke="none"/>
+    <use href="#endE" fill="none"/>
+    <use href="#endF" fill="#8a5cb0" stroke="none"/>
+    <path d="M29 107L26 114C48 116 72 114 92 110C100 108 108 107 114 107L114 98C106 98 99 99 91 101C71 105 50 107 29 107Z" fill="#4b2a63" stroke="none"/>
+    <use href="#endF" fill="none"/>
+    <!-- far arm, the hand claws at the prey -->
+    <path d="M160 110L196 124L216 128L214 146L188 144L154 134Z" fill="#4b2a63"/>
+    <path d="M208 125C214 123 219 119 224 112C230 106 240 112 236 120L230 130L239 129C248 129 248 142 239 142L230 142L236 150C241 158 232 165 226 159C220 153 214 150 207 149Z" fill="#8a5cb0" stroke-width="6"/>
+    <!-- legs -->
+    <path d="M124 166C146 160 172 166 190 176C198 182 196 192 192 204L190 222C202 222 210 228 210 236L168 236L170 214C170 204 168 198 160 196C148 196 136 196 126 194Z" fill="#4b2a63"/>
+    <path d="M150 164L148 194M172 212L190 206.5" fill="none" stroke-width="7.5"/>
+    <path d="M104 164C92 180 74 198 56 212L44 222C40 228 40 234 42 236L84 236C84 228 78 224 70 222C92 212 116 200 134 190Z" fill="#8a5cb0" stroke="none"/>
+    <path d="M104 164C92 180 74 198 56 212L44 222C40 228 40 234 42 236L52 236C52 230 58 224 66 217C86 202 104 188 118 170Z" fill="#4b2a63" stroke="none"/>
+    <path d="M87 187L99 205M67 205L77 217.5" fill="none" stroke-width="7.5"/>
+    <path d="M104 164C92 180 74 198 56 212L44 222C40 228 40 234 42 236L84 236C84 228 78 224 70 222C92 212 116 200 134 190Z" fill="none"/>
+    <use href="#torso" transform="translate(120 184) rotate(30) scale(1 .94)"/>
+    <!-- sword behind the head -->
+    <use href="#sword" transform="translate(126 44) rotate(172) scale(.86 -.86)"/>
+    <path d="M142 104C126 100 116 92 114 86L134 54L118 44L97 76C91 92 104 116 134 130Z" fill="#8a5cb0" stroke="none"/>
+    <path d="M118 44L97 76C91 92 104 116 134 130L137 121C114 110 101 92 105 79L125 48Z" fill="#4b2a63" stroke="none"/>
+    <path d="M142 104C126 100 116 92 114 86L134 54L118 44L97 76C91 92 104 116 134 130Z" fill="none"/>
+    <path d="M97 88L113 88M108.5 61L121.5 70M117 113L125 101" fill="none" stroke-width="7.5"/>
+    <use href="#fist" transform="translate(126 44) rotate(172) scale(1 -1)"/>
+    <use href="#collar" transform="translate(157 112) rotate(20)"/>
+    <use href="#head" transform="translate(180 74) rotate(12)"/>
+  </g>
+</svg>

@@ -22,7 +22,7 @@
       </g>
       <g clip-path="url(#capeclip)" fill="none">
         <path d="M56 88C78 104 96 136 98 196" stroke-width="17"/>
-        <path d="M56 88C78 104 96 136 98 196" stroke="#dcc797" stroke-width="6.500"/>
+        <path d="M56 88C78 104 96 136 98 196" stroke="#dcc797" stroke-width="6.5"/>
       </g>
       <use href="#capeshape" fill="none"/>
       <path d="M150 23C157 29 161 36 163 44" fill="none" stroke-width="5"/>
@@ -63,7 +63,7 @@
       <use href="#skullshape" fill="none"/>
       <path d="M-21 -9C-9 -23 12 -23 27 -8C15 3 -8 4 -21 -9Z" fill="#1a1224" stroke="none"/>
       <path d="M-7 -10C2 -17 13 -16 20 -9C11 -4 1 -4 -7 -10Z" fill="#fff6dc" stroke="none"/>
-      <circle cx="8" cy="-10.500" r="4.400" fill="#c9402f" stroke="none"/>
+      <circle cx="8" cy="-10.5" r="4.4" fill="#c9402f" stroke="none"/>
       <path d="M81 -4L85 0" fill="none" stroke-width="5"/>
       <path d="M44 -2L62 -3M42 7L56 7" fill="none" stroke-width="4"/>
     </g>
@@ -71,13 +71,13 @@
     <clipPath id="jawclip"><use href="#jawshape"/></clipPath>
     <g id="jaw">
       <use href="#jawshape" fill="#7d1f22" stroke="none"/>
-      <use href="#jawshape" transform="translate(4 -9)" clip-path="url(#jawclip)" fill="#c9402f" stroke="none"/>
+      <g clip-path="url(#jawclip)" stroke="none"><use href="#jawshape" transform="translate(4 -9)" fill="#c9402f"/></g>
       <use href="#jawshape" fill="none"/>
     </g>
     <!-- lower jaw of the howl, lies along x, the hinge is the origin -->
     <g id="openjaw">
       <path d="M46 0L61 -23L68 -2Z" fill="#fff6dc" stroke-width="5"/>
-      <path d="M0 2C8 -18 28 -22 38 -12C42 -8 46 -7 50 -8C50 2 44 8 34 8L0 12Z" fill="#f0785a" stroke-width="5.500"/>
+      <path d="M0 2C8 -18 28 -22 38 -12C42 -8 46 -7 50 -8C50 2 44 8 34 8L0 12Z" fill="#f0785a" stroke-width="5.5"/>
       <path d="M-8 4C16 4 44 2 66 -4C75 0 75 10 68 16C50 28 22 32 0 26C-10 22 -12 12 -8 4Z" fill="#7d1f22" stroke="none"/>
       <path d="M-8 4C16 4 44 2 66 -4C73 -1 75 4 73 9C50 20 22 22 -8 16Z" fill="#c9402f" stroke="none"/>
       <path d="M-8 4C16 4 44 2 66 -4C75 0 75 10 68 16C50 28 22 32 0 26C-10 22 -12 12 -8 4Z" fill="none"/>
@@ -85,12 +85,12 @@
     <!-- hand that stands on its knuckles -->
     <g id="fist">
       <path d="M-20 -30L18 -30C25 -24 27 -12 25 -3C23 1 15 1 14 -3C12 1 3 1 2 -3C0 1 -9 1 -10 -3C-12 1 -21 1 -23 -3C-26 -14 -25 -24 -20 -30Z"/>
-      <path d="M-10 -3L-9 -13M2 -3L3 -14M14 -3L15 -13" fill="none" stroke-width="4.500"/>
+      <path d="M-10 -3L-9 -13M2 -3L3 -14M14 -3L15 -13" fill="none" stroke-width="4.5"/>
     </g>
     <!-- open hand, fingers up -->
     <path id="hand" d="M-14 2C-14 -5 -15 -8 -20 -13C-28 -20 -20 -31 -12 -25L-9 -22L-12 -40C-13 -50 1 -52 3 -42L4 -28L10 -41C15 -50 27 -44 22 -34L16 -22C22 -26 30 -18 25 -11C19 -5 15 -4 15 2Z"/>
   </defs>
-  <g stroke="#1a1224" stroke-width="6.500" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
     <!-- far leg and far arm -->
     <path d="M78 178C78 196 84 206 88 214L108 218C110 202 116 192 120 178Z" fill="#3f3c52"/>
     <path d="M88 214C84 222 84 230 86 236L122 236C124 227 118 220 108 218Z" fill="#7d1f22"/>
@@ -104,7 +104,7 @@
     <path d="M44 118C30 136 26 160 38 180C44 190 42 202 36 214L48 216C54 206 56 198 54 190C46 176 40 150 44 118Z" fill="#3f3c52" stroke="none"/>
     <path d="M36 214C32 222 32 230 34 236L80 236C82 226 75 219 63 217Z" fill="#c9402f"/>
     <path d="M112 106C90 94 60 100 44 118C30 136 26 160 38 180C44 190 42 202 36 214C32 222 32 230 34 236L80 236C82 226 75 219 63 217C65 206 72 198 84 192C98 186 108 178 116 168Z" fill="none"/>
-    <path d="M56 236L57 229M68 236L68 230" fill="none" stroke-width="4.500"/>
+    <path d="M56 236L57 229M68 236L68 230" fill="none" stroke-width="4.5"/>
     <path d="M43 120C31 134 28 152 34 170C46 164 54 146 50 126Z" fill="#c9402f" stroke-width="5"/>
     <!-- near arm -->
     <path d="M108 156C98 176 102 192 112 210L150 210C150 196 158 180 162 160Z" fill="#6d6a80" stroke="none"/>
@@ -125,7 +125,7 @@
       <use href="#skull"/>
     </g>
   </g>
-  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.500" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(256 0)" stroke="#1a1224" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
     <!-- far arm -->
     <path d="M160 124C176 140 184 153 191 157C196 153 198 150 200 145L228 152C226 170 218 187 204 195C186 201 168 188 150 168Z" fill="#3f3c52"/>
     <use href="#hand" transform="translate(214 149) rotate(14)" fill="#c9402f"/>
@@ -135,12 +135,12 @@
     <!-- legs and trunk -->
     <path d="M122 176C124 196 128 206 134 214L164 218C166 206 178 194 180 170Z" fill="#3f3c52"/>
     <path d="M134 214C131 222 130 229 131 236L180 236C182 227 175 220 164 218Z" fill="#7d1f22"/>
-    <path d="M157 236L158 229M169 236L169 230" fill="none" stroke-width="4.500"/>
+    <path d="M157 236L158 229M169 236L169 230" fill="none" stroke-width="4.5"/>
     <path d="M80 166C62 182 62 204 78 214L104 218C108 208 124 202 130 188L134 166Z" fill="#6d6a80" stroke="none"/>
     <path d="M80 166C62 182 62 204 78 214L90 216C76 200 76 184 88 166Z" fill="#3f3c52" stroke="none"/>
     <path d="M80 166C62 182 62 204 78 214L104 218C108 208 124 202 130 188L134 166Z" fill="none"/>
     <path d="M78 214C74 222 70 229 71 236L120 236C122 227 115 220 104 218Z" fill="#c9402f"/>
-    <path d="M97 236L98 229M109 236L109 230" fill="none" stroke-width="4.500"/>
+    <path d="M97 236L98 229M109 236L109 230" fill="none" stroke-width="4.5"/>
     <!-- near arm -->
     <path d="M100 112C88 124 76 134 68 132C61 128 57 119 54 107L28 114C31 136 38 155 53 166C70 176 92 168 108 152Z" fill="#6d6a80" stroke="none"/>
     <path d="M28 114C31 136 38 155 53 166C70 176 92 168 108 152L100 146C86 158 68 162 56 152C46 142 42 126 40 111Z" fill="#3f3c52" stroke="none"/>

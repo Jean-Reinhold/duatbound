@@ -2,12 +2,11 @@
 
 use glam::Vec2;
 
-use crate::content::foes::FoeKind;
 use crate::world::foes::{Foe, Mood};
 use crate::world::hazards::{Threat, ThreatKind};
 use crate::world::{DT, World};
 
-const CHARGE: u8 = 0;
+pub(super) const CHARGE: u8 = 0;
 const INHALE: u8 = 1;
 
 impl World {
@@ -78,12 +77,5 @@ impl World {
                 }
             }
         }
-    }
-}
-
-impl Foe {
-    /// Ammit is about to run, and not to breathe in.
-    pub fn is_charging(&self) -> bool {
-        self.kind == FoeKind::Ammit && self.plan == CHARGE
     }
 }

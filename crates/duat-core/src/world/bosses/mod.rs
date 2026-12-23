@@ -4,6 +4,7 @@
 mod ammit;
 mod apep;
 mod colossus;
+mod double;
 mod gate_baboon;
 mod queen;
 
@@ -118,6 +119,20 @@ impl World {
         foe.link >= times
     }
 
+    /// Runs along its aim, several times in a row. Returns true after the last one.
+    fn charge(&mut self, foe: &mut Foe, speed: f32, seconds: f32, times: u8) -> bool {
+        foe.vel = foe.aim * speed;
+        if foe.clock < seconds {
+            return false;
+        }
+        foe.link += 1;
+        if foe.link < times {
+            foe.go(Mood::Windup);
+            self.warn(foe);
+        }
+        foe.link >= times
+    }
+
     /// Calls common foes to the side of a boss.
     fn call_escort(&mut self, foe: &Foe, kind: FoeKind, count: u8) {
         for _ in 0..count {
@@ -129,6 +144,21 @@ impl World {
 }
 
 impl Foe {
+    /// The boss gets ready to run in a straight line, and not for anything else.
+    pub fn is_charging(&self) -> bool {
+        matches!(
+            (self.kind, self.plan),
+            (FoeKind::Ammit, ammit::CHARGE) | (FoeKind::Double, double::DASH)
+        )
+    }
+
+    /// True once for every beat of an attack. `link` counts the beats.
+    fn beat(&mut self, gap: f32) -> bool {
+        let due = self.clock >= f32::from(self.link) * gap;
+        self.link += u8::from(due);
+        due
+    }
+
     /// Flies to the place it aims at. Returns true when it lands.
     fn leap(&mut self) -> bool {
         let left = (LEAP_SECONDS - self.clock).max(DT);

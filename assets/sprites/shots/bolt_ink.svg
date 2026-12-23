@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- A sharp drop of black ink with a red-hot core. -->
+  <defs>
+    <path id="drop" d="M58 32C49 25 43 14 31 14C23 14 17 17 9 10C10 17 12 22 17 25C14 27 10 27 6 26C8 30 11 33 15 35C12 40 10 45 9 53C17 46 23 50 31 50C43 50 49 39 58 32Z"/>
+    <clipPath id="in"><use href="#drop"/></clipPath>
+  </defs>
+  <use href="#drop" fill="#4b2a63"/>
+  <g clip-path="url(#in)">
+    <path d="M62 32C48 40 34 45 20 41C14 39 8 40 4 42L4 58L62 58Z" fill="#2a1640"/>
+    <path d="M55 28C48 22 42 14 31 14C23 14 17 17 9 10L13 20C19 22 25 19 32 19C42 20 48 25 55 28Z" fill="#8a5cb0"/>
+  </g>
+  <path d="M50 32C44 25 38 23 32 23C25 23 21 27 21 32C21 37 25 41 32 41C38 41 44 39 50 32Z" fill="#c9402f"/>
+  <path d="M46 31C41 27 37 26 32 26C28 26 25 28 25 31C31 33 39 33 46 31Z" fill="#f0785a"/>
+  <use href="#drop" fill="none" stroke="#1a1224" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
