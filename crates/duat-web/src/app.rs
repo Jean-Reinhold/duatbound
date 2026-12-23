@@ -175,6 +175,13 @@ fn watch_page(app: &Rc<RefCell<App>>) {
     let held = Rc::clone(app);
     listen::<web_sys::Event>(&window, "resize", true, move |_| held.borrow_mut().set_density());
     let held = Rc::clone(app);
+    listen::<web_sys::Event>(&document, "fullscreenchange", true, move |_| {
+        let mut app = held.borrow_mut();
+        if app.pages.last() == Some(&Page::Settings) {
+            app.refresh(false);
+        }
+    });
+    let held = Rc::clone(app);
     listen::<web_sys::Event>(&canvas, "webglcontextlost", false, move |event| {
         // Without this the browser never gives the context back.
         event.prevent_default();
@@ -703,7 +710,9 @@ impl App {
         if let Some(page) = self.pages.last() {
             return Some(match page {
                 Page::Choose => ui::choose(self.choice, &self.progress),
-                Page::Settings => ui::settings(&self.settings),
+                Page::Settings => {
+                    ui::settings(&self.settings, self.document.fullscreen_element().is_some())
+                }
                 Page::Collection(tab) => ui::collection(*tab, &self.progress),
                 Page::Help => ui::help(),
                 Page::Quit => ui::quit(self.run.as_ref()?),

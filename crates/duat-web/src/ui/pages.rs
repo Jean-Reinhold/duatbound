@@ -206,7 +206,7 @@ pub fn choose(choice: Choice, progress: &Progress) -> Html {
     }
 }
 
-pub fn settings(settings: &Settings) -> Html {
+pub fn settings(settings: &Settings, full_screen: bool) -> Html {
     let slider = |name: &str, slider: Slider, value: f32| {
         html! {
             label.slide {
@@ -217,10 +217,10 @@ pub fn settings(settings: &Settings) -> Html {
             }
         }
     };
-    let switch = |name: &str, note: &str, switch: Switch, on: bool| {
+    let switch = |name: &str, note: &str, command: Command, on: bool| {
         html! {
             button.switch type="button" role="switch" aria-checked=(on)
-                data-do=(order(Command::Flip(switch))) {
+                data-do=(order(command)) {
                 span { (name) small { (note) } }
                 i aria-hidden="true" {}
             }
@@ -233,16 +233,29 @@ pub fn settings(settings: &Settings) -> Html {
                 h2 { "Sound" }
                 (slider("Music", Slider::Music, settings.music))
                 (slider("Effects", Slider::Effects, settings.effects))
-                (switch("Mute", "Key M", Switch::Muted, settings.muted))
+                (switch("Mute", "Key M", Command::Flip(Switch::Muted), settings.muted))
             }
             section {
                 h2 { "Picture" }
-                (switch("Damage numbers", "Show the damage of every hit", Switch::Numbers, settings.numbers))
-                (switch("Camera shake", "Shake the view on heavy hits", Switch::Shake, settings.shake > 0.0))
-                (switch("Fewer flashes", "Dim bright bursts of light", Switch::Calm, settings.calm))
-                button.switch type="button" data-do=(order(Command::Fullscreen)) {
-                    span { "Full screen" small { "Key F" } }
-                }
+                (switch("Full screen", "Key F", Command::Fullscreen, full_screen))
+                (switch(
+                    "Damage numbers",
+                    "Show the damage of every hit",
+                    Command::Flip(Switch::Numbers),
+                    settings.numbers,
+                ))
+                (switch(
+                    "Camera shake",
+                    "Shake the view on heavy hits",
+                    Command::Flip(Switch::Shake),
+                    settings.shake > 0.0,
+                ))
+                (switch(
+                    "Fewer flashes",
+                    "Dim bright bursts of light",
+                    Command::Flip(Switch::Calm),
+                    settings.calm,
+                ))
             }
         }
     }
