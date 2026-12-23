@@ -5,6 +5,7 @@
 
 mod focus;
 mod hud;
+mod lesson;
 mod pages;
 mod parts;
 mod records;
@@ -23,7 +24,7 @@ use wasm_bindgen::JsCast;
 use web_sys::{Document, Element, HtmlElement, HtmlInputElement};
 
 pub use hud::{Hud, Reading};
-pub use pages::{Choice, choose, collection, help, pause, quit, settings, title};
+pub use pages::{Choice, choose, collection, help, pause, quit, settings, title, welcome};
 pub use stages::{Ending, stage};
 
 use crate::input::{Device, Wish, listen};
@@ -38,6 +39,8 @@ pub enum Tab {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Page {
+    /// Offers the tutorial.
+    Welcome,
     Choose,
     Settings,
     Collection(Tab),
@@ -72,6 +75,8 @@ pub enum Command {
     /// The same mummy and weapon once more.
     Again,
     Continue,
+    Tutorial,
+    SkipTutorial,
     Act(Action),
     Pause,
     Resume,

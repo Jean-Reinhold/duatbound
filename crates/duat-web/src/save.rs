@@ -26,21 +26,11 @@ pub struct Settings {
     pub shake: f32,
     pub numbers: bool,
     pub calm: bool,
-    /// The hints of the first hour were shown.
-    pub taught: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self {
-            music: 0.7,
-            effects: 0.8,
-            muted: false,
-            shake: 1.0,
-            numbers: true,
-            calm: false,
-            taught: false,
-        }
+        Self { music: 0.7, effects: 0.8, muted: false, shake: 1.0, numbers: true, calm: false }
     }
 }
 
@@ -129,8 +119,11 @@ impl Vault {
         self.load(RUN)
     }
 
+    /// The tutorial is not stored. It must not replace the run of the player.
     pub fn keep_run(&self, run: &Run) {
-        self.store(RUN, run);
+        if !run.is_practice() {
+            self.store(RUN, run);
+        }
     }
 
     pub fn forget_run(&self) {

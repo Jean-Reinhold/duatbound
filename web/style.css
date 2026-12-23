@@ -1895,6 +1895,36 @@ input[type="range"] {
   font-size: 1.35rem;
 }
 
+/* The ferryman offers the tutorial and says goodbye after it. */
+
+#page > .welcome {
+  width: min(36rem, 100%);
+  justify-items: center;
+  text-align: center;
+}
+
+.welcome .ferryman {
+  width: 11rem;
+  height: 11rem;
+}
+
+.welcome p {
+  font-size: 1.2rem;
+}
+
+.welcome nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.2rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+.help header .plain {
+  margin-left: auto;
+}
+
 /* Collection */
 
 #page > .collection {
@@ -2332,6 +2362,105 @@ meter::-moz-meter-bar {
   display: none;
 }
 
+/* The ferryman in the practice yard. */
+#lesson {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  width: min(46rem, 100vw - 13rem);
+  transform: translateX(-50%);
+  text-shadow: none;
+}
+
+.speech {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  min-height: 6rem;
+  padding: 0.7rem 1.2rem 0.7rem 0.8rem;
+  border: 0.14rem solid var(--gold);
+  border-radius: 0.9rem;
+  background: rgb(19 18 54 / 0.94);
+}
+
+.speech.fresh {
+  animation: rise 0.35s ease-out;
+}
+
+.speech.learned {
+  border-color: var(--good);
+}
+
+.speech h2 {
+  color: var(--sun);
+  font-size: 1.45rem;
+}
+
+.speech.learned h2 {
+  color: var(--good);
+}
+
+.speech h2 .icon {
+  margin-right: 0.5rem;
+}
+
+.speech p {
+  margin-top: 0.2rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.speech .side {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: end;
+}
+
+.steps {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.steps li {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 0.13rem solid var(--dim);
+  border-radius: 50%;
+}
+
+.steps li.done {
+  border-color: var(--good);
+  background: var(--good);
+}
+
+.skip {
+  min-height: 2.4rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.skip:hover {
+  color: var(--linen);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7rem;
+  margin: 0 0.12rem;
+  padding: 0.05rem 0.4rem 0.1rem;
+  border-radius: 0.35rem;
+  background: var(--linen);
+  box-shadow: 0 0.18rem 0 #a08c62;
+  color: #2a1606;
+  font: 800 1rem/1.4 var(--text);
+  text-align: center;
+}
+
 #hud .banner {
   position: absolute;
   inset: 21% 0 auto;
@@ -2759,6 +2888,25 @@ noscript {
 
   .tabs small {
     display: block;
+  }
+
+  /* The thumb needs the lower half of the screen. */
+  #lesson {
+    top: 6.4rem;
+    bottom: auto;
+    width: calc(100vw - 2rem);
+  }
+
+  .speech {
+    grid-template-columns: auto 1fr;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .speech .side {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   #hud .body {

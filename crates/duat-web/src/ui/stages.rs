@@ -11,9 +11,10 @@ use maud::{Html, html};
 use super::Command;
 use super::pages::weapon_tip;
 use super::parts::{
-    before_and_after, button, figure, glyph, gold, hero_art, icon, main_button, minutes, numeral,
-    order, plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line, signed,
-    stat_key, stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines, weapon_power,
+    before_and_after, button, ferryman, figure, glyph, gold, hero_art, icon, main_button, minutes,
+    numeral, order, plain, rank_class, relic_factor, relic_lines, relic_shelf, run_bar, set_line,
+    signed, stat_key, stat_panel, tier_class, tier_name, trail, weapon_art, weapon_lines,
+    weapon_power,
 };
 
 /// News for the last page of a run.
@@ -30,6 +31,7 @@ pub fn stage(run: &Run, ending: &Ending) -> Option<Html> {
         Stage::Chest(relic) => chest(run, *relic),
         Stage::Judgement(verdict) => judgement(run, *verdict),
         Stage::Market(wares) => shop(run, wares),
+        Stage::Over(_) if run.is_practice() => farewell(),
         Stage::Over(won) => over(run, *won, ending),
     })
 }
@@ -230,7 +232,7 @@ fn shop(run: &Run, market: &Market) -> Html {
             (run_bar(run))
             section.wares aria-label="For sale" {
                 header {
-                    div.ferryman { img src="art/npc/ferryman.svg" alt=""; }
+                    (ferryman())
                     div { h1 { "Shop" } p { (line) } }
                     (reroll(run.ware_reroll_price(), run, Action::RerollWares))
                 }
@@ -385,6 +387,22 @@ fn weapon_bench(run: &Run) -> Html {
                 @for _ in run.arms.len()..usize::from(run.slots()) {
                     li.empty { "Free slot" }
                 }
+            }
+        }
+    }
+}
+
+/// The end of the tutorial.
+fn farewell() -> Html {
+    html! {
+        main.welcome {
+            (ferryman())
+            h1 { "You are ready" }
+            p { "Twelve hours until dawn. Most mummies fall on their first night. Whatever you find or unlock stays yours." }
+            nav {
+                (main_button("Choose your mummy", Command::Open(super::Page::Choose)))
+                (button("Practice again", Command::Tutorial))
+                (button("Main menu", Command::Leave))
             }
         }
     }

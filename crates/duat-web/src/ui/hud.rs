@@ -6,7 +6,8 @@ use duat_core::world::{DASH_COOLDOWN, Phase, World};
 use web_sys::{Document, HtmlElement};
 
 use super::element;
-use crate::input::Stick;
+use super::lesson::Panel;
+use crate::input::{Device, Stick};
 
 /// An element that is touched only when its text changes.
 struct Label {
@@ -53,6 +54,7 @@ pub struct Reading<'a> {
     pub run: &'a Run,
     pub world: &'a World,
     pub stick: Option<Stick>,
+    pub device: Device,
 }
 
 pub struct Hud {
@@ -73,6 +75,7 @@ pub struct Hud {
     thumb: HtmlElement,
     hint: Label,
     banner: HtmlElement,
+    panel: Panel,
     shown: bool,
     boss_shown: bool,
     stick_shown: bool,
@@ -100,6 +103,7 @@ impl Hud {
             thumb: element(document, "thumb")?,
             hint: Label::new(document, "hint")?,
             banner: element(document, "banner")?,
+            panel: Panel::new(document)?,
             shown: false,
             boss_shown: false,
             stick_shown: false,
@@ -116,7 +120,7 @@ impl Hud {
     }
 
     pub fn update(&mut self, reading: Reading) {
-        let Reading { run, world, stick } = reading;
+        let Reading { run, world, stick, device } = reading;
         let player = &world.player;
         let share = player.health.max(0.0) / player.max_health;
         self.health.set(share);
@@ -138,14 +142,18 @@ impl Hud {
         });
         self.gold.set((run.gold + world.gains.gold).to_string());
         self.sin.set(run.sin.to_string());
-        self.hour.set(if world.hour <= LAST_HOUR {
+        self.hour.set(if run.is_practice() {
+            "Tutorial".to_owned()
+        } else if world.hour <= LAST_HOUR {
             format!("Hour {} of {LAST_HOUR}", world.hour)
         } else {
             format!("Hour {}", world.hour)
         });
         let left =
             if matches!(world.phase, Phase::Fight) { world.seconds_left().ceil() } else { 0.0 };
-        self.clock.set(format!("{left}"));
+        // The clock of the tutorial starts with its last lesson.
+        self.clock.set(if left.is_finite() { format!("{left}") } else { String::new() });
+        self.panel.update(world, device);
         let urgent = left <= 5.0 && left > 0.0;
         if urgent != self.urgent {
             self.urgent = urgent;
@@ -194,7 +202,9 @@ impl Hud {
         };
         let banner = maud::html! {
             div {
-                p.count { "Hour " (world.hour) }
+                p.count {
+                    @if world.tutor().is_some() { "Tutorial" } @else { "Hour " (world.hour) }
+                }
                 h2 { (def.name) }
                 p { (def.line) }
                 @if !omen.is_empty() { p.omen { (omen) } }

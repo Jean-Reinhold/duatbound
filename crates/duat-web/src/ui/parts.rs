@@ -57,6 +57,18 @@ pub fn button(label: &str, command: Command) -> Html {
     html! { button.plain type="button" data-do=(order(command)) { (label) } }
 }
 
+/// The ferryman keeps the shop and teaches.
+pub fn ferryman() -> Html {
+    html! { div.ferryman { img src="art/npc/ferryman.svg" alt=""; } }
+}
+
+/// Leaves the tutorial. All of its steps show this button.
+pub fn skip() -> Html {
+    html! {
+        button.skip type="button" data-do=(order(Command::SkipTutorial)) { "Skip tutorial" }
+    }
+}
+
 pub fn back(command: Command) -> Html {
     html! {
         button.back type="button" data-do=(order(command)) { (icon("back")) "Back" }

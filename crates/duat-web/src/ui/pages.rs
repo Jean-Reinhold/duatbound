@@ -14,9 +14,9 @@ use maud::{Html, html};
 use serde::{Deserialize, Serialize};
 
 use super::parts::{
-    back, button, change_lines, figure, file_name, glyph, hero_art, icon, main_button, order,
-    relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name, weapon_art,
-    weapon_lines, weapon_power,
+    back, button, change_lines, ferryman, figure, file_name, glyph, hero_art, icon, main_button,
+    order, relic_lines, relic_shelf, set_line, stat_key, stat_panel, tier_class, tier_name,
+    weapon_art, weapon_lines, weapon_power,
 };
 use super::records::records;
 use super::{Command, Page, Slider, Switch, Tab};
@@ -274,14 +274,34 @@ pub fn settings(settings: &Settings, full_screen: bool) -> Html {
     }
 }
 
-pub fn help() -> Html {
+pub fn welcome() -> Html {
+    html! {
+        main.welcome role="dialog" aria-label="Tutorial" {
+            (ferryman())
+            h1 { "Your first night?" }
+            p { "Stand on the landing for a moment, and I show you how it works. It takes about three minutes." }
+            nav {
+                (main_button("Show me", Command::Tutorial))
+                (button("I know my way", Command::SkipTutorial))
+                (button("Back", Command::Back))
+            }
+        }
+    }
+}
+
+/// `tutorial` adds a button for it. A tutorial would end a run that is open.
+pub fn help(tutorial: bool) -> Html {
     let card = |art: Html, title: &str, text: &str| {
         html! { li { div.picture { (art) } h2 { (title) } p { (text) } } }
     };
     let picture = |path: &str| html! { span.art { img src=(path) alt=""; } };
     html! {
         main.help {
-            header { (back(Command::Back)) h1 { "How to play" } }
+            header {
+                (back(Command::Back))
+                h1 { "How to play" }
+                @if tutorial { (button("Play the tutorial", Command::Tutorial)) }
+            }
             ul {
                 (card(
                     hero_art(HeroId::Ankhu, true),
@@ -323,11 +343,21 @@ pub fn pause(run: &Run) -> Html {
         main.pause role="dialog" aria-label="Paused" {
             nav {
                 h1 { "Paused" }
-                p.faint { (run.hero.def().name) ", hour " (run.hour) " of " (LAST_HOUR) }
+                p.faint {
+                    @if run.is_practice() {
+                        "Tutorial"
+                    } @else {
+                        (run.hero.def().name) ", hour " (run.hour) " of " (LAST_HOUR)
+                    }
+                }
                 (main_button("Resume", Command::Resume))
                 (button("How to play", Command::Open(Page::Help)))
                 (button("Settings", Command::Open(Page::Settings)))
-                (button("Quit run", Command::Open(Page::Quit)))
+                @if run.is_practice() {
+                    (button("Leave the tutorial", Command::Leave))
+                } @else {
+                    (button("Quit run", Command::Open(Page::Quit)))
+                }
             }
             div {
                 (super::stages::weapon_shelf(run))

@@ -17,7 +17,7 @@ use wasm_bindgen::prelude::*;
 use web_sys::{Document, HtmlCanvasElement, Window};
 
 use crate::audio::{Place, Speaker};
-use crate::input::{Controls, Device, Wish, listen};
+use crate::input::{Controls, Wish, listen};
 use crate::render::{Renderer, Scene, View};
 use crate::save::{PROGRESS, Settings, Vault};
 use crate::ui::{self, Choice, Command, Ending, Page, Reading, Slider, Switch, Ui};
@@ -56,7 +56,6 @@ struct App {
     pace: Pace,
     /// The browser was asked to protect the storage.
     protected: bool,
-    lesson: usize,
 }
 
 /// Lowers the resolution when frames take too long.
@@ -128,7 +127,6 @@ pub fn start() -> Result<(), String> {
         slow: (1.0, 0.0),
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
         protected: false,
-        lesson: 0,
     };
     app.set_density();
     app.ui.set_rider(app.choice.hero);
@@ -314,47 +312,6 @@ impl App {
                 speaker.play(Sfx::LastSeconds);
             }
         }
-        self.teach();
-    }
-
-    /// Hints for a player who has not seen the game before.
-    fn teach(&mut self) {
-        if self.settings.taught {
-            return;
-        }
-        let Some(world) = self.run.as_ref().and_then(|run| run.world.as_ref()) else { return };
-        let (walk, dash) = match self.controls.device() {
-            Device::Touch => (
-                "Drag your thumb to walk. Your weapons attack on their own.",
-                "Tap the round button to dash. Nothing can hurt you while you dash.",
-            ),
-            Device::Pad => (
-                "Walk with the left stick. Your weapons attack on their own.",
-                "Press A to dash. Nothing can hurt you while you dash.",
-            ),
-            Device::Keys | Device::Mouse => (
-                "Walk with W A S D or the arrow keys. Your weapons attack on their own.",
-                "Press Space to dash. Nothing can hurt you while you dash.",
-            ),
-        };
-        let lessons = [
-            (1.0, walk),
-            (7.0, dash),
-            (13.0, "When you are hit, you drop a scrap of linen. Pick it up to heal."),
-            (20.0, "Stand in the light of the sun boat. You attack faster and heal."),
-            (28.0, ""),
-        ];
-        while let Some((at, text)) = lessons.get(self.lesson)
-            && world.time >= *at
-        {
-            self.ui.hud.hint(text);
-            self.lesson += 1;
-        }
-        if world.hour > 1 || self.lesson >= lessons.len() {
-            self.ui.hud.hint("");
-            self.settings.taught = true;
-            self.vault.keep_settings(&self.settings);
-        }
     }
 
     /// Runs once when an hour is over.
@@ -480,6 +437,9 @@ impl App {
         }
         match command {
             Command::Open(page) => {
+                // Somebody who never played gets an offer first.
+                let new = page == Page::Choose && self.progress.is_new();
+                let page = if new { Page::Welcome } else { page };
                 // Tabs replace each other. Other pages stack up.
                 if matches!(
                     (self.pages.last(), page),
@@ -516,6 +476,17 @@ impl App {
             }
             Command::Start | Command::Again => self.begin(),
             Command::Continue => self.go_on(),
+            Command::Tutorial => {
+                let seed = (js_sys::Math::random() * 9e15) as u64;
+                self.run = Some(Run::practice(seed));
+                self.enter_hour();
+            }
+            Command::SkipTutorial => {
+                self.finish_tutorial();
+                self.leave_run();
+                self.pages.push(Page::Choose);
+                self.refresh(true);
+            }
             Command::Pause => self.pause(),
             Command::Resume => {
                 self.paused = false;
@@ -561,9 +532,13 @@ impl App {
         let Choice { hero, weapon, difficulty } = self.choice;
         let seed = (js_sys::Math::random() * 9e15) as u64;
         self.ending = Ending::default();
-        self.lesson = 0;
         self.run = Some(Run::new(hero, weapon, difficulty, seed));
         self.enter_hour();
+    }
+
+    fn finish_tutorial(&mut self) {
+        self.progress.finish_tutorial();
+        self.vault.keep_progress(&self.progress);
     }
 
     /// Goes on with the stored run.
@@ -611,7 +586,11 @@ impl App {
             _ => Sfx::UiPick,
         };
         let playing = run.stage == Stage::Hour;
+        let trained = run.is_practice() && matches!(run.stage, Stage::Over(_));
         self.sound(sound);
+        if trained {
+            self.finish_tutorial();
+        }
         if playing {
             self.enter_hour();
             return;
@@ -714,7 +693,8 @@ impl App {
             renderer.draw(&view, &mood, scene.time());
             self.view = view;
         }
-        self.ui.hud.update(Reading { run, world, stick: self.controls.stick() });
+        let (stick, device) = (self.controls.stick(), self.controls.device());
+        self.ui.hud.update(Reading { run, world, stick, device });
     }
 
     // Pages
@@ -740,12 +720,13 @@ impl App {
     fn content(&self) -> Option<Html> {
         if let Some(page) = self.pages.last() {
             return Some(match page {
+                Page::Welcome => ui::welcome(),
                 Page::Choose => ui::choose(self.choice, &self.progress, self.vault.run().as_ref()),
                 Page::Settings => {
                     ui::settings(&self.settings, self.document.fullscreen_element().is_some())
                 }
                 Page::Collection(tab) => ui::collection(*tab, &self.progress),
-                Page::Help => ui::help(),
+                Page::Help => ui::help(self.run.is_none()),
                 Page::Quit => ui::quit(self.run.as_ref()?),
             });
         }

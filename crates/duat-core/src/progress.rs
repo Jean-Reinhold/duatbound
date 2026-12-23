@@ -124,6 +124,10 @@ impl Progress {
         !self.taught && self.best_hour == 0
     }
 
+    pub fn finish_tutorial(&mut self) {
+        self.taught = true;
+    }
+
     /// Takes over what is new in a run. Call it after every hour. Returns the
     /// mummies that this unlocked.
     pub fn observe(&mut self, run: &mut Run) -> Vec<HeroId> {
