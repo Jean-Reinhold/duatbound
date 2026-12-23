@@ -408,7 +408,8 @@ impl World {
         if foe.vel.x.abs() > 6.0 && foe.mood != Mood::Windup {
             foe.facing = foe.vel.x.signum();
         }
-        if def.boss && def.flies {
+        // Only the serpent is longer than the arena.
+        if matches!(foe.kind, FoeKind::Apep | FoeKind::ApepCoil) {
             return;
         }
         if foe.mood != Mood::Act && foe.mood != Mood::Hidden {
