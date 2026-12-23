@@ -367,12 +367,17 @@ impl Scene {
         } else {
             Color::WHITE
         };
+        // A boss is hit all the time. A full flash would hide its drawing.
+        let boss = foe.def().boss;
         let quad = Quad {
             scale: mirror,
             color: tint.alpha(seen),
-            flash: foe.flash * 0.85,
+            flash: foe.flash * if boss { 0.3 } else { 0.85 },
             ..Quad::at(at, 1.0)
         };
+        if boss {
+            layers.light(at, foe.radius * 7.0, Color::WHITE.mix(drawing.glow, 0.45), 0.6);
+        }
         if foe.gilded {
             // A gold rim, drawn as a larger silhouette behind the foe.
             for turn in 0..6 {
