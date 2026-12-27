@@ -52,7 +52,7 @@ fn level_up(run: &Run, cards: &[LevelUp; 4]) -> Html {
         main.levelup {
             (run_bar(run))
             header {
-                h1 { "Level up!" }
+                h1 { "Level up" }
                 p { "Choose one bonus." @if left > 1 { " " (left - 1) " more after this." } }
             }
             ul.cards {
@@ -72,16 +72,20 @@ fn bonus_card(run: &Run, index: usize, card: &LevelUp) -> Html {
     // The next power of this jar, and how many bonuses it still needs.
     let next = JAR_OPENS_AT.iter().position(|&at| filled < at);
     html! {
-        button.card.bonus.(rank_class(card.tier)) type="button"
+        button.card.glass.bonus.(rank_class(card.tier)) type="button"
             data-first=[(index == 0).then_some("")]
             data-key=(format!("bonus{index}"))
             data-do=(order(Command::Act(Action::TakeLevelUp(index)))) {
-            span.top { (icon(stat_key(card.stat))) }
-            strong { (signed(card.amount)) (card.stat.unit()) " " (card.stat.name()) }
-            span.change { (before_and_after(card.stat, card.amount, &run.stats())) }
+            span.what {
+                span.top { (icon(stat_key(card.stat))) }
+                span {
+                    strong { (signed(card.amount)) (card.stat.unit()) " " (card.stat.name()) }
+                    span.change { (before_and_after(card.stat, card.amount, &run.stats())) }
+                }
+            }
             span.note { (card.stat.help()) }
             span.jar {
-                span { (glyph(jar.glyph)) (jar.name) " jar" }
+                span.name { (glyph(jar.glyph)) (jar.name) " jar" }
                 span.pips aria-label=(format!("{filled} of {}", JAR_OPENS_AT[1])) {
                     @for pip in 0..JAR_OPENS_AT[1] {
                         i .full[pip < filled] .adds[pip == filled] .power[JAR_OPENS_AT.contains(&(pip + 1))] {}
@@ -106,11 +110,15 @@ fn relic_face(run: &Run, relic: RelicId) -> Html {
     let def = relic.def();
     let held = run.count_of(relic);
     html! {
-        span.top { (glyph(def.glyph)) }
-        strong { (def.name) }
-        span.tier {
-            (tier_name(def.tier))
-            @if held > 0 { ", you have " (held) }
+        span.what {
+            span.top { (glyph(def.glyph)) }
+            span {
+                strong { (def.name) }
+                span.tier {
+                    (tier_name(def.tier))
+                    @if held > 0 { ", you have " (held) }
+                }
+            }
         }
         ul.lines { (relic_lines(def, relic_factor(run), Some(&run.stats()))) }
     }
@@ -125,7 +133,7 @@ fn chest(run: &Run, relic: RelicId) -> Html {
                 h1 { "You found a chest" }
                 @if left > 1 { p { (left - 1) " more to open." } }
             }
-            div.card.(tier_class(relic.def().tier)) { (relic_face(run, relic)) }
+            div.card.glass.(tier_class(relic.def().tier)) { (relic_face(run, relic)) }
             nav {
                 (main_button("Take it", Command::Act(Action::TakeRelic)))
                 button.plain type="button" data-do=(order(Command::Act(Action::SellRelic))) {
@@ -190,7 +198,7 @@ fn judgement(run: &Run, verdict: Verdict) -> Html {
                     ul.cards {
                         @for (index, gift) in gifts.into_iter().enumerate() {
                             li {
-                                button.card.(tier_class(gift.def().tier)) type="button"
+                                button.card.glass.(tier_class(gift.def().tier)) type="button"
                                     data-first=[(index == 0).then_some("")]
                                     data-do=(order(Command::Act(Action::TakeBoon(index)))) {
                                     (relic_face(run, gift))
@@ -254,7 +262,7 @@ fn next_hour(run: &Run) -> Html {
     let number = run.hour + 1;
     let next = hour(number);
     html! {
-        footer.onward {
+        footer.onward.glass {
             (portrait(next.boss))
             div {
                 h2 { "Hour " (number) ": " (next.name) }
@@ -262,7 +270,7 @@ fn next_hour(run: &Run) -> Html {
                 @if run.ammit_hunts() { p.danger { (icon("boss")) "Ammit hunts you" } }
                 @if let Some(omen) = next.omen { p { (omen.text()) } }
                 @if let Some((at, limit)) = run.next_weighing() {
-                    p .danger[run.sin > limit] {
+                    p.weighing .danger[run.sin > limit] {
                         (icon("sin")) "Sin " (run.sin) ", up to " (limit) " is forgiven after hour " (at)
                     }
                 }
@@ -274,7 +282,7 @@ fn next_hour(run: &Run) -> Html {
 
 fn ware_card(run: &Run, index: usize, ware: Ware) -> Html {
     if ware.sold {
-        return html! { div.card.sold { span { "Sold" } } };
+        return html! { div.card.sold { "Sold" } };
     }
     let (class, face) = match ware.goods {
         Goods::Relic(relic) => (tier_class(relic.def().tier), relic_face(run, relic)),
@@ -285,7 +293,7 @@ fn ware_card(run: &Run, index: usize, ware: Ware) -> Html {
     let poor = run.gold < price;
     let lock = if ware.locked { "Unlock" } else { "Lock for later" };
     html! {
-        div.card.ware.(class) .kept[ware.locked] data-tip="" {
+        div.card.glass.ware.(class) .kept[ware.locked] data-tip="" {
             (face)
             @if let Goods::Weapon(held) = ware.goods {
                 template {
@@ -316,9 +324,13 @@ fn weapon_face(run: &Run, held: Held) -> Html {
     let stats = run.stats();
     let count = run.devotion(def.god);
     html! {
-        span.top { (weapon_art(held.weapon)) }
-        strong { (def.name) " " (numeral(held.rank)) }
-        span.tier { (def.school.name()) " weapon" }
+        span.what {
+            span.top { (weapon_art(held.weapon)) }
+            span {
+                strong { (def.name) " " (numeral(held.rank)) }
+                span.tier { (def.school.name()) " weapon" }
+            }
+        }
         (weapon_power(held, &stats))
         span.note { (def.blurb) }
         // With this weapon the player holds one more of its god.
@@ -330,7 +342,7 @@ fn weapon_face(run: &Run, held: Held) -> Html {
 pub fn weapon_shelf(run: &Run) -> Html {
     let stats = run.stats();
     html! {
-        section.bench aria-label="Your weapons" {
+        section.bench.glass aria-label="Your weapons" {
             h2 { "Weapons " small { (run.arms.len()) " of " (run.slots()) } }
             ul {
                 @for &held in &run.arms {
@@ -352,7 +364,7 @@ pub fn weapon_shelf(run: &Run) -> Html {
 fn weapon_bench(run: &Run) -> Html {
     let stats = run.stats();
     html! {
-        section.bench aria-label="Your weapons" {
+        section.bench.glass aria-label="Your weapons" {
             h2 { "Your weapons " small { (run.arms.len()) " of " (run.slots()) } }
             ul {
                 @for (slot, &held) in run.arms.iter().enumerate() {
@@ -368,10 +380,10 @@ fn weapon_bench(run: &Run) -> Html {
                             button.upgrade type="button" data-key=(format!("upgrade{slot}"))
                                 aria-disabled=(run.gold < price) .poor[run.gold < price]
                                 data-do=(order(Command::Act(Action::Upgrade(slot)))) {
-                                span { (icon("up")) "Upgrade " (gold(price)) }
+                                span { (icon("up")) span.word { "Upgrade " } (gold(price)) }
                                 small {
                                     (plain(power(held.rank).round())) " \u{2192} "
-                                    (plain(power(held.rank + 1).round())) " damage / s"
+                                    (plain(power(held.rank + 1).round()))
                                 }
                             }
                         } @else {
@@ -394,7 +406,7 @@ fn weapon_bench(run: &Run) -> Html {
 /// The end of the tutorial.
 fn farewell() -> Html {
     html! {
-        main.welcome {
+        main.dialog.glass {
             (ferryman())
             h1 { "You are ready" }
             p { "Twelve hours until dawn. Most mummies fall on their first night. Whatever you find or unlock stays yours." }
@@ -416,7 +428,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
         main.over .won[won] {
             header {
                 div.portrait { (hero_art(run.hero, won)) }
-                h1 { @if won { "You saw the dawn!" } @else { "You died in hour " (run.hour) } }
+                h1 { @if won { "You saw the dawn" } @else { "You died in hour " (run.hour) } }
                 p {
                     @if won {
                         (run.hero.def().name) " survived the whole night."
@@ -436,7 +448,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
                     }
                 }
             }
-            dl.tally {
+            dl.tally.glass {
                 div { dt { "Enemies" } dd { (tally.slain) } }
                 div { dt { "Level" } dd { (run.level) } }
                 div { dt { "Gold" } dd { (tally.earned) } }
@@ -444,7 +456,7 @@ fn over(run: &Run, won: bool, ending: &Ending) -> Html {
                 div { dt { "Health lost" } dd { (tally.health_lost.round()) } }
                 div { dt { "Health healed" } dd { (tally.healed.iter().sum::<f32>().round()) } }
             }
-            section.damage aria-label="Damage of your weapons" {
+            section.damage.glass aria-label="Damage of your weapons" {
                 h2 { "Damage by weapon" }
                 ul {
                     @for (weapon, dealt) in &damage {
