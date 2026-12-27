@@ -32,8 +32,8 @@ jobs:
       - name: Lint the native crates
         run: cargo clippy --locked --workspace --exclude duat-web --all-targets
       - name: Lint the browser crate
-        run: cargo clippy --locked --package duat-web --target wasm32-unknown-unknown
-      - run: cargo test --locked --workspace --exclude duat-web
+        run: cargo clippy --locked --package duat-web --target wasm32-unknown-unknown --all-targets
+      - run: cargo test --locked --workspace
 
   build:
     name: Build the site
