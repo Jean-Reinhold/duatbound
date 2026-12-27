@@ -39,7 +39,8 @@ and does not count as a run.
    [boss guide](bosses.md) explains all of them.
 3. **Take your bonuses.** One for every level you gained.
 4. **Open your chests.** Take the relic or sell it.
-5. **Shop.** The ferryman sells weapons and relics, and he upgrades your weapons.
+5. **Shop.** The ferryman sells weapons and relics, and he upgrades your weapons. He
+   also buys them back, but never your last one.
 
 You start every hour with full health.
 
