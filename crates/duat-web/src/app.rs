@@ -23,7 +23,7 @@ use crate::input::{Controls, Device, Wish, listen};
 use crate::render::{Renderer, Scene, View};
 use crate::save::{PROGRESS, Settings, Vault};
 use crate::ui::{
-    self, Choice, Command, Ending, Page, Point, Reading, Slider, Switch, Ui, Wait, points,
+    self, Choice, Command, Ending, Page, Point, Reading, Slider, Switch, Tab, Ui, Wait, points,
 };
 
 /// Longest time that one frame may simulate. A slow device then runs slower
@@ -514,8 +514,14 @@ impl App {
                 self.refresh(true);
             }
             Command::Back => {
-                if self.pages.pop().is_some() {
+                if let Some(page) = self.pages.pop() {
                     self.refresh(true);
+                    // The focus returns to the button that opened the page.
+                    let page = match page {
+                        Page::Collection(_) => Page::Collection(Tab::Records),
+                        page => page,
+                    };
+                    self.ui.point_at(Command::Open(page));
                 } else if self.paused && self.scene.is_some() {
                     self.obey(Command::Resume);
                 }
