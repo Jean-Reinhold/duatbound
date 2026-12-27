@@ -24,6 +24,8 @@ use serde::{Deserialize, Serialize};
 use wasm_bindgen::JsCast;
 use web_sys::{Document, Element, HtmlElement, HtmlInputElement};
 
+#[cfg(test)]
+pub use coach::bubble;
 pub use coach::{Point, Wait, points};
 pub use hud::{Hud, Reading};
 pub use pages::Choice;

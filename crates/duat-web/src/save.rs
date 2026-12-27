@@ -75,6 +75,11 @@ impl Vault {
         Self { shelf: storage.map(|storage| Box::new(storage) as Box<dyn Shelf>) }
     }
 
+    #[cfg(test)]
+    pub fn on(shelf: impl Shelf + 'static) -> Self {
+        Self { shelf: Some(Box::new(shelf)) }
+    }
+
     /// False if the browser forgets everything when the page closes.
     pub fn works(&self) -> bool {
         self.shelf.is_some()
