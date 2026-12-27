@@ -247,7 +247,7 @@ pub fn settings(settings: &Settings, full_screen: Option<bool>) -> Html {
     html! {
         main.settings {
             header { (back(Command::Back)) h1 { "Settings" } }
-            section {
+            section.glass {
                 h2 { "Sound" }
                 (slider("Music", Slider::Music, settings.music))
                 (slider("Effects", Slider::Effects, settings.effects))
@@ -259,7 +259,7 @@ pub fn settings(settings: &Settings, full_screen: Option<bool>) -> Html {
                     settings.muted,
                 ))
             }
-            section {
+            section.glass {
                 h2 { "Picture" }
                 @if let Some(on) = full_screen {
                     (switch(
@@ -298,7 +298,7 @@ pub fn settings(settings: &Settings, full_screen: Option<bool>) -> Html {
 
 pub fn welcome() -> Html {
     html! {
-        main.welcome role="dialog" aria-label="Tutorial" {
+        main.dialog.glass role="dialog" aria-label="Tutorial" {
             (ferryman())
             h1 { "Your first night?" }
             p { "Stand on the landing for a moment, and I show you how it works. It takes about three minutes." }
@@ -416,7 +416,7 @@ pub fn help(tutorial: bool) -> Html {
 pub fn pause(run: &Run) -> Html {
     html! {
         main.pause role="dialog" aria-label="Paused" {
-            nav {
+            nav.glass {
                 h1 { "Paused" }
                 p.faint {
                     @if run.is_practice() {
@@ -434,10 +434,8 @@ pub fn pause(run: &Run) -> Html {
                     (button("Leave the run", Command::Open(Page::Quit)))
                 }
             }
-            div {
-                (super::stages::weapon_shelf(run))
-                (relic_shelf(run))
-            }
+            (super::stages::weapon_shelf(run))
+            (relic_shelf(run))
             (stat_panel(run))
         }
     }
@@ -485,7 +483,7 @@ pub fn collection(tab: Tab, progress: &Progress) -> Html {
     html! {
         main.collection {
             header { (back(Command::Back)) h1 { "Progress" } }
-            div.tabs role="tablist" {
+            div.tabs.glass role="tablist" {
                 @for (which, name, count) in tabs {
                     button type="button" role="tab" aria-selected=(which == tab)
                         data-first=[(which == tab).then_some("")]
@@ -497,17 +495,17 @@ pub fn collection(tab: Tab, progress: &Progress) -> Html {
             }
             @match tab {
                 Tab::Records => (records(progress)),
-                Tab::Foes => ul.entries {
+                Tab::Foes => ul.entries.glass {
                     @for &kind in FoeKind::ALL.iter().filter(|kind| **kind != FoeKind::ApepCoil) {
                         (foe_entry(kind, progress.foes.contains(&kind)))
                     }
                 },
-                Tab::Relics => ul.entries {
+                Tab::Relics => ul.entries.glass {
                     @for &relic in RelicId::ALL {
                         (relic_entry(relic, progress.relics.contains(&relic)))
                     }
                 },
-                Tab::Weapons => ul.entries {
+                Tab::Weapons => ul.entries.glass {
                     @for &weapon in WeaponId::ALL {
                         (weapon_entry(weapon, progress.weapons.contains(&weapon)))
                     }

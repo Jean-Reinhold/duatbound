@@ -13,19 +13,19 @@ use super::parts::{hero_art, icon, minutes};
 pub fn records(progress: &Progress) -> Html {
     html! {
         div.records {
-            dl.tally {
+            dl.tally.glass {
                 div { dt { "Runs" } dd { (progress.runs) } }
                 div { dt { "Wins" } dd { (progress.wins) } }
                 div { dt { "Best hour" } dd { (progress.best_hour) } }
                 div { dt { "Enemies defeated" } dd { (progress.slain) } }
             }
-            section.mummies {
+            section.mummies.glass {
                 h2 { "Mummies" }
                 ul {
                     @for &hero in HeroId::ALL { (best_of(hero, progress)) }
                 }
             }
-            section.past {
+            section.past.glass {
                 h2 { "Last runs" }
                 @if progress.past.is_empty() {
                     p.faint { "Your runs appear here when they are over." }

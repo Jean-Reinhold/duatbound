@@ -237,6 +237,8 @@ impl Ui {
             self.coach.show(&[], 0);
             return;
         };
+        // Only a new page moves in. One that changed under a click stands still.
+        let _ = self.page.toggle_attribute_with_force("data-fresh", fresh);
         self.page.set_inner_html(&content.into_string());
         self.page.set_scroll_top(if fresh { 0 } else { scroll });
         self.coach.show(points, step);

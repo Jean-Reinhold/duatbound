@@ -349,7 +349,7 @@ fn meaning(stat: Stat, stats: &Stats) -> String {
 pub fn stat_panel(run: &Run) -> Html {
     let stats = run.stats();
     html! {
-        aside.stats aria-label="Your stats" {
+        aside.stats.glass aria-label="Your stats" {
             h2 { "Stats" }
             @for (title, group) in GROUPS {
                 div {
@@ -377,7 +377,7 @@ pub fn stat_panel(run: &Run) -> Html {
 pub fn relic_shelf(run: &Run) -> Html {
     let factor = relic_factor(run);
     html! {
-        section.shelf aria-label="Your relics" {
+        section.shelf.glass aria-label="Your relics" {
             h2 { "Relics " small { (run.relics.iter().map(|owned| u32::from(owned.count)).sum::<u32>()) } }
             @if run.relics.is_empty() { p.faint { "You have none yet." } }
             ul {
@@ -426,7 +426,7 @@ pub fn trail(run: &Run) -> Html {
 /// Progress and purse, on top of every page between the hours.
 pub fn run_bar(run: &Run) -> Html {
     html! {
-        div.runbar {
+        div.runbar.glass {
             (trail(run))
             p.sins title="Sin" { (icon("sin")) b { (run.sin) } span.sr { " sin" } }
             p.purse { (gold(run.gold)) }

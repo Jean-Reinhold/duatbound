@@ -1,6 +1,6 @@
 /* Duatbound.
-   The look comes from Egyptian things: round topped stelae for cards, a
-   cartouche for the main button, the painted block border of tombs. */
+   The menus are sheets of glass over the painted night. A page has one golden
+   button, the one that goes on. Other colours mean rarity, a gain or a loss. */
 
 @font-face {
   font-family: "El Messiri";
@@ -24,44 +24,47 @@
 
 :root {
   --ink: #0b0a1c;
-  --night: #15143a;
-  --panel: #1b1a45;
-  --raised: #282665;
-  --edge: #423f86;
   --gold: #f4b83a;
   --sun: #ffe08a;
-  --linen: #f6ead0;
-  --dim: #bcb3d4;
-  --good: #86ecc8;
-  --bad: #ff9a86;
-  --tier: #c99a72;
+  --linen: #f8f0de;
+  --dim: #c6c0dc;
+  --good: #8ff0cb;
+  --bad: #ffa592;
+  --tier: #d9ad86;
+
+  /* Light on glass: a quiet surface, a surface that reacts, a hairline. */
+  --veil: rgb(255 255 255 / 0.07);
+  --lit: rgb(255 255 255 / 0.14);
+  --line: rgb(255 255 255 / 0.12);
+
+  /* A sheet: its tint, its corners, its shadow, and the light that falls into it. */
+  --sheet: rgb(27 22 64 / 0.62);
+  --round: 1.5rem;
+  --shade: 0 1.1rem 2.8rem rgb(5 3 20 / 0.42);
+  --glow: linear-gradient(transparent, transparent);
+
+  /* Space between a page and the edge of the screen. */
+  --edge-top: max(1.1rem, env(safe-area-inset-top));
+  --edge-bottom: max(1.1rem, env(safe-area-inset-bottom));
+  --edge-left: max(1.2rem, env(safe-area-inset-left));
+  --edge-right: max(1.2rem, env(safe-area-inset-right));
+
   --title: "El Messiri", "Cairo", serif;
   --text: "Cairo", system-ui, sans-serif;
-  --border: repeating-linear-gradient(
-    90deg,
-    #2746a8 0 16px,
-    var(--ink) 16px 18px,
-    #e8543a 18px 24px,
-    var(--ink) 24px 26px,
-    #2aa79b 26px 42px,
-    var(--ink) 42px 44px,
-    var(--gold) 44px 50px,
-    var(--ink) 50px 52px
-  );
   color-scheme: dark;
 }
 
 .tier-0 {
-  --tier: #c99a72;
+  --tier: #d9ad86;
 }
 .tier-1 {
-  --tier: #54d3c2;
+  --tier: #5fdccb;
 }
 .tier-2 {
-  --tier: #f4b83a;
+  --tier: #f6c04e;
 }
 .tier-3 {
-  --tier: #c39cff;
+  --tier: #c8a5ff;
 }
 .tier-4 {
   --tier: #fff1c4;
@@ -74,13 +77,15 @@
 
 html {
   /* Everything is sized in rem, so the interface grows with the window. */
-  font-size: clamp(14px, 0.42vw + 0.5vh + 6.6px, 22px);
+  font-size: clamp(15px, 0.42vw + 0.5vh + 6.6px, 22px);
 }
 
 html,
 body {
   height: 100%;
   overflow: hidden;
+  /* Pulling down must not reload the game. */
+  overscroll-behavior: none;
   background: var(--ink);
   color: var(--linen);
   font-family: var(--text);
@@ -104,8 +109,23 @@ strong {
 }
 
 h1 {
-  color: var(--sun);
-  font-size: 2.3rem;
+  font-size: 2.1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* A label above a group. */
+h3 {
+  color: var(--dim);
+  font: 700 0.86rem/1.3 var(--text);
+}
+
+h2 small {
+  margin-left: 0.3rem;
+  color: var(--dim);
+  font: 600 0.9rem var(--text);
 }
 
 ul,
@@ -116,27 +136,8 @@ dd {
   list-style: none;
 }
 
-button {
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
 a {
   color: inherit;
-}
-
-/* Only players who steer with keys or a gamepad need to see the focus. */
-:focus-visible {
-  outline: none;
-}
-
-[data-device="keys"] :focus-visible {
-  outline: 0.2rem solid var(--sun);
-  outline-offset: 0.2rem;
 }
 
 .icon {
@@ -166,91 +167,248 @@ a {
   color: var(--dim);
 }
 
-/* Buttons */
-
-/* The main button has the shape of a cartouche, the ring around a royal name. */
-.main {
-  min-width: 12rem;
-  min-height: 3.4rem;
-  padding: 0.5rem 2.2rem;
-  border-radius: 99rem;
-  background: linear-gradient(#ffe08c, #f0a92c);
-  box-shadow:
-    inset 0 0 0 0.16rem #fff0c0,
-    0 0.35rem 0 #9a5f16,
-    0 0.7rem 1.6rem rgb(0 0 0 / 0.45);
-  color: #2a1606;
-  font: 700 1.35rem var(--title);
-  transition:
-    transform 0.1s,
-    box-shadow 0.1s,
-    filter 0.1s;
+.danger {
+  color: var(--bad);
+  font-weight: 700;
 }
 
-.main:hover,
-[data-device="keys"] .main:focus-visible {
-  filter: brightness(1.09);
-  transform: translateY(-0.12rem);
+.gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  color: var(--sun);
+  font-weight: 800;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7rem;
+  height: 1.6rem;
+  margin: 0 0.1rem;
+  padding: 0 0.42rem;
+  border-radius: 0.45rem;
+  background: var(--lit);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.4),
+    0 1px 2px rgb(5 3 20 / 0.5);
+  font: 700 0.86rem/1 var(--text);
+  vertical-align: middle;
+}
+
+/* The buttons of a gamepad are round. Sony prints shapes on them. */
+kbd.pad {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+kbd.pad .icon {
+  display: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+[data-device="playstation"] kbd.pad b {
+  display: none;
+}
+
+[data-device="playstation"] kbd.pad .icon {
+  display: block;
+}
+
+/* Glass
+   A sheet has two layers behind its content. The body blurs the scene and
+   tints it. Around it runs a clear rim that catches the colours of the scene,
+   as the edge of a thick lens does. */
+
+.glass {
+  --rim: 0.34rem;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--round);
+  box-shadow: var(--shade);
+}
+
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass::before {
+  inset: var(--rim);
+  border-radius: calc(var(--round) - var(--rim));
+  background:
+    var(--glow),
+    linear-gradient(170deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.02) 40%, rgb(255 255 255 / 0.05)),
+    var(--sheet);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+
+.glass::after {
+  padding: var(--rim);
+  background:
+    var(--glow),
+    linear-gradient(165deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 45%, rgb(255 226 170 / 0.14)),
+    rgb(27 22 64 / 0.3);
+  -webkit-backdrop-filter: blur(3px) brightness(1.15) saturate(1.4);
+  backdrop-filter: blur(3px) brightness(1.15) saturate(1.4);
+  /* The light stands at the top left and leaves the glass at the bottom right. */
+  box-shadow:
+    inset 0.5px 1px 1px rgb(255 255 255 / 0.62),
+    inset -0.5px -1px 1px rgb(255 226 170 / 0.34),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* A new page moves in. The layers fade on their own, because a sheet that is
+   transparent as a whole cannot look through to the scene. */
+#page[data-fresh] .glass::before,
+#page[data-fresh] .glass::after,
+#page[data-fresh] .glass > * {
+  animation: appear 0.26s ease-out backwards;
+}
+
+#page[data-fresh] > main {
+  animation: settle 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(0.9rem);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    --rim: 0px;
+    --sheet: #1b1742 !important;
+  }
+
+  .glass::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Controls */
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus {
+  outline: none;
+}
+
+/* Only players who steer with keys or a gamepad need to see the focus. */
+#ui:not([data-device="mouse"], [data-device="touch"]) :focus {
+  z-index: 1;
+  outline: 0.17rem solid var(--sun);
+  outline-offset: 0.2rem;
+}
+
+.main,
+.plain,
+.buy,
+.upgrade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 99rem;
+  text-align: center;
+  transition:
+    background 0.15s,
+    filter 0.15s,
+    transform 0.15s;
+}
+
+.main {
+  min-height: 3.3rem;
+  padding: 0.4rem 2.2rem;
+  background: linear-gradient(#ffeab0, #f9c857 52%, #f1af30);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.9),
+    inset 0 -2px 4px rgb(150 84 8 / 0.35),
+    0 0.6rem 1.8rem rgb(244 184 58 / 0.26);
+  color: #2b1705;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.plain,
+.buy,
+.upgrade,
+.round {
+  background: var(--lit);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.36),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.plain {
+  min-height: 2.9rem;
+  padding: 0.3rem 1.4rem;
+  font-weight: 700;
+}
+
+.plain.bad {
+  color: var(--bad);
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+}
+
+.main:hover {
+  filter: brightness(1.06);
+}
+
+.plain:hover,
+.buy:hover,
+.upgrade:hover,
+.round:hover {
+  background: rgb(255 255 255 / 0.22);
 }
 
 .main:active,
 .plain:active,
 .buy:active,
-.upgrade:active {
-  transform: translateY(0.18rem);
+.upgrade:active,
+.round:active {
+  transform: scale(0.96);
 }
 
-.plain {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.9rem;
-  padding: 0.3rem 1.4rem;
-  border: 0.13rem solid var(--edge);
-  border-radius: 0.6rem;
-  background: var(--panel);
-  font-weight: 700;
-}
-
-.plain:hover {
-  border-color: var(--gold);
-  background: var(--raised);
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-height: 2.8rem;
-  padding: 0 1rem 0 0.5rem;
-  border-radius: 0.6rem;
-  color: var(--dim);
-  font-weight: 700;
-}
-
-.back:hover {
-  background: var(--panel);
-  color: var(--linen);
-}
-
-.turn {
-  display: grid;
-  place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  border-radius: 50%;
-  background: var(--raised);
-  font-size: 1.1rem;
-}
-
-.turn:hover {
-  background: var(--gold);
-  color: #2a1606;
-}
-
-.turn:disabled {
-  opacity: 0.28;
+.round:disabled {
+  opacity: 0.3;
   cursor: default;
 }
 
@@ -258,17 +416,46 @@ a {
   cursor: not-allowed;
 }
 
-.gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  color: var(--sun);
-  font-weight: 800;
+.buy[aria-disabled="true"],
+.upgrade[aria-disabled="true"],
+.reroll[aria-disabled="true"] {
+  background: var(--veil);
+  box-shadow: none;
+  color: var(--dim);
 }
 
-.reroll[aria-disabled="true"],
-.poor .gold {
+.poor .gold,
+.reroll[aria-disabled="true"] .gold {
   color: var(--bad);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.8rem;
+  padding: 0 1.2rem 0 0.7rem;
+  border-radius: 99rem;
+  background: var(--veil);
+  font-weight: 700;
+}
+
+.back:hover {
+  background: var(--lit);
+}
+
+.skip {
+  min-height: 2.6rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.skip:hover {
+  color: var(--linen);
 }
 
 /* Stage */
@@ -277,6 +464,10 @@ a {
   position: fixed;
   inset: 0;
   overflow: hidden;
+  /* A thumb that rests on the screen must not select text. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #game {
@@ -291,6 +482,7 @@ a {
   visibility: hidden;
 }
 
+/* The river at dusk is behind every page. The arena is behind a pause. */
 #sky {
   position: absolute;
   inset: 0;
@@ -299,7 +491,7 @@ a {
   transition: opacity 0.6s;
 }
 
-#ui:not([data-scene="title"]) #sky {
+[data-scene="arena"] #sky {
   opacity: 0;
   pointer-events: none;
 }
@@ -416,7 +608,13 @@ a {
   }
 }
 
-#ui:has(#page > :not(.title)) #sky .boat {
+/* Behind other pages the river stands still, so that the glass has to blur it
+   only once. Full pages have no room for the boat. */
+#ui:has(#page > :not(.title)) #sky * {
+  animation-play-state: paused;
+}
+
+#ui:has(#page > :not(.title, .settings, .dialog)) #sky .boat {
   opacity: 0;
 }
 
@@ -425,48 +623,51 @@ a {
 #page {
   position: absolute;
   inset: 0;
+  display: grid;
+  /* A page that is taller than the screen must not lose its upper end. */
+  grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: max(1.2rem, env(safe-area-inset-top)) max(1.4rem, env(safe-area-inset-right))
-    max(1.2rem, env(safe-area-inset-bottom)) max(1.4rem, env(safe-area-inset-left));
+  padding: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
 }
 
-[data-scene="title"] #page:not(:has(> .title)) {
-  background: rgb(11 10 32 / 0.8);
-}
-
-/* The arena stays visible behind the pages of a run. */
-#ui:not([data-scene="title"]) #page {
-  background: radial-gradient(130% 100% at 50% 0, rgb(38 34 98 / 0.93), rgb(11 10 32 / 0.95) 70%);
+#page:not(:has(> .title)) {
+  background: rgb(9 7 28 / 0.42);
 }
 
 #page > main {
   display: grid;
-  gap: 1.1rem;
-  width: min(76rem, 100%);
-  min-height: 100%;
-  margin: auto;
-  align-content: center;
-  animation: enter 0.22s ease-out;
+  align-self: center;
+  justify-self: center;
+  gap: 1rem;
+  width: min(78rem, 100%);
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(0.6rem);
-  }
+/* All others start at the upper edge, so that Back and the bar of a run stay
+   in one place. */
+#page > :not(.dialog, .pause, .over) {
+  align-self: stretch;
+  align-content: start;
 }
 
-#page header {
+/* These are short. What follows the header takes the middle of the rest. */
+#page > :is(.settings, .judgement) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.settings, .judgement) > :nth-child(2) {
+  margin-top: auto;
+}
+
+:is(.settings, .judgement) > :last-child {
+  margin-bottom: auto;
+}
+
+#page > main > header {
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-section,
-aside,
-footer.onward {
-  border-radius: 0.8rem;
 }
 
 /* Art */
@@ -498,11 +699,31 @@ footer.onward {
   }
 }
 
+.locked .art img,
+.unknown .art img {
+  filter: brightness(0) opacity(0.45);
+}
+
+.ferryman {
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #6a5694, #1b1742);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4);
+}
+
+.ferryman img {
+  display: block;
+  width: 100%;
+}
+
 /* Lists of changes, such as "+4 Health 28 to 32". */
 
 .lines {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .change {
@@ -511,7 +732,19 @@ footer.onward {
   align-items: center;
   gap: 0 0.45rem;
   line-height: 1.25;
-  text-align: left;
+}
+
+/* The icon stays beside its text, however narrow the card is. */
+li.change {
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+li.change > .icon {
+  position: absolute;
+  top: -0.05em;
+  left: 0;
+  vertical-align: 0;
 }
 
 .change b {
@@ -526,184 +759,719 @@ footer.onward {
 .change small {
   margin-left: auto;
   color: var(--dim);
+  font-size: 0.88rem;
   white-space: nowrap;
 }
 
 .lines .power {
-  color: var(--linen);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-/* Cards are stelae: stones with a round top. */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 46%), 1fr));
-  gap: 1rem;
-}
-
-.cards > li {
-  display: grid;
-  animation: rise 0.32s ease-out backwards;
-}
-
-.cards > li:nth-child(2) {
-  animation-delay: 0.05s;
-}
-.cards > li:nth-child(3) {
-  animation-delay: 0.1s;
-}
-.cards > li:nth-child(4) {
-  animation-delay: 0.15s;
-}
-.cards > li:nth-child(5) {
-  animation-delay: 0.2s;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.4rem);
-  }
-}
-
-.card {
-  position: relative;
+.dps {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  width: 100%;
-  padding: 0.9rem 0.9rem 1rem;
-  border: 0.16rem solid color-mix(in srgb, var(--tier) 75%, #000);
-  border-radius: 50% 50% 0.7rem 0.7rem / 5.4rem 5.4rem 0.7rem 0.7rem;
-  background:
-    radial-gradient(80% 6rem at 50% 0, color-mix(in srgb, var(--tier) 40%, transparent), transparent),
-    linear-gradient(var(--raised), var(--night));
-  text-align: center;
-  transition:
-    transform 0.12s,
-    border-color 0.12s,
-    box-shadow 0.12s;
+  gap: 0.35rem;
 }
 
-button.card:hover,
-[data-device="keys"] button.card:focus-visible {
-  border-color: var(--tier);
-  box-shadow: 0 0.9rem 2rem rgb(0 0 0 / 0.5);
-  transform: translateY(-0.4rem);
+.dps b {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.card .top {
-  display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  color: var(--tier);
-  font-size: 3.4rem;
-}
-
-.card .top .icon {
-  width: 3.6rem;
-  height: 3.6rem;
-}
-
-.card .top .art {
-  width: 5rem;
-}
-
-.card strong {
-  font-size: 1.3rem;
-}
-
-.card .tier,
-.entries .tier {
-  color: var(--tier);
+.dps span {
+  color: var(--dim);
   font-size: 0.86rem;
-  font-weight: 700;
+  line-height: 1.1;
 }
 
-.card .note {
-  color: var(--dim);
-  font-size: 0.94rem;
-  line-height: 1.3;
+.dps em {
+  font-style: normal;
 }
 
-.card .lines {
-  width: 100%;
-  margin-top: 0.2rem;
-}
-
-/* Stats */
-
-.stats {
-  padding: 1rem 1.1rem;
-  background: rgb(21 20 58 / 0.86);
-}
-
-.stats h2,
-.bench h2,
-.shelf h2,
-.damage h2 {
-  font-size: 1.2rem;
-}
-
-h2 small {
-  color: var(--dim);
-  font: 700 0.9rem var(--text);
-}
-
-.stats h3 {
-  margin: 0.7rem 0 0.15rem;
-  color: var(--gold);
-  font: 800 0.8rem var(--text);
-}
-
-.stats li {
-  display: grid;
-  grid-template-columns: 1.7rem 1fr auto;
+.goal {
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.2rem 0;
-  line-height: 1.12;
+  gap: 0.7rem;
+  white-space: nowrap;
 }
 
-.stats li .icon {
-  width: 1.6rem;
-  height: 1.6rem;
+meter {
+  width: 100%;
+  height: 0.5rem;
 }
 
-.stats li small {
+meter::-webkit-meter-bar {
+  height: 0.5rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--lit);
+}
+
+meter::-webkit-meter-optimum-value {
+  border-radius: 99rem;
+  background: var(--gold);
+}
+
+meter::-moz-meter-bar {
+  background: var(--gold);
+}
+
+/* Title */
+
+/* The face of the goddess stays free above the name. */
+#page > .title {
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: start;
+  padding-left: clamp(0rem, 3vw, 4rem);
+}
+
+#page > .title > header {
   display: block;
-  color: var(--dim);
-  font-size: 0.78rem;
+  grid-row: 2;
 }
 
-.stats li b {
-  color: var(--good);
-  font-size: 1.12rem;
+.logo {
+  color: transparent;
+  background: linear-gradient(#fff3c8 18%, #ffd873 52%, #e79a2b 88%);
+  background-clip: text;
+  font-size: clamp(3.4rem, 8vw, 7.4rem);
+  line-height: 1.05;
+  filter: drop-shadow(0 0.2rem 1.4rem rgb(255 176 60 / 0.35)) drop-shadow(0 0.1rem 0.2rem rgb(20 8 30 / 0.7));
+}
+
+.motto {
+  font-size: 1.2rem;
+  text-shadow: 0 0.06em 0.5em var(--ink);
+}
+
+.title nav {
+  display: grid;
+  grid-row: 3;
+  gap: 0.15rem;
+  width: min(23rem, 100%);
+  padding: 0.7rem;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0.3rem 1.2rem;
+  border-radius: 0.95rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.entry small {
+  color: var(--dim);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.entry:hover {
+  background: var(--lit);
+}
+
+.entry.first {
+  min-height: 3.5rem;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(#ffeab0, #f9c857 52%, #f1af30);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.9),
+    inset 0 -2px 4px rgb(150 84 8 / 0.35),
+    0 0.6rem 1.8rem rgb(244 184 58 / 0.24);
+  color: #2b1705;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 
-.stats li.neutral {
-  opacity: 0.62;
+.entry.first small {
+  color: #5a370a;
+  font-weight: 700;
 }
 
-.stats li.neutral b {
+.entry.first:hover {
+  filter: brightness(1.06);
+}
+
+.title footer {
+  display: flex;
+  grid-row: 4;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  font-size: 0.95rem;
+  text-shadow: 0 0.06em 0.5em var(--ink);
+}
+
+.title footer .danger {
+  flex-basis: 100%;
+}
+
+/* Hero choice */
+
+/* The mummy stands in the middle, right above its face in the row. */
+#page > .choose {
+  grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto 1fr auto;
+  grid-template-areas:
+    "head head head"
+    "facts stage ."
+    "facts stage arms"
+    "facts stage go"
+    "facts stage ."
+    "roster roster roster";
+  gap: 1rem 1.4rem;
+}
+
+.choose > header {
+  grid-area: head;
+}
+
+.choose .stage {
+  display: grid;
+  grid-area: stage;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.pedestal {
+  position: relative;
+  width: min(20rem, 100%);
+  padding-bottom: 1.2rem;
+}
+
+/* A stone in the light of a lamp. */
+.pedestal::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -5rem 0;
+  background: radial-gradient(closest-side, rgb(255 214 130 / 0.34), transparent);
+}
+
+.pedestal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 6% 0.5rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.6),
+    0 1rem 2rem rgb(5 3 20 / 0.5);
+}
+
+.pedestal .art {
+  position: relative;
+}
+
+.choose .stage h2 {
+  font-size: 2.3rem;
+}
+
+.choose .stage p {
+  color: var(--dim);
+  font-size: 1.05rem;
+}
+
+.roster {
+  display: grid;
+  grid-area: roster;
+  grid-template-columns: repeat(10, 4.4rem);
+  justify-self: center;
+  gap: 0.45rem;
+  padding: 0.6rem;
+}
+
+.face {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.35rem;
+  border-radius: 1rem;
+  transition: background 0.15s;
+}
+
+.face:hover {
+  background: var(--veil);
+}
+
+/* What is chosen is filled. A ring always means the focus. */
+.face[aria-pressed="true"],
+.arm[aria-pressed="true"] {
+  background: linear-gradient(rgb(255 214 120 / 0.32), rgb(244 184 58 / 0.18));
+  box-shadow: inset 0 1px 0.5px rgb(255 240 200 / 0.7);
+}
+
+.arm[aria-pressed="true"] small {
   color: var(--linen);
 }
 
-.stats li.loss b {
-  color: var(--bad);
+.face .icon {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.choose .facts {
+  display: grid;
+  grid-area: facts;
+  align-self: center;
+  gap: 0.55rem;
+  width: min(21rem, 100%);
+  padding: 1.3rem 1.4rem;
+}
+
+.choose .special {
+  margin-bottom: 0.5rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.choose .loadout {
+  grid-area: arms;
+  padding: 1rem 0.7rem 0.7rem;
+}
+
+.choose .loadout h3 {
+  padding: 0 0.7rem 0.4rem;
+}
+
+.arm {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+  border-radius: 0.95rem;
+  transition: background 0.15s;
+}
+
+.arm:hover {
+  background: var(--veil);
+}
+
+.arm small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+/* The unit stands in the help of the stat. In a list it only takes room. */
+.arm .dps span {
+  display: none;
+}
+
+.choose footer {
+  display: grid;
+  grid-area: go;
+  gap: 0.7rem;
+  padding: 0.8rem;
+}
+
+.level {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.level b {
+  display: block;
+  font: 700 1.25rem/1.2 var(--title);
+}
+
+.level small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.choose footer > .faint {
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* A question, or a short list of ways to go */
+
+#page > .dialog {
+  justify-items: center;
+  gap: 0.7rem;
+  width: min(27rem, 100%);
+  padding: 1.8rem 1.6rem 1.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.dialog .ferryman {
+  width: 7rem;
+  height: 7rem;
+}
+
+.dialog > p {
+  color: var(--dim);
+  font-size: 1.05rem;
+}
+
+.dialog nav {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.7rem;
+}
+
+/* Settings */
+
+.settings section {
+  align-self: center;
+  width: min(36rem, 100%);
+  padding: 1.1rem 1.4rem 0.6rem;
+}
+
+.settings h2 {
+  margin-bottom: 0.3rem;
+}
+
+.slide,
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: 1.08rem;
+}
+
+.slide + *,
+.switch + * {
+  border-top: 1px solid var(--line);
+}
+
+.slide span {
+  width: 6rem;
+}
+
+input[type="range"] {
+  flex: 1;
+  height: 2.2rem;
+  border-radius: 99rem;
+  accent-color: var(--gold);
+}
+
+.switch small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.switch i {
+  position: relative;
+  flex: none;
+  width: 3.4rem;
+  height: 2rem;
+  border-radius: 99rem;
+  background: var(--lit);
+  box-shadow: inset 0 1px 3px rgb(5 3 20 / 0.45);
+  transition: background 0.2s;
+}
+
+.switch i::after {
+  content: "";
+  position: absolute;
+  inset: 0.2rem auto 0.2rem 0.2rem;
+  width: 1.6rem;
+  border-radius: 99rem;
+  background: linear-gradient(#fff, #e9e3f5);
+  box-shadow: 0 0.12rem 0.4rem rgb(5 3 20 / 0.45);
+  transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.switch[aria-checked="true"] i {
+  background: var(--gold);
+}
+
+.switch[aria-checked="true"] i::after {
+  transform: translateX(1.4rem);
+}
+
+/* Keys help only players who have some. */
+[data-device="touch"] .settings kbd {
+  display: none;
+}
+
+/* How to play */
+
+.help > header .plain {
+  margin-left: auto;
+}
+
+.controls {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.controls th,
+.controls td {
+  padding: 0.55rem 1.2rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.controls thead th {
+  padding-top: 0.9rem;
+  font: 700 1.05rem/1.2 var(--title);
+}
+
+.controls tbody th {
+  color: var(--dim);
+  font-weight: 700;
+}
+
+.controls tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.controls small {
+  display: block;
+  color: var(--dim);
+  font: 500 0.84rem var(--text);
+}
+
+.help ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.4rem 1.4rem;
+  padding: 0.8rem 1.4rem 1.2rem;
+}
+
+.help .picture {
+  display: grid;
+  place-items: center;
+  height: 5.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.help .picture .art {
+  width: 5.6rem;
+}
+
+.help .picture .art:has([src*="barque"]) {
+  aspect-ratio: 2;
+  width: 12rem;
+}
+
+.help .big {
+  color: var(--sun);
+  font-size: 3.4rem;
+}
+
+.help li p {
+  color: var(--dim);
+}
+
+/* Progress */
+
+.tabs {
+  display: flex;
+  justify-self: start;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border-radius: 99rem;
+}
+
+.tabs button {
+  min-height: 2.6rem;
+  padding: 0 1.3rem;
+  border-radius: 99rem;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.tabs small {
+  margin-left: 0.4rem;
+  color: var(--dim);
+  font-size: 0.86rem;
+}
+
+.tabs button:hover {
+  background: var(--veil);
+}
+
+.tabs button[aria-selected="true"] {
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 0.2rem 0.8rem rgb(5 3 20 / 0.35);
+  color: #1b1742;
+}
+
+.tabs button[aria-selected="true"] small {
+  color: #55507c;
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 0 1.4rem;
+  padding: 0.6rem 1.4rem;
+}
+
+.entries > li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entries h2 {
+  font-size: 1.12rem;
+}
+
+.entries p {
+  color: var(--dim);
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.entries .tier {
+  color: var(--tier);
+  font-weight: 700;
+}
+
+.entries .sign {
+  color: var(--tier);
+  font-size: 3.2rem;
+  text-align: center;
+}
+
+.entries .unknown {
+  opacity: 0.55;
+}
+
+.unknown .sign {
+  filter: brightness(0.6) saturate(0.2);
+}
+
+.records {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: center;
+  gap: 1rem 0.6rem;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.tally div {
+  display: grid;
+}
+
+.tally dt {
+  order: 1;
+  color: var(--dim);
+  font-size: 0.92rem;
+}
+
+.tally dd {
+  font: 700 1.8rem/1.15 var(--title);
+}
+
+.records .tally {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.records section {
+  padding: 1.1rem 1.4rem 0.6rem;
+}
+
+.records h3 {
+  color: inherit;
+  font: 700 1.05rem/1.2 var(--title);
+}
+
+.records li {
+  display: grid;
+  align-items: center;
+  gap: 0.2rem 0.8rem;
+  min-height: 3.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.records li p {
+  color: var(--dim);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.records li .art {
+  width: 2.8rem;
+}
+
+.records .won p,
+.records p.won {
+  color: var(--sun);
+}
+
+.records p .icon {
+  margin-right: 0.3rem;
+}
+
+.mummies ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.mummies li {
+  grid-template-columns: 2.8rem 1fr;
+}
+
+.past ol {
+  margin-top: 0.5rem;
+}
+
+.past li {
+  grid-template-columns: 2.8rem 1fr auto 6.2rem 3rem;
+}
+
+.past li > p {
+  text-align: right;
 }
 
 /* The bar on top of every page of a run */
 
 .runbar {
-  grid-area: bar;
   display: flex;
+  grid-area: bar;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.3rem;
+  min-height: 3.8rem;
+  padding: 0.4rem 0.5rem 0.4rem 1.1rem;
+  border-radius: 99rem;
 }
 
 .runbar .purse,
@@ -711,11 +1479,11 @@ h2 small {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .runbar .sins b {
-  color: #dcbcf4;
+  color: #e2c8f8;
 }
 
 .trail {
@@ -739,8 +1507,8 @@ h2 small {
   position: absolute;
   right: 50%;
   width: 100%;
-  height: 0.24rem;
-  background: var(--edge);
+  height: 0.16rem;
+  background: var(--line);
 }
 
 .trail li.done::before,
@@ -748,407 +1516,214 @@ h2 small {
   background: var(--gold);
 }
 
-.trail li > span,
-.trail li > .icon {
+.trail li > span {
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border: 0.14rem solid var(--edge);
+  width: 1.7rem;
+  height: 1.7rem;
   border-radius: 50%;
-  background: var(--night);
+  background: #37316d;
   color: var(--dim);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 800;
 }
 
-.trail li > .icon {
-  padding: 0.2rem;
+.trail li.done > span {
+  background: #7d5817;
+  color: #ffeab8;
 }
 
-.trail li.done > span,
-.trail li.done > .icon {
-  border-color: var(--gold);
-  background: #7a5517;
-  color: var(--sun);
-}
-
-.trail li.now > span,
-.trail li.now > .icon {
-  border-color: var(--sun);
+.trail li.now > span {
   background: var(--gold);
-  color: #2a1606;
-  transform: scale(1.22);
+  box-shadow: 0 0 0 0.24rem rgb(244 184 58 / 0.3);
+  color: #2b1705;
 }
 
 /* A feather marks the hours after which the heart is judged. */
 .trail i {
   position: absolute;
   z-index: 2;
-  top: -0.6rem;
-  right: calc(50% - 1.7rem);
-  font-size: 1.3rem;
+  top: -0.55rem;
+  right: calc(50% - 1.5rem);
+  font-size: 1.05rem;
 }
 
 .trail.fell li.now::before {
   background: var(--bad);
 }
 
-.trail.fell li.now > span,
-.trail.fell li.now > .icon {
-  border-color: #ffc4ae;
-  background: #a8352a;
+.trail.fell li.now > span {
+  background: #c24432;
+  box-shadow: 0 0 0 0.24rem rgb(216 82 63 / 0.3);
   color: #fff;
 }
 
-/* Title */
+/* Cards: something to take. The light of its rarity falls in from above. */
 
-#page > .title {
-  grid-template-rows: 1fr auto auto 1fr auto;
-  justify-items: start;
-  width: min(86rem, 100%);
-  padding-left: clamp(0rem, 4vw, 5rem);
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 46%), 1fr));
+  gap: 0.8rem;
 }
 
-.logo {
-  grid-row: 2;
-  font-size: clamp(3.4rem, 8.6vw, 8rem);
-  line-height: 0.9;
-  text-shadow:
-    0 0.05em 0 #b06c1e,
-    0 0.09em 0 #6b3a14,
-    0 0.12em 0.4em rgb(0 0 0 / 0.55);
+.cards > li {
+  display: grid;
 }
 
-.motto {
-  position: relative;
-  grid-row: 3;
-  max-width: 28rem;
-  margin-top: 0.5rem;
-  font-size: 1.25rem;
-  text-shadow: 0 0.06em 0.4em #000;
+.card {
+  --round: 1.4rem;
+  --glow: radial-gradient(110% 9rem at 50% 0, color-mix(in srgb, var(--tier) 32%, transparent), transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1.1rem;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.title nav {
-  grid-row: 4;
+button.card:hover,
+#ui:not([data-device="mouse"], [data-device="touch"]) button.card:focus {
+  --sheet: rgb(58 50 118 / 0.62);
+  transform: translateY(-0.3rem);
+}
+
+button.card:active {
+  transform: scale(0.985);
+}
+
+.what {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.what > span:last-child {
   display: grid;
   gap: 0.1rem;
-  align-content: start;
-  justify-items: start;
-  margin: 0.8rem 0 0 -1.2rem;
 }
 
-.entry {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 0.8rem;
-  min-height: 2.9rem;
-  padding: 0.3rem 1.6rem 0.2rem 1.2rem;
-  border-radius: 0 99rem 99rem 0;
-  font: 700 1.5rem var(--title);
-  text-align: left;
-  text-shadow: 0 0.06em 0.35em rgb(0 0 0 / 0.8);
-  transition:
-    padding 0.12s,
-    background 0.12s,
-    color 0.12s;
-}
-
-.entry.first {
-  color: var(--sun);
+.card .top {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--tier) 16%, rgb(12 9 34 / 0.45));
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.2);
+  color: var(--tier);
   font-size: 2.3rem;
 }
 
-.entry small {
-  color: var(--linen);
-  font: 500 0.98rem var(--text);
-  opacity: 0.85;
+.card .top .icon {
+  width: 2.3rem;
+  height: 2.3rem;
 }
 
-.entry:hover,
-[data-device="keys"] .entry:focus-visible {
-  padding-left: 2rem;
-  background: linear-gradient(90deg, #f4b83a, #f4b83a 60%, rgb(244 184 58 / 0.65));
-  outline: none;
-  color: #2a1606;
-  text-shadow: none;
+.card .top .art {
+  width: 3.2rem;
 }
 
-.entry:hover small,
-[data-device="keys"] .entry:focus-visible small {
-  color: #4a2c0a;
-  opacity: 1;
-}
-
-.title footer {
-  grid-row: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.5rem;
-  font-size: 0.95rem;
-  text-shadow: 0 0.06em 0.35em #000;
-}
-
-.title footer .danger {
-  flex-basis: 100%;
-}
-
-/* Hero choice */
-
-#page > .choose {
-  grid-template-columns: 17.5rem minmax(0, 1fr) 22rem;
-  grid-template-areas:
-    "head head head"
-    "roster stage facts"
-    "weapon weapon level"
-    "weapon weapon go";
-  gap: 1rem 1.6rem;
-}
-
-.choose > header {
-  grid-area: head;
-}
-
-.roster {
-  grid-area: roster;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-  align-content: start;
-}
-
-.face {
-  position: relative;
-  width: 100%;
-  padding: 0.35rem;
-  border: 0.16rem solid var(--edge);
-  border-radius: 50% 50% 0.6rem 0.6rem / 2.4rem 2.4rem 0.6rem 0.6rem;
-  background: linear-gradient(var(--raised), var(--night));
-  transition: transform 0.1s;
-}
-
-/* The last mummy stands alone in the middle. */
-.roster li:last-child {
-  grid-column: 2;
-}
-
-.face:hover {
-  border-color: var(--gold);
-  transform: translateY(-0.18rem);
-}
-
-.face[aria-pressed="true"] {
-  border-color: var(--sun);
-  background: linear-gradient(#8a6420, #40300f);
-}
-
-.locked .art img,
-.unknown .art img {
-  filter: brightness(0) opacity(0.45);
-}
-
-.face .icon {
-  position: absolute;
-  right: 0.35rem;
-  bottom: 0.35rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--dim);
-}
-
-.choose .stage {
-  grid-area: stage;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  justify-items: center;
-  text-align: center;
-}
-
-.pedestal {
-  position: relative;
-  width: min(19rem, 100%);
-  padding: 0 1rem 1.6rem;
-}
-
-/* A stone in the light of a lamp. */
-.pedestal::before {
-  content: "";
-  position: absolute;
-  inset: -1rem -4rem 0;
-  background: radial-gradient(closest-side, rgb(255 214 130 / 0.33), transparent);
-}
-
-.pedestal::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0.4rem;
-  height: 3.2rem;
-  border-radius: 50%;
-  background: linear-gradient(#5a5590, #2a2758);
-  box-shadow: 0 0.7rem 0 #1a1840;
-}
-
-.pedestal .art {
-  position: relative;
-}
-
-.choose .stage h2 {
-  grid-column: 1 / -1;
-  color: var(--sun);
-  font-size: 2.2rem;
-}
-
-.choose .stage p {
-  grid-column: 1 / -1;
-  color: var(--dim);
-}
-
-.choose .facts {
-  grid-area: facts;
-  align-self: center;
-  padding: 1.2rem 1.3rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.choose .facts h3,
-.choose .loadout h3,
-.choose .level h3 {
-  color: var(--gold);
-  font: 800 0.86rem var(--text);
-}
-
-.choose .facts h3 + * {
-  margin-top: 0.3rem;
-}
-
-.choose .facts h3:not(:first-child) {
-  margin-top: 1.1rem;
-}
-
-.choose .special {
+.card strong {
   font-size: 1.15rem;
+}
+
+.card .tier {
+  color: color-mix(in srgb, var(--tier) 72%, #fff);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.card .note {
+  color: var(--dim);
+  font-size: 0.93rem;
   line-height: 1.35;
 }
 
-.choose .facts .lines {
-  font-size: 1.05rem;
-}
-
-.goal {
-  display: flex;
+.card.sold {
   align-items: center;
-  gap: 0.7rem;
-  margin-top: 0.8rem;
-  white-space: nowrap;
+  justify-content: center;
+  min-height: 11rem;
+  border: 1px dashed var(--line);
+  border-radius: 1.4rem;
+  color: var(--dim);
 }
 
-.choose .loadout {
-  grid-area: weapon;
-  display: grid;
-  gap: 0.5rem;
-  align-content: start;
+/* Level up, chest and judgement have room for large cards. */
+
+:is(.levelup, .chest, .judgement) .card {
+  gap: 0.8rem;
+  padding: 1.3rem;
 }
 
-.choose .loadout ul {
+:is(.levelup, .chest, .judgement) .what {
+  flex-direction: column;
+  align-items: start;
+}
+
+:is(.levelup, .chest, .judgement) .top {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.25rem;
+  font-size: 3rem;
+}
+
+:is(.levelup, .chest, .judgement) .top .icon {
+  width: 2.9rem;
+  height: 2.9rem;
+}
+
+:is(.levelup, .chest, .judgement) .card strong {
+  font-size: 1.4rem;
+}
+
+/* Stats */
+
+.stats {
+  padding: 1.1rem 1.2rem;
+}
+
+.stats h3 {
+  margin: 0.8rem 0 0.1rem;
+}
+
+.stats li {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
   gap: 0.6rem;
-}
-
-.choose .arm {
-  display: grid;
-  justify-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0.5rem 0.3rem 0.45rem;
-  border: 0.16rem solid var(--edge);
-  border-radius: 0.6rem;
-  background: var(--panel);
-  font-size: 0.95rem;
+  padding: 0.24rem 0;
   line-height: 1.15;
 }
 
-.choose .arm .art {
-  width: 3.6rem;
+.stats li .icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.choose .arm:hover {
-  border-color: var(--gold);
+.stats li small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.8rem;
 }
 
-.choose .arm[aria-pressed="true"] {
-  border-color: var(--sun);
-  background: linear-gradient(#75551c, #3a2c10);
-}
-
-.choose .weapon {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  min-height: 2.4rem;
-}
-
-.dps {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.dps b {
-  color: var(--sun);
-  font-size: 1.5rem;
+.stats li b {
+  color: var(--good);
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1;
 }
 
-.dps span {
-  color: var(--dim);
-  font-size: 0.86rem;
-  line-height: 1.1;
+.stats li.neutral {
+  opacity: 0.7;
 }
 
-.dps em {
-  font-style: normal;
+.stats li.neutral b {
+  color: var(--linen);
 }
 
-.choose .level {
-  grid-area: level;
-}
-
-.choose .level > div {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  margin: 0.3rem 0;
-  text-align: center;
-}
-
-.choose .level b {
-  font: 700 1.4rem var(--title);
-}
-
-.choose .level p {
-  color: var(--dim);
-  font-size: 0.95rem;
-  text-align: center;
-}
-
-.choose footer {
-  grid-area: go;
-}
-
-.choose footer .main {
-  width: 100%;
-}
-
-.choose footer p {
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
-  text-align: center;
+.stats li.loss b {
+  color: var(--bad);
 }
 
 /* Level up, chest */
@@ -1162,16 +1737,15 @@ h2 small {
     "body stats"
     "go stats";
   grid-template-rows: auto auto auto 1fr;
-  column-gap: 1.6rem;
+  gap: 1rem 1.2rem;
 }
 
-.levelup > header,
-.chest > header,
-.judgement > header,
-.over > header {
-  grid-area: head;
+#page > main > header:has(+ .cards, + .card, + .balance),
+#page > .over > header {
   flex-direction: column;
+  grid-area: head;
   gap: 0.2rem;
+  padding: 0.6rem 0;
   text-align: center;
 }
 
@@ -1188,106 +1762,97 @@ h2 small {
 .levelup > .stats,
 .chest > .stats {
   grid-area: stats;
+  align-self: start;
 }
 
 .chest > .card {
   justify-self: center;
-  width: min(20rem, 100%);
-  animation: rise 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+  width: min(22rem, 100%);
 }
 
 .levelup nav,
 .chest nav,
 .judgement nav,
-.over nav,
-.quit nav {
+.over nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   align-content: start;
+  align-items: center;
   justify-content: center;
-  gap: 0.9rem 1.2rem;
+  gap: 0.8rem 1rem;
 }
 
 .levelup > .cards {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.bonus strong {
-  font-size: 1.45rem;
-}
-
 .bonus .change {
   color: var(--sun);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 800;
 }
 
 .jar {
   display: grid;
-  gap: 0.35rem;
-  justify-items: center;
-  width: 100%;
+  gap: 0.45rem;
   margin-top: auto;
-  padding-top: 0.6rem;
-  border-top: 0.1rem solid var(--edge);
-  font-size: 0.92rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.jar .name {
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .jar .glyph {
   margin-right: 0.35rem;
-  font-size: 1.3em;
+  font-size: 1.25em;
   vertical-align: -0.15em;
 }
 
+/* Room for three lines, so that the jars of all cards stand in one row. */
 .jar small {
+  min-height: 3.9em;
   color: var(--dim);
-  font-size: 0.85rem;
-  line-height: 1.25;
+  font-size: 0.86rem;
+  line-height: 1.3;
 }
 
 .jar small.now {
   color: var(--sun);
 }
 
+/* Seven steps fill a jar. The two round ones grant a power. */
 .pips {
   display: flex;
-  gap: 0.28rem;
   align-items: center;
+  gap: 0.25rem;
 }
 
 .pips i {
-  width: 0.72rem;
-  height: 0.72rem;
-  border: 0.11rem solid var(--dim);
-  border-radius: 0.2rem;
+  flex: 1;
+  height: 0.4rem;
+  border-radius: 99rem;
+  background: var(--lit);
 }
 
 .pips i.power {
-  width: 1rem;
-  height: 1rem;
-  border-color: var(--gold);
-  border-radius: 50%;
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  box-shadow: inset 0 0 0 0.12rem var(--gold);
 }
 
 .pips i.full {
-  border-color: transparent;
-  background: #54d3c2;
-}
-
-.pips i.power.full {
   background: var(--gold);
 }
 
 .pips i.adds {
-  background: rgb(255 224 138 / 0.65);
+  background: #fff3cf;
 }
 
 /* Judgement */
-
-#page > .judgement {
-  grid-template-areas: "bar" "head";
-}
 
 .balance {
   display: flex;
@@ -1297,11 +1862,11 @@ h2 small {
 }
 
 .balance .art {
-  width: min(15rem, 40vw);
+  width: min(14rem, 40vw);
 }
 
 .scales {
-  width: min(20rem, 90%);
+  width: min(19rem, 90%);
   fill: none;
   stroke: var(--gold);
   stroke-linecap: round;
@@ -1310,7 +1875,7 @@ h2 small {
 
 .scales circle,
 .scales .bowl {
-  fill: #5c4212;
+  fill: #6b4c16;
 }
 
 .scales use {
@@ -1341,7 +1906,7 @@ h2 small {
 }
 
 .verdict {
-  font: 700 1.5rem var(--title);
+  font: 700 1.45rem var(--title);
 }
 
 .verdict.good {
@@ -1360,36 +1925,31 @@ h2 small {
 /* Shop */
 
 #page > .shop {
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-rows: auto auto auto auto 1fr;
   grid-template-areas:
     "bar bar"
     "wares stats"
     "bench stats"
     "shelf stats"
     "onward stats";
-  gap: 0.6rem 1.4rem;
+  gap: 0.8rem 1.2rem;
 }
 
 .wares {
-  grid-area: wares;
   display: grid;
-  gap: 0.6rem;
+  grid-area: wares;
+  gap: 0.8rem;
 }
 
-.ferryman {
-  flex: none;
-  width: 3.9rem;
-  height: 3.9rem;
-  overflow: hidden;
-  border: 0.16rem solid var(--gold);
-  border-radius: 50%;
-  background: radial-gradient(#5d4a82, var(--night));
+.wares header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.ferryman img {
-  display: block;
-  width: 100%;
+.wares header h1 {
+  font-size: 1.7rem;
 }
 
 .wares header p {
@@ -1402,43 +1962,25 @@ h2 small {
 
 /* Room for the five items that the thief gets. */
 .wares .cards {
-  grid-template-columns: repeat(auto-fit, minmax(10.4rem, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
 }
 
-.shop .card {
-  gap: 0.25rem;
-  padding: 0.5rem 0.75rem 4.1rem;
-}
-
-.shop .card .top {
-  width: 3.7rem;
-  height: 3.7rem;
-  font-size: 3rem;
-}
-
-.shop .card .top .art {
-  width: 3.7rem;
-}
-
-.shop .card strong {
-  font-size: 1.15rem;
-}
-
+/* A lock keeps the item for the next shop. */
 .card.kept {
-  border-style: dashed;
+  --glow:
+    linear-gradient(rgb(244 184 58 / 0.16), rgb(244 184 58 / 0.16)),
+    radial-gradient(110% 9rem at 50% 0, color-mix(in srgb, var(--tier) 32%, transparent), transparent);
 }
 
 .numbers {
-  width: 100%;
-  font-size: 0.86rem;
-  line-height: 1.32;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .numbers div {
   display: flex;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 1.2rem;
 }
 
 .numbers dt {
@@ -1451,8 +1993,8 @@ h2 small {
 
 .set {
   color: var(--dim);
-  font-size: 0.82rem;
-  line-height: 1.25;
+  font-size: 0.86rem;
+  line-height: 1.3;
 }
 
 .set.on {
@@ -1460,105 +2002,87 @@ h2 small {
 }
 
 .deal {
-  position: absolute;
-  inset: auto 0.65rem 0.65rem;
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
 }
 
 .buy {
-  display: flex;
   flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.9rem;
-  border-radius: 0.55rem;
-  background: #1f7f77;
-  box-shadow: 0 0.22rem 0 #0f4a46;
+  min-height: 2.8rem;
   font-weight: 800;
 }
 
-.buy:hover {
-  background: #2aa79b;
-}
-
-.buy[aria-disabled="true"] {
-  background: #37346b;
-  box-shadow: none;
-  color: var(--dim);
-  filter: none;
-}
-
-.buy.poor .gold {
-  color: var(--bad);
-}
-
 .buy small {
+  font-size: 0.86rem;
   line-height: 1.15;
 }
 
 .lock {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 2.9rem;
-  border: 0.13rem solid var(--edge);
-  border-radius: 0.55rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--veil);
   color: var(--dim);
 }
 
 .lock:hover {
-  border-color: var(--gold);
+  background: var(--lit);
+  color: var(--linen);
 }
 
 .lock[aria-pressed="true"] {
-  border-color: var(--sun);
-  background: #7a5517;
-  color: var(--sun);
-}
-
-.card.sold {
-  align-items: center;
-  justify-content: center;
-  min-height: 16rem;
-  border: 0.16rem dashed var(--edge);
-  background: none;
-  color: var(--dim);
+  background: var(--gold);
+  color: #2b1705;
 }
 
 .bench {
   grid-area: bench;
+  padding: 0.9rem 1rem 1rem;
 }
 
 .bench ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12.2rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
   gap: 0.6rem;
-  margin-top: 0.35rem;
+  margin-top: 0.6rem;
 }
 
 .bench li {
   display: grid;
   grid-template-columns: 2.9rem 1fr auto;
-  align-items: center;
   align-content: start;
-  gap: 0.3rem 0.5rem;
-  padding: 0.45rem 0.6rem 0.55rem;
-  border-left: 0.32rem solid var(--tier);
-  border-radius: 0.5rem;
-  background: rgb(27 26 69 / 0.92);
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 1rem;
+  background: var(--veil);
+}
+
+.bench li > .art {
+  width: 2.9rem;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--tier) 20%, rgb(12 9 34 / 0.4));
 }
 
 .bench li > div {
   grid-column: 2 / -1;
 }
 
+.bench strong {
+  font-size: 1rem;
+}
+
 .bench .dps b {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .bench .dps span {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
 }
 
 /* Tiles and cards of the shop are narrow, so "per second" is short there. */
@@ -1572,19 +2096,15 @@ h2 small {
   content: "/ s";
 }
 
-.bench strong {
-  font-size: 1rem;
-}
-
 .upgrade {
   display: grid;
   grid-column: 1 / 3;
-  place-content: center;
+  align-content: center;
   justify-items: center;
-  min-height: 2.8rem;
-  padding: 0.15rem 0.3rem 0.25rem;
-  border-radius: 0.45rem;
-  background: #1f7f77;
+  gap: 0;
+  min-height: 2.9rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 1rem;
   font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.2;
@@ -1597,40 +2117,37 @@ h2 small {
   gap: 0.3rem;
 }
 
+/* The arrow takes the place of the word on a phone. */
+.upgrade > span > .icon {
+  display: none;
+}
+
 .upgrade small {
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.upgrade:hover {
-  background: #2aa79b;
-}
-
-.upgrade[aria-disabled="true"] {
-  background: #302e5e;
   color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .full {
   grid-column: 1 / 3;
   color: var(--dim);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 .sell {
   display: grid;
   place-content: center;
   justify-items: center;
-  min-height: 2.8rem;
-  padding: 0 0.5rem;
-  line-height: 1.2;
-  border-radius: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0 0.7rem;
+  border-radius: 99rem;
   color: var(--dim);
   font-size: 0.88rem;
+  line-height: 1.2;
 }
 
 .sell:hover {
-  background: #5a2334;
+  background: rgb(216 82 63 / 0.35);
   color: var(--linen);
 }
 
@@ -1639,49 +2156,67 @@ h2 small {
 }
 
 .bench li.empty {
-  display: grid;
   grid-template-columns: 1fr;
-  place-items: center;
-  min-height: 4rem;
-  border: 0.13rem dashed var(--edge);
+  align-content: center;
+  justify-items: center;
+  min-height: 4.2rem;
+  border: 1px dashed var(--line);
   background: none;
   color: var(--dim);
 }
 
 .shelf {
   grid-area: shelf;
+  padding: 0.9rem 1rem 1rem;
 }
 
 .shelf ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.35rem;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
 }
 
 .tile {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  border: 0.13rem solid color-mix(in srgb, var(--tier) 75%, #000);
-  border-radius: 0.5rem;
-  background: var(--night);
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--tier) 16%, rgb(12 9 34 / 0.45));
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.18);
   color: var(--tier);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
 }
 
 .tile .count {
   position: absolute;
-  right: -0.3rem;
-  bottom: -0.3rem;
-  min-width: 1.15rem;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  min-width: 1.2rem;
+  padding: 0 0.2rem;
   border-radius: 99rem;
   background: var(--gold);
-  color: #2a1606;
-  font: 800 0.78rem/1.15rem var(--text);
+  color: #2b1705;
+  font: 800 0.8rem/1.2rem var(--text);
   text-align: center;
+}
+
+.shop > .shelf {
+  display: flex;
+  align-items: start;
+  gap: 1.1rem;
+  padding: 0.6rem 1rem;
+}
+
+.shop > .shelf :is(h2, p) {
+  line-height: 2.8rem;
+  white-space: nowrap;
+}
+
+.shop > .shelf ul {
+  margin: 0;
 }
 
 /* All stats stay in sight while the wares scroll. */
@@ -1692,483 +2227,80 @@ h2 small {
   align-self: start;
 }
 
-.shop > .shelf {
-  display: flex;
-  align-items: start;
-  gap: 1rem;
-}
-
-.shop > .shelf h2 {
-  line-height: 2.9rem;
-  white-space: nowrap;
-}
-
-.shop > .shelf ul {
-  margin: 0;
-}
-
-.shop > .shelf p {
-  line-height: 2.9rem;
-}
-
-/* It covers the padding of the page too, so that nothing shows below it. */
+/* It floats over the end of the page, and the wares pass below it. */
 .onward {
+  --sheet: rgb(38 31 88 / 0.72);
+  --shade: 0 1.2rem 1.6rem 0.8rem rgb(9 7 28 / 0.7);
   position: sticky;
   z-index: 2;
-  bottom: calc(-1 * max(1.2rem, env(safe-area-inset-bottom)));
+  bottom: 0;
+  display: flex;
   grid-area: onward;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 0.55rem 1.1rem 0.7rem;
-  background: #232156;
-  box-shadow: 0 -1rem 1.6rem rgb(11 10 32 / 0.65);
-}
-
-.onward > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.1rem 1.4rem;
+  align-self: end;
+  gap: 1rem 1.2rem;
+  padding: 0.6rem 0.9rem;
 }
 
 .onward > .art {
   flex: none;
-  width: 4rem;
+  width: 3.8rem;
 }
 
-.onward > .art + div {
+.onward > div {
+  display: flex;
   flex: 1;
-}
-
-/* An upright phone needs the width for the words. */
-@media (max-width: 480px) {
-  .onward > .art {
-    display: none;
-  }
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  font-size: 0.95rem;
 }
 
 .onward h2 {
   flex-basis: 100%;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+}
+
+.onward .icon {
+  margin-right: 0.3rem;
 }
 
 .onward .main {
   flex: none;
 }
 
-.danger {
-  color: var(--bad);
-  font-weight: 700;
-}
-
-.onward .icon {
-  margin-right: 0.35rem;
-}
-
-/* Pause, quit, settings, help */
+/* Pause: the arena is behind it. */
 
 #page > .pause {
-  grid-template-columns: 15rem minmax(0, 1fr) 19rem;
-  gap: 2rem;
+  grid-template-columns: 17rem minmax(0, 1fr) 19rem;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "menu bench stats"
+    "menu shelf stats";
   align-items: start;
 }
 
-.pause nav {
+.pause > nav {
   display: grid;
-  gap: 0.7rem;
+  grid-area: menu;
+  gap: 0.6rem;
+  padding: 1.3rem;
 }
 
-.pause nav .plain {
-  justify-content: start;
-}
-
-.pause > div {
-  display: grid;
-  gap: 1.4rem;
-}
-
-.pause .bench,
-.pause .shelf {
-  grid-area: auto;
-}
-
-#page > .quit {
-  width: min(32rem, 100%);
-  text-align: center;
-}
-
-.quit h1 {
-  justify-self: center;
-}
-
-#page > .settings {
-  width: min(36rem, 100%);
-}
-
-.settings section {
-  padding: 1rem 1.3rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.settings h2 {
-  color: var(--gold);
-  font: 800 0.9rem var(--text);
-}
-
-.slide {
-  display: grid;
-  grid-template-columns: 6rem 1fr;
-  align-items: center;
-  min-height: 3.1rem;
-  font-size: 1.1rem;
-}
-
-input[type="range"] {
-  width: 100%;
-  height: 1.8rem;
-  accent-color: var(--gold);
-}
-
-.switch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 3.4rem;
-  font-size: 1.1rem;
-  text-align: left;
-}
-
-.switch small {
-  display: block;
-  color: var(--dim);
-  font-size: 0.88rem;
-  line-height: 1.2;
-}
-
-.switch i {
-  position: relative;
-  flex: none;
-  width: 3.6rem;
-  height: 1.9rem;
-  border-radius: 99rem;
-  background: var(--edge);
-  transition: background 0.15s;
-}
-
-.switch i::after {
-  content: "";
-  position: absolute;
-  inset: 0.25rem auto 0.25rem 0.28rem;
-  width: 1.4rem;
-  border-radius: 50%;
-  background: var(--linen);
-  transition: transform 0.15s;
-}
-
-.switch[aria-checked="true"] i {
-  background: var(--gold);
-}
-
-.switch[aria-checked="true"] i::after {
-  transform: translateX(1.65rem);
-}
-
-.help ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
-  gap: 1rem;
-}
-
-.help li {
-  padding: 1.1rem 1.3rem 1.3rem;
-  border-radius: 0.8rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.help .picture {
-  display: grid;
-  place-items: center;
-  height: 7.4rem;
-  margin-bottom: 0.7rem;
-}
-
-.help .picture .art {
-  width: 7.4rem;
-}
-
-.help .picture .art:has([src*="barque"]) {
-  aspect-ratio: 2;
-  width: 14rem;
-}
-
-.help .big {
-  color: var(--sun);
-  font-size: 4rem;
-}
-
-.help h2 {
-  color: var(--sun);
-  font-size: 1.35rem;
-}
-
-/* The ferryman points at a part of a page. */
-
-#coach {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-#coach-ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: 0.2rem solid var(--sun);
-  border-radius: 0.9rem;
-  box-shadow: 0 0 0 200vmax rgb(6 5 20 / 0.74);
-  transition:
-    transform 0.28s ease-out,
-    width 0.28s ease-out,
-    height 0.28s ease-out;
-}
-
-/* At the end the whole page is free again. */
-#coach.free #coach-ring {
-  box-shadow: 0 0 0 0.5rem rgb(255 224 138 / 0.25);
-}
-
-#coach-bubble {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  width: min(29rem, 100vw - 1.4rem);
-  padding: 0.8rem 1.1rem 0.7rem 0.8rem;
-  border: 0.14rem solid var(--gold);
-  border-radius: 0.9rem;
-  background: #131236;
-  box-shadow: 0 0.8rem 2.2rem rgb(0 0 0 / 0.6);
-  pointer-events: auto;
-  transition: transform 0.28s ease-out;
-}
-
-#coach-bubble p {
-  font-size: 1.12rem;
-  line-height: 1.35;
-}
-
-#coach-bubble nav {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  justify-content: space-between;
-}
-
-#coach-bubble nav span {
-  margin-left: auto;
-  margin-right: 1rem;
-  color: var(--dim);
-  font-weight: 700;
-}
-
-#coach-bubble .plain {
-  border-color: var(--gold);
-  color: var(--sun);
-}
-
-/* The ferryman offers the tutorial and says goodbye after it. */
-
-#page > .welcome {
-  width: min(36rem, 100%);
-  justify-items: center;
-  text-align: center;
-}
-
-.welcome .ferryman {
-  width: 11rem;
-  height: 11rem;
-}
-
-.welcome p {
-  font-size: 1.2rem;
-}
-
-.welcome nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.2rem;
-  align-items: center;
-  justify-content: center;
+.pause nav .main {
   margin-top: 0.6rem;
 }
 
-.help header .plain {
-  margin-left: auto;
+.pause .bench ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Collection */
-
-#page > .collection {
-  align-content: start;
+.pause > .stats {
+  grid-area: stats;
 }
 
-.tabs {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.tabs button {
-  min-height: 2.9rem;
-  padding: 0.2rem 1.3rem;
-  border-radius: 0.6rem;
-  background: var(--panel);
-  font: 700 1.15rem var(--title);
-}
-
-.tabs button small {
-  margin-left: 0.6rem;
-  color: var(--dim);
-  font: 700 0.86rem var(--text);
-}
-
-.tabs button[aria-selected="true"] {
-  background: var(--gold);
-  color: #2a1606;
-}
-
-.tabs button[aria-selected="true"] small {
-  color: #5a3a10;
-}
-
-.entries {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-  gap: 0.75rem;
-}
-
-.entries > li {
-  display: grid;
-  grid-template-columns: 5.4rem 1fr;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.7rem 1rem;
-  border-radius: 0.7rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.entries h2 {
-  font-size: 1.15rem;
-}
-
-.entries p {
-  color: var(--dim);
-  font-size: 0.95rem;
-  line-height: 1.3;
-}
-
-.entries .sign {
-  color: var(--tier);
-  font-size: 3.6rem;
-  text-align: center;
-}
-
-.entries .unknown {
-  opacity: 0.6;
-}
-
-.unknown .sign {
-  filter: brightness(0.5) saturate(0.2);
-}
-
-/* Records */
-
-.records {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.2rem 1.6rem;
-  align-items: start;
-}
-
-.records .tally {
-  grid-area: auto;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 0.9rem;
-  border-radius: 0.8rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.records h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-}
-
-.records h3 {
-  font-size: 1.05rem;
-}
-
-.records li {
-  display: grid;
-  gap: 0.2rem 0.8rem;
-  align-items: center;
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.6rem;
-  background: rgb(27 26 69 / 0.92);
-}
-
-.records li p {
-  color: var(--dim);
-  font-size: 0.92rem;
-  line-height: 1.3;
-}
-
-.records li .art {
-  width: 3rem;
-}
-
-.records .won p,
-.records p.won {
-  color: var(--sun);
-}
-
-.records p .icon {
-  margin-right: 0.3rem;
-}
-
-.mummies ul {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.mummies li {
-  grid-template-columns: 3rem 1fr;
-  min-height: 4.3rem;
-}
-
-.mummies .goal {
-  margin-top: 0.2rem;
-}
-
-.past ol {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.past li {
-  grid-template-columns: 3rem 1fr 4.6rem 5.6rem 3rem;
-}
-
-.past li > p {
-  text-align: right;
+#hud:has(~ #page:not([hidden])) {
+  visibility: hidden;
 }
 
 /* End of a run */
@@ -2180,29 +2312,30 @@ input[type="range"] {
     "news news"
     "tally damage"
     "go go";
-  width: min(58rem, 100%);
+  width: min(60rem, 100%);
 }
 
 .over h1 {
-  font-size: 3rem;
+  font-size: 2.7rem;
 }
 
 .over .portrait {
-  width: 8.4rem;
+  width: 8rem;
 }
 
 .over:not(.won) .portrait .art img {
-  filter: grayscale(0.85) brightness(0.7);
+  filter: grayscale(0.85) brightness(0.75);
 }
 
 .over .trail {
+  flex: none;
   width: min(40rem, 90vw);
-  margin: 0.8rem 0 0.4rem;
+  margin: 0.9rem auto 0;
 }
 
 .news {
-  grid-area: news;
   display: flex;
+  grid-area: news;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.8rem;
@@ -2212,43 +2345,32 @@ input[type="range"] {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.35rem 1.5rem 0.35rem 0.8rem;
+  padding: 0.3rem 1.5rem 0.3rem 0.8rem;
   border-radius: 99rem;
-  background: #7a5517;
-  font-size: 1.15rem;
+  background: rgb(244 184 58 / 0.24);
+  box-shadow: inset 0 1px 0.5px rgb(255 236 180 / 0.6);
+  font-size: 1.1rem;
 }
 
 .news .art {
-  width: 3.4rem;
+  width: 3.2rem;
 }
 
-.tally {
+.over .tally {
   grid-area: tally;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem 0.6rem;
-  align-content: center;
-  text-align: center;
-}
-
-.tally dt {
-  color: var(--dim);
-  font-size: 0.92rem;
-}
-
-.tally dd {
-  font: 700 1.9rem/1.1 var(--title);
 }
 
 .damage {
   grid-area: damage;
+  padding: 1.1rem 1.3rem;
 }
 
 .damage li {
   display: grid;
-  grid-template-columns: 2.6rem 9rem 1fr 4rem;
+  grid-template-columns: 2.4rem 8.5rem 1fr 4rem;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
+  min-height: 2.9rem;
 }
 
 .damage b {
@@ -2257,77 +2379,67 @@ input[type="range"] {
 
 .over nav {
   grid-area: go;
-  margin-top: 0.6rem;
+  margin-top: 0.4rem;
 }
 
-meter {
-  width: 100%;
-  height: 0.8rem;
-}
-
-meter::-webkit-meter-bar {
-  height: 0.8rem;
-  border: 0;
-  border-radius: 99rem;
-  background: var(--ink);
-}
-
-meter::-webkit-meter-optimum-value {
-  border-radius: 99rem;
-  background: var(--gold);
-}
-
-meter::-moz-meter-bar {
-  background: var(--gold);
-}
-
-/* In the arena */
+/* In the arena
+   The picture behind these parts changes in every frame. A blur would cost a
+   phone its frame rate, so this glass is only painted. */
 
 #hud {
   position: absolute;
-  inset: max(0.9rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-    max(0.9rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  inset: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
   pointer-events: none;
+  /* Two fingers must not zoom the page. */
+  touch-action: none;
   text-shadow: 0 0.06em 0.3em #000, 0 0 0.12em #000;
+}
+
+#hud button {
+  pointer-events: auto;
+  touch-action: none;
 }
 
 #hud .body {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
   width: clamp(11rem, 22vw, 18rem);
 }
 
 #hud .bar {
   position: relative;
-  height: 1.75rem;
+  height: 1.7rem;
   overflow: hidden;
-  border: 0.16rem solid var(--ink);
-  border-radius: 0.45rem;
-  background: rgb(11 10 28 / 0.75);
+  border-radius: 99rem;
+  background: rgb(14 11 38 / 0.62);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 0.2rem 0.8rem rgb(5 3 20 / 0.4);
 }
 
 #hud .bar i {
   position: absolute;
-  inset: 0;
-  transform: scaleX(var(--share, 1));
-  transform-origin: left;
-  transition: transform 0.16s ease-out;
+  inset: 0.16rem;
+  border-radius: 99rem;
+  clip-path: inset(0 calc(100% - var(--share, 1) * 100%) 0 0 round 99rem);
+  transition: clip-path 0.16s ease-out;
 }
 
 #hud .bar span {
   position: relative;
   display: block;
-  padding: 0 0.6rem;
+  padding: 0 0.8rem;
   font-size: 1rem;
   font-weight: 800;
-  line-height: 1.42rem;
+  line-height: 1.68rem;
 }
 
 /* Health is linen on a roll: slanted wraps. */
 #hud .health i {
   background:
-    repeating-linear-gradient(112deg, transparent 0 0.85rem, rgb(110 20 14 / 0.55) 0.85rem 1rem),
-    linear-gradient(#ff7a60, #c9402f);
+    linear-gradient(rgb(255 255 255 / 0.42), transparent 46%),
+    repeating-linear-gradient(112deg, transparent 0 0.85rem, rgb(110 20 14 / 0.4) 0.85rem 0.95rem),
+    linear-gradient(#ff7f66, #cc4331);
 }
 
 #hud.wounded .health {
@@ -2336,7 +2448,9 @@ meter::-moz-meter-bar {
 
 @keyframes alarm {
   50% {
-    border-color: #ff5a40;
+    box-shadow:
+      inset 0 0 0 2px #ff6a50,
+      0 0 1.4rem rgb(255 90 64 / 0.7);
   }
 }
 
@@ -2345,16 +2459,18 @@ meter::-moz-meter-bar {
 }
 
 #hud .level i {
-  background: linear-gradient(#8a7cf4, #5243c4);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.36), transparent 46%),
+    linear-gradient(#9486ff, #5a49d2);
 }
 
 #hud .level span {
-  font-size: 0.82rem;
-  line-height: 0.98rem;
+  font-size: 0.84rem;
+  line-height: 1.26rem;
 }
 
 #hud p.gold {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 #hud .hour {
@@ -2366,7 +2482,7 @@ meter::-moz-meter-bar {
 }
 
 #hud .clock {
-  font: 700 3rem/1 var(--title);
+  font: 700 2.9rem/1 var(--title);
 }
 
 #hud .until {
@@ -2395,29 +2511,34 @@ meter::-moz-meter-bar {
 }
 
 #hud .corner b {
-  color: #dcbcf4;
+  color: #e2c8f8;
+}
+
+.stop,
+#hud .dash {
+  background:
+    radial-gradient(90% 60% at 50% 0, rgb(255 255 255 / 0.28), transparent),
+    rgb(30 25 72 / 0.6);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 0.3rem 1rem rgb(5 3 20 / 0.4);
 }
 
 .stop {
   display: flex;
-  gap: 0.36rem;
   align-items: center;
   justify-content: center;
+  gap: 0.34rem;
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background: rgb(11 10 28 / 0.66);
-  pointer-events: auto;
-}
-
-.stop:hover {
-  background: var(--raised);
 }
 
 .stop i {
-  width: 0.34rem;
-  height: 1.1rem;
-  border-radius: 0.1rem;
+  width: 0.32rem;
+  height: 1.05rem;
+  border-radius: 99rem;
   background: var(--linen);
 }
 
@@ -2440,11 +2561,13 @@ meter::-moz-meter-bar {
 }
 
 #hud .boss .bar {
-  height: 1.15rem;
+  height: 1.05rem;
 }
 
 #hud .boss i {
-  background: linear-gradient(#ffb04a, #d0401f);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.4), transparent 46%),
+    linear-gradient(#ffb04a, #d0401f);
 }
 
 #hud .hint {
@@ -2452,13 +2575,15 @@ meter::-moz-meter-bar {
   bottom: 15%;
   left: 50%;
   width: max-content;
-  max-width: 88vw;
+  max-width: min(40rem, 88vw);
   transform: translateX(-50%);
   padding: 0.6rem 1.5rem;
-  border-radius: 0.7rem;
-  background: rgb(11 10 28 / 0.8);
-  font-size: 1.25rem;
+  border-radius: 1.4rem;
+  background: rgb(20 16 50 / 0.82);
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.3);
+  font-size: 1.15rem;
   text-align: center;
+  text-wrap: balance;
 }
 
 #hud .hint:empty {
@@ -2481,23 +2606,30 @@ meter::-moz-meter-bar {
   align-items: center;
   gap: 0.4rem 1.1rem;
   min-height: 6rem;
-  padding: 0.7rem 1.2rem 0.7rem 0.8rem;
-  border: 0.14rem solid var(--gold);
-  border-radius: 0.9rem;
-  background: rgb(19 18 54 / 0.94);
+  padding: 0.7rem 1.3rem 0.7rem 1rem;
+  border-radius: 1.6rem;
+  background:
+    linear-gradient(170deg, rgb(255 255 255 / 0.12), transparent 45%),
+    rgb(24 19 58 / 0.88);
+  box-shadow:
+    inset 0.5px 1px 1px rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 1rem 2.6rem rgb(5 3 20 / 0.45);
 }
 
 .speech.fresh {
   animation: rise 0.35s ease-out;
 }
 
-.speech.learned {
-  border-color: var(--good);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
 }
 
 .speech h2 {
-  color: var(--sun);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
 }
 
 .speech.learned h2 {
@@ -2510,8 +2642,9 @@ meter::-moz-meter-bar {
 
 .speech p {
   margin-top: 0.2rem;
-  font-size: 1.12rem;
-  line-height: 1.35;
+  color: #e4def2;
+  font-size: 1.1rem;
+  line-height: 1.4;
 }
 
 .speech .side {
@@ -2526,42 +2659,14 @@ meter::-moz-meter-bar {
 }
 
 .steps li {
-  width: 1.05rem;
-  height: 1.05rem;
-  border: 0.13rem solid var(--dim);
-  border-radius: 50%;
+  width: 1.7rem;
+  height: 0.4rem;
+  border-radius: 99rem;
+  background: var(--lit);
 }
 
 .steps li.done {
-  border-color: var(--good);
   background: var(--good);
-}
-
-.skip {
-  min-height: 2.4rem;
-  color: var(--dim);
-  font-size: 0.95rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  white-space: nowrap;
-  pointer-events: auto;
-}
-
-.skip:hover {
-  color: var(--linen);
-}
-
-kbd {
-  display: inline-block;
-  min-width: 1.7rem;
-  margin: 0 0.12rem;
-  padding: 0.05rem 0.4rem 0.1rem;
-  border-radius: 0.35rem;
-  background: var(--linen);
-  box-shadow: 0 0.18rem 0 #a08c62;
-  color: #2a1606;
-  font: 800 1rem/1.4 var(--text);
-  text-align: center;
 }
 
 #hud .banner {
@@ -2605,6 +2710,7 @@ kbd {
   }
 }
 
+/* The ring around the button fills while the dash comes back. */
 #hud .dash {
   position: absolute;
   bottom: 0;
@@ -2614,21 +2720,45 @@ kbd {
   width: 3.8rem;
   height: 3.8rem;
   border-radius: 50%;
-  background:
-    radial-gradient(closest-side, var(--panel) 80%, transparent 83%),
-    conic-gradient(var(--gold) calc(var(--share, 1) * 1turn), rgb(11 10 28 / 0.75) 0);
   color: var(--sun);
   font-size: 1.4rem;
-  pointer-events: auto;
 }
 
+#hud .dash::before {
+  content: "";
+  position: absolute;
+  inset: -0.34rem;
+  border-radius: 50%;
+  padding: 0.2rem;
+  background: conic-gradient(var(--gold) calc(var(--share, 1) * 1turn), rgb(14 11 38 / 0.6) 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+#hud .dash kbd {
+  position: absolute;
+  bottom: -0.3rem;
+  left: calc(100% - 0.7rem);
+  background: #3a3277;
+  color: var(--linen);
+  text-shadow: none;
+}
+
+/* Only the button that the player has. */
+#ui:not([data-device="keys"], [data-device="mouse"]) .dash .space,
+#ui:not([data-device="pad"], [data-device="playstation"]) .dash .pad {
+  display: none;
+}
+
+/* On a touch screen it lies under the other thumb. */
 [data-device="touch"] #hud .dash {
-  right: 0.4rem;
-  bottom: 1.4rem;
+  right: 0.7rem;
+  bottom: 1.8rem;
   left: auto;
-  width: 6.4rem;
-  height: 6.4rem;
-  font-size: 2.3rem;
+  width: 6rem;
+  height: 6rem;
+  font-size: 2.2rem;
 }
 
 #hud .stick {
@@ -2637,19 +2767,98 @@ kbd {
   left: -3.6rem;
   width: 7.2rem;
   height: 7.2rem;
-  border: 0.14rem solid rgb(246 234 208 / 0.45);
   border-radius: 50%;
-  background: rgb(11 10 28 / 0.35);
+  background: rgb(30 25 72 / 0.34);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
 
 #hud .stick i {
   position: absolute;
   inset: 1.9rem;
   border-radius: 50%;
-  background: rgb(246 234 208 / 0.72);
+  background: radial-gradient(circle at 50% 20%, #fff, #d9cfb8);
+  box-shadow: 0 0.2rem 0.8rem rgb(5 3 20 / 0.5);
+  opacity: 0.8;
 }
 
-/* Floating parts */
+/* The ferryman points at a part of a page. */
+
+#coach {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#coach-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0.17rem solid var(--sun);
+  border-radius: 1.6rem;
+  box-shadow: 0 0 0 200vmax rgb(6 5 20 / 0.7);
+  transition:
+    transform 0.28s ease-out,
+    width 0.28s ease-out,
+    height 0.28s ease-out;
+}
+
+/* At the end the whole page is free again. */
+#coach.free #coach-ring {
+  box-shadow: 0 0 0 0.5rem rgb(255 224 138 / 0.25);
+}
+
+/* Floating parts lie over text, so their glass is darker. */
+#coach-bubble,
+#tip,
+#toasts p {
+  background:
+    linear-gradient(170deg, rgb(255 255 255 / 0.14), transparent 45%),
+    rgb(28 23 66 / 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0.5px 1px 1px rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1rem 2.6rem rgb(5 3 20 / 0.5);
+}
+
+#coach-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: min(29rem, 100vw - 1.4rem);
+  padding: 1rem 1.2rem 0.8rem 1rem;
+  border-radius: 1.6rem;
+  pointer-events: auto;
+  transition: transform 0.28s ease-out;
+}
+
+#coach-bubble p {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+#coach-bubble nav {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#coach-bubble nav span {
+  margin-right: 1rem;
+  margin-left: auto;
+  color: var(--dim);
+  font-weight: 700;
+}
 
 #tip {
   position: fixed;
@@ -2660,17 +2869,14 @@ kbd {
   gap: 0.35rem;
   width: max-content;
   max-width: min(21rem, 88vw);
-  padding: 0.9rem 1.1rem;
-  border: 0.13rem solid var(--gold);
-  border-radius: 0.6rem;
-  background: #131236;
-  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.6);
+  padding: 0.9rem 1.2rem;
+  border-radius: 1.2rem;
   pointer-events: none;
 }
 
 #tip h3 {
-  color: var(--sun);
-  font-size: 1.2rem;
+  color: var(--linen);
+  font: 700 1.15rem/1.2 var(--title);
 }
 
 #toasts {
@@ -2687,9 +2893,7 @@ kbd {
 
 #toasts p {
   padding: 0.6rem 1.6rem;
-  border: 0.13rem solid var(--gold);
   border-radius: 99rem;
-  background: #131236;
   font-weight: 700;
   animation: toast 3.4s ease-out forwards;
 }
@@ -2707,6 +2911,35 @@ kbd {
   100% {
     opacity: 0;
   }
+}
+
+/* What the buttons of the gamepad do on a page. What scrolls goes dark below. */
+
+#prompts {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: none;
+  align-items: center;
+  justify-content: end;
+  gap: 0.4rem;
+  padding: 1.6rem calc(var(--edge-right) + 0.4rem) 0.5rem;
+  background: linear-gradient(transparent, rgb(11 10 28 / 0.92) 55%);
+  font-size: 0.92rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+#prompts kbd:not(:first-child) {
+  margin-left: 0.8rem;
+}
+
+#ui:is([data-device="pad"], [data-device="playstation"]) #page {
+  padding-bottom: calc(var(--edge-bottom) + 1.8rem);
+}
+
+#ui:is([data-device="pad"], [data-device="playstation"]) #page:not([hidden]) ~ #prompts {
+  display: flex;
 }
 
 #loading,
@@ -2739,32 +2972,41 @@ noscript {
 /* Tablets and small windows */
 
 @media (max-width: 1000px) {
+  /* One blur for every sheet is enough work for a phone. */
+  .glass::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The mummy takes the free room, so that everything to press lies low. */
   #page > .choose {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       "head head"
-      "roster roster"
       "stage facts"
-      "weapon weapon"
-      "level go";
+      "roster roster"
+      "arms go";
   }
 
-  .roster {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-  }
-
-  .roster li:last-child {
-    grid-column: auto;
+  .choose .facts {
+    width: auto;
   }
 
   .choose footer {
-    align-self: center;
+    align-self: start;
   }
 
   #page > .levelup,
   #page > .chest {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     grid-template-areas: "bar" "head" "body" "go" "stats";
+  }
+
+  .levelup > .stats,
+  .chest > .stats {
+    align-self: auto;
   }
 
   #page > .shop {
@@ -2774,13 +3016,14 @@ noscript {
   }
 
   .shop > .stats {
-    position: static;
+    position: relative;
   }
 
   .levelup > .stats,
   .chest > .stats,
   .shop > .stats {
     columns: 2;
+    column-gap: 2rem;
   }
 
   .stats h2 {
@@ -2796,176 +3039,189 @@ noscript {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .levelup > .cards {
-    gap: 0.6rem;
+  :is(.levelup, .judgement) .card {
+    padding: 1rem;
   }
 
-  .levelup .card {
-    padding-inline: 0.6rem;
-  }
-
-  .bonus strong {
-    font-size: 1.25rem;
+  :is(.levelup, .judgement) .card strong {
+    font-size: 1.2rem;
   }
 
   #page > .pause {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "menu bench"
+      "menu shelf"
+      "stats stats";
   }
 
   .pause > .stats {
-    grid-column: 1 / -1;
     columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* Upright screens: the thumbs reach the lower half, so the menu lies there. */
+
+@media (max-width: 1000px) and (max-aspect-ratio: 4 / 5) {
+  #page > .title {
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: center;
+    padding: 6vh 0 0;
+  }
+
+  #page > .title > header {
+    grid-row: 1;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: min(17vw, 8rem);
+  }
+
+  .motto {
+    font-size: 1.05rem;
+  }
+
+  .title nav {
+    width: min(30rem, 100%);
+  }
+
+  .title footer {
+    grid-row: 4;
+    justify-content: center;
+    gap: 0.2rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  #sky .boat {
+    right: 4%;
+    bottom: 47%;
+    width: 92vw;
+  }
+
+  #sky .water {
+    height: 47%;
+  }
+
+  #sky .dunes {
+    bottom: 46%;
+    height: 24%;
+  }
+
+  #sky .nut {
+    bottom: 40%;
   }
 }
 
 /* Phones, upright */
 
 @media (max-width: 640px) {
+  :root {
+    --edge-left: max(0.8rem, env(safe-area-inset-left));
+    --edge-right: max(0.8rem, env(safe-area-inset-right));
+  }
+
   h1 {
-    font-size: 1.75rem;
-  }
-
-  #page > .title {
-    grid-template-rows: auto auto auto 1fr auto;
-    padding-top: 7vh;
-  }
-
-  .logo {
-    font-size: 17.5vw;
-  }
-
-  #sky .boat {
-    right: -8%;
-    bottom: 12%;
-    width: 78vw;
-  }
-
-  .title nav {
-    margin-top: 1.4rem;
+    font-size: 1.7rem;
   }
 
   #page > .choose {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "stage" "roster" "facts" "weapon" "level" "go";
+    grid-template-areas: "head" "stage" "roster" "facts" "arms" "go";
+    gap: 0.8rem;
+  }
+
+  .pedestal {
+    width: 10.5rem;
+  }
+
+  .choose .stage h2 {
+    font-size: 1.8rem;
   }
 
   .roster {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
   }
 
-  .pedestal {
-    width: 11rem;
-  }
-
+  /* The start stays in reach while the page scrolls. */
   .choose footer {
+    --sheet: rgb(38 31 88 / 0.76);
+    --shade: 0 1.2rem 1.6rem 0.8rem rgb(9 7 28 / 0.7);
     position: sticky;
+    z-index: 2;
     bottom: 0;
   }
 
-  .runbar {
-    flex-wrap: wrap;
-    gap: 0.5rem 1.2rem;
+  .controls :is(th, td) {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.94rem;
   }
 
-  .trail {
-    flex-basis: 100%;
+  .controls tr > :first-child {
+    padding-left: 1.1rem;
   }
 
-  .trail li > span,
-  .trail li > .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.75rem;
-  }
-
-  .trail i {
+  /* Three columns fit. A phone has no keyboard, and a small window no touch. */
+  [data-device="touch"] .controls tr > :nth-child(2),
+  #ui:not([data-device="touch"]) .controls tr > :nth-child(4) {
     display: none;
   }
 
-  .cards,
-  .levelup > .cards,
-  .judgement .cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
+  .help ul {
+    padding: 0.4rem 1rem;
   }
 
-  .card {
-    padding-inline: 0.6rem;
-  }
-
-  .change small {
-    display: none;
-  }
-
-  .choose .weapon {
-    flex-wrap: wrap;
-    gap: 0.2rem 1rem;
-  }
-
-  .wares header p {
-    display: none;
-  }
-
-  .bench .upgrade,
-  .bench .full,
-  .bench .sell {
-    grid-column: 1 / -1;
-  }
-
-  .bench .sell {
-    display: flex;
-    gap: 0.4rem;
+  .help li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
     align-items: center;
-    justify-content: center;
-    min-height: 2.4rem;
+    gap: 0 1rem;
+    padding: 0.8rem 0;
   }
 
-  .ferryman {
-    width: 3.2rem;
-    height: 3.2rem;
+  .help li + li {
+    border-top: 1px solid var(--line);
   }
 
-  .balance {
-    flex-wrap: wrap;
+  .help .picture {
+    grid-row: 1 / 3;
+    height: 4rem;
+    margin: 0;
   }
 
-  .onward {
-    gap: 0.6rem;
-    padding: 0.6rem 0.8rem 0.8rem;
+  .help .picture .art,
+  .help .picture .art:has([src*="barque"]) {
+    width: 4rem;
   }
 
-  .onward p {
-    font-size: 0.86rem;
-  }
-
-  .onward .main {
-    min-width: 0;
-    padding-inline: 1.2rem;
+  .help li h2 {
+    align-self: end;
     font-size: 1.1rem;
   }
 
-  .levelup > .stats,
-  .chest > .stats,
-  .shop > .stats,
-  .pause > .stats {
-    columns: 1;
+  .help li p {
+    align-self: start;
   }
 
-  #page > .pause {
-    grid-template-columns: minmax(0, 1fr);
+  .tabs {
+    justify-self: stretch;
   }
 
-  #page > .over {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "news" "tally" "damage" "go";
+  .tabs button {
+    flex: 1;
+    padding: 0.2rem 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    text-align: center;
   }
 
-  .damage li {
-    grid-template-columns: 2.4rem 1fr 4rem;
-  }
-
-  .damage meter {
-    display: none;
+  .tabs small {
+    display: block;
+    margin: 0;
+    font-size: 0.78rem;
   }
 
   .records {
@@ -2976,38 +3232,282 @@ noscript {
     grid-template-columns: 1fr 1fr;
   }
 
+  .mummies li {
+    grid-template-columns: 2.3rem 1fr;
+    column-gap: 0.55rem;
+    padding: 0.5rem 0;
+  }
+
+  .mummies li .art {
+    width: 2.3rem;
+  }
+
+  .mummies li p {
+    font-size: 0.86rem;
+  }
+
   .past li {
-    grid-template-columns: 3rem 1fr 3rem;
+    grid-template-columns: 2.8rem 1fr auto;
   }
 
   .past li > p:nth-of-type(-n + 2) {
     display: none;
   }
 
-  .tabs button {
-    flex: 1;
-    padding-inline: 0.3rem;
+  /* The bar has room for dots, and for the number of this hour. */
+  .runbar {
+    gap: 0.8rem;
+    padding-left: 0.9rem;
   }
 
-  .tabs small {
+  .runbar .purse,
+  .runbar .sins {
+    font-size: 1.1rem;
+  }
+
+  .trail li > span {
+    width: 0.55rem;
+    height: 0.55rem;
+    font-size: 0;
+  }
+
+  .trail li.now > span {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.82rem;
+  }
+
+  .trail i {
+    display: none;
+  }
+
+  /* Cards lie down and use the whole width. */
+  .levelup > .cards,
+  .wares .cards,
+  .judgement .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .card {
+    gap: 0.45rem;
+    padding: 0.8rem;
+  }
+
+  :is(.levelup, .judgement) .card {
+    gap: 0.5rem;
+    padding: 0.85rem;
+  }
+
+  :is(.levelup, .judgement) .what {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  :is(.levelup, .judgement) .top {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 1rem;
+    font-size: 2.2rem;
+  }
+
+  :is(.levelup, .judgement) .top .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .jar {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 0.8rem;
+    margin-top: 0;
+    padding-top: 0.5rem;
+  }
+
+  .jar small {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .bonus .note {
+    display: none;
+  }
+
+  #page > main > header:has(+ .cards, + .card, + .balance) {
+    padding: 0.2rem 0;
+  }
+
+  .balance {
+    flex-wrap: wrap;
+  }
+
+  .scales {
+    width: 13rem;
+  }
+
+  .ware {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ware > * {
+    grid-column: 1 / -1;
+  }
+
+  .ware .what {
+    grid-column: 1;
+  }
+
+  .ware .deal {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ware .buy {
+    min-width: 6rem;
+    padding: 0 0.9rem;
+  }
+
+  .ware .top {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .card.sold {
+    min-height: 4.4rem;
+  }
+
+  .wares header p {
+    display: none;
+  }
+
+  .bench {
+    padding: 0.9rem 0.7rem 0.7rem;
+  }
+
+  .bench ul,
+  .pause .bench ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .bench li:has(.sell) {
+    grid-template-columns: 2.9rem minmax(0, 1fr) auto auto;
+    gap: 0.3rem 0.5rem;
+  }
+
+  .bench li:has(.sell) > div {
+    grid-column: 2;
+  }
+
+  .bench .upgrade,
+  .bench .full {
+    grid-column: 3;
+  }
+
+  .upgrade > span > .icon {
     display: block;
+  }
+
+  /* The number and "/ s" are all that fits beside the buttons. */
+  .bench .dps span {
+    font-size: 0;
+  }
+
+  .bench .dps span::after {
+    font-size: 0.82rem;
+  }
+
+  /* A screen reader still reads the word. */
+  .upgrade .word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .shop > .shelf {
+    display: block;
+    padding: 0.4rem 1rem 1rem;
+  }
+
+  .levelup > .stats,
+  .chest > .stats,
+  .shop > .stats,
+  .pause > .stats {
+    columns: 1;
+  }
+
+  .onward {
+    gap: 0.6rem;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+  }
+
+  /* An upright phone needs the width for the words. */
+  .onward > .art {
+    display: none;
+  }
+
+  .onward > div {
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  /* The bar on top shows the Sin already. A warning stays. */
+  .onward .weighing:not(.danger) {
+    display: none;
+  }
+
+  .onward h2 {
+    font-size: 1.05rem;
+  }
+
+  .onward .main {
+    padding-inline: 1.3rem;
+    font-size: 1.05rem;
+  }
+
+  #page > .pause {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "menu" "bench" "shelf" "stats";
+  }
+
+  #page > .over {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "news" "tally" "damage" "go";
+  }
+
+  .over h1 {
+    font-size: 2rem;
+  }
+
+  .damage li {
+    grid-template-columns: 2.4rem 1fr 4rem;
+  }
+
+  .damage meter {
+    display: none;
   }
 
   /* The thumb needs the lower half of the screen. */
   #lesson {
     top: 6.4rem;
     bottom: auto;
-    width: calc(100vw - 2rem);
+    width: calc(100vw - 1.6rem);
   }
 
   .speech {
     grid-template-columns: auto 1fr;
-    padding: 0.6rem 0.8rem;
+    padding: 0.6rem 0.9rem;
   }
 
   .speech .side {
-    grid-column: 1 / -1;
     display: flex;
+    grid-column: 1 / -1;
     align-items: center;
     justify-content: space-between;
   }
@@ -3017,79 +3517,91 @@ noscript {
   }
 
   #hud .bar span {
-    padding: 0 0.4rem;
+    padding: 0 0.6rem;
     font-size: 0.9rem;
   }
 
   #hud .clock {
     font-size: 2.3rem;
   }
+
+  #prompts {
+    justify-content: center;
+  }
 }
 
 /* Phones on their side */
 
 @media (max-height: 500px) {
-  h1 {
-    font-size: 1.7rem;
+  :root {
+    --edge-top: 0.6rem;
+    --edge-bottom: max(0.6rem, env(safe-area-inset-bottom));
   }
 
-  #page {
-    padding-block: 0.7rem;
+  h1 {
+    font-size: 1.6rem;
   }
 
   #page > main {
     gap: 0.6rem;
-    align-content: start;
   }
 
   #page > .title {
-    grid-template-rows: auto auto auto 1fr auto;
-    padding-top: 2vh;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding: 0;
+  }
+
+  #page > .title > header {
+    grid-row: 1;
+    align-self: start;
+    padding-top: 1vh;
   }
 
   .logo {
-    font-size: 17vh;
+    font-size: 16vh;
   }
 
   .title nav {
-    margin-top: 0;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    width: 100%;
   }
 
   .entry {
-    min-height: 2.3rem;
-    font-size: 1.25rem;
+    min-height: 2.7rem;
   }
 
-  .entry.first {
-    font-size: 1.7rem;
+  .title footer {
+    grid-row: 2;
   }
 
-  /* The button to start sits in the corner, so nobody has to scroll for it. */
+  #sky .boat {
+    right: auto;
+    bottom: 8%;
+    left: 9%;
+    width: 66vh;
+  }
+
   #page > .choose {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: none;
     grid-template-areas:
-      "head go"
-      "roster roster"
+      "head head"
+      "stage roster"
       "stage facts"
-      "weapon level";
-    gap: 0.6rem 1.2rem;
-  }
-
-  .choose footer .main {
-    min-height: 2.6rem;
+      "arms arms"
+      "go go";
   }
 
   .roster {
     grid-template-columns: repeat(10, minmax(0, 1fr));
-  }
-
-  .roster li:last-child {
-    grid-column: auto;
+    width: 100%;
   }
 
   .pedestal {
     width: 8rem;
-    padding-bottom: 0.8rem;
   }
 
   .choose .stage h2 {
@@ -3097,79 +3609,114 @@ noscript {
   }
 
   .choose .facts {
-    padding: 0.8rem 1rem;
+    align-self: start;
+    padding: 0.9rem 1.1rem;
   }
 
-  .choose .facts h3:not(:first-child) {
-    margin-top: 0.6rem;
+  .choose .facts .lines {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .card .top,
-  .shop .card .top {
-    width: 2.7rem;
-    height: 2.7rem;
-    font-size: 2.3rem;
+  .choose footer {
+    --sheet: rgb(38 31 88 / 0.76);
+    --shade: 0 1.2rem 1.6rem 0.8rem rgb(9 7 28 / 0.7);
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    align-items: center;
+    padding: 0.5rem 0.6rem;
   }
 
-  .card .top .icon {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .card .top .art,
-  .shop .card .top .art {
-    width: 2.7rem;
-  }
-
-  .levelup > header,
-  .chest > header,
-  .judgement > header {
-    flex-direction: row;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .levelup .card {
-    gap: 0.2rem;
-    padding-block: 0.6rem 0.7rem;
-  }
-
-  .levelup .note {
+  .choose footer > .faint {
     display: none;
   }
 
+  #page > .dialog {
+    padding: 1.1rem 1.4rem;
+  }
+
+  .dialog nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dialog .ferryman {
+    display: none;
+  }
+
+  .runbar {
+    min-height: 3.2rem;
+    padding-block: 0.2rem;
+  }
+
+  .levelup > .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :is(.levelup, .chest, .judgement) .card {
+    gap: 0.4rem;
+    padding: 0.8rem;
+  }
+
+  :is(.levelup, .chest, .judgement) .top {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.9rem;
+    font-size: 1.9rem;
+  }
+
+  :is(.levelup, .chest, .judgement) .top .icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  :is(.levelup, .chest, .judgement) .card strong {
+    font-size: 1.1rem;
+  }
+
+  .bonus .note,
+  .bonus .jar small {
+    display: none;
+  }
+
+  #page > main > header:has(+ .cards, + .card, + .balance) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0;
+  }
+
   .scales {
-    width: 11rem;
+    width: 10rem;
   }
 
   .balance .art {
-    width: 8rem;
-  }
-
-  .ferryman {
-    width: 2.8rem;
-    height: 2.8rem;
+    width: 7rem;
   }
 
   /* It would hide the buttons of the cards. */
   .onward {
-    position: static;
+    position: relative;
   }
 
   .over .portrait {
-    width: 5rem;
+    width: 4.6rem;
   }
 
   .over h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 
   #hud .clock {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
   }
 
   #hud .boss {
     top: 4.2rem;
+  }
+
+  [data-device="touch"] #hud .dash {
+    bottom: 1rem;
   }
 }
 
