@@ -1,0 +1,30 @@
+name: Model
+
+# The check takes minutes and depends on nothing else, so it runs only for these
+# files. That the game follows the model is a test, and it runs on every push.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/model/**", scripts/model.sh, .github/workflows/model.yml]
+  pull_request:
+    paths: ["docs/model/**", scripts/model.sh, .github/workflows/model.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check every path
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      # The runner has Java already.
+      - run: scripts/model.sh
+      - name: Compare the paths with the committed ones
+        run: git diff --exit-code docs/model/paths.txt
