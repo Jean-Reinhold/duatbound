@@ -9,13 +9,16 @@ use crate::input::listen;
 
 const MARGIN: f64 = 8.0;
 
+/// The interface while the player moves the focus with keys or a gamepad.
+const STEERED: &str = "#ui:not([data-device=mouse], [data-device=touch])";
+
 pub fn watch(document: &Document, root: &HtmlElement) -> Result<(), String> {
     let tip = element(document, "tip")?;
     for name in ["pointerover", "focusin"] {
         let tip = tip.clone();
         listen::<web_sys::Event>(root, name, true, move |event| {
-            // A click moves the focus too, but only keys and a gamepad make it visible.
-            let asked = name == "pointerover" || closest(&event, ":focus-visible").is_some();
+            // A click moves the focus too, but only keys and a gamepad steer with it.
+            let asked = name == "pointerover" || closest(&event, STEERED).is_some();
             match closest(&event, "[data-tip]").filter(|_| asked) {
                 Some(owner) => show(&tip, &owner),
                 None => tip.set_hidden(true),
