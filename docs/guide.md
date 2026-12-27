@@ -44,6 +44,9 @@ You start every hour with full health.
 - **Pick up your linen.** Every hit tears off a scrap. Pick it up before it
   fades, and you get a fifth of the lost health back. It lands near the enemy
   that hit you, so sometimes it is better to leave it.
+- **Give small wounds time.** You get 0.2 health back every second, and
+  Regeneration adds to that. With Life steal, every hit gives you health back, for
+  up to four hits in a second.
 - **Follow the sun boat.** It crosses the arena twice in every countdown and
   comes back during the boss fight. In its light you attack faster and heal.
 - **Read the ground.** Red circles are about to burst. Striped paths show where
@@ -108,8 +111,8 @@ game cannot save.
 - Buy a second weapon as soon as you can. Four weak weapons are better than one
   strong one.
 - Lock an item that you cannot pay for yet. It waits in the next shop.
-- Regeneration, life steal and linen are slow. Do not count on them to win a
-  fight. Armor and dodge prevent the damage instead.
+- Regeneration and life steal close small wounds. A boss hits harder than both can
+  heal. Armor and dodge prevent the damage instead.
 - Do not chase gold at the edge of the arena. When the hour ends, everything on
   the ground flies to you.
 - Most mummies fall on their first night. You keep what you unlocked.
