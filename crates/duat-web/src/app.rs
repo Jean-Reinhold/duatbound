@@ -33,6 +33,9 @@ const MOST_SECONDS: f32 = 0.1;
 /// Seconds that a line of advice stays on screen.
 const ADVICE_SECONDS: f32 = 6.5;
 
+/// Pixels in a second that a fully pushed right stick scrolls a page.
+const SCROLL_SPEED: f32 = 1300.0;
+
 /// Pixels that the picture may have before it is scaled down.
 const MOST_PIXELS: f32 = 2560.0 * 1440.0;
 
@@ -270,6 +273,10 @@ impl App {
         }
         for command in self.ui.commands() {
             self.obey(command);
+        }
+        let scroll = self.controls.scroll();
+        if scroll != 0.0 {
+            self.ui.scroll(f64::from(scroll * SCROLL_SPEED * dt));
         }
         if self.is_fighting() {
             self.advance(dt);

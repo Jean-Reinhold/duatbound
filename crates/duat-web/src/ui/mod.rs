@@ -246,17 +246,52 @@ impl Ui {
         }
     }
 
-    /// Moves the focus or presses the focused button.
+    /// Puts the focus on the button of a command, if the page has one.
+    pub fn point_at(&self, command: Command) {
+        focus::by_key(&self.stops(), &parts::order(command));
+    }
+
+    /// Moves the focus, the focused slider or the page, or presses the focused
+    /// button.
     pub fn navigate(&self, wish: Wish) {
         let stops = self.stops();
-        match wish {
-            Wish::Up => focus::shift(&self.document, &stops, (0.0, -1.0)),
-            Wish::Down => focus::shift(&self.document, &stops, (0.0, 1.0)),
-            Wish::Left => focus::shift(&self.document, &stops, (-1.0, 0.0)),
-            Wish::Right => focus::shift(&self.document, &stops, (1.0, 0.0)),
-            Wish::Confirm => focus::press(&self.document, &stops),
-            _ => {}
+        let (x, y) = match wish {
+            Wish::Up => (0.0, -1.0),
+            Wish::Down => (0.0, 1.0),
+            Wish::Left => (-1.0, 0.0),
+            Wish::Right => (1.0, 0.0),
+            Wish::Confirm => return focus::press(&self.document, &stops),
+            _ => return,
+        };
+        if x != 0.0 && self.push_slider(x) {
+            return;
         }
+        let view = self.page.get_bounding_client_rect();
+        if !focus::shift(&self.document, &stops, (x, y), &view) {
+            let jump = web_sys::ScrollToOptions::new();
+            jump.set_top(y * view.height() * 0.4);
+            jump.set_behavior(web_sys::ScrollBehavior::Smooth);
+            self.page.scroll_by_with_scroll_to_options(&jump);
+        }
+    }
+
+    /// Moves the focused slider by one step. The browser does that for keys, but
+    /// not for a gamepad.
+    fn push_slider(&self, steps: f64) -> bool {
+        let focused = self.document.active_element();
+        let Some(input) = focused.and_then(|element| element.dyn_into::<HtmlInputElement>().ok())
+        else {
+            return false;
+        };
+        let step: f64 = input.step().parse().unwrap_or(1.0);
+        input.set_value_as_number(input.value_as_number() + steps * step);
+        self.queue.borrow_mut().extend(slide_of(&input));
+        true
+    }
+
+    /// Scrolls the page, for the right stick of a gamepad.
+    pub fn scroll(&self, pixels: f64) {
+        self.page.scroll_by_with_x_and_y(0.0, pixels);
     }
 
     pub fn toast(&self, text: &str) {
