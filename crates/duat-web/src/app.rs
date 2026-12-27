@@ -200,6 +200,14 @@ fn watch_page(app: &Rc<RefCell<App>>) {
         let held = Rc::clone(app);
         listen::<web_sys::Event>(&window, name, true, move |_| held.borrow_mut().wake_speaker());
     }
+    // An empty battery must not cost a run.
+    let held = Rc::clone(app);
+    listen::<web_sys::Event>(&window, "gamepaddisconnected", true, move |_| {
+        let mut app = held.borrow_mut();
+        if matches!(app.controls.device(), Device::Pad | Device::PlayStation) {
+            app.pause();
+        }
+    });
     let held = Rc::clone(app);
     listen::<web_sys::Event>(&window, "resize", true, move |_| held.borrow_mut().set_density());
     let held = Rc::clone(app);
