@@ -40,8 +40,29 @@ impl Settings {
     }
 }
 
+/// Texts by their names. The browser has such a shelf, and a test brings its own.
+pub trait Shelf {
+    fn get(&self, key: &str) -> Option<String>;
+    fn set(&self, key: &str, text: &str);
+    fn remove(&self, key: &str);
+}
+
+impl Shelf for Storage {
+    fn get(&self, key: &str) -> Option<String> {
+        self.get_item(key).ok()?
+    }
+
+    fn set(&self, key: &str, text: &str) {
+        let _ = self.set_item(key, text);
+    }
+
+    fn remove(&self, key: &str) {
+        let _ = self.remove_item(key);
+    }
+}
+
 pub struct Vault {
-    storage: Option<Storage>,
+    shelf: Option<Box<dyn Shelf>>,
 }
 
 impl Vault {
@@ -50,12 +71,13 @@ impl Vault {
         let writes = |storage: &Storage| {
             storage.set_item(PROBE, "1").and_then(|()| storage.remove_item(PROBE)).is_ok()
         };
-        Self { storage: window.local_storage().ok().flatten().filter(writes) }
+        let storage = window.local_storage().ok().flatten().filter(writes);
+        Self { shelf: storage.map(|storage| Box::new(storage) as Box<dyn Shelf>) }
     }
 
     /// False if the browser forgets everything when the page closes.
     pub fn works(&self) -> bool {
-        self.storage.is_some()
+        self.shelf.is_some()
     }
 
     /// Asks the browser to keep the storage even when the disk gets full.
@@ -65,12 +87,12 @@ impl Vault {
     }
 
     fn read(&self, key: &str) -> Option<String> {
-        self.storage.as_ref()?.get_item(key).ok()?
+        self.shelf.as_ref()?.get(key)
     }
 
     fn write(&self, key: &str, text: &str) {
-        if let Some(storage) = &self.storage {
-            let _ = storage.set_item(key, text);
+        if let Some(shelf) = &self.shelf {
+            shelf.set(key, text);
         }
     }
 
@@ -129,8 +151,8 @@ impl Vault {
     }
 
     pub fn forget_run(&self) {
-        if let Some(storage) = &self.storage {
-            let _ = storage.remove_item(RUN);
+        if let Some(shelf) = &self.shelf {
+            shelf.remove(RUN);
         }
     }
 }

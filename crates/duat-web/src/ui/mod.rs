@@ -26,10 +26,12 @@ use web_sys::{Document, Element, HtmlElement, HtmlInputElement};
 
 pub use coach::{Point, Wait, points};
 pub use hud::{Hud, Reading};
-pub use pages::{Choice, choose, collection, help, menu, pause, quit, settings, title, welcome};
-pub use stages::{Ending, stage};
+pub use pages::Choice;
+pub use stages::Ending;
 
+use crate::flow::Flow;
 use crate::input::{Device, Wish, listen};
+use crate::save::Settings;
 use coach::Coach;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -97,6 +99,24 @@ pub enum Command {
     Touched,
 }
 
+/// The page that fits the state, or none in the arena. `full_screen` is none if
+/// the browser has no such mode.
+pub fn content(flow: &Flow, settings: &Settings, full_screen: Option<bool>) -> Option<Html> {
+    let saved = || flow.vault.run();
+    Some(match (flow.page(), &flow.run) {
+        (Some(Page::Welcome), _) => pages::welcome(),
+        (Some(Page::Choose), _) => pages::choose(flow.choice, &flow.progress, saved().as_ref()),
+        (Some(Page::Settings), _) => pages::settings(settings, full_screen),
+        (Some(Page::Collection(tab)), _) => pages::collection(tab, &flow.progress),
+        (Some(Page::Help), run) => pages::help(run.is_none()),
+        (Some(Page::Menu), Some(run)) => pages::menu(run),
+        (Some(Page::Quit), Some(run)) => pages::quit(run),
+        (None, Some(run)) if flow.is_paused() => pages::pause(run),
+        (None, Some(run)) => return stages::stage(run, &flow.ending),
+        (_, None) => pages::title(saved().as_ref(), &flow.progress, flow.vault.works()),
+    })
+}
+
 pub struct Ui {
     document: Document,
     root: HtmlElement,
@@ -104,8 +124,8 @@ pub struct Ui {
     toasts: HtmlElement,
     queue: Rc<RefCell<Vec<Command>>>,
     coach: Coach,
-    /// Selector of the part of the page that reacts, or none for all of it.
-    limit: Rc<Cell<Option<&'static str>>>,
+    /// What the ferryman waits for. Until then, no other button reacts.
+    wait: Rc<Cell<Wait>>,
     pub hud: Hud,
 }
 
@@ -140,20 +160,17 @@ impl Ui {
     pub fn new(document: &Document) -> Result<Self, String> {
         let root = element(document, "ui")?;
         let queue = Rc::new(RefCell::new(Vec::new()));
-        let limit = Rc::new(Cell::new(None));
+        let wait = Rc::new(Cell::new(Wait::Free));
 
         let clicks = Rc::clone(&queue);
-        let allowed = Rc::clone(&limit);
+        let waits = Rc::clone(&wait);
         listen::<web_sys::Event>(&root, "click", true, move |event| {
             let Some(button) = closest(&event, "[data-do]") else { return };
             if button.get_attribute("aria-disabled").as_deref() == Some("true") {
                 return;
             }
-            let reacts = |selector| is_inside(&button, selector) || is_inside(&button, "#coach");
-            if !allowed.get().is_none_or(reacts) {
-                return;
-            }
-            clicks.borrow_mut().extend(command_of(&button));
+            let reacts = |command: &_| waits.get().allows(*command) || is_inside(&button, "#coach");
+            clicks.borrow_mut().extend(command_of(&button).filter(reacts));
         });
         // Browsers make a click for the first finger only. The buttons of the
         // arena also work while a thumb walks, so they react to the touch.
@@ -188,8 +205,8 @@ impl Ui {
         Ok(Self {
             page: element(document, "page")?,
             toasts: element(document, "toasts")?,
-            coach: Coach::new(document, Rc::clone(&limit))?,
-            limit,
+            coach: Coach::new(document, Rc::clone(&wait))?,
+            wait,
             hud: Hud::new(document)?,
             document: document.clone(),
             root,
@@ -204,8 +221,9 @@ impl Ui {
     /// Buttons that react now, on the page and in the bubble of the ferryman.
     fn stops(&self) -> Vec<HtmlElement> {
         let mut stops = focus::stops(&self.page);
-        if let Some(selector) = self.limit.get() {
-            stops.retain(|stop| is_inside(stop, selector));
+        let wait = self.wait.get();
+        if !matches!(wait, Wait::Free) {
+            stops.retain(|stop| command_of(stop).is_some_and(|command| wait.allows(command)));
         }
         stops.extend(focus::stops(&self.coach.root));
         stops

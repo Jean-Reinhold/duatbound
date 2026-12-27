@@ -5,26 +5,20 @@ use std::collections::VecDeque;
 use std::rc::Rc;
 
 use duat_audio::Sfx;
-use duat_core::content::difficulties::difficulty;
-use duat_core::content::heroes::HeroId;
-use duat_core::content::weapons::WeaponId;
-use duat_core::progress::Progress;
-use duat_core::run::{Action, Run, Stage, Verdict};
-use duat_core::world::{DT, Event, Phase, World};
+use duat_core::run::{Action, Stage, Verdict};
+use duat_core::world::{DT, Event, Phase};
 use glam::Vec2;
-use maud::Html;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
 use web_sys::{Document, HtmlCanvasElement, Window};
 
 use crate::audio::{Place, Speaker};
 use crate::awake::Awake;
+use crate::flow::{Flow, News};
 use crate::input::{Controls, Device, Wish, listen};
 use crate::render::{Renderer, Scene, View};
 use crate::save::{PROGRESS, Settings, Vault};
-use crate::ui::{
-    self, Choice, Command, Ending, Page, Point, Reading, Slider, Switch, Tab, Ui, Wait, points,
-};
+use crate::ui::{self, Command, Page, Reading, Slider, Switch, Ui};
 
 /// Longest time that one frame may simulate. A slow device then runs slower
 /// instead of falling behind for ever.
@@ -48,15 +42,8 @@ struct App {
     ui: Ui,
     speaker: Option<Speaker>,
     awake: Awake,
-    vault: Vault,
     settings: Settings,
-    progress: Progress,
-    /// Open pages, the visible one last.
-    pages: Vec<Page>,
-    choice: Choice,
-    run: Option<Run>,
-    ending: Ending,
-    paused: bool,
+    flow: Flow,
     scene: Option<Scene>,
     view: View,
     /// The arena behind a page is drawn, and nothing in it moves.
@@ -69,8 +56,6 @@ struct App {
     pace: Pace,
     /// The browser was asked to protect the storage.
     protected: bool,
-    /// Point of the ferryman on the current page of the tutorial.
-    step: usize,
     /// Advice that waits for its turn.
     advice: VecDeque<&'static str>,
     /// Seconds left for the advice on screen.
@@ -120,40 +105,30 @@ pub fn start() -> Result<(), String> {
         calm,
         ..Settings::default()
     });
-    let progress = vault.progress();
-    let first = Choice { hero: HeroId::Ankhu, weapon: WeaponId::Khopesh, difficulty: 0 };
-    let choice = vault.choice().unwrap_or(first);
     let mut app = App {
         controls: Controls::new(&window, &canvas),
         ui: Ui::new(&document)?,
         speaker: None,
         awake: Awake::default(),
-        run: None,
-        choice,
         view: View::new(16.0, 9.0),
         still: false,
         window,
         document,
         canvas,
         renderer: Some(renderer),
-        vault,
         settings,
-        progress,
-        pages: Vec::new(),
-        ending: Ending::default(),
-        paused: true,
+        flow: Flow::new(vault),
         scene: None,
         last: 0.0,
         owed: 0.0,
         slow: (1.0, 0.0),
         pace: Pace { mean: 1.0 / 60.0, quality: 1.0, wait: 4.0 },
         protected: false,
-        step: 0,
         advice: VecDeque::new(),
         advising: 0.0,
     };
     app.set_density();
-    app.ui.set_rider(app.choice.hero);
+    app.ui.set_rider(app.flow.choice.hero);
     app.refresh(true);
     uncover(&app.document);
 
@@ -196,9 +171,9 @@ fn watch_page(app: &Rc<RefCell<App>>) {
     listen::<web_sys::StorageEvent>(&window, "storage", true, move |event| {
         let mut app = held.borrow_mut();
         if event.key().is_none_or(|key| key == PROGRESS) {
-            app.progress = app.vault.progress();
+            app.flow.progress = app.flow.vault.progress();
         }
-        if app.run.is_none() {
+        if app.flow.run.is_none() {
             app.refresh(false);
         }
     });
@@ -219,7 +194,7 @@ fn watch_page(app: &Rc<RefCell<App>>) {
     let held = Rc::clone(app);
     listen::<web_sys::Event>(&document, "fullscreenchange", true, move |_| {
         let mut app = held.borrow_mut();
-        if app.pages.last() == Some(&Page::Settings) {
+        if app.flow.page() == Some(Page::Settings) {
             app.refresh(false);
         }
     });
@@ -281,34 +256,19 @@ impl App {
         if scroll != 0.0 {
             self.ui.scroll(f64::from(scroll * SCROLL_SPEED * dt));
         }
-        if self.is_fighting() {
+        if self.flow.is_fighting() {
             self.advance(dt);
             if self.pace.note(dt) {
                 self.set_density();
             }
         }
-        self.awake.set(&navigator, self.is_fighting());
+        self.awake.set(&navigator, self.flow.is_fighting());
         self.ui.place();
         self.draw(dt);
         if let Some(speaker) = &mut self.speaker {
             // A failed sound must not stop the game.
             let _ = speaker.work();
         }
-    }
-
-    fn is_fighting(&self) -> bool {
-        !self.paused
-            && self.pages.is_empty()
-            && self.run.as_ref().is_some_and(|run| run.stage == Stage::Hour)
-    }
-
-    /// A page of the run is open and no other one covers it.
-    fn is_between_hours(&self) -> bool {
-        self.pages.is_empty()
-            && self
-                .run
-                .as_ref()
-                .is_some_and(|run| !matches!(run.stage, Stage::Hour | Stage::Over(_)))
     }
 
     // Simulation
@@ -327,7 +287,7 @@ impl App {
         while self.owed >= DT {
             self.owed -= DT;
             self.tick();
-            if !self.is_fighting() {
+            if !self.flow.is_fighting() {
                 self.owed = 0.0;
                 return;
             }
@@ -335,22 +295,16 @@ impl App {
     }
 
     fn tick(&mut self) {
-        let Some(run) = &mut self.run else { return };
-        let player = run.world.as_ref().map_or(Vec2::ZERO, |world| {
-            let (wide, high) = (self.canvas.client_width(), self.canvas.client_height());
-            let page = Vec2::new(wide as f32, high as f32);
-            (world.player.pos - self.view.center) / self.view.half * page / 2.0 + page / 2.0
-        });
-        let before = run.world.as_ref().map_or(0.0, |world| world.seconds_left());
-        run.tick(self.controls.read(player));
-        let Some(world) = &run.world else {
-            self.leave_hour();
-            return;
-        };
-        if let Some(advice) = self.progress.advise(world) {
-            self.advice.push_back(advice.text());
-            self.vault.keep_progress(&self.progress);
-        }
+        let Some(world) = self.flow.world() else { return };
+        let (wide, high) = (self.canvas.client_width(), self.canvas.client_height());
+        let page = Vec2::new(wide as f32, high as f32);
+        let player =
+            (world.player.pos - self.view.center) / self.view.half * page / 2.0 + page / 2.0;
+        let before = world.seconds_left();
+        let news = self.flow.tick(self.controls.read(player));
+        self.tell(news);
+        self.advice.extend(self.flow.advise());
+        let Some(world) = self.flow.world() else { return };
         let taste = self.settings.taste();
         if let Some(scene) = &mut self.scene {
             scene.absorb(world, &taste);
@@ -380,120 +334,30 @@ impl App {
         }
     }
 
-    /// Runs once when an hour is over.
-    fn leave_hour(&mut self) {
-        self.controls.release();
-        self.quiet_advice();
-        self.record();
-        if !self.protected {
-            self.protected = true;
-            Vault::protect(&self.window.navigator());
-        }
-        let Some(run) = &self.run else { return };
-        if let Stage::Over(dawn) = run.stage {
-            self.vault.forget_run();
-            if let Some(speaker) = &mut self.speaker {
-                speaker.go(Place::Silence);
-                if dawn {
-                    speaker.play(Sfx::Dawn);
-                }
-            }
-        } else {
-            self.vault.keep_run(run);
-        }
-        self.announce_stage();
-        self.refresh(true);
-    }
-
     fn quiet_advice(&mut self) {
         self.advice.clear();
         self.advising = 0.0;
         self.ui.hud.hint("");
     }
 
-    /// Takes what is new in the run over into the progress, and stores it.
-    fn record(&mut self) {
-        let Some(run) = &mut self.run else { return };
-        let unlocked = self.progress.observe(run);
-        for hero in &unlocked {
-            self.ui.toast(&format!("New mummy unlocked: {}", hero.def().name));
-        }
-        self.ending.unlocked.extend(unlocked);
-        if matches!(run.stage, Stage::Over(_)) {
-            let open = self.progress.open_difficulty;
-            self.progress.close(run);
-            if self.progress.open_difficulty > open {
-                self.ending.opened = Some(difficulty(self.progress.open_difficulty).name);
-            }
-        }
-        self.vault.keep_progress(&self.progress);
-    }
-
-    /// The sound of a new stage.
-    fn announce_stage(&mut self) {
-        let (Some(run), Some(speaker)) = (&self.run, &mut self.speaker) else { return };
-        match &run.stage {
-            Stage::LevelUp { .. } => speaker.play(Sfx::LevelUp),
-            Stage::Chest(_) => speaker.play(Sfx::Chest),
-            Stage::Judgement(Verdict::Justified(_)) => speaker.play(Sfx::Justified),
-            Stage::Judgement(Verdict::Guilty) => speaker.play(Sfx::Guilty),
-            Stage::Hour | Stage::Market(_) | Stage::Over(_) => {}
-        }
-        if !matches!(run.stage, Stage::Over(_) | Stage::Hour) {
-            speaker.go(Place::Market);
-        }
-    }
-
-    /// Runs once when an hour begins, or continues after a reload.
-    fn enter_hour(&mut self) {
-        self.paused = false;
-        self.pages.clear();
-        self.owed = 0.0;
-        self.slow = (1.0, 0.0);
-        self.controls.release();
-        let Some(run) = &mut self.run else { return };
-        run.resume();
-        let ammit = run.ammit_hunts();
-        if let Some(world) = &run.world {
-            self.scene = Some(Scene::new(world));
-            self.ui.hud.announce(world, ammit);
-            if let Some(speaker) = &mut self.speaker {
-                speaker.play(Sfx::HourStarts);
-                speaker.go(place_of(world, ammit));
-            }
-        }
-        // A reload in the middle of an hour starts that hour again.
-        self.vault.keep_run(run);
-        self.refresh(true);
-    }
-
     // Wishes and commands
 
     fn grant(&mut self, wish: Wish) {
-        let fighting = self.is_fighting();
+        let fighting = self.flow.is_fighting();
         match wish {
             Wish::Mute => self.obey(Command::Flip(Switch::Muted)),
             Wish::Fullscreen => self.obey(Command::Fullscreen),
-            Wish::Pause | Wish::Back if fighting => self.pause(),
-            Wish::Pause | Wish::Back if self.is_between_hours() => {
-                self.obey(Command::Open(Page::Menu));
-            }
-            Wish::Pause | Wish::Back => self.obey(Command::Back),
+            Wish::Pause | Wish::Back => self.obey(self.flow.way_out()),
             Wish::Pick(number) if !fighting => self.ui.pick(number),
             _ if !fighting => self.ui.navigate(wish),
             _ => {}
         }
     }
 
+    /// Something else than the player stops the hour.
     fn pause(&mut self) {
-        if self.is_fighting() {
-            self.paused = true;
-            self.controls.release();
-            if let Some(speaker) = &mut self.speaker {
-                speaker.go(Place::Menu);
-            }
-            self.refresh(true);
-        }
+        let news = self.flow.pause();
+        self.tell(news);
     }
 
     fn sound(&mut self, sound: Sfx) {
@@ -505,194 +369,98 @@ impl App {
     fn obey(&mut self, command: Command) {
         match command {
             Command::Touched => return self.sound(Sfx::UiMove),
-            Command::Act(action) => return self.act(action),
             Command::Dash => return self.controls.ask_dash(),
             Command::Slide(slider, value) => return self.slide(slider, value),
-            _ => self.sound(Sfx::UiPick),
+            _ => {}
         }
+        let rider = self.flow.choice.hero;
+        let seed = (js_sys::Math::random() * 9e15) as u64;
+        let news = self.flow.obey(command, seed);
+        self.sound(match (news, command) {
+            (News::Refused(_), _) => Sfx::UiRefuse,
+            (_, Command::Act(action)) => sound_of(action),
+            _ => Sfx::UiPick,
+        });
         match command {
-            Command::Open(page) => {
-                // Somebody who never played gets an offer first.
-                let new = page == Page::Choose && self.progress.is_new();
-                let page = if new { Page::Welcome } else { page };
-                // Tabs replace each other. Other pages stack up.
-                if matches!(
-                    (self.pages.last(), page),
-                    (Some(Page::Collection(_)), Page::Collection(_))
-                ) {
-                    self.pages.pop();
-                }
-                if page == Page::Choose {
-                    self.leave_run();
-                }
-                self.pages.push(page);
-                self.refresh(true);
-            }
-            Command::Back => {
-                if let Some(page) = self.pages.pop() {
-                    self.refresh(true);
-                    // The focus returns to the button that opened the page.
-                    let page = match page {
-                        Page::Collection(_) => Page::Collection(Tab::Records),
-                        page => page,
-                    };
-                    self.ui.point_at(Command::Open(page));
-                } else if self.paused && self.scene.is_some() {
-                    self.obey(Command::Resume);
-                }
-            }
-            Command::Choose(hero) => {
-                self.choice.hero = hero;
-                self.choice.weapon = hero.def().arms[0];
-                self.ui.set_rider(hero);
-                self.refresh(false);
-            }
-            Command::Arm(weapon) => {
-                self.choice.weapon = weapon;
-                self.refresh(false);
-            }
-            Command::Difficulty(number) => {
-                self.choice.difficulty = number.min(self.progress.open_difficulty);
-                self.refresh(false);
-            }
-            Command::Start | Command::Again => self.begin(),
-            Command::Continue => self.go_on(),
-            Command::Next => {
-                self.step += 1;
-                self.refresh(false);
-            }
-            Command::Tutorial => {
-                let seed = (js_sys::Math::random() * 9e15) as u64;
-                self.run = Some(Run::practice(seed));
-                self.step = 0;
-                self.enter_hour();
-            }
-            Command::SkipTutorial => {
-                self.progress.taught = true;
-                self.vault.keep_progress(&self.progress);
-                self.leave_run();
-                self.pages.push(Page::Choose);
-                self.refresh(true);
-            }
-            Command::Pause => self.pause(),
-            Command::Resume => {
-                self.paused = false;
-                self.last = 0.0;
-                let place = self.run.as_ref().and_then(|run| {
-                    run.world.as_ref().map(|world| place_of(world, run.ammit_hunts()))
-                });
-                if let (Some(speaker), Some(place)) = (&mut self.speaker, place) {
-                    speaker.go(place);
-                }
-                self.refresh(true);
-            }
-            Command::Quit => {
-                if let Some(run) = &mut self.run {
-                    run.give_up();
-                }
-                self.record();
-                self.vault.forget_run();
-                self.leave_run();
-                self.refresh(true);
-            }
-            Command::Leave => {
-                self.leave_run();
-                self.refresh(true);
-            }
             Command::Flip(switch) => self.flip(switch),
             Command::Fullscreen => self.toggle_fullscreen(),
-            Command::Act(_) | Command::Dash | Command::Slide(..) | Command::Touched => {}
+            _ if rider != self.flow.choice.hero => self.ui.set_rider(self.flow.choice.hero),
+            _ => {}
         }
+        self.tell(news);
     }
 
-    fn begin(&mut self) {
-        if !self.progress.is_unlocked(self.choice.hero) {
-            return;
+    /// Turns what changed into picture and sound.
+    fn tell(&mut self, news: News) {
+        match news {
+            News::Nothing => return,
+            News::Refused(refusal) => return self.ui.toast(refusal.text()),
+            News::Hour => self.open_arena(),
+            News::Stage => self.announce_stage(),
+            News::Changed | News::Page | News::Closed(_) => {}
         }
-        self.vault.keep_choice(self.choice);
-        // A run that waits in the storage ends here. It still counts.
-        self.run = self.vault.run();
-        if let Some(run) = &mut self.run {
-            run.give_up();
+        if self.flow.run.is_none() {
+            self.scene = None;
         }
-        self.record();
-        let Choice { hero, weapon, difficulty } = self.choice;
-        let seed = (js_sys::Math::random() * 9e15) as u64;
-        self.ending = Ending::default();
-        self.run = Some(Run::new(hero, weapon, difficulty, seed));
-        self.enter_hour();
-    }
-
-    /// Goes on with the stored run.
-    fn go_on(&mut self) {
-        self.ending = Ending::default();
-        self.run = self.vault.run();
-        match self.run.as_ref().map(|run| &run.stage) {
-            Some(Stage::Hour) => self.enter_hour(),
-            Some(_) => {
-                self.paused = false;
-                self.announce_stage();
-                self.refresh(true);
-            }
-            None => {}
+        if !self.flow.in_hour() {
+            self.quiet_advice();
         }
-    }
-
-    /// Back to the title. The run is gone from memory, not from the storage.
-    fn leave_run(&mut self) {
-        self.quiet_advice();
-        self.run = None;
-        self.scene = None;
-        self.paused = true;
-        self.pages.clear();
+        if !self.flow.is_fighting() {
+            self.controls.release();
+        }
+        for hero in self.flow.take_woken() {
+            self.ui.toast(&format!("New mummy unlocked: {}", hero.def().name));
+        }
+        let place = self.place();
         if let Some(speaker) = &mut self.speaker {
-            speaker.go(Place::Menu);
+            speaker.go(place);
+        }
+        self.refresh(news != News::Changed);
+        if let News::Closed(page) = news {
+            // The focus returns to the button that opened the page.
+            self.ui.point_at(Command::Open(page));
         }
     }
 
-    fn act(&mut self, action: Action) {
-        let Some(run) = &mut self.run else { return };
-        let before = std::mem::discriminant(&run.stage);
-        let level_ups = run.level_ups_left();
-        if let Err(refusal) = run.act(action) {
-            self.ui.toast(refusal.text());
-            self.sound(Sfx::UiRefuse);
-            return;
+    fn open_arena(&mut self) {
+        self.owed = 0.0;
+        self.slow = (1.0, 0.0);
+        self.controls.release();
+        let Some(run) = &self.flow.run else { return };
+        let Some(world) = &run.world else { return };
+        self.scene = Some(Scene::new(world));
+        self.ui.hud.announce(world, run.ammit_hunts());
+        self.sound(Sfx::HourStarts);
+    }
+
+    fn announce_stage(&mut self) {
+        if !self.protected {
+            self.protected = true;
+            Vault::protect(&self.window.navigator());
         }
-        let changed =
-            before != std::mem::discriminant(&run.stage) || level_ups != run.level_ups_left();
-        let sound = match action {
-            Action::Buy(_) | Action::Sell(_) | Action::SellRelic => Sfx::UiBuy,
-            Action::RerollLevelUp | Action::RerollWares => Sfx::UiReroll,
-            Action::Lock(_) => Sfx::UiLock,
-            Action::Upgrade(_) => Sfx::Upgrade,
-            _ => Sfx::UiPick,
+        let Some(run) = &self.flow.run else { return };
+        let sound = match &run.stage {
+            Stage::LevelUp { .. } => Sfx::LevelUp,
+            Stage::Chest(_) => Sfx::Chest,
+            Stage::Judgement(Verdict::Justified(_)) => Sfx::Justified,
+            Stage::Judgement(Verdict::Guilty) => Sfx::Guilty,
+            Stage::Over(true) if !run.is_practice() => Sfx::Dawn,
+            Stage::Hour | Stage::Market(_) | Stage::Over(_) => return,
         };
-        let playing = run.stage == Stage::Hour;
-        let trained = run.is_practice() && matches!(run.stage, Stage::Over(_));
         self.sound(sound);
-        if trained {
-            self.progress.finish_tutorial();
-            self.vault.keep_progress(&self.progress);
+    }
+
+    /// Where the music is.
+    fn place(&self) -> Place {
+        let Some(run) = &self.flow.run else { return Place::Menu };
+        match (&run.stage, &run.world) {
+            (Stage::Hour, Some(world)) if self.flow.is_fighting() => {
+                if world.is_boss_time() || run.ammit_hunts() { Place::Boss } else { Place::Combat }
+            }
+            (Stage::Hour, _) => Place::Menu,
+            (Stage::Over(_), _) if !run.is_practice() => Place::Silence,
+            _ => Place::Market,
         }
-        if changed {
-            self.step = 0;
-        } else if self.points().get(self.step).is_some_and(|now| matches!(now.wait, Wait::Press(_)))
-        {
-            // The player did what the ferryman asked for.
-            self.step += 1;
-        }
-        if playing {
-            self.enter_hour();
-            return;
-        }
-        if let Some(run) = &self.run {
-            self.vault.keep_run(run);
-        }
-        if changed {
-            self.announce_stage();
-        }
-        self.refresh(changed);
     }
 
     fn slide(&mut self, slider: Slider, value: f32) {
@@ -715,7 +483,7 @@ impl App {
             Switch::Shake => settings.shake = if settings.shake > 0.0 { 0.0 } else { 1.0 },
         }
         self.keep_settings();
-        if self.pages.last() == Some(&Page::Settings) {
+        if self.flow.page() == Some(Page::Settings) {
             self.refresh(false);
         } else if switch == Switch::Muted {
             let text = if self.settings.muted { "Sound off." } else { "Sound on." };
@@ -724,7 +492,7 @@ impl App {
     }
 
     fn keep_settings(&self) {
-        self.vault.keep_settings(&self.settings);
+        self.flow.vault.keep_settings(&self.settings);
         if let Some(speaker) = &self.speaker {
             speaker.tune(&self.settings);
         }
@@ -749,14 +517,7 @@ impl App {
         if let Ok(mut speaker) = Speaker::new() {
             speaker.tune(&self.settings);
             speaker.wake();
-            let place = match &self.run {
-                Some(run) if self.is_fighting() => run
-                    .world
-                    .as_ref()
-                    .map_or(Place::Menu, |world| place_of(world, run.ammit_hunts())),
-                _ => Place::Menu,
-            };
-            speaker.go(place);
+            speaker.go(self.place());
             self.speaker = Some(speaker);
         }
     }
@@ -772,9 +533,9 @@ impl App {
     }
 
     fn draw(&mut self, dt: f32) {
-        let (Some(run), Some(scene)) = (&self.run, &mut self.scene) else { return };
+        let (Some(run), Some(scene)) = (&self.flow.run, &mut self.scene) else { return };
         let Some(world) = &run.world else { return };
-        let frozen = self.paused || !self.pages.is_empty();
+        let frozen = !self.flow.is_fighting();
         // The glass above blurs the arena again after every new picture.
         if frozen && self.still {
             return;
@@ -794,62 +555,28 @@ impl App {
         self.ui.hud.update(Reading { run, world, stick, device });
     }
 
-    // Pages
-
-    /// What the ferryman says about the page of the run.
-    fn points(&self) -> &'static [Point] {
-        match &self.run {
-            Some(run) if !self.paused && self.pages.is_empty() => points(run),
-            _ => &[],
-        }
-    }
-
     /// Shows the page that fits the state. `fresh` moves the focus to its start.
     fn refresh(&mut self, fresh: bool) {
-        let fighting = self.is_fighting();
-        self.ui.hud.show(self.scene.is_some() && self.run_in_hour());
-        let scene = match (&self.scene, self.run_in_hour()) {
-            (Some(_), true) => "arena",
-            (Some(_), false) => "between",
-            (None, _) => "title",
-        };
-        self.ui.set_scene(scene);
-        let content = if fighting { None } else { self.content() };
-        let points = self.points();
-        self.ui.show(content, fresh, points, self.step);
-    }
-
-    fn run_in_hour(&self) -> bool {
-        self.run.as_ref().is_some_and(|run| run.stage == Stage::Hour && run.world.is_some())
-    }
-
-    fn content(&self) -> Option<Html> {
-        if let Some(page) = self.pages.last() {
-            return Some(match page {
-                Page::Welcome => ui::welcome(),
-                Page::Choose => ui::choose(self.choice, &self.progress, self.vault.run().as_ref()),
-                Page::Settings => {
-                    let on = self.document.fullscreen_element().is_some();
-                    let able = self.document.fullscreen_enabled();
-                    ui::settings(&self.settings, able.then_some(on))
-                }
-                Page::Collection(tab) => ui::collection(*tab, &self.progress),
-                Page::Help => ui::help(self.run.is_none()),
-                Page::Menu => ui::menu(self.run.as_ref()?),
-                Page::Quit => ui::quit(self.run.as_ref()?),
-            });
-        }
-        match &self.run {
-            Some(run) if self.paused && self.run_in_hour() => Some(ui::pause(run)),
-            Some(run) if !self.paused => ui::stage(run, &self.ending),
-            _ => {
-                let saved = self.vault.run();
-                Some(ui::title(saved.as_ref(), &self.progress, self.vault.works()))
-            }
-        }
+        self.ui.hud.show(self.flow.in_hour());
+        self.ui.set_scene(match &self.flow.run {
+            Some(_) if self.flow.in_hour() => "arena",
+            Some(_) => "between",
+            None => "title",
+        });
+        let on = self.document.fullscreen_element().is_some();
+        let full_screen = self.document.fullscreen_enabled().then_some(on);
+        let content = ui::content(&self.flow, &self.settings, full_screen);
+        let (points, step) = self.flow.points();
+        self.ui.show(content, fresh, points, step);
     }
 }
 
-fn place_of(world: &World, ammit: bool) -> Place {
-    if world.is_boss_time() || ammit { Place::Boss } else { Place::Combat }
+const fn sound_of(action: Action) -> Sfx {
+    match action {
+        Action::Buy(_) | Action::Sell(_) | Action::SellRelic => Sfx::UiBuy,
+        Action::RerollLevelUp | Action::RerollWares => Sfx::UiReroll,
+        Action::Lock(_) => Sfx::UiLock,
+        Action::Upgrade(_) => Sfx::Upgrade,
+        _ => Sfx::UiPick,
+    }
 }

@@ -4,22 +4,33 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use duat_core::run::{Run, Stage};
-use maud::html;
+use duat_core::run::{Action, Run, Stage};
+use maud::{Html, html};
 use web_sys::{Document, Element, HtmlElement, ScrollIntoViewOptions, ScrollLogicalPosition};
 
 use super::parts::{ferryman, order, skip};
 use super::{Command, element};
 
 /// What takes the player to the next point.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug)]
 pub enum Wait {
     /// The button in the bubble.
     Next,
-    /// Something on the page, named by its selector. Nothing else reacts.
-    Press(&'static str),
+    /// An action on the page. No other button reacts.
+    Press(fn(Action) -> bool),
     /// The end of the page. Everything reacts.
     Free,
+}
+
+impl Wait {
+    /// Whether a button of the page reacts while he waits.
+    pub fn allows(self, command: Command) -> bool {
+        match (self, command) {
+            (Self::Free, _) => true,
+            (Self::Press(wanted), Command::Act(action)) => wanted(action),
+            _ => false,
+        }
+    }
 }
 
 pub struct Point {
@@ -48,7 +59,7 @@ const LEVEL_UP: [Point; 4] = [
     Point {
         at: ".levelup > .cards",
         text: "Now take the card that you like best.",
-        wait: Wait::Press(".levelup > .cards"),
+        wait: Wait::Press(|action| matches!(action, Action::TakeLevelUp(_))),
     },
 ];
 
@@ -61,7 +72,7 @@ const SHOP: [Point; 8] = [
     Point {
         at: ".wares .cards > li:first-child",
         text: "You can hold four weapons, and all of them attack at once. Buy this bow.",
-        wait: Wait::Press(".wares .cards > li:first-child .buy"),
+        wait: Wait::Press(|action| action == Action::Buy(0)),
     },
     Point {
         at: ".bench li:first-child .upgrade",
@@ -105,6 +116,22 @@ pub fn points(run: &Run) -> &'static [Point] {
     }
 }
 
+/// What he says, and the buttons below it.
+pub fn bubble(points: &[Point], step: usize) -> Html {
+    let Some(point) = points.get(step) else { return Html::default() };
+    html! {
+        (ferryman())
+        p { (point.text) }
+        nav {
+            (skip())
+            span { (step + 1) " / " (points.len()) }
+            @if matches!(point.wait, Wait::Next) {
+                button.plain type="button" data-first="" data-do=(order(Command::Next)) { "Next" }
+            }
+        }
+    }
+}
+
 /// Space between the ring and its target, the bubble and the edge of the page.
 const RIM: f64 = 6.0;
 const GAP: f64 = 18.0;
@@ -116,21 +143,21 @@ pub struct Coach {
     ring: HtmlElement,
     bubble: HtmlElement,
     point: Option<&'static Point>,
-    /// Selector of the part of the page that reacts, or none for all of it.
-    limit: Rc<Cell<Option<&'static str>>>,
+    /// What he waits for. The page looks here before it follows a button.
+    wait: Rc<Cell<Wait>>,
     /// Places of the ring and the bubble. The style changes only with them.
     placed: [i32; 6],
 }
 
 impl Coach {
-    pub fn new(document: &Document, limit: Rc<Cell<Option<&'static str>>>) -> Result<Self, String> {
+    pub fn new(document: &Document, wait: Rc<Cell<Wait>>) -> Result<Self, String> {
         Ok(Self {
             root: element(document, "coach")?,
             ring: element(document, "coach-ring")?,
             bubble: element(document, "coach-bubble")?,
             document: document.clone(),
             point: None,
-            limit,
+            wait,
             placed: [0; 6],
         })
     }
@@ -138,31 +165,13 @@ impl Coach {
     pub fn show(&mut self, points: &'static [Point], step: usize) {
         self.point = points.get(step);
         self.root.set_hidden(self.point.is_none());
-        let Some(point) = self.point else {
-            self.limit.set(None);
+        self.wait.set(self.point.map_or(Wait::Free, |point| point.wait));
+        if self.point.is_none() {
             return;
-        };
-        self.limit.set(match point.wait {
-            Wait::Next => Some("#coach"),
-            Wait::Press(selector) => Some(selector),
-            Wait::Free => None,
-        });
-        let free = point.wait == Wait::Free;
+        }
+        let free = matches!(self.wait.get(), Wait::Free);
         let _ = self.root.class_list().toggle_with_force("free", free);
-        let bubble = html! {
-            (ferryman())
-            p { (point.text) }
-            nav {
-                (skip())
-                span { (step + 1) " / " (points.len()) }
-                @if point.wait == Wait::Next {
-                    button.plain type="button" data-first="" data-do=(order(Command::Next)) {
-                        "Next"
-                    }
-                }
-            }
-        };
-        self.bubble.set_inner_html(&bubble.into_string());
+        self.bubble.set_inner_html(&bubble(points, step).into_string());
         if let Some(target) = self.target() {
             let view = ScrollIntoViewOptions::new();
             view.set_block(ScrollLogicalPosition::Center);

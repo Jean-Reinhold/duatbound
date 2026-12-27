@@ -7,6 +7,7 @@ mod app;
 mod atlas;
 mod audio;
 mod awake;
+mod flow;
 mod gl;
 mod input;
 mod render;
