@@ -15,6 +15,10 @@ What changed for the player. The newest version is at the top.
   bonuses of a level-up fit on one screen.
 - There is a menu between two hours. From there and from the pause you can go to the main menu
   and continue the run later.
+- You cannot sell your last weapon any more. Without one, the next boss could not fall.
+- A run that saw the dawn stays won in the records, also if the mummy falls in a later hour.
+- The Book of Gates gives one level-up for every hour. A reload gave it once more.
+- "Play again" starts the mummy that just played. It started the one that you looked at last.
 
 ## 0.1.0 (2026-12-23)
 
