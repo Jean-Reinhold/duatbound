@@ -55,6 +55,10 @@ crowd is not a plan.
 **Every word is plain.** A stat is called Health and not *Ankh*. Cards show the value
 before and after. The Egyptian names belong to people, places and things.
 
+**A page has one golden button.** It is the one that goes on. The menus are sheets of glass
+over the painted night, and every other colour means something: the rarity of an item, a gain
+or a loss.
+
 **Strong things cost something.** Relics with Sin are better than their price. The
 player pays later, or not, depending on the scales.
 
