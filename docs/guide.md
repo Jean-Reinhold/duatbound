@@ -8,16 +8,24 @@ there are twelve hours until dawn. Survive them.
 
 ## Controls
 
-| | Keyboard | Gamepad | Touch |
-| --- | --- | --- | --- |
-| Walk | `W` `A` `S` `D` or arrow keys | Left stick | Drag a thumb anywhere |
-| Dash | `Space` or `Shift` | `A` | Round button |
-| Pause | `P` or `Esc` | `Start` | Pause button |
-| Menus | Arrow keys, `Enter`, `1` to `4` for cards | Stick or pad, `A`, `B` | Tap |
-| Mute | `M` | | In the settings |
-| Full screen | `F` | | In the settings |
+| | Keyboard | PS5 controller | Xbox controller | Touch |
+| --- | --- | --- | --- | --- |
+| Walk | `W` `A` `S` `D` or arrow keys | Left stick | Left stick | Drag a thumb anywhere |
+| Dash | `Space` or `Shift` | Cross, `R1` or `R2` | `A`, `RB` or `RT` | Round button |
+| Pause | `P` or `Esc` | Options | Menu | Pause button |
+| Menus | Arrow keys, `Enter`, `1` to `4` for cards | Left stick, Cross, Circle | Left stick, `A`, `B` | Tap |
+| Scroll | Arrow keys | Right stick | Right stick | Swipe |
+| Mute | `M` | | | In the settings |
+| Full screen | `F` | | | In the settings |
 
 You can also walk with the mouse: hold the button and point where to go.
+
+On a touch screen, one thumb walks and the other one dashes. A tap with a second finger
+anywhere in the arena is a dash too.
+
+Connect a controller by cable or Bluetooth and press any of its buttons. This also works on
+a phone. The directional buttons do the same as the left stick. If the controller loses its
+connection during an hour, the game pauses.
 
 Your weapons attack on their own. You decide where to stand.
 
