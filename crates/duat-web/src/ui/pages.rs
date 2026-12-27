@@ -311,6 +311,48 @@ pub fn welcome() -> Html {
     }
 }
 
+/// What the buttons do, for every way to play.
+fn controls() -> Html {
+    html! {
+        table.controls.glass {
+            thead {
+                tr {
+                    th scope="col" { "Controls" }
+                    th scope="col" { "Keyboard" }
+                    th scope="col" { "PS5 controller" small { "or another one" } }
+                    th scope="col" { "Touch" }
+                }
+            }
+            tbody {
+                tr {
+                    th scope="row" { "Walk" }
+                    td { kbd { "W" } kbd { "A" } kbd { "S" } kbd { "D" } }
+                    td { "Left stick" }
+                    td { "Drag a thumb anywhere" }
+                }
+                tr {
+                    th scope="row" { "Dash" }
+                    td { kbd { "Space" } }
+                    td { "Cross or R2" small { "A or RT" } }
+                    td { "Round button, or tap with a second finger" }
+                }
+                tr {
+                    th scope="row" { "Pause" }
+                    td { kbd { "Esc" } }
+                    td { "Options" small { "Menu" } }
+                    td { "Pause button" }
+                }
+                tr {
+                    th scope="row" { "Menus" }
+                    td { "Arrow keys, " kbd { "Enter" } }
+                    td { "Left stick, Cross, Circle" small { "Left stick, A, B" } }
+                    td { "Tap" }
+                }
+            }
+        }
+    }
+}
+
 /// `tutorial` adds a button for it. A tutorial would end a run that is open.
 pub fn help(tutorial: bool) -> Html {
     let card = |art: Html, title: &str, text: &str| {
@@ -322,18 +364,19 @@ pub fn help(tutorial: bool) -> Html {
             header {
                 (back(Command::Back))
                 h1 { "How to play" }
-                @if tutorial { (button("Play the tutorial", Command::Tutorial)) }
+                @if tutorial { (button("Tutorial", Command::Tutorial)) }
             }
-            ul {
+            (controls())
+            ul.glass {
                 (card(
                     hero_art(HeroId::Ankhu, true),
                     "Walk",
-                    "W A S D, arrow keys, gamepad, or drag a thumb. Your weapons attack on their own.",
+                    "You only decide where to stand. Your weapons attack on their own.",
                 ))
                 (card(
                     html! { span.big { (icon("step")) } },
                     "Dash",
-                    "Space, or the round button. You turn to sand, and nothing can hurt you for a moment.",
+                    "You turn to sand, and nothing can hurt you for a moment. It comes back after three seconds.",
                 ))
                 (card(
                     picture("art/loot/scrap.svg"),
