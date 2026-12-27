@@ -127,7 +127,8 @@ Everything is in the local storage of the browser:
 | `duatbound.choice` | Last mummy, weapon and difficulty | At the start of a run |
 
 Saves from other versions still load. Unknown relics or mummies are left out, and
-missing fields start empty. If the progress cannot be read at all, the game keeps a
+missing fields start empty. A run knows the units of its amounts, and an older one is
+converted when it loads. If the progress cannot be read at all, the game keeps a
 copy in `duatbound.unreadable` before it starts a new one. After the first hour, the
 game asks the browser not to clear the storage when the disk gets full.
 
