@@ -93,6 +93,16 @@ The simulation runs at 60 steps per second. The renderer blends between the last
 steps, so motion is smooth on a display with 120 Hz. When a device is too slow, the
 canvas gets fewer pixels until the frame rate recovers.
 
+## The way through the game
+
+[`flow.rs`](../crates/duat-web/src/flow.rs) knows which pages are open, which run is played and
+what the browser keeps. A command goes in and news come out: another page, the next stage, a new
+arena. [`app.rs`](../crates/duat-web/src/app.rs) turns the news into picture and sound.
+
+Nothing in `flow.rs` needs a browser. A test takes every path that a player can take, and it
+presses the buttons that the pages really have. The paths come from a
+[model in TLA+](model/README.md), which also checks what must hold on all of them.
+
 ## Pages
 
 The menus are HTML, not pixels, so that text stays sharp and screen readers work.
@@ -146,3 +156,5 @@ flowchart LR
 
 Only `main` is published. All links in the build are relative, so it also works from
 any folder of any web server.
+
+[`model.yml`](../.github/workflows/model.yml) checks the model of the paths when it changes.
