@@ -135,8 +135,10 @@ fn reading(stat: Stat, stats: &Stats) -> String {
     let value = stats[stat];
     match stat {
         Stat::Health => plain(stats.max_health()),
-        Stat::Regeneration | Stat::Armor => plain(value),
-        Stat::Dodge | Stat::Critical | Stat::LifeSteal => format!("{}%", plain(value)),
+        Stat::Regeneration => format!("{}{}", plain(stats.regeneration_rate()), stat.unit()),
+        Stat::LifeSteal => format!("{}{}", plain(value.max(0.0)), stat.unit()),
+        Stat::Armor => plain(value),
+        Stat::Dodge | Stat::Critical => format!("{}%", plain(value)),
         _ if value == 0.0 => "0%".into(),
         _ => format!("{}%", signed(value)),
     }
@@ -161,7 +163,8 @@ pub fn before_and_after(stat: Stat, amount: f32, stats: &Stats) -> Html {
     after[stat] += amount;
     // Cards are narrow, and one unit is enough for both numbers.
     let before = reading(stat, stats);
-    html! { (before.trim_end_matches('%')) " \u{2192} " (reading(stat, &after)) }
+    let before = before.strip_suffix(stat.unit()).unwrap_or(&before);
+    html! { (before) " \u{2192} " (reading(stat, &after)) }
 }
 
 pub fn sin_line(sin: i32) -> Html {
@@ -234,6 +237,7 @@ pub fn weapon_lines(held: Held, stats: &Stats) -> Html {
     let wait = def.cooldown[rank] / stats.attack_speed_factor();
     let critical = (def.crit + stats[Stat::Critical]).clamp(0.0, 100.0);
     let range = def.range * stats.range_factor();
+    let stolen = def.life_steal + stats[Stat::LifeSteal];
     let count = match def.pattern {
         Pattern::Volley { count, gamble: true, .. } => format!("1 to {} \u{d7} ", count[rank]),
         Pattern::Volley { count, .. }
@@ -252,6 +256,9 @@ pub fn weapon_lines(held: Held, stats: &Stats) -> Html {
             div { dt { "Attacks" } dd { "every " (format!("{wait:.2}")) " s" } }
             div { dt { "Critical" } dd { (plain(critical)) "%" } }
             div { dt { "Range" } dd { (plain(range.round())) } }
+            @if stolen > 0.0 {
+                div { dt { "Heals" } dd { (plain(stolen)) (Stat::LifeSteal.unit()) } }
+            }
             @match def.pattern {
                 Pattern::Chain { jumps } => div { dt { "Jumps" } dd { (jumps[rank]) " more enemies" } },
                 Pattern::Volley { pierce, .. } if (1..50).contains(&pierce[rank]) => {
@@ -304,14 +311,13 @@ const GROUPS: [(&str, &[Stat]); 3] = [
 
 /// What the current value means, in a few words.
 fn meaning(stat: Stat, stats: &Stats) -> String {
-    let value = plain(stats[stat]);
     match stat {
         Stat::Armor if stats[stat] == 0.0 => "makes hits hurt less".into(),
         Stat::Dodge if stats[stat] == 0.0 => "chance that a hit misses you".into(),
-        Stat::LifeSteal if stats[stat] == 0.0 => "chance to heal when you hit".into(),
+        Stat::LifeSteal => "heals you with every hit".into(),
         Stat::Health => "damage you can take".into(),
-        Stat::Regeneration if stats[stat] <= 0.0 => "no healing over time".into(),
-        Stat::Regeneration => format!("heals {value} every 30 seconds"),
+        Stat::Regeneration if stats.regeneration_rate() <= 0.0 => "no healing over time".into(),
+        Stat::Regeneration => "heals you every second".into(),
         Stat::Armor => {
             let change = (stats.damage_taken() - 1.0) * 100.0;
             if change > 0.5 {
@@ -323,7 +329,6 @@ fn meaning(stat: Stat, stats: &Stats) -> String {
         Stat::Dodge => {
             format!("{}% of hits miss you", plain((stats.dodge_chance() * 100.0).round()))
         }
-        Stat::LifeSteal => format!("{}% of your hits heal 1", plain(stats[stat].max(0.0))),
         Stat::Strength => "damage of Strength weapons".into(),
         Stat::Magic => "damage of Magic weapons".into(),
         Stat::AttackSpeed => "how often you attack".into(),
@@ -346,7 +351,9 @@ pub fn stat_panel(run: &Run) -> Html {
                     ul {
                         @for &stat in group {
                             @let value = stats[stat];
-                            @let neutral = stat != Stat::Health && value == 0.0;
+                            // Every mummy has some health and heals a little.
+                            @let basic = matches!(stat, Stat::Health | Stat::Regeneration);
+                            @let neutral = !basic && value == 0.0;
                             li .neutral[neutral] .loss[value < 0.0] {
                                 (icon(stat_key(stat)))
                                 span { (stat.name()) small { (meaning(stat, &stats)) } }
