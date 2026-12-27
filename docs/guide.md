@@ -43,6 +43,9 @@ and does not count as a run.
 
 You start every hour with full health.
 
+The button with three lines opens the menu between two hours. `Esc`, Options and Circle do
+the same. Your run is saved there, so you can leave and continue later.
+
 ![The shop](media/shop.webp)
 
 ## Staying alive
