@@ -197,10 +197,11 @@ impl Progress {
             return;
         }
         if run.closed {
-            // The mummy went on after the dawn. Its run is still on top of the list.
+            // The mummy went on after the dawn. Its run is still on top of the list,
+            // and it stays won, however it ends.
             let last = self.past.first_mut().filter(|past| past.won && past.hero == run.hero);
             if let Some(last) = last {
-                *last = Past::of(run);
+                *last = Past { won: true, ..Past::of(run) };
             }
             return;
         }
