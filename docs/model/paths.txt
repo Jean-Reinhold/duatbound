@@ -1,0 +1,1432 @@
+# The paths through the game, written by scripts/model.sh. README.md explains them.
+Open Choose: welcome | - | 0 over, 0 won
+ Tutorial: arena | - | 0 over, 0 won
+  Pause: pause | - | 0 over, 0 won
+   Resume: arena | - | 0 over, 0 won
+   Leave: title | - | 0 over, 0 won
+   Open Help: help | - | 0 over, 0 won
+    Back: pause | - | 0 over, 0 won
+    Escape: pause | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Open Settings: settings | - | 0 over, 0 won
+    Back: pause | - | 0 over, 0 won
+    Set: settings | - | 0 over, 0 won
+    Escape: pause | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Escape: arena | - | 0 over, 0 won
+   Reload: title | - | 0 over, 0 won
+  SkipTutorial: choose | - | 0 over, 0 won
+  Escape: pause | - | 0 over, 0 won
+  Boss falls 1 0: levelup | - | 0 over, 0 won
+   SkipTutorial: choose | - | 0 over, 0 won
+   Next: levelup | - | 0 over, 0 won
+    SkipTutorial: choose | - | 0 over, 0 won
+    Next: levelup | - | 0 over, 0 won
+     SkipTutorial: choose | - | 0 over, 0 won
+     Next: levelup | - | 0 over, 0 won
+      SkipTutorial: choose | - | 0 over, 0 won
+      TakeLevelUp: shop | - | 0 over, 0 won
+       SkipTutorial: choose | - | 0 over, 0 won
+       Next: shop | - | 0 over, 0 won
+        SkipTutorial: choose | - | 0 over, 0 won
+        Buy: shop | - | 0 over, 0 won
+         SkipTutorial: choose | - | 0 over, 0 won
+         Next: shop | - | 0 over, 0 won
+          SkipTutorial: choose | - | 0 over, 0 won
+          Next: shop | - | 0 over, 0 won
+           SkipTutorial: choose | - | 0 over, 0 won
+           Next: shop | - | 0 over, 0 won
+            SkipTutorial: choose | - | 0 over, 0 won
+            Next: shop | - | 0 over, 0 won
+             SkipTutorial: choose | - | 0 over, 0 won
+             Next: shop | - | 0 over, 0 won
+              SkipTutorial: choose | - | 0 over, 0 won
+              Depart: ready | - | 0 over, 0 won
+               Tutorial: arena | - | 0 over, 0 won
+               Leave: title | - | 0 over, 0 won
+               Open Choose: choose | - | 0 over, 0 won
+               Escape: ready | - | 0 over, 0 won
+               Reload: title | - | 0 over, 0 won
+              Open Menu: menu | - | 0 over, 0 won
+              Trade: shop | - | 0 over, 0 won
+              Buy: shop | - | 0 over, 0 won
+              Sell: shop | - | 0 over, 0 won
+               SkipTutorial: choose | - | 0 over, 0 won
+               Depart: ready | - | 0 over, 0 won
+               Open Menu: menu | - | 0 over, 0 won
+               Trade: shop | - | 0 over, 0 won
+               Buy: shop | - | 0 over, 0 won
+               Escape: menu | - | 0 over, 0 won
+               Reload: title | - | 0 over, 0 won
+              Escape: menu | - | 0 over, 0 won
+              Reload: title | - | 0 over, 0 won
+             Escape: menu | - | 0 over, 0 won
+             Reload: title | - | 0 over, 0 won
+            Escape: menu | - | 0 over, 0 won
+            Reload: title | - | 0 over, 0 won
+           Escape: menu | - | 0 over, 0 won
+           Reload: title | - | 0 over, 0 won
+          Escape: menu | - | 0 over, 0 won
+          Reload: title | - | 0 over, 0 won
+         Escape: menu | - | 0 over, 0 won
+         Reload: title | - | 0 over, 0 won
+        Escape: menu | - | 0 over, 0 won
+        Reload: title | - | 0 over, 0 won
+       Escape: menu | - | 0 over, 0 won
+        Back: shop | - | 0 over, 0 won
+        Leave: title | - | 0 over, 0 won
+        Open Help: help | - | 0 over, 0 won
+         Back: menu | - | 0 over, 0 won
+         Escape: menu | - | 0 over, 0 won
+         Reload: title | - | 0 over, 0 won
+        Open Settings: settings | - | 0 over, 0 won
+         Back: menu | - | 0 over, 0 won
+         Set: settings | - | 0 over, 0 won
+         Escape: menu | - | 0 over, 0 won
+         Reload: title | - | 0 over, 0 won
+        Escape: shop | - | 0 over, 0 won
+        Reload: title | - | 0 over, 0 won
+       Reload: title | - | 0 over, 0 won
+      Escape: menu | - | 0 over, 0 won
+      Reload: title | - | 0 over, 0 won
+     Escape: menu | - | 0 over, 0 won
+     Reload: title | - | 0 over, 0 won
+    Escape: menu | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Escape: menu | - | 0 over, 0 won
+    Back: levelup | - | 0 over, 0 won
+    Leave: title | - | 0 over, 0 won
+    Open Help: help | - | 0 over, 0 won
+     Back: menu | - | 0 over, 0 won
+     Escape: menu | - | 0 over, 0 won
+     Reload: title | - | 0 over, 0 won
+    Open Settings: settings | - | 0 over, 0 won
+     Back: menu | - | 0 over, 0 won
+     Set: settings | - | 0 over, 0 won
+     Escape: menu | - | 0 over, 0 won
+     Reload: title | - | 0 over, 0 won
+    Escape: levelup | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Reload: title | - | 0 over, 0 won
+  Reload: title | - | 0 over, 0 won
+ Back: title | - | 0 over, 0 won
+ SkipTutorial: choose | - | 0 over, 0 won
+  Back: title | - | 0 over, 0 won
+   Open Choose: choose | - | 0 over, 0 won
+   Open Progress: progress | - | 0 over, 0 won
+    Back: title | - | 0 over, 0 won
+    Open Progress: progress | - | 0 over, 0 won
+    Escape: title | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Open Help: help | - | 0 over, 0 won
+    Tutorial: arena | - | 0 over, 0 won
+    Back: title | - | 0 over, 0 won
+    Escape: title | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Open Settings: settings | - | 0 over, 0 won
+    Back: title | - | 0 over, 0 won
+    Set: settings | - | 0 over, 0 won
+    Escape: title | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Escape: title | - | 0 over, 0 won
+   Reload: title | - | 0 over, 0 won
+  Choose first: choose | - | 0 over, 0 won
+  Choose second: choose | - | 0 over, 0 won
+   Back: title | - | 0 over, 0 won
+    Open Choose: choose | - | 0 over, 0 won
+    Open Progress: progress | - | 0 over, 0 won
+    Open Help: help | - | 0 over, 0 won
+    Open Settings: settings | - | 0 over, 0 won
+    Escape: title | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Choose first: choose | - | 0 over, 0 won
+   Choose second: choose | - | 0 over, 0 won
+   Choose asleep: choose | - | 0 over, 0 won
+   Set: choose | - | 0 over, 0 won
+   Start: arena 1/1 second | hour 1/1 second | 0 over, 0 won
+   Escape: title | - | 0 over, 0 won
+   Reload: title | - | 0 over, 0 won
+  Choose asleep: choose | - | 0 over, 0 won
+   Back: title | - | 0 over, 0 won
+    Open Choose: choose | - | 0 over, 0 won
+    Open Progress: progress | - | 0 over, 0 won
+    Open Help: help | - | 0 over, 0 won
+    Open Settings: settings | - | 0 over, 0 won
+    Escape: title | - | 0 over, 0 won
+    Reload: title | - | 0 over, 0 won
+   Choose first: choose | - | 0 over, 0 won
+   Choose second: choose | - | 0 over, 0 won
+   Choose asleep: choose | - | 0 over, 0 won
+   Escape: title | - | 0 over, 0 won
+   Reload: title | - | 0 over, 0 won
+  Set: choose | - | 0 over, 0 won
+  Start: arena 1/1 | hour 1/1 | 0 over, 0 won
+   Pause: pause 1/1 | hour 1/1 | 0 over, 0 won
+    Resume: arena 1/1 | hour 1/1 | 0 over, 0 won
+    Open Help: help 1/1 | hour 1/1 | 0 over, 0 won
+     Back: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Open Settings: settings 1/1 | hour 1/1 | 0 over, 0 won
+     Back: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Set: settings 1/1 | hour 1/1 | 0 over, 0 won
+     Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Open Quit: quit 1/1 | hour 1/1 | 0 over, 0 won
+     Back: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Leave: title | hour 1/1 | 0 over, 0 won
+     Quit: title | - | 1 over, 0 won
+     Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Escape: arena 1/1 | hour 1/1 | 0 over, 0 won
+    Reload: title | hour 1/1 | 0 over, 0 won
+   Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+   Boss falls 0 0: shop 1/1 | shop 1/1 | 0 over, 0 won
+    Depart: arena 2/1 | hour 2/1 | 0 over, 0 won
+     Pause: pause 2/1 | hour 2/1 | 0 over, 0 won
+     Escape: pause 2/1 | hour 2/1 | 0 over, 0 won
+     Boss falls 0 0: shop 2/1 | shop 2/1 | 0 over, 0 won
+      Depart: arena 3/1 | hour 3/1 | 0 over, 0 won
+       Pause: pause 3/1 | hour 3/1 | 0 over, 0 won
+        Resume: arena 3/1 | hour 3/1 | 0 over, 0 won
+        Open Help: help 3/1 | hour 3/1 | 0 over, 0 won
+        Open Settings: settings 3/1 | hour 3/1 | 0 over, 0 won
+        Open Quit: quit 3/1 | hour 3/1 | 0 over, 0 won
+        Escape: arena 3/1 | hour 3/1 | 0 over, 0 won
+        Reload: title | hour 3/1 | 0 over, 0 won
+       Escape: pause 3/1 | hour 3/1 | 0 over, 0 won
+       Boss falls 0 0: passed 3/1 | passed 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | passed 3/1 | 0 over, 0 won
+         Back: passed 3/1 | passed 3/1 | 0 over, 0 won
+         Leave: title | passed 3/1 | 0 over, 0 won
+         Open Help: help 3/1 | passed 3/1 | 0 over, 0 won
+          Back: menu 3/1 | passed 3/1 | 0 over, 0 won
+          Escape: menu 3/1 | passed 3/1 | 0 over, 0 won
+          Reload: title | passed 3/1 | 0 over, 0 won
+         Open Settings: settings 3/1 | passed 3/1 | 0 over, 0 won
+          Back: menu 3/1 | passed 3/1 | 0 over, 0 won
+          Set: settings 3/1 | passed 3/1 | 0 over, 0 won
+          Escape: menu 3/1 | passed 3/1 | 0 over, 0 won
+          Reload: title | passed 3/1 | 0 over, 0 won
+         Escape: passed 3/1 | passed 3/1 | 0 over, 0 won
+         Reload: title | passed 3/1 | 0 over, 0 won
+        TakeBoon: shop 3/1 | shop 3/1 | 0 over, 0 won
+         Depart: arena 4/1 | hour 4/1 | 0 over, 0 won
+          Pause: pause 4/1 | hour 4/1 | 0 over, 0 won
+          Escape: pause 4/1 | hour 4/1 | 0 over, 0 won
+          Boss falls 0 0: shop 4/1 | shop 4/1 | 0 over, 0 won
+           Depart: arena 5/1 | hour 5/1 | 0 over, 0 won
+            Pause: pause 5/1 | hour 5/1 | 0 over, 0 won
+            Escape: pause 5/1 | hour 5/1 | 0 over, 0 won
+            Boss falls 0 0: shop 5/1 | shop 5/1 | 0 over, 0 won
+             Depart: arena 6/1 | hour 6/1 | 0 over, 0 won
+              Pause: pause 6/1 | hour 6/1 | 0 over, 0 won
+              Escape: pause 6/1 | hour 6/1 | 0 over, 0 won
+              Boss falls 0 0: passed 6/1 | passed 6/1 | 0 over, 0 won
+               Open Menu: menu 6/1 | passed 6/1 | 0 over, 0 won
+               TakeBoon: shop 6/1 | shop 6/1 | 0 over, 0 won
+                Depart: arena 7/1 | hour 7/1 | 0 over, 0 won
+                 Pause: pause 7/1 | hour 7/1 | 0 over, 0 won
+                 Escape: pause 7/1 | hour 7/1 | 0 over, 0 won
+                 Boss falls 0 0: shop 7/1 | shop 7/1 | 0 over, 0 won
+                  Depart: arena 8/1 | hour 8/1 | 0 over, 0 won
+                   Pause: pause 8/1 | hour 8/1 | 0 over, 0 won
+                   Escape: pause 8/1 | hour 8/1 | 0 over, 0 won
+                   Boss falls 0 0: shop 8/1 | shop 8/1 | 0 over, 0 won
+                    Depart: arena 9/1 | hour 9/1 | 0 over, 0 won
+                     Pause: pause 9/1 | hour 9/1 | 0 over, 0 won
+                     Escape: pause 9/1 | hour 9/1 | 0 over, 0 won
+                     Boss falls 0 0: passed 9/1 | passed 9/1 | 0 over, 0 won
+                      Open Menu: menu 9/1 | passed 9/1 | 0 over, 0 won
+                      TakeBoon: shop 9/1 | shop 9/1 | 0 over, 0 won
+                       Depart: arena 10/1 | hour 10/1 | 0 over, 0 won
+                        Pause: pause 10/1 | hour 10/1 | 0 over, 0 won
+                        Escape: pause 10/1 | hour 10/1 | 0 over, 0 won
+                        Boss falls 0 0: shop 10/1 | shop 10/1 | 0 over, 0 won
+                         Depart: arena 11/1 | hour 11/1 | 0 over, 0 won
+                          Pause: pause 11/1 | hour 11/1 | 0 over, 0 won
+                          Escape: pause 11/1 | hour 11/1 | 0 over, 0 won
+                          Boss falls 0 0: shop 11/1 | shop 11/1 | 0 over, 0 won
+                           Depart: arena 12/1 | hour 12/1 | 0 over, 0 won
+                            Pause: pause 12/1 | hour 12/1 | 0 over, 0 won
+                             Resume: arena 12/1 | hour 12/1 | 0 over, 0 won
+                             Open Help: help 12/1 | hour 12/1 | 0 over, 0 won
+                             Open Settings: settings 12/1 | hour 12/1 | 0 over, 0 won
+                             Open Quit: quit 12/1 | hour 12/1 | 0 over, 0 won
+                             Escape: arena 12/1 | hour 12/1 | 0 over, 0 won
+                             Reload: title | hour 12/1 | 0 over, 0 won
+                            Escape: pause 12/1 | hour 12/1 | 0 over, 0 won
+                            Boss falls 0 0: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: shop 12/1 | shop 12/1 | 1 over, 1 won
+                              Depart: arena 13/1 | hour 13/1 | 1 over, 1 won
+                               Pause: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                Resume: arena 13/1 | hour 13/1 | 1 over, 1 won
+                                Open Help: help 13/1 | hour 13/1 | 1 over, 1 won
+                                 Back: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Escape: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Reload: title | hour 13/1 | 1 over, 1 won
+                                Open Settings: settings 13/1 | hour 13/1 | 1 over, 1 won
+                                 Back: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Set: settings 13/1 | hour 13/1 | 1 over, 1 won
+                                 Escape: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Reload: title | hour 13/1 | 1 over, 1 won
+                                Open Quit: quit 13/1 | hour 13/1 | 1 over, 1 won
+                                 Back: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Leave: title | hour 13/1 | 1 over, 1 won
+                                 Quit: title | - | 1 over, 1 won
+                                 Escape: pause 13/1 | hour 13/1 | 1 over, 1 won
+                                 Reload: title | hour 13/1 | 1 over, 1 won
+                                Escape: arena 13/1 | hour 13/1 | 1 over, 1 won
+                                Reload: title | hour 13/1 | 1 over, 1 won
+                               Escape: pause 13/1 | hour 13/1 | 1 over, 1 won
+                               Boss falls 0 0: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                Depart: arena 14/1 | hour 14/1 | 1 over, 1 won
+                                 Pause: pause 14/1 | hour 14/1 | 1 over, 1 won
+                                 Escape: pause 14/1 | hour 14/1 | 1 over, 1 won
+                                 Boss falls 0 0: shop 14/1 | shop 14/1 | 1 over, 1 won
+                                  Depart: arena 15/1 | hour 15/1 | 1 over, 1 won
+                                  Open Menu: menu 14/1 | shop 14/1 | 1 over, 1 won
+                                  Trade: shop 14/1 | shop 14/1 | 1 over, 1 won
+                                  Buy: shop 14/2 | shop 14/2 | 1 over, 1 won
+                                  Buy the book: shop 14/1 | shop 14/1 | 1 over, 1 won
+                                  Escape: menu 14/1 | shop 14/1 | 1 over, 1 won
+                                  Reload: title | shop 14/1 | 1 over, 1 won
+                                 Boss falls 1 0: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Boss falls 2 0: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Boss falls 0 1: chest 14/1 | chest 14/1 | 1 over, 1 won
+                                 Boss falls 1 1: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Boss falls 2 1: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Boss falls 0 2: chest 14/1 | chest 14/1 | 1 over, 1 won
+                                 Boss falls 1 2: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Boss falls 2 2: levelup 14/1 | levelup 14/1 | 1 over, 1 won
+                                 Mummy falls: fallen 14/1 | - | 1 over, 1 won
+                                 Reload: title | hour 14/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | shop 13/1 | 1 over, 1 won
+                                Trade: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                Buy: shop 13/2 | shop 13/2 | 1 over, 1 won
+                                 Depart: arena 14/2 | hour 14/2 | 1 over, 1 won
+                                 Open Menu: menu 13/2 | shop 13/2 | 1 over, 1 won
+                                 Trade: shop 13/2 | shop 13/2 | 1 over, 1 won
+                                 Buy: shop 13/3 | shop 13/3 | 1 over, 1 won
+                                 Sell: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                 Buy the book: shop 13/2 | shop 13/2 | 1 over, 1 won
+                                 Escape: menu 13/2 | shop 13/2 | 1 over, 1 won
+                                 Reload: title | shop 13/2 | 1 over, 1 won
+                                Buy the book: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                 Depart: arena 14/1+1 | hour 14/1+1 | 1 over, 1 won
+                                 Open Menu: menu 13/1 | shop 13/1 | 1 over, 1 won
+                                 Trade: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                 Buy: shop 13/2 | shop 13/2 | 1 over, 1 won
+                                 Escape: menu 13/1 | shop 13/1 | 1 over, 1 won
+                                 Reload: title | shop 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | shop 13/1 | 1 over, 1 won
+                                Reload: title | shop 13/1 | 1 over, 1 won
+                               Boss falls 1 0: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Boss falls 2 0: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Boss falls 0 1: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | chest 13/1 | 1 over, 1 won
+                                TakeRelic: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                SellRelic: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | chest 13/1 | 1 over, 1 won
+                                Reload: title | chest 13/1 | 1 over, 1 won
+                               Boss falls 1 1: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Boss falls 2 1: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Boss falls 0 2: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | chest 13/1 | 1 over, 1 won
+                                TakeRelic: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                SellRelic: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | chest 13/1 | 1 over, 1 won
+                                Reload: title | chest 13/1 | 1 over, 1 won
+                               Boss falls 1 2: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Boss falls 2 2: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Open Menu: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                TakeLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                RerollLevelUp: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Escape: menu 13/1 | levelup 13/1 | 1 over, 1 won
+                                Reload: title | levelup 13/1 | 1 over, 1 won
+                               Mummy falls: fallen 13/1 | - | 1 over, 1 won
+                                Leave: title | - | 1 over, 1 won
+                                Open Choose: choose | - | 1 over, 1 won
+                                Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                                Escape: fallen 13/1 | - | 1 over, 1 won
+                                Reload: title | - | 1 over, 1 won
+                               Reload: title | hour 13/1 | 1 over, 1 won
+                                Continue: arena 13/1 | hour 13/1 | 1 over, 1 won
+                                Open Choose: choose | hour 13/1 | 1 over, 1 won
+                                Open Progress: progress | hour 13/1 | 1 over, 1 won
+                                Open Help: help | hour 13/1 | 1 over, 1 won
+                                Open Settings: settings | hour 13/1 | 1 over, 1 won
+                                Escape: title | hour 13/1 | 1 over, 1 won
+                                Reload: title | hour 13/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | shop 12/1 | 1 over, 1 won
+                               Back: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Leave: title | shop 12/1 | 1 over, 1 won
+                               Open Help: help 12/1 | shop 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | shop 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | shop 12/1 | 1 over, 1 won
+                                Reload: title | shop 12/1 | 1 over, 1 won
+                               Open Settings: settings 12/1 | shop 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | shop 12/1 | 1 over, 1 won
+                                Set: settings 12/1 | shop 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | shop 12/1 | 1 over, 1 won
+                                Reload: title | shop 12/1 | 1 over, 1 won
+                               Escape: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Reload: title | shop 12/1 | 1 over, 1 won
+                              Trade: shop 12/1 | shop 12/1 | 1 over, 1 won
+                              Buy: shop 12/2 | shop 12/2 | 1 over, 1 won
+                               Depart: arena 13/2 | hour 13/2 | 1 over, 1 won
+                                Pause: pause 13/2 | hour 13/2 | 1 over, 1 won
+                                Escape: pause 13/2 | hour 13/2 | 1 over, 1 won
+                                Boss falls 0 0: shop 13/2 | shop 13/2 | 1 over, 1 won
+                                Boss falls 1 0: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Boss falls 2 0: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Boss falls 0 1: chest 13/2 | chest 13/2 | 1 over, 1 won
+                                Boss falls 1 1: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Boss falls 2 1: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Boss falls 0 2: chest 13/2 | chest 13/2 | 1 over, 1 won
+                                Boss falls 1 2: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Boss falls 2 2: levelup 13/2 | levelup 13/2 | 1 over, 1 won
+                                Mummy falls: fallen 13/2 | - | 1 over, 1 won
+                                Reload: title | hour 13/2 | 1 over, 1 won
+                               Open Menu: menu 12/2 | shop 12/2 | 1 over, 1 won
+                               Trade: shop 12/2 | shop 12/2 | 1 over, 1 won
+                               Buy: shop 12/3 | shop 12/3 | 1 over, 1 won
+                               Sell: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Buy the book: shop 12/2 | shop 12/2 | 1 over, 1 won
+                               Escape: menu 12/2 | shop 12/2 | 1 over, 1 won
+                               Reload: title | shop 12/2 | 1 over, 1 won
+                              Buy the book: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Depart: arena 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                Pause: pause 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Resume: arena 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Open Help: help 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Open Settings: settings 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Open Quit: quit 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Escape: arena 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Reload: title | hour 13/1+1 | 1 over, 1 won
+                                Escape: pause 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                Boss falls 0 0: shop 13/1 | shop 13/1 | 1 over, 1 won
+                                Boss falls 1 0: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Boss falls 2 0: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Boss falls 0 1: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                Boss falls 1 1: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Boss falls 2 1: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Boss falls 0 2: chest 13/1 | chest 13/1 | 1 over, 1 won
+                                Boss falls 1 2: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Boss falls 2 2: levelup 13/1 | levelup 13/1 | 1 over, 1 won
+                                Mummy falls: fallen 13/1 | - | 1 over, 1 won
+                                Reload: title | hour 13/1+1 | 1 over, 1 won
+                                 Continue: arena 13/1+1 | hour 13/1+1 | 1 over, 1 won
+                                 Open Choose: choose | hour 13/1+1 | 1 over, 1 won
+                                 Open Progress: progress | hour 13/1+1 | 1 over, 1 won
+                                 Open Help: help | hour 13/1+1 | 1 over, 1 won
+                                 Open Settings: settings | hour 13/1+1 | 1 over, 1 won
+                                 Escape: title | hour 13/1+1 | 1 over, 1 won
+                                 Reload: title | hour 13/1+1 | 1 over, 1 won
+                               Open Menu: menu 12/1 | shop 12/1 | 1 over, 1 won
+                               Trade: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Buy: shop 12/2 | shop 12/2 | 1 over, 1 won
+                               Escape: menu 12/1 | shop 12/1 | 1 over, 1 won
+                               Reload: title | shop 12/1 | 1 over, 1 won
+                                Continue: shop 12/1 | shop 12/1 | 1 over, 1 won
+                                Open Choose: choose | shop 12/1 | 1 over, 1 won
+                                Open Progress: progress | shop 12/1 | 1 over, 1 won
+                                Open Help: help | shop 12/1 | 1 over, 1 won
+                                Open Settings: settings | shop 12/1 | 1 over, 1 won
+                                Escape: title | shop 12/1 | 1 over, 1 won
+                                Reload: title | shop 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | shop 12/1 | 1 over, 1 won
+                              Reload: title | shop 12/1 | 1 over, 1 won
+                               Continue: shop 12/1 | shop 12/1 | 1 over, 1 won
+                               Open Choose: choose | shop 12/1 | 1 over, 1 won
+                                Back: title | shop 12/1 | 1 over, 1 won
+                                Choose first: choose | shop 12/1 | 1 over, 1 won
+                                Choose second: choose | shop 12/1 | 1 over, 1 won
+                                 Back: title | shop 12/1 | 1 over, 1 won
+                                  Continue: shop 12/1 | shop 12/1 | 1 over, 1 won
+                                  Open Choose: choose | shop 12/1 | 1 over, 1 won
+                                  Open Progress: progress | shop 12/1 | 1 over, 1 won
+                                  Open Help: help | shop 12/1 | 1 over, 1 won
+                                  Open Settings: settings | shop 12/1 | 1 over, 1 won
+                                  Escape: title | shop 12/1 | 1 over, 1 won
+                                  Reload: title | shop 12/1 | 1 over, 1 won
+                                 Choose first: choose | shop 12/1 | 1 over, 1 won
+                                 Choose second: choose | shop 12/1 | 1 over, 1 won
+                                 Choose asleep: choose | shop 12/1 | 1 over, 1 won
+                                 Set: choose | shop 12/1 | 1 over, 1 won
+                                 Start: arena 1/1 second | hour 1/1 second | 1 over, 1 won
+                                 Escape: title | shop 12/1 | 1 over, 1 won
+                                 Reload: title | shop 12/1 | 1 over, 1 won
+                                Choose asleep: choose | shop 12/1 | 1 over, 1 won
+                                 Back: title | shop 12/1 | 1 over, 1 won
+                                  Continue: shop 12/1 | shop 12/1 | 1 over, 1 won
+                                  Open Choose: choose | shop 12/1 | 1 over, 1 won
+                                  Open Progress: progress | shop 12/1 | 1 over, 1 won
+                                  Open Help: help | shop 12/1 | 1 over, 1 won
+                                  Open Settings: settings | shop 12/1 | 1 over, 1 won
+                                  Escape: title | shop 12/1 | 1 over, 1 won
+                                  Reload: title | shop 12/1 | 1 over, 1 won
+                                 Choose first: choose | shop 12/1 | 1 over, 1 won
+                                 Choose second: choose | shop 12/1 | 1 over, 1 won
+                                 Choose asleep: choose | shop 12/1 | 1 over, 1 won
+                                 Escape: title | shop 12/1 | 1 over, 1 won
+                                 Reload: title | shop 12/1 | 1 over, 1 won
+                                Set: choose | shop 12/1 | 1 over, 1 won
+                                Start: arena 1/1 | hour 1/1 | 1 over, 1 won
+                                Escape: title | shop 12/1 | 1 over, 1 won
+                                Reload: title | shop 12/1 | 1 over, 1 won
+                               Open Progress: progress | shop 12/1 | 1 over, 1 won
+                               Open Help: help | shop 12/1 | 1 over, 1 won
+                               Open Settings: settings | shop 12/1 | 1 over, 1 won
+                               Escape: title | shop 12/1 | 1 over, 1 won
+                               Reload: title | shop 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 1 0: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                               Back: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                               Leave: title | levelup 12/1 | 1 over, 1 won
+                               Open Help: help 12/1 | levelup 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                                Reload: title | levelup 12/1 | 1 over, 1 won
+                               Open Settings: settings 12/1 | levelup 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                                Set: settings 12/1 | levelup 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                                Reload: title | levelup 12/1 | 1 over, 1 won
+                               Escape: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                               Reload: title | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: shop 12/1 | shop 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                               Continue: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                               Open Choose: choose | levelup 12/1 | 1 over, 1 won
+                               Open Progress: progress | levelup 12/1 | 1 over, 1 won
+                               Open Help: help | levelup 12/1 | 1 over, 1 won
+                               Open Settings: settings | levelup 12/1 | 1 over, 1 won
+                               Escape: title | levelup 12/1 | 1 over, 1 won
+                               Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 2 0: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 0 1: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | chest 12/1 | 1 over, 1 won
+                               Back: chest 12/1 | chest 12/1 | 1 over, 1 won
+                               Leave: title | chest 12/1 | 1 over, 1 won
+                               Open Help: help 12/1 | chest 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | chest 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | chest 12/1 | 1 over, 1 won
+                                Reload: title | chest 12/1 | 1 over, 1 won
+                               Open Settings: settings 12/1 | chest 12/1 | 1 over, 1 won
+                                Back: menu 12/1 | chest 12/1 | 1 over, 1 won
+                                Set: settings 12/1 | chest 12/1 | 1 over, 1 won
+                                Escape: menu 12/1 | chest 12/1 | 1 over, 1 won
+                                Reload: title | chest 12/1 | 1 over, 1 won
+                               Escape: chest 12/1 | chest 12/1 | 1 over, 1 won
+                               Reload: title | chest 12/1 | 1 over, 1 won
+                              TakeRelic: shop 12/1 | shop 12/1 | 1 over, 1 won
+                              SellRelic: shop 12/1 | shop 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | chest 12/1 | 1 over, 1 won
+                              Reload: title | chest 12/1 | 1 over, 1 won
+                               Continue: chest 12/1 | chest 12/1 | 1 over, 1 won
+                               Open Choose: choose | chest 12/1 | 1 over, 1 won
+                               Open Progress: progress | chest 12/1 | 1 over, 1 won
+                               Open Help: help | chest 12/1 | 1 over, 1 won
+                               Open Settings: settings | chest 12/1 | 1 over, 1 won
+                               Escape: title | chest 12/1 | 1 over, 1 won
+                               Reload: title | chest 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 1 1: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 2 1: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 0 2: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | chest 12/1 | 1 over, 1 won
+                              TakeRelic: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              SellRelic: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | chest 12/1 | 1 over, 1 won
+                              Reload: title | chest 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 1 2: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: chest 12/1 | chest 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Boss falls 2 2: dawn 12/1 | - | 1 over, 1 won
+                             Leave: title | - | 1 over, 1 won
+                             Open Choose: choose | - | 1 over, 1 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 1 won
+                             SailOn: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Open Menu: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              TakeLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              RerollLevelUp: levelup 12/1 | levelup 12/1 | 1 over, 1 won
+                              Escape: menu 12/1 | levelup 12/1 | 1 over, 1 won
+                              Reload: title | levelup 12/1 | 1 over, 1 won
+                             Escape: dawn 12/1 | - | 1 over, 1 won
+                             Reload: title | - | 1 over, 1 won
+                            Mummy falls: fallen 12/1 | - | 1 over, 0 won
+                             Leave: title | - | 1 over, 0 won
+                             Open Choose: choose | - | 1 over, 0 won
+                             Again: arena 1/1 | hour 1/1 | 1 over, 0 won
+                             Escape: fallen 12/1 | - | 1 over, 0 won
+                             Reload: title | - | 1 over, 0 won
+                            Reload: title | hour 12/1 | 0 over, 0 won
+                           Open Menu: menu 11/1 | shop 11/1 | 0 over, 0 won
+                           Trade: shop 11/1 | shop 11/1 | 0 over, 0 won
+                           Buy: shop 11/2 | shop 11/2 | 0 over, 0 won
+                           Buy the book: shop 11/1 | shop 11/1 | 0 over, 0 won
+                           Escape: menu 11/1 | shop 11/1 | 0 over, 0 won
+                           Reload: title | shop 11/1 | 0 over, 0 won
+                          Boss falls 1 0: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Boss falls 2 0: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Boss falls 0 1: chest 11/1 | chest 11/1 | 0 over, 0 won
+                          Boss falls 1 1: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Boss falls 2 1: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Boss falls 0 2: chest 11/1 | chest 11/1 | 0 over, 0 won
+                          Boss falls 1 2: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Boss falls 2 2: levelup 11/1 | levelup 11/1 | 0 over, 0 won
+                          Mummy falls: fallen 11/1 | - | 1 over, 0 won
+                          Reload: title | hour 11/1 | 0 over, 0 won
+                         Open Menu: menu 10/1 | shop 10/1 | 0 over, 0 won
+                         Trade: shop 10/1 | shop 10/1 | 0 over, 0 won
+                         Buy: shop 10/2 | shop 10/2 | 0 over, 0 won
+                         Buy the book: shop 10/1 | shop 10/1 | 0 over, 0 won
+                         Escape: menu 10/1 | shop 10/1 | 0 over, 0 won
+                         Reload: title | shop 10/1 | 0 over, 0 won
+                        Boss falls 1 0: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Boss falls 2 0: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Boss falls 0 1: chest 10/1 | chest 10/1 | 0 over, 0 won
+                        Boss falls 1 1: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Boss falls 2 1: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Boss falls 0 2: chest 10/1 | chest 10/1 | 0 over, 0 won
+                        Boss falls 1 2: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Boss falls 2 2: levelup 10/1 | levelup 10/1 | 0 over, 0 won
+                        Mummy falls: fallen 10/1 | - | 1 over, 0 won
+                        Reload: title | hour 10/1 | 0 over, 0 won
+                       Open Menu: menu 9/1 | shop 9/1 | 0 over, 0 won
+                       Trade: shop 9/1 | shop 9/1 | 0 over, 0 won
+                       Buy: shop 9/2 | shop 9/2 | 0 over, 0 won
+                       Buy the book: shop 9/1 | shop 9/1 | 0 over, 0 won
+                       Escape: menu 9/1 | shop 9/1 | 0 over, 0 won
+                       Reload: title | shop 9/1 | 0 over, 0 won
+                      Escape: menu 9/1 | passed 9/1 | 0 over, 0 won
+                      Reload: title | passed 9/1 | 0 over, 0 won
+                     Boss falls 1 0: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 0: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 0 1: chest 9/1 | chest 9/1 | 0 over, 0 won
+                     Boss falls 1 1: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 1: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 0 2: chest 9/1 | chest 9/1 | 0 over, 0 won
+                     Boss falls 1 2: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 2: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 0 0 heavy: guilty 9/1 | guilty 9/1 | 0 over, 0 won
+                     Boss falls 1 0 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 0 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 0 1 heavy: chest 9/1 | chest 9/1 | 0 over, 0 won
+                     Boss falls 1 1 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 1 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 0 2 heavy: chest 9/1 | chest 9/1 | 0 over, 0 won
+                     Boss falls 1 2 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Boss falls 2 2 heavy: levelup 9/1 | levelup 9/1 | 0 over, 0 won
+                     Mummy falls: fallen 9/1 | - | 1 over, 0 won
+                     Reload: title | hour 9/1 | 0 over, 0 won
+                    Open Menu: menu 8/1 | shop 8/1 | 0 over, 0 won
+                    Trade: shop 8/1 | shop 8/1 | 0 over, 0 won
+                    Buy: shop 8/2 | shop 8/2 | 0 over, 0 won
+                    Buy the book: shop 8/1 | shop 8/1 | 0 over, 0 won
+                    Escape: menu 8/1 | shop 8/1 | 0 over, 0 won
+                    Reload: title | shop 8/1 | 0 over, 0 won
+                   Boss falls 1 0: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Boss falls 2 0: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Boss falls 0 1: chest 8/1 | chest 8/1 | 0 over, 0 won
+                   Boss falls 1 1: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Boss falls 2 1: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Boss falls 0 2: chest 8/1 | chest 8/1 | 0 over, 0 won
+                   Boss falls 1 2: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Boss falls 2 2: levelup 8/1 | levelup 8/1 | 0 over, 0 won
+                   Mummy falls: fallen 8/1 | - | 1 over, 0 won
+                   Reload: title | hour 8/1 | 0 over, 0 won
+                  Open Menu: menu 7/1 | shop 7/1 | 0 over, 0 won
+                  Trade: shop 7/1 | shop 7/1 | 0 over, 0 won
+                  Buy: shop 7/2 | shop 7/2 | 0 over, 0 won
+                  Buy the book: shop 7/1 | shop 7/1 | 0 over, 0 won
+                  Escape: menu 7/1 | shop 7/1 | 0 over, 0 won
+                  Reload: title | shop 7/1 | 0 over, 0 won
+                 Boss falls 1 0: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Boss falls 2 0: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Boss falls 0 1: chest 7/1 | chest 7/1 | 0 over, 0 won
+                 Boss falls 1 1: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Boss falls 2 1: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Boss falls 0 2: chest 7/1 | chest 7/1 | 0 over, 0 won
+                 Boss falls 1 2: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Boss falls 2 2: levelup 7/1 | levelup 7/1 | 0 over, 0 won
+                 Mummy falls: fallen 7/1 | - | 1 over, 0 won
+                 Reload: title | hour 7/1 | 0 over, 0 won
+                Open Menu: menu 6/1 | shop 6/1 | 0 over, 0 won
+                Trade: shop 6/1 | shop 6/1 | 0 over, 0 won
+                Buy: shop 6/2 | shop 6/2 | 0 over, 0 won
+                Buy the book: shop 6/1 | shop 6/1 | 0 over, 0 won
+                Escape: menu 6/1 | shop 6/1 | 0 over, 0 won
+                Reload: title | shop 6/1 | 0 over, 0 won
+               Escape: menu 6/1 | passed 6/1 | 0 over, 0 won
+               Reload: title | passed 6/1 | 0 over, 0 won
+              Boss falls 1 0: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 0: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 0 1: chest 6/1 | chest 6/1 | 0 over, 0 won
+              Boss falls 1 1: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 1: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 0 2: chest 6/1 | chest 6/1 | 0 over, 0 won
+              Boss falls 1 2: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 2: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 0 0 heavy: guilty 6/1 | guilty 6/1 | 0 over, 0 won
+              Boss falls 1 0 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 0 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 0 1 heavy: chest 6/1 | chest 6/1 | 0 over, 0 won
+              Boss falls 1 1 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 1 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 0 2 heavy: chest 6/1 | chest 6/1 | 0 over, 0 won
+              Boss falls 1 2 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Boss falls 2 2 heavy: levelup 6/1 | levelup 6/1 | 0 over, 0 won
+              Mummy falls: fallen 6/1 | - | 1 over, 0 won
+              Reload: title | hour 6/1 | 0 over, 0 won
+             Open Menu: menu 5/1 | shop 5/1 | 0 over, 0 won
+             Trade: shop 5/1 | shop 5/1 | 0 over, 0 won
+             Buy: shop 5/2 | shop 5/2 | 0 over, 0 won
+             Buy the book: shop 5/1 | shop 5/1 | 0 over, 0 won
+             Escape: menu 5/1 | shop 5/1 | 0 over, 0 won
+             Reload: title | shop 5/1 | 0 over, 0 won
+            Boss falls 1 0: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Boss falls 2 0: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Boss falls 0 1: chest 5/1 | chest 5/1 | 0 over, 0 won
+            Boss falls 1 1: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Boss falls 2 1: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Boss falls 0 2: chest 5/1 | chest 5/1 | 0 over, 0 won
+            Boss falls 1 2: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Boss falls 2 2: levelup 5/1 | levelup 5/1 | 0 over, 0 won
+            Mummy falls: fallen 5/1 | - | 1 over, 0 won
+            Reload: title | hour 5/1 | 0 over, 0 won
+           Open Menu: menu 4/1 | shop 4/1 | 0 over, 0 won
+           Trade: shop 4/1 | shop 4/1 | 0 over, 0 won
+           Buy: shop 4/2 | shop 4/2 | 0 over, 0 won
+           Buy the book: shop 4/1 | shop 4/1 | 0 over, 0 won
+           Escape: menu 4/1 | shop 4/1 | 0 over, 0 won
+           Reload: title | shop 4/1 | 0 over, 0 won
+          Boss falls 1 0: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Boss falls 2 0: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Boss falls 0 1: chest 4/1 | chest 4/1 | 0 over, 0 won
+          Boss falls 1 1: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Boss falls 2 1: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Boss falls 0 2: chest 4/1 | chest 4/1 | 0 over, 0 won
+          Boss falls 1 2: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Boss falls 2 2: levelup 4/1 | levelup 4/1 | 0 over, 0 won
+          Mummy falls: fallen 4/1 | - | 1 over, 0 won
+          Reload: title | hour 4/1 | 0 over, 0 won
+         Open Menu: menu 3/1 | shop 3/1 | 0 over, 0 won
+         Trade: shop 3/1 | shop 3/1 | 0 over, 0 won
+         Buy: shop 3/2 | shop 3/2 | 0 over, 0 won
+          Depart: arena 4/2 | hour 4/2 | 0 over, 0 won
+          Open Menu: menu 3/2 | shop 3/2 | 0 over, 0 won
+          Trade: shop 3/2 | shop 3/2 | 0 over, 0 won
+          Buy: shop 3/3 | shop 3/3 | 0 over, 0 won
+          Sell: shop 3/1 | shop 3/1 | 0 over, 0 won
+          Buy the book: shop 3/2 | shop 3/2 | 0 over, 0 won
+          Escape: menu 3/2 | shop 3/2 | 0 over, 0 won
+          Reload: title | shop 3/2 | 0 over, 0 won
+         Buy the book: shop 3/1 | shop 3/1 | 0 over, 0 won
+          Depart: arena 4/1+1 | hour 4/1+1 | 0 over, 0 won
+          Open Menu: menu 3/1 | shop 3/1 | 0 over, 0 won
+          Trade: shop 3/1 | shop 3/1 | 0 over, 0 won
+          Buy: shop 3/2 | shop 3/2 | 0 over, 0 won
+          Escape: menu 3/1 | shop 3/1 | 0 over, 0 won
+          Reload: title | shop 3/1 | 0 over, 0 won
+         Escape: menu 3/1 | shop 3/1 | 0 over, 0 won
+         Reload: title | shop 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | passed 3/1 | 0 over, 0 won
+        Reload: title | passed 3/1 | 0 over, 0 won
+         Continue: passed 3/1 | passed 3/1 | 0 over, 0 won
+         Open Choose: choose | passed 3/1 | 0 over, 0 won
+         Open Progress: progress | passed 3/1 | 0 over, 0 won
+         Open Help: help | passed 3/1 | 0 over, 0 won
+         Open Settings: settings | passed 3/1 | 0 over, 0 won
+         Escape: title | passed 3/1 | 0 over, 0 won
+         Reload: title | passed 3/1 | 0 over, 0 won
+       Boss falls 1 0: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: passed 3/1 | passed 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 0: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 0 1: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | chest 3/1 | 0 over, 0 won
+        TakeRelic: passed 3/1 | passed 3/1 | 0 over, 0 won
+        SellRelic: passed 3/1 | passed 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | chest 3/1 | 0 over, 0 won
+        Reload: title | chest 3/1 | 0 over, 0 won
+       Boss falls 1 1: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: chest 3/1 | chest 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 1: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 0 2: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | chest 3/1 | 0 over, 0 won
+        TakeRelic: chest 3/1 | chest 3/1 | 0 over, 0 won
+        SellRelic: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | chest 3/1 | 0 over, 0 won
+        Reload: title | chest 3/1 | 0 over, 0 won
+       Boss falls 1 2: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: chest 3/1 | chest 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 2: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 0 0 heavy: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | guilty 3/1 | 0 over, 0 won
+         Back: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+         Leave: title | guilty 3/1 | 0 over, 0 won
+         Open Help: help 3/1 | guilty 3/1 | 0 over, 0 won
+          Back: menu 3/1 | guilty 3/1 | 0 over, 0 won
+          Escape: menu 3/1 | guilty 3/1 | 0 over, 0 won
+          Reload: title | guilty 3/1 | 0 over, 0 won
+         Open Settings: settings 3/1 | guilty 3/1 | 0 over, 0 won
+          Back: menu 3/1 | guilty 3/1 | 0 over, 0 won
+          Set: settings 3/1 | guilty 3/1 | 0 over, 0 won
+          Escape: menu 3/1 | guilty 3/1 | 0 over, 0 won
+          Reload: title | guilty 3/1 | 0 over, 0 won
+         Escape: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+         Reload: title | guilty 3/1 | 0 over, 0 won
+        AcceptVerdict: shop 3/1 | shop 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | guilty 3/1 | 0 over, 0 won
+        Reload: title | guilty 3/1 | 0 over, 0 won
+         Continue: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+         Open Choose: choose | guilty 3/1 | 0 over, 0 won
+         Open Progress: progress | guilty 3/1 | 0 over, 0 won
+         Open Help: help | guilty 3/1 | 0 over, 0 won
+         Open Settings: settings | guilty 3/1 | 0 over, 0 won
+         Escape: title | guilty 3/1 | 0 over, 0 won
+         Reload: title | guilty 3/1 | 0 over, 0 won
+       Boss falls 1 0 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 0 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 0 1 heavy: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | chest 3/1 | 0 over, 0 won
+        TakeRelic: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+        SellRelic: guilty 3/1 | guilty 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | chest 3/1 | 0 over, 0 won
+        Reload: title | chest 3/1 | 0 over, 0 won
+       Boss falls 1 1 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: chest 3/1 | chest 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 1 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 0 2 heavy: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | chest 3/1 | 0 over, 0 won
+        TakeRelic: chest 3/1 | chest 3/1 | 0 over, 0 won
+        SellRelic: chest 3/1 | chest 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | chest 3/1 | 0 over, 0 won
+        Reload: title | chest 3/1 | 0 over, 0 won
+       Boss falls 1 2 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: chest 3/1 | chest 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Boss falls 2 2 heavy: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Open Menu: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        TakeLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        RerollLevelUp: levelup 3/1 | levelup 3/1 | 0 over, 0 won
+        Escape: menu 3/1 | levelup 3/1 | 0 over, 0 won
+        Reload: title | levelup 3/1 | 0 over, 0 won
+       Mummy falls: fallen 3/1 | - | 1 over, 0 won
+        Leave: title | - | 1 over, 0 won
+        Open Choose: choose | - | 1 over, 0 won
+        Again: arena 1/1 | hour 1/1 | 1 over, 0 won
+        Escape: fallen 3/1 | - | 1 over, 0 won
+        Reload: title | - | 1 over, 0 won
+       Reload: title | hour 3/1 | 0 over, 0 won
+      Open Menu: menu 2/1 | shop 2/1 | 0 over, 0 won
+      Trade: shop 2/1 | shop 2/1 | 0 over, 0 won
+      Buy: shop 2/2 | shop 2/2 | 0 over, 0 won
+      Buy the book: shop 2/1 | shop 2/1 | 0 over, 0 won
+      Escape: menu 2/1 | shop 2/1 | 0 over, 0 won
+      Reload: title | shop 2/1 | 0 over, 0 won
+     Boss falls 1 0: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Boss falls 2 0: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Boss falls 0 1: chest 2/1 | chest 2/1 | 0 over, 0 won
+     Boss falls 1 1: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Boss falls 2 1: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Boss falls 0 2: chest 2/1 | chest 2/1 | 0 over, 0 won
+     Boss falls 1 2: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Boss falls 2 2: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+     Mummy falls: fallen 2/1 | - | 1 over, 0 won
+     Reload: title | hour 2/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | shop 1/1 | 0 over, 0 won
+     Back: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Leave: title | shop 1/1 | 0 over, 0 won
+     Open Help: help 1/1 | shop 1/1 | 0 over, 0 won
+      Back: menu 1/1 | shop 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+      Reload: title | shop 1/1 | 0 over, 0 won
+     Open Settings: settings 1/1 | shop 1/1 | 0 over, 0 won
+      Back: menu 1/1 | shop 1/1 | 0 over, 0 won
+      Set: settings 1/1 | shop 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+      Reload: title | shop 1/1 | 0 over, 0 won
+     Escape: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Reload: title | shop 1/1 | 0 over, 0 won
+    Trade: shop 1/1 | shop 1/1 | 0 over, 0 won
+    Buy: shop 1/2 | shop 1/2 | 0 over, 0 won
+     Depart: arena 2/2 | hour 2/2 | 0 over, 0 won
+      Pause: pause 2/2 | hour 2/2 | 0 over, 0 won
+      Escape: pause 2/2 | hour 2/2 | 0 over, 0 won
+      Boss falls 0 0: shop 2/2 | shop 2/2 | 0 over, 0 won
+      Boss falls 1 0: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Boss falls 2 0: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Boss falls 0 1: chest 2/2 | chest 2/2 | 0 over, 0 won
+      Boss falls 1 1: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Boss falls 2 1: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Boss falls 0 2: chest 2/2 | chest 2/2 | 0 over, 0 won
+      Boss falls 1 2: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Boss falls 2 2: levelup 2/2 | levelup 2/2 | 0 over, 0 won
+      Mummy falls: fallen 2/2 | - | 1 over, 0 won
+      Reload: title | hour 2/2 | 0 over, 0 won
+     Open Menu: menu 1/2 | shop 1/2 | 0 over, 0 won
+     Trade: shop 1/2 | shop 1/2 | 0 over, 0 won
+     Buy: shop 1/3 | shop 1/3 | 0 over, 0 won
+     Sell: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Buy the book: shop 1/2 | shop 1/2 | 0 over, 0 won
+      Depart: arena 2/2+1 | hour 2/2+1 | 0 over, 0 won
+      Open Menu: menu 1/2 | shop 1/2 | 0 over, 0 won
+      Trade: shop 1/2 | shop 1/2 | 0 over, 0 won
+      Buy: shop 1/3 | shop 1/3 | 0 over, 0 won
+      Sell: shop 1/1 | shop 1/1 | 0 over, 0 won
+      Escape: menu 1/2 | shop 1/2 | 0 over, 0 won
+      Reload: title | shop 1/2 | 0 over, 0 won
+     Escape: menu 1/2 | shop 1/2 | 0 over, 0 won
+     Reload: title | shop 1/2 | 0 over, 0 won
+    Buy the book: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Depart: arena 2/1+1 | hour 2/1+1 | 0 over, 0 won
+      Pause: pause 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Resume: arena 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Open Help: help 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Open Settings: settings 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Open Quit: quit 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Escape: arena 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Reload: title | hour 2/1+1 | 0 over, 0 won
+      Escape: pause 2/1+1 | hour 2/1+1 | 0 over, 0 won
+      Boss falls 0 0: shop 2/1 | shop 2/1 | 0 over, 0 won
+      Boss falls 1 0: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Boss falls 2 0: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Boss falls 0 1: chest 2/1 | chest 2/1 | 0 over, 0 won
+      Boss falls 1 1: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Boss falls 2 1: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Boss falls 0 2: chest 2/1 | chest 2/1 | 0 over, 0 won
+      Boss falls 1 2: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Boss falls 2 2: levelup 2/1 | levelup 2/1 | 0 over, 0 won
+      Mummy falls: fallen 2/1 | - | 1 over, 0 won
+      Reload: title | hour 2/1+1 | 0 over, 0 won
+       Continue: arena 2/1+1 | hour 2/1+1 | 0 over, 0 won
+       Open Choose: choose | hour 2/1+1 | 0 over, 0 won
+       Open Progress: progress | hour 2/1+1 | 0 over, 0 won
+       Open Help: help | hour 2/1+1 | 0 over, 0 won
+       Open Settings: settings | hour 2/1+1 | 0 over, 0 won
+       Escape: title | hour 2/1+1 | 0 over, 0 won
+       Reload: title | hour 2/1+1 | 0 over, 0 won
+     Open Menu: menu 1/1 | shop 1/1 | 0 over, 0 won
+     Trade: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Buy: shop 1/2 | shop 1/2 | 0 over, 0 won
+     Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+     Reload: title | shop 1/1 | 0 over, 0 won
+      Continue: shop 1/1 | shop 1/1 | 0 over, 0 won
+      Open Choose: choose | shop 1/1 | 0 over, 0 won
+      Open Progress: progress | shop 1/1 | 0 over, 0 won
+      Open Help: help | shop 1/1 | 0 over, 0 won
+      Open Settings: settings | shop 1/1 | 0 over, 0 won
+      Escape: title | shop 1/1 | 0 over, 0 won
+      Reload: title | shop 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+    Reload: title | shop 1/1 | 0 over, 0 won
+     Continue: shop 1/1 | shop 1/1 | 0 over, 0 won
+     Open Choose: choose | shop 1/1 | 0 over, 0 won
+     Open Progress: progress | shop 1/1 | 0 over, 0 won
+     Open Help: help | shop 1/1 | 0 over, 0 won
+     Open Settings: settings | shop 1/1 | 0 over, 0 won
+     Escape: title | shop 1/1 | 0 over, 0 won
+     Reload: title | shop 1/1 | 0 over, 0 won
+   Boss falls 1 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+     Back: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+     Leave: title | levelup 1/1 | 0 over, 0 won
+     Open Help: help 1/1 | levelup 1/1 | 0 over, 0 won
+      Back: menu 1/1 | levelup 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+      Reload: title | levelup 1/1 | 0 over, 0 won
+     Open Settings: settings 1/1 | levelup 1/1 | 0 over, 0 won
+      Back: menu 1/1 | levelup 1/1 | 0 over, 0 won
+      Set: settings 1/1 | levelup 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+      Reload: title | levelup 1/1 | 0 over, 0 won
+     Escape: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+     Reload: title | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: shop 1/1 | shop 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+     Continue: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+     Open Choose: choose | levelup 1/1 | 0 over, 0 won
+     Open Progress: progress | levelup 1/1 | 0 over, 0 won
+     Open Help: help | levelup 1/1 | 0 over, 0 won
+     Open Settings: settings | levelup 1/1 | 0 over, 0 won
+     Escape: title | levelup 1/1 | 0 over, 0 won
+     Reload: title | levelup 1/1 | 0 over, 0 won
+   Boss falls 2 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+   Boss falls 0 1: chest 1/1 | chest 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | chest 1/1 | 0 over, 0 won
+     Back: chest 1/1 | chest 1/1 | 0 over, 0 won
+     Leave: title | chest 1/1 | 0 over, 0 won
+     Open Help: help 1/1 | chest 1/1 | 0 over, 0 won
+      Back: menu 1/1 | chest 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+      Reload: title | chest 1/1 | 0 over, 0 won
+     Open Settings: settings 1/1 | chest 1/1 | 0 over, 0 won
+      Back: menu 1/1 | chest 1/1 | 0 over, 0 won
+      Set: settings 1/1 | chest 1/1 | 0 over, 0 won
+      Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+      Reload: title | chest 1/1 | 0 over, 0 won
+     Escape: chest 1/1 | chest 1/1 | 0 over, 0 won
+     Reload: title | chest 1/1 | 0 over, 0 won
+    TakeRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+    SellRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+    Reload: title | chest 1/1 | 0 over, 0 won
+     Continue: chest 1/1 | chest 1/1 | 0 over, 0 won
+     Open Choose: choose | chest 1/1 | 0 over, 0 won
+     Open Progress: progress | chest 1/1 | 0 over, 0 won
+     Open Help: help | chest 1/1 | 0 over, 0 won
+     Open Settings: settings | chest 1/1 | 0 over, 0 won
+     Escape: title | chest 1/1 | 0 over, 0 won
+     Reload: title | chest 1/1 | 0 over, 0 won
+   Boss falls 1 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: chest 1/1 | chest 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+   Boss falls 2 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+   Boss falls 0 2: chest 1/1 | chest 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | chest 1/1 | 0 over, 0 won
+    TakeRelic: chest 1/1 | chest 1/1 | 0 over, 0 won
+    SellRelic: chest 1/1 | chest 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+    Reload: title | chest 1/1 | 0 over, 0 won
+   Boss falls 1 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: chest 1/1 | chest 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+   Boss falls 2 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    TakeLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+    Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+    Reload: title | levelup 1/1 | 0 over, 0 won
+   Mummy falls: fallen 1/1 | - | 1 over, 0 won
+    Leave: title | - | 1 over, 0 won
+    Open Choose: choose | - | 1 over, 0 won
+    Again: arena 1/1 | hour 1/1 | 1 over, 0 won
+    Escape: fallen 1/1 | - | 1 over, 0 won
+    Reload: title | - | 1 over, 0 won
+   Reload: title | hour 1/1 | 0 over, 0 won
+    Continue: arena 1/1 | hour 1/1 | 0 over, 0 won
+    Open Choose: choose | hour 1/1 | 0 over, 0 won
+     Back: title | hour 1/1 | 0 over, 0 won
+     Choose first: choose | hour 1/1 | 0 over, 0 won
+     Choose second: choose | hour 1/1 | 0 over, 0 won
+      Back: title | hour 1/1 | 0 over, 0 won
+       Continue: arena 1/1 | hour 1/1 | 0 over, 0 won
+        Pause: pause 1/1 | hour 1/1 | 0 over, 0 won
+         Resume: arena 1/1 | hour 1/1 | 0 over, 0 won
+         Open Help: help 1/1 | hour 1/1 | 0 over, 0 won
+         Open Settings: settings 1/1 | hour 1/1 | 0 over, 0 won
+         Open Quit: quit 1/1 | hour 1/1 | 0 over, 0 won
+         Escape: arena 1/1 | hour 1/1 | 0 over, 0 won
+         Reload: title | hour 1/1 | 0 over, 0 won
+        Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+        Boss falls 0 0: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Depart: arena 2/1 | hour 2/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | shop 1/1 | 0 over, 0 won
+         Trade: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Buy: shop 1/2 | shop 1/2 | 0 over, 0 won
+         Buy the book: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+         Reload: title | shop 1/1 | 0 over, 0 won
+        Boss falls 1 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+         TakeLevelUp: shop 1/1 | shop 1/1 | 0 over, 0 won
+         RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+         Reload: title | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 0 1: chest 1/1 | chest 1/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | chest 1/1 | 0 over, 0 won
+         TakeRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+         SellRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+         Reload: title | chest 1/1 | 0 over, 0 won
+        Boss falls 1 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 0 2: chest 1/1 | chest 1/1 | 0 over, 0 won
+        Boss falls 1 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Mummy falls: fallen 1/1 | - | 1 over, 0 won
+         Leave: title | - | 1 over, 0 won
+         Open Choose: choose | - | 1 over, 0 won
+         Again: arena 1/1 | hour 1/1 | 1 over, 0 won
+         Escape: fallen 1/1 | - | 1 over, 0 won
+         Reload: title | - | 1 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Open Choose: choose | hour 1/1 | 0 over, 0 won
+       Open Progress: progress | hour 1/1 | 0 over, 0 won
+       Open Help: help | hour 1/1 | 0 over, 0 won
+       Open Settings: settings | hour 1/1 | 0 over, 0 won
+       Escape: title | hour 1/1 | 0 over, 0 won
+       Reload: title | hour 1/1 | 0 over, 0 won
+      Choose first: choose | hour 1/1 | 0 over, 0 won
+      Choose second: choose | hour 1/1 | 0 over, 0 won
+      Choose asleep: choose | hour 1/1 | 0 over, 0 won
+      Set: choose | hour 1/1 | 0 over, 0 won
+      Start: arena 1/1 second | hour 1/1 second | 1 over, 0 won
+      Escape: title | hour 1/1 | 0 over, 0 won
+      Reload: title | hour 1/1 | 0 over, 0 won
+     Choose asleep: choose | hour 1/1 | 0 over, 0 won
+      Back: title | hour 1/1 | 0 over, 0 won
+       Continue: arena 1/1 | hour 1/1 | 0 over, 0 won
+        Pause: pause 1/1 | hour 1/1 | 0 over, 0 won
+         Resume: arena 1/1 | hour 1/1 | 0 over, 0 won
+         Open Help: help 1/1 | hour 1/1 | 0 over, 0 won
+         Open Settings: settings 1/1 | hour 1/1 | 0 over, 0 won
+         Open Quit: quit 1/1 | hour 1/1 | 0 over, 0 won
+         Escape: arena 1/1 | hour 1/1 | 0 over, 0 won
+         Reload: title | hour 1/1 | 0 over, 0 won
+        Escape: pause 1/1 | hour 1/1 | 0 over, 0 won
+        Boss falls 0 0: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Depart: arena 2/1 | hour 2/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | shop 1/1 | 0 over, 0 won
+         Trade: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Buy: shop 1/2 | shop 1/2 | 0 over, 0 won
+         Buy the book: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | shop 1/1 | 0 over, 0 won
+         Reload: title | shop 1/1 | 0 over, 0 won
+        Boss falls 1 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | levelup 1/1 | 0 over, 0 won
+         TakeLevelUp: shop 1/1 | shop 1/1 | 0 over, 0 won
+         RerollLevelUp: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | levelup 1/1 | 0 over, 0 won
+         Reload: title | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 0: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 0 1: chest 1/1 | chest 1/1 | 0 over, 0 won
+         Open Menu: menu 1/1 | chest 1/1 | 0 over, 0 won
+         TakeRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+         SellRelic: shop 1/1 | shop 1/1 | 0 over, 0 won
+         Escape: menu 1/1 | chest 1/1 | 0 over, 0 won
+         Reload: title | chest 1/1 | 0 over, 0 won
+        Boss falls 1 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 1: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 0 2: chest 1/1 | chest 1/1 | 0 over, 0 won
+        Boss falls 1 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Boss falls 2 2: levelup 1/1 | levelup 1/1 | 0 over, 0 won
+        Mummy falls: fallen 1/1 | - | 1 over, 0 won
+         Leave: title | - | 1 over, 0 won
+         Open Choose: choose | - | 1 over, 0 won
+         Again: arena 1/1 | hour 1/1 | 1 over, 0 won
+         Escape: fallen 1/1 | - | 1 over, 0 won
+         Reload: title | - | 1 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Open Choose: choose | hour 1/1 | 0 over, 0 won
+       Open Progress: progress | hour 1/1 | 0 over, 0 won
+       Open Help: help | hour 1/1 | 0 over, 0 won
+       Open Settings: settings | hour 1/1 | 0 over, 0 won
+       Escape: title | hour 1/1 | 0 over, 0 won
+       Reload: title | hour 1/1 | 0 over, 0 won
+      Choose first: choose | hour 1/1 | 0 over, 0 won
+      Choose second: choose | hour 1/1 | 0 over, 0 won
+      Choose asleep: choose | hour 1/1 | 0 over, 0 won
+      Escape: title | hour 1/1 | 0 over, 0 won
+      Reload: title | hour 1/1 | 0 over, 0 won
+     Set: choose | hour 1/1 | 0 over, 0 won
+     Start: arena 1/1 | hour 1/1 | 1 over, 0 won
+     Escape: title | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Open Progress: progress | hour 1/1 | 0 over, 0 won
+     Back: title | hour 1/1 | 0 over, 0 won
+     Open Progress: progress | hour 1/1 | 0 over, 0 won
+     Escape: title | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Open Help: help | hour 1/1 | 0 over, 0 won
+     Tutorial: arena | hour 1/1 | 0 over, 0 won
+      Pause: pause | hour 1/1 | 0 over, 0 won
+       Resume: arena | hour 1/1 | 0 over, 0 won
+       Leave: title | hour 1/1 | 0 over, 0 won
+       Open Help: help | hour 1/1 | 0 over, 0 won
+        Back: pause | hour 1/1 | 0 over, 0 won
+        Escape: pause | hour 1/1 | 0 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Open Settings: settings | hour 1/1 | 0 over, 0 won
+        Back: pause | hour 1/1 | 0 over, 0 won
+        Set: settings | hour 1/1 | 0 over, 0 won
+        Escape: pause | hour 1/1 | 0 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Escape: arena | hour 1/1 | 0 over, 0 won
+       Reload: title | hour 1/1 | 0 over, 0 won
+      SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+      Escape: pause | hour 1/1 | 0 over, 0 won
+      Boss falls 1 0: levelup | hour 1/1 | 0 over, 0 won
+       SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+       Next: levelup | hour 1/1 | 0 over, 0 won
+        SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+        Next: levelup | hour 1/1 | 0 over, 0 won
+         SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+         Next: levelup | hour 1/1 | 0 over, 0 won
+          SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+          TakeLevelUp: shop | hour 1/1 | 0 over, 0 won
+           SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+           Next: shop | hour 1/1 | 0 over, 0 won
+            SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+            Buy: shop | hour 1/1 | 0 over, 0 won
+             SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+             Next: shop | hour 1/1 | 0 over, 0 won
+              SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+              Next: shop | hour 1/1 | 0 over, 0 won
+               SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+               Next: shop | hour 1/1 | 0 over, 0 won
+                SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+                Next: shop | hour 1/1 | 0 over, 0 won
+                 SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+                 Next: shop | hour 1/1 | 0 over, 0 won
+                  SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+                  Depart: ready | hour 1/1 | 0 over, 0 won
+                   Tutorial: arena | hour 1/1 | 0 over, 0 won
+                   Leave: title | hour 1/1 | 0 over, 0 won
+                   Open Choose: choose | hour 1/1 | 0 over, 0 won
+                   Escape: ready | hour 1/1 | 0 over, 0 won
+                   Reload: title | hour 1/1 | 0 over, 0 won
+                  Open Menu: menu | hour 1/1 | 0 over, 0 won
+                  Trade: shop | hour 1/1 | 0 over, 0 won
+                  Buy: shop | hour 1/1 | 0 over, 0 won
+                  Sell: shop | hour 1/1 | 0 over, 0 won
+                   SkipTutorial: choose | hour 1/1 | 0 over, 0 won
+                   Depart: ready | hour 1/1 | 0 over, 0 won
+                   Open Menu: menu | hour 1/1 | 0 over, 0 won
+                   Trade: shop | hour 1/1 | 0 over, 0 won
+                   Buy: shop | hour 1/1 | 0 over, 0 won
+                   Escape: menu | hour 1/1 | 0 over, 0 won
+                   Reload: title | hour 1/1 | 0 over, 0 won
+                  Escape: menu | hour 1/1 | 0 over, 0 won
+                  Reload: title | hour 1/1 | 0 over, 0 won
+                 Escape: menu | hour 1/1 | 0 over, 0 won
+                 Reload: title | hour 1/1 | 0 over, 0 won
+                Escape: menu | hour 1/1 | 0 over, 0 won
+                Reload: title | hour 1/1 | 0 over, 0 won
+               Escape: menu | hour 1/1 | 0 over, 0 won
+               Reload: title | hour 1/1 | 0 over, 0 won
+              Escape: menu | hour 1/1 | 0 over, 0 won
+              Reload: title | hour 1/1 | 0 over, 0 won
+             Escape: menu | hour 1/1 | 0 over, 0 won
+             Reload: title | hour 1/1 | 0 over, 0 won
+            Escape: menu | hour 1/1 | 0 over, 0 won
+            Reload: title | hour 1/1 | 0 over, 0 won
+           Escape: menu | hour 1/1 | 0 over, 0 won
+            Back: shop | hour 1/1 | 0 over, 0 won
+            Leave: title | hour 1/1 | 0 over, 0 won
+            Open Help: help | hour 1/1 | 0 over, 0 won
+             Back: menu | hour 1/1 | 0 over, 0 won
+             Escape: menu | hour 1/1 | 0 over, 0 won
+             Reload: title | hour 1/1 | 0 over, 0 won
+            Open Settings: settings | hour 1/1 | 0 over, 0 won
+             Back: menu | hour 1/1 | 0 over, 0 won
+             Set: settings | hour 1/1 | 0 over, 0 won
+             Escape: menu | hour 1/1 | 0 over, 0 won
+             Reload: title | hour 1/1 | 0 over, 0 won
+            Escape: shop | hour 1/1 | 0 over, 0 won
+            Reload: title | hour 1/1 | 0 over, 0 won
+           Reload: title | hour 1/1 | 0 over, 0 won
+          Escape: menu | hour 1/1 | 0 over, 0 won
+          Reload: title | hour 1/1 | 0 over, 0 won
+         Escape: menu | hour 1/1 | 0 over, 0 won
+         Reload: title | hour 1/1 | 0 over, 0 won
+        Escape: menu | hour 1/1 | 0 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Escape: menu | hour 1/1 | 0 over, 0 won
+        Back: levelup | hour 1/1 | 0 over, 0 won
+        Leave: title | hour 1/1 | 0 over, 0 won
+        Open Help: help | hour 1/1 | 0 over, 0 won
+         Back: menu | hour 1/1 | 0 over, 0 won
+         Escape: menu | hour 1/1 | 0 over, 0 won
+         Reload: title | hour 1/1 | 0 over, 0 won
+        Open Settings: settings | hour 1/1 | 0 over, 0 won
+         Back: menu | hour 1/1 | 0 over, 0 won
+         Set: settings | hour 1/1 | 0 over, 0 won
+         Escape: menu | hour 1/1 | 0 over, 0 won
+         Reload: title | hour 1/1 | 0 over, 0 won
+        Escape: levelup | hour 1/1 | 0 over, 0 won
+        Reload: title | hour 1/1 | 0 over, 0 won
+       Reload: title | hour 1/1 | 0 over, 0 won
+      Reload: title | hour 1/1 | 0 over, 0 won
+     Back: title | hour 1/1 | 0 over, 0 won
+     Escape: title | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Open Settings: settings | hour 1/1 | 0 over, 0 won
+     Back: title | hour 1/1 | 0 over, 0 won
+     Set: settings | hour 1/1 | 0 over, 0 won
+     Escape: title | hour 1/1 | 0 over, 0 won
+     Reload: title | hour 1/1 | 0 over, 0 won
+    Escape: title | hour 1/1 | 0 over, 0 won
+    Reload: title | hour 1/1 | 0 over, 0 won
+  Escape: title | - | 0 over, 0 won
+  Reload: title | - | 0 over, 0 won
+ Escape: title | - | 0 over, 0 won
+ Reload: title | - | 0 over, 0 won
+Open Progress: progress | - | 0 over, 0 won
+ Back: title | - | 0 over, 0 won
+ Open Progress: progress | - | 0 over, 0 won
+ Escape: title | - | 0 over, 0 won
+ Reload: title | - | 0 over, 0 won
+Open Help: help | - | 0 over, 0 won
+ Tutorial: arena | - | 0 over, 0 won
+ Back: title | - | 0 over, 0 won
+ Escape: title | - | 0 over, 0 won
+ Reload: title | - | 0 over, 0 won
+Open Settings: settings | - | 0 over, 0 won
+ Back: title | - | 0 over, 0 won
+ Set: settings | - | 0 over, 0 won
+ Escape: title | - | 0 over, 0 won
+ Reload: title | - | 0 over, 0 won
+Escape: title | - | 0 over, 0 won
+Reload: title | - | 0 over, 0 won

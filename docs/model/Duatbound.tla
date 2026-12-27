@@ -104,7 +104,8 @@ Waits ==
 
 (* The buttons of every page. "Trade" stands for all that costs or gives   *)
 (* gold and leads nowhere: relics, upgrades, locks and other wares. "Set"  *)
-(* stands for the switches of the settings.                                *)
+(* stands for the switches of the settings, and for the weapon and the     *)
+(* difficulty of a new run.                                                *)
 OnPage ==
     CASE Shown = "title" ->
             {"Open Choose", "Open Progress", "Open Help", "Open Settings"}
@@ -112,7 +113,7 @@ OnPage ==
       [] Shown = "welcome" -> {"Tutorial", "SkipTutorial", "Back"}
       [] Shown = "choose" ->
             {"Back", "Choose first", "Choose second", "Choose asleep"}
-            \cup (IF choice = "asleep" THEN {} ELSE {"Start"})
+            \cup (IF choice = "asleep" THEN {} ELSE {"Set", "Start"})
       [] Shown = "settings" -> {"Back", "Set"}
       [] Shown = "progress" -> {"Back", "Open Progress"}
       [] Shown = "help" -> {"Back"} \cup (IF run = NoRun THEN {"Tutorial"} ELSE {})
