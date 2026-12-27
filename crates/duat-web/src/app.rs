@@ -59,6 +59,8 @@ struct App {
     paused: bool,
     scene: Option<Scene>,
     view: View,
+    /// The arena behind a page is drawn, and nothing in it moves.
+    still: bool,
     last: f64,
     /// Time that the simulation still has to catch up with.
     owed: f32,
@@ -129,6 +131,7 @@ pub fn start() -> Result<(), String> {
         run: None,
         choice,
         view: View::new(16.0, 9.0),
+        still: false,
         window,
         document,
         canvas,
@@ -759,6 +762,7 @@ impl App {
     }
 
     fn set_density(&mut self) {
+        self.still = false;
         let ratio = (self.window.device_pixel_ratio() as f32).clamp(1.0, 2.0);
         let page = self.canvas.client_width() as f32 * self.canvas.client_height() as f32;
         let most = (MOST_PIXELS / page.max(1.0)).sqrt();
@@ -771,6 +775,11 @@ impl App {
         let (Some(run), Some(scene)) = (&self.run, &mut self.scene) else { return };
         let Some(world) = &run.world else { return };
         let frozen = self.paused || !self.pages.is_empty();
+        // The glass above blurs the arena again after every new picture.
+        if frozen && self.still {
+            return;
+        }
+        self.still = frozen;
         let dt = if frozen { 0.0 } else { dt };
         if let Some(renderer) = &mut self.renderer
             && let Ok(mut view) = renderer.fit()
