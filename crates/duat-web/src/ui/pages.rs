@@ -52,9 +52,11 @@ pub fn title(saved: Option<&Run>, progress: &Progress, keeps: bool) -> Html {
     };
     html! {
         main.title {
-            h1.logo { "Duatbound" }
-            p.motto { "Survive the twelve hours of the Egyptian night." }
-            nav aria-label="Main menu" {
+            header {
+                h1.logo { "Duatbound" }
+                p.motto { "Survive the twelve hours of the Egyptian night." }
+            }
+            nav.glass aria-label="Main menu" {
                 @if let Some(run) = saved {
                     @let note = format!("{}, hour {} of {LAST_HOUR}", run.hero.def().name, run.hour);
                     (entry("Continue", Some(note), Command::Continue, true))
@@ -111,13 +113,17 @@ pub fn unlock_goal(unlock: Unlock, progress: &Progress) -> Html {
 pub fn choose(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html {
     let hero = choice.hero.def();
     let open = progress.is_unlocked(choice.hero);
-    let start = Stats::of(hero.mods);
-    let neighbour = |step: usize| HeroId::ALL[(choice.hero as usize + step) % HeroId::ALL.len()];
     html! {
         main.choose {
             header { (back(Command::Back)) h1 { "Choose your mummy" } }
 
-            ul.roster {
+            section.stage .locked[!open] {
+                div.pedestal { (hero_art(choice.hero, open)) }
+                h2 { @if open { (hero.name) } @else { "Locked" } }
+                p { @if open { (hero.title) } @else { "This mummy still sleeps." } }
+            }
+
+            ul.roster.glass {
                 @for &id in HeroId::ALL {
                     @let unlocked = progress.is_unlocked(id);
                     li {
@@ -135,17 +141,7 @@ pub fn choose(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html 
                 }
             }
 
-            section.stage .locked[!open] {
-                button.turn type="button" aria-label="Previous mummy" data-key="previous"
-                    data-do=(order(Command::Choose(neighbour(HeroId::ALL.len() - 1)))) { (icon("back")) }
-                div.pedestal { (hero_art(choice.hero, open)) }
-                button.turn type="button" aria-label="Next mummy" data-key="next"
-                    data-do=(order(Command::Choose(neighbour(1)))) { (icon("next")) }
-                h2 { @if open { (hero.name) } @else { "Locked" } }
-                p { @if open { (hero.title) } @else { "This mummy still sleeps." } }
-            }
-
-            section.facts aria-live="polite" {
+            section.facts.glass aria-live="polite" {
                 @if open {
                     h3 { "Special" }
                     p.special { (hero.gift_text) }
@@ -165,54 +161,62 @@ pub fn choose(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html 
             }
 
             @if open {
-                section.loadout {
-                    h3 { "Starting weapon" }
-                    ul {
-                        @for &weapon in hero.arms {
-                            li {
-                                button.arm type="button" aria-pressed=(weapon == choice.weapon)
-                                    data-do=(order(Command::Arm(weapon))) {
-                                    (weapon_art(weapon))
-                                    span { (weapon.def().name) }
-                                }
-                            }
-                        }
-                    }
-                    div.weapon {
-                        (weapon_power(Held { weapon: choice.weapon, rank: 0 }, &start))
-                        p { (choice.weapon.def().blurb) }
-                    }
-                }
-                section.level {
-                    h3 { "Difficulty" }
-                    div {
-                        button.turn type="button" aria-label="Easier" data-key="easier"
-                            disabled[choice.difficulty == 0]
-                            data-do=(order(Command::Difficulty(choice.difficulty.saturating_sub(1)))) {
-                            (icon("back"))
-                        }
-                        b { (difficulty(choice.difficulty).name) }
-                        button.turn type="button" aria-label="Harder" data-key="harder"
-                            disabled[choice.difficulty >= progress.open_difficulty]
-                            data-do=(order(Command::Difficulty(choice.difficulty + 1))) {
-                            (icon("next"))
-                        }
-                    }
-                    p {
-                        (difficulty(choice.difficulty).text)
-                        @if choice.difficulty == progress.open_difficulty
-                            && usize::from(choice.difficulty) + 1 < DIFFICULTIES.len() {
-                            " Win to unlock " (difficulty(choice.difficulty + 1).name) "."
+                (loadout(choice))
+                (departure(choice, progress, saved))
+            }
+        }
+    }
+}
+
+/// The weapons that a mummy can start with.
+fn loadout(choice: Choice) -> Html {
+    let hero = choice.hero.def();
+    let stats = Stats::of(hero.mods);
+    html! {
+        section.loadout.glass {
+            h3 { "Starting weapon" }
+            ul {
+                @for &weapon in hero.arms {
+                    li {
+                        button.arm type="button" aria-pressed=(weapon == choice.weapon)
+                            data-do=(order(Command::Arm(weapon))) {
+                            (weapon_art(weapon))
+                            span { b { (weapon.def().name) } small { (weapon.def().blurb) } }
+                            (weapon_power(Held { weapon, rank: 0 }, &stats))
                         }
                     }
                 }
-                footer {
-                    button.main type="button" data-key="start" data-do=(order(Command::Start)) { "Start" }
-                    @if let Some(run) = saved {
-                        p.faint {
-                            "This ends your run with " (run.hero.def().name) " in hour " (run.hour) "."
+            }
+        }
+    }
+}
+
+/// The difficulty, and the button that starts the night.
+fn departure(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html {
+    let number = choice.difficulty;
+    let last = number >= progress.open_difficulty;
+    html! {
+        footer.glass {
+            div.level {
+                button.round type="button" aria-label="Easier" data-key="easier"
+                    disabled[number == 0]
+                    data-do=(order(Command::Difficulty(number.saturating_sub(1)))) { (icon("back")) }
+                p {
+                    b { (difficulty(number).name) }
+                    small {
+                        (difficulty(number).text)
+                        @if last && usize::from(number) + 1 < DIFFICULTIES.len() {
+                            " Win to unlock " (difficulty(number + 1).name) "."
                         }
                     }
+                }
+                button.round type="button" aria-label="Harder" data-key="harder" disabled[last]
+                    data-do=(order(Command::Difficulty(number + 1))) { (icon("next")) }
+            }
+            button.main type="button" data-key="start" data-do=(order(Command::Start)) { "Start" }
+            @if let Some(run) = saved {
+                p.faint {
+                    "This ends your run with " (run.hero.def().name) " in hour " (run.hour) "."
                 }
             }
         }
