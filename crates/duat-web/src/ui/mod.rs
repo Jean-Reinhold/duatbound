@@ -26,7 +26,7 @@ use web_sys::{Document, Element, HtmlElement, HtmlInputElement};
 
 pub use coach::{Point, Wait, points};
 pub use hud::{Hud, Reading};
-pub use pages::{Choice, choose, collection, help, pause, quit, settings, title, welcome};
+pub use pages::{Choice, choose, collection, help, menu, pause, quit, settings, title, welcome};
 pub use stages::{Ending, stage};
 
 use crate::input::{Device, Wish, listen};
@@ -48,6 +48,8 @@ pub enum Page {
     Settings,
     Collection(Tab),
     Help,
+    /// The menu of a run between two hours. In an hour, the pause has one.
+    Menu,
     /// Asks before a run is thrown away.
     Quit,
 }

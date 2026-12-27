@@ -299,6 +299,15 @@ impl App {
             && self.run.as_ref().is_some_and(|run| run.stage == Stage::Hour)
     }
 
+    /// A page of the run is open and no other one covers it.
+    fn is_between_hours(&self) -> bool {
+        self.pages.is_empty()
+            && self
+                .run
+                .as_ref()
+                .is_some_and(|run| !matches!(run.stage, Stage::Hour | Stage::Over(_)))
+    }
+
     // Simulation
 
     fn advance(&mut self, dt: f32) {
@@ -463,6 +472,9 @@ impl App {
             Wish::Mute => self.obey(Command::Flip(Switch::Muted)),
             Wish::Fullscreen => self.obey(Command::Fullscreen),
             Wish::Pause | Wish::Back if fighting => self.pause(),
+            Wish::Pause | Wish::Back if self.is_between_hours() => {
+                self.obey(Command::Open(Page::Menu));
+            }
             Wish::Pause | Wish::Back => self.obey(Command::Back),
             Wish::Pick(number) if !fighting => self.ui.pick(number),
             _ if !fighting => self.ui.navigate(wish),
@@ -812,6 +824,7 @@ impl App {
                 }
                 Page::Collection(tab) => ui::collection(*tab, &self.progress),
                 Page::Help => ui::help(self.run.is_none()),
+                Page::Menu => ui::menu(self.run.as_ref()?),
                 Page::Quit => ui::quit(self.run.as_ref()?),
             });
         }

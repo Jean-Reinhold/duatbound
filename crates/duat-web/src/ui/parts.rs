@@ -11,7 +11,7 @@ use duat_core::stats::{Mod, Stat, Stats};
 use duat_core::world::Held;
 use maud::{Html, html};
 
-use super::Command;
+use super::{Command, Page};
 
 pub fn order(command: Command) -> String {
     serde_json::to_string(&command).unwrap_or_default()
@@ -430,6 +430,8 @@ pub fn run_bar(run: &Run) -> Html {
             (trail(run))
             p.sins title="Sin" { (icon("sin")) b { (run.sin) } span.sr { " sin" } }
             p.purse { (gold(run.gold)) }
+            button.round type="button" aria-label="Menu" data-key="menu"
+                data-do=(order(Command::Open(Page::Menu))) { (icon("menu")) }
         }
     }
 }

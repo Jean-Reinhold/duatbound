@@ -378,6 +378,23 @@ pub fn pause(run: &Run) -> Html {
     }
 }
 
+/// The menu between two hours. The run is stored already, so leaving it is safe.
+pub fn menu(run: &Run) -> Html {
+    let leave = if run.is_practice() { "Leave the tutorial" } else { "Main menu" };
+    html! {
+        main.dialog.glass role="dialog" aria-label="Menu" {
+            h1 { "Menu" }
+            @if !run.is_practice() { p { "Your run is saved. You can leave and continue later." } }
+            nav {
+                (main_button("Continue", Command::Back))
+                (button("How to play", Command::Open(Page::Help)))
+                (button("Settings", Command::Open(Page::Settings)))
+                (button(leave, Command::Leave))
+            }
+        }
+    }
+}
+
 pub fn quit(run: &Run) -> Html {
     html! {
         main.quit role="dialog" aria-label="Quit this run?" {
