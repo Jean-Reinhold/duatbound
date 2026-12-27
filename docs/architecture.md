@@ -98,7 +98,22 @@ canvas gets fewer pixels until the frame rate recovers.
 The menus are HTML, not pixels, so that text stays sharp and screen readers work.
 [`maud`](https://maud.lambda.xyz) builds them on the Rust side. A button carries its
 command as JSON in `data-do`, and one listener on the page handles all of them.
-Arrow keys and gamepads move the focus to the closest button in a direction.
+
+The class `glass` turns a part of a page into a sheet that blurs the scene behind it. The
+scene stands still behind a page, so that the browser blurs it once and not in every frame.
+In the arena the picture always changes, and the glass there is only painted.
+
+## Controls
+
+[`input.rs`](../crates/duat-web/src/input.rs) reduces all devices to a direction and a few
+wishes. Arrow keys and gamepads move the focus to the closest button in a direction. Where
+there is none, they scroll the page.
+
+Browsers have no events for gamepad buttons, so the game reads all gamepads once a frame.
+Chrome, Safari and Firefox bring a PS5 controller into the standard layout.
+
+A browser makes a click only for the first finger. The buttons in the arena carry
+`data-quick` and react to the touch itself, so they also work while a thumb walks.
 
 ## Saving
 
