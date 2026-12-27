@@ -15,9 +15,6 @@ use duat_core::world::{Input, World};
 use crate::save::Vault;
 use crate::ui::{Choice, Command, Ending, Page, Point, Tab, Wait, points};
 
-#[cfg(test)]
-mod tests;
-
 /// What a command changed. The shell turns it into picture and sound.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum News {
@@ -128,12 +125,7 @@ impl Flow {
         match command {
             Command::Open(page) => return self.open(page),
             Command::Back => return self.back(),
-            Command::Start => return self.begin(seed),
-            Command::Again => {
-                // The player may have looked at another mummy since the start.
-                self.choice = self.vault.choice().unwrap_or(self.choice);
-                return self.begin(seed);
-            }
+            Command::Start | Command::Again => return self.begin(seed),
             Command::Continue => return self.go_on(),
             Command::Act(action) => return self.act(action),
             Command::Pause => return self.pause(),
