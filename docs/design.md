@@ -47,9 +47,10 @@ player, that is a bug.
 thing that the player controls. The rules pull it in different directions: the boat
 drifts, linen lies next to the enemy that tore it off, gold lies where the fight was.
 
-**Healing is slow, avoiding is strong.** Every source of healing is small, and most of
-them have a limit per second. Early versions healed about 90% of all lost health, and
-standing in a crowd was a plan. Now it is not.
+**Healing is steady, avoiding is strong.** Every mummy gets a little health back every
+second, and with Life steal also from every hit. A small wound closes on its own. The blow
+of a boss does not, and Life steal counts four hits in a second at most, so standing in a
+crowd is not a plan.
 
 **Every word is plain.** A stat is called Health and not *Ankh*. Cards show the value
 before and after. The Egyptian names belong to people, places and things.
