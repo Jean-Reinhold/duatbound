@@ -18,7 +18,8 @@ use wasm_bindgen::prelude::*;
 use web_sys::{Document, HtmlCanvasElement, Window};
 
 use crate::audio::{Place, Speaker};
-use crate::input::{Controls, Wish, listen};
+use crate::awake::Awake;
+use crate::input::{Controls, Device, Wish, listen};
 use crate::render::{Renderer, Scene, View};
 use crate::save::{PROGRESS, Settings, Vault};
 use crate::ui::{
@@ -43,6 +44,7 @@ struct App {
     controls: Controls,
     ui: Ui,
     speaker: Option<Speaker>,
+    awake: Awake,
     vault: Vault,
     settings: Settings,
     progress: Progress,
@@ -120,6 +122,7 @@ pub fn start() -> Result<(), String> {
         controls: Controls::new(&window, &canvas),
         ui: Ui::new(&document)?,
         speaker: None,
+        awake: Awake::default(),
         run: None,
         choice,
         view: View::new(16.0, 9.0),
@@ -266,7 +269,7 @@ impl App {
                 self.set_density();
             }
         }
-        self.ui.set_device(self.controls.device());
+        self.awake.set(&navigator, self.is_fighting());
         self.ui.place();
         self.draw(dt);
         if let Some(speaker) = &mut self.speaker {

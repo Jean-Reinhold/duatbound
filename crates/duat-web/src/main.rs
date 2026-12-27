@@ -6,6 +6,7 @@
 mod app;
 mod atlas;
 mod audio;
+mod awake;
 mod gl;
 mod input;
 mod render;
