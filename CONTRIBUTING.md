@@ -18,11 +18,21 @@ did, what you saw and which browser you use. A screenshot helps a lot.
 ```sh
 cargo fmt --all
 cargo clippy --workspace --exclude duat-web --all-targets
-cargo clippy --package duat-web --target wasm32-unknown-unknown
-cargo test --workspace --exclude duat-web
+cargo clippy --package duat-web --target wasm32-unknown-unknown --all-targets
+cargo test --workspace
 ```
 
 CI runs the same commands and treats warnings as errors.
+
+## Change a page or a button
+
+[`docs/model`](docs/model) describes every page, every button and every way through the game.
+A test takes all of these ways in the real code.
+
+1. Change `docs/model/Duatbound.tla` first.
+2. Run `scripts/model.sh`. It checks the model and writes the new paths. It needs Java 11 or
+   later.
+3. Change the game until `cargo test --package duat-web` passes.
 
 ## Change a number
 
