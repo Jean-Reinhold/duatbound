@@ -78,7 +78,8 @@ pub struct LevelUp {
 const fn base_amount(stat: Stat) -> f32 {
     match stat {
         Stat::Health | Stat::Speed | Stat::Dodge | Stat::Critical => 3.0,
-        Stat::Regeneration | Stat::LifeSteal => 2.0,
+        Stat::Regeneration => 0.2,
+        Stat::LifeSteal => 0.1,
         Stat::Armor => 1.0,
         Stat::Strength | Stat::AttackSpeed | Stat::Range => 5.0,
         Stat::Magic => 6.0,
@@ -91,7 +92,12 @@ const TIER_FACTOR: [f32; 4] = [1.0, 1.7, 2.5, 3.5];
 impl LevelUp {
     pub fn roll(jar: Jar, tier: u8, rng: &mut Rng) -> Self {
         let stat = rng.pick(&jar.def().stats);
-        let amount = (base_amount(stat) * TIER_FACTOR[usize::from(tier)]).round();
+        let amount = base_amount(stat) * TIER_FACTOR[usize::from(tier)];
+        // Healing comes in tenths of a health, everything else in whole numbers.
+        let amount = match stat {
+            Stat::Regeneration | Stat::LifeSteal => (amount * 10.0).round() / 10.0,
+            _ => amount.round(),
+        };
         Self { jar, stat, amount, tier }
     }
 }

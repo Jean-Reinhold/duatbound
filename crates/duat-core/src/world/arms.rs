@@ -57,7 +57,7 @@ pub(super) struct Blow {
     pub crit_factor: f32,
     pub knock: f32,
     pub dir: Vec2,
-    /// Chance to restore one linen, from zero to one.
+    /// Health that the hit restores.
     pub life_steal: f32,
     pub inflict: Option<Inflict>,
     /// Weapon slot that gets the credit.
@@ -134,7 +134,7 @@ impl World {
             crit_factor: def.crit_factor,
             knock: def.knock * if bull { 2.0 } else { 1.0 },
             dir: Vec2::ZERO,
-            life_steal: ((def.life_steal + stats[Stat::LifeSteal]) / 100.0).max(0.0),
+            life_steal: (def.life_steal + stats[Stat::LifeSteal]).max(0.0),
             inflict: def.inflict,
             slot: Some(slot),
         }

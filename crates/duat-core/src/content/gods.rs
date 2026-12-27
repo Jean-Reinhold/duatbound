@@ -27,14 +27,14 @@ pub static GODS: [GodDef; 8] = [
         name: "Sekhmet",
         domain: "the red lioness",
         glyph: '\u{130EC}',
-        bonus: &[(Stat::Strength, 7.0), (Stat::LifeSteal, 2.0)],
+        bonus: &[(Stat::Strength, 7.0), (Stat::LifeSteal, 0.1)],
     },
     GodDef {
         id: God::Ra,
         name: "Ra",
         domain: "the sun",
         glyph: '\u{131F6}',
-        bonus: &[(Stat::Magic, 8.0), (Stat::Regeneration, 2.0)],
+        bonus: &[(Stat::Magic, 8.0), (Stat::Regeneration, 0.2)],
     },
     GodDef {
         id: God::Thoth,

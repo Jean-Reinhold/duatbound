@@ -57,7 +57,9 @@ impl Stat {
 
     pub const fn unit(self) -> &'static str {
         match self {
-            Self::Health | Self::Regeneration | Self::Armor => "",
+            Self::Health | Self::Armor => "",
+            Self::Regeneration => "/s",
+            Self::LifeSteal => "/hit",
             _ => "%",
         }
     }
@@ -66,7 +68,7 @@ impl Stat {
     pub const fn help(self) -> &'static str {
         match self {
             Self::Health => "How much damage you can take.",
-            Self::Regeneration => "Health you get back every 30 seconds.",
+            Self::Regeneration => "Health you get back every second.",
             Self::Armor => "Lowers the damage of every hit.",
             Self::Dodge => "Chance that a hit misses you. 60% at most.",
             Self::Speed => "How fast you walk.",
@@ -75,7 +77,7 @@ impl Stat {
             Self::AttackSpeed => "Every weapon attacks more often.",
             Self::Critical => "Chance that a hit deals double damage.",
             Self::Range => "Weapons reach farther, and blasts are bigger.",
-            Self::LifeSteal => "Chance to heal 1 health when you hit, at most every 3 seconds.",
+            Self::LifeSteal => "Health you get back with every hit, for up to 4 hits a second.",
             Self::Luck => "More gold, more chests and better items.",
         }
     }
@@ -106,7 +108,7 @@ impl Stats {
 
     /// Health restored per second.
     pub fn regeneration_rate(&self) -> f32 {
-        self[Stat::Regeneration].max(0.0) / 30.0
+        (BASE_REGENERATION + self[Stat::Regeneration]).max(0.0)
     }
 
     /// Factor on incoming damage. 30 armor halve it, negative armor raises it.
@@ -142,6 +144,16 @@ impl Stats {
 }
 
 pub const BASE_HEALTH: f32 = 24.0;
+
+/// Health that a mummy without any bonus gets back in a second.
+const BASE_REGENERATION: f32 = 0.2;
+
+/// Hits in a second that Life steal heals with. A crowd takes fifty of them, and
+/// nobody could die in it. The help of the stat names this number too.
+pub(crate) const STEALING_HITS: f32 = 4.0;
+
+/// An amount that no bonus makes up for.
+pub const NEVER: f32 = f32::NEG_INFINITY;
 
 impl Index<Stat> for Stats {
     type Output = f32;
@@ -189,6 +201,7 @@ mod tests {
         assert!(cursed.attack_speed_factor() > 0.0);
         assert!(cursed.power(Stat::Strength) > 0.0);
         assert!(cursed.dodge_chance() >= 0.0);
+        assert!(cursed.regeneration_rate() >= 0.0);
         assert!(cursed.damage_taken() < 2.0);
     }
 }

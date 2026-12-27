@@ -198,7 +198,7 @@ pub static HEROES: [HeroDef; 10] = [
         title: "The Unravelled",
         gift: Gift::Unravelled,
         gift_text: "Deals 1% more damage for every 1% of health he is missing. He does not regenerate.",
-        mods: &[(Stat::Health, 8.0), (Stat::LifeSteal, 3.0), (Stat::Regeneration, -100.0)],
+        mods: &[(Stat::Health, 8.0), (Stat::LifeSteal, 0.2)],
         slots: 4,
         sin: 0,
         arms: &[

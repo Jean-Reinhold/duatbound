@@ -13,7 +13,7 @@ After a change to the tables, run `cargo reference`.
 | Stat | What it does |
 | --- | --- |
 | **Health** | How much damage you can take. |
-| **Regeneration** | Health you get back every 30 seconds. |
+| **Regeneration** | Health you get back every second. |
 | **Armor** | Lowers the damage of every hit. |
 | **Dodge** | Chance that a hit misses you. 60% at most. |
 | **Speed** | How fast you walk. |
@@ -22,7 +22,7 @@ After a change to the tables, run `cargo reference`.
 | **Attack speed** | Every weapon attacks more often. |
 | **Critical chance** | Chance that a hit deals double damage. |
 | **Range** | Weapons reach farther, and blasts are bigger. |
-| **Life steal** | Chance to heal 1 health when you hit, at most every 3 seconds. |
+| **Life steal** | Health you get back with every hit, for up to 4 hits a second. |
 | **Luck** | More gold, more chests and better items. |
 
 ## Mummies
@@ -35,7 +35,7 @@ After a change to the tables, run `cargo reference`.
 | <img src="media/heroes/ipy.webp" width="64" alt=""> | **Ipy**<br>Cat of the Temple | Comes back from death three times in every run, each time with half her health. | −10 Health, +15% Speed, +12% Dodge, +8% Critical chance | 3 | Defeat 600 enemies in total. |
 | <img src="media/heroes/nefru.webp" width="64" alt=""> | **Nefru**<br>The Last Scribe | Every level-up also gives 3% Magic. | −35% Strength, −4 Health, +6% Attack speed | 4 | Reach hour 6. |
 | <img src="media/heroes/hori.webp" width="64" alt=""> | **Hori**<br>Robber of Tombs | The shop has one more item. Enemies drop 25% more gold. | +15% Luck, +5% Dodge, −5% Strength, starts with 3 Sin | 4 | Hold 200 gold at once. |
-| <img src="media/heroes/djau.webp" width="64" alt=""> | **Djau**<br>The Unravelled | Deals 1% more damage for every 1% of health he is missing. He does not regenerate. | +8 Health, +3% Life steal, −100 Regeneration | 4 | Finish an hour with 5 health or less. |
+| <img src="media/heroes/djau.webp" width="64" alt=""> | **Djau**<br>The Unravelled | Deals 1% more damage for every 1% of health he is missing. He does not regenerate. | +8 Health, +0.2/hit Life steal | 4 | Finish an hour with 5 health or less. |
 | <img src="media/heroes/henut.webp" width="64" alt=""> | **Henut**<br>Charmer of Serpents | Every hit poisons. When a poisoned enemy dies, its poison jumps to the next one. | −15% Strength, +5% Magic, +4% Speed | 4 | Defeat Ammit. |
 | <img src="media/heroes/kawit.webp" width="64" alt=""> | **Kawit**<br>Of the Two Souls | Every weapon that calls beasts calls one more. Beasts are 30% faster. | −4 Health, +8% Luck, −8% Attack speed | 4 | Reach hour 9. |
 | <img src="media/heroes/nameless.webp" width="64" alt=""> | **The Nameless**<br>Struck from Every Wall | Relics are 50% stronger, for good and for bad. Level-ups are half as strong. | −6 Health, −10% Strength, −10% Magic, starts with 2 Sin | 5 | Survive a whole night. |
@@ -65,11 +65,11 @@ the same god adds the bonus of that god.
 | <img src="media/weapons/falcon_bow.webp" width="40" alt=""> | Falcon Bow<br><sub>Shoots one arrow at the nearest enemy.</sub> | Strength | 12 / 18 / 27 / 41 | 14 / 23 / 38 / 65 | 380 | 18 |
 | <img src="media/weapons/hunting_stick.webp" width="40" alt=""> | Hunting Stick<br><sub>Flies out, turns, and hits again on the way back.</sub> | Strength | 8 / 12 / 18 / 27 | 12 / 19 / 60 / 103 | 250 | 19 |
 | <img src="media/weapons/wedjat_eye.webp" width="40" alt=""> | Wedjat Eye<br><sub>A ray that hits every enemy in a line.</sub> | Magic | 15 / 23 / 35 / 53 | 8 / 13 / 22 / 37 | 330 | 21 |
-| 𓃬 | **Sekhmet**, the red lioness | | Bonus: +7% Strength, +2% Life steal | | | |
+| 𓃬 | **Sekhmet**, the red lioness | | Bonus: +7% Strength, +0.1/hit Life steal | | | |
 | <img src="media/weapons/khopesh.webp" width="40" alt=""> | Khopesh<br><sub>Cuts in a wide arc and pushes enemies back.</sub> | Strength | 13 / 20 / 30 / 45 | 13 / 21 / 35 / 59 | 112 | 18 |
-| <img src="media/weapons/lioness_claws.webp" width="40" alt=""> | Lioness Claws<br><sub>Very fast at close range. Heals you now and then.</sub> | Strength | 6 / 9 / 13.5 / 20 | 15 / 24 / 39 / 65 | 86 | 19 |
+| <img src="media/weapons/lioness_claws.webp" width="40" alt=""> | Lioness Claws<br><sub>Very fast at close range. Every hit heals you a little.</sub> | Strength | 6 / 9 / 13.5 / 20 | 15 / 24 / 39 / 65 | 86 | 19 |
 | <img src="media/weapons/red_beer.webp" width="40" alt=""> | Jug of Red Beer<br><sub>Leaves a pool that slows and hurts enemies.</sub> | Magic | 9 / 14 / 21 / 32 | 4 / 7 / 11 / 18 | 320 | 20 |
-| 𓇶 | **Ra**, the sun | | Bonus: +8% Magic, +2 Regeneration | | | |
+| 𓇶 | **Ra**, the sun | | Bonus: +8% Magic, +0.2/s Regeneration | | | |
 | <img src="media/weapons/sun_disk.webp" width="40" alt=""> | Sun Disk<br><sub>Circles around you and burns what it touches.</sub> | Magic | 8 / 10.5 / 14 / 20 | 6 / 15 / 30 / 43 | 96 | 21 |
 | <img src="media/weapons/ember_censer.webp" width="40" alt=""> | Ember Censer<br><sub>Sprays a short cone of fire.</sub> | Magic | 3.5 / 5 / 7.5 / 11 | 30 / 58 / 115 / 224 | 165 | 19 |
 | <img src="media/weapons/noon_spear.webp" width="40" alt=""> | Spear of Noon<br><sub>Stabs through a whole line of enemies.</sub> | Strength | 14 / 21 / 32 / 48 | 18 / 29 / 49 / 82 | 165 | 18 |
@@ -83,7 +83,7 @@ the same god adds the bonus of that god.
 | <img src="media/weapons/jackal_whistle.webp" width="40" alt=""> | Jackal Whistle<br><sub>Calls spirit jackals that hunt for you.</sub> | Magic | 8 / 11 / 15 / 21 | 11 / 32 / 46 / 107 | 340 | 22 |
 | 𓆊 | **Sobek**, the crocodile | | Bonus: +5 Health, +2 Armor | | | |
 | <img src="media/weapons/nile_harpoon.webp" width="40" alt=""> | Nile Harpoon<br><sub>One heavy throw that goes through a crowd.</sub> | Strength | 22 / 33 / 49 / 72 | 14 / 23 / 36 / 59 | 420 | 21 |
-| <img src="media/weapons/crocodile_jaws.webp" width="40" alt=""> | Crocodile Jaws<br><sub>A slow, huge bite right in front of you.</sub> | Strength | 27 / 41 / 62 / 93 | 17 / 27 / 45 / 76 | 100 | 20 |
+| <img src="media/weapons/crocodile_jaws.webp" width="40" alt=""> | Crocodile Jaws<br><sub>A slow, huge bite right in front of you. It heals you too.</sub> | Strength | 27 / 41 / 62 / 93 | 17 / 27 / 45 / 76 | 100 | 20 |
 | <img src="media/weapons/flood_vase.webp" width="40" alt=""> | Vase of the Flood<br><sub>A slow wave that carries enemies away.</sub> | Magic | 10 / 15 / 22 / 33 | 6 / 9 / 15 / 50 | 300 | 20 |
 | 𓃩 | **Set**, the storm | | Bonus: +5% Magic, +5% Critical chance | | | |
 | <img src="media/weapons/storm_sceptre.webp" width="40" alt=""> | Storm Sceptre<br><sub>Lightning that jumps between enemies.</sub> | Magic | 12 / 17 / 25 / 37 | 9 / 14 / 22 / 37 | 290 | 21 |
@@ -106,7 +106,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | 𓏐 | Barley Loaf | +4 Health |  | 13 |
 | 𓏊 | Workman's Beer | +7% Strength, −2% Critical chance |  | 13 |
 | 𓋸 | Reed Sandals | +5% Speed |  | 13 |
-| 𓊮 | Oil Lamp | +4 Regeneration |  | 12 |
+| 𓊮 | Oil Lamp | +0.4/s Regeneration |  | 12 |
 | 𓆛 | Tilapia Charm | +9% Luck |  | 12 |
 | 𓄏 | Ox Horn | +5% Strength, +2 Health |  | 14 |
 | 𓅭 | Duck Decoy | +4% Dodge |  | 14 |
@@ -115,9 +115,9 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | 𓌗 | Spare Bowstring | +6% Range, +2% Attack speed |  | 13 |
 | 𓍊 | Copper Chisel | +6% Attack speed |  | 14 |
 | 𓎺 | Bowl of Natron | +2 Armor |  | 14 |
-| 𓆤 | Wild Honey | +2% Life steal, +2 Regeneration |  | 15 |
+| 𓆤 | Wild Honey | +0.1/hit Life steal, +0.2/s Regeneration |  | 15 |
 | 𓌪 | Flint Knife | +6% Strength, +4% Critical chance, −2 Armor |  | 14 |
-| 𓆏 | Frog of Heqet | +2 Health, +2 Regeneration |  | 13 |
+| 𓆏 | Frog of Heqet | +2 Health, +0.2/s Regeneration |  | 13 |
 | 𓃘 | Stubborn Donkey | +5 Health, +1 Armor, −3% Speed |  | 14 |
 | 𓋩 | Stolen Ring | +14% Luck | +1 | 10 |
 | 𓊬 | Grave Goods | Gives 40 gold right away. | +1 | 8 |
@@ -128,7 +128,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 
 | | Relic | Effect | Sin | Price |
 | --- | --- | --- | ---: | ---: |
-| 𓆸 | Blue Lotus | +3 Regeneration. A linen scrap also gives 30% Attack speed for 4 seconds. |  | 26 |
+| 𓆸 | Blue Lotus | +0.3/s Regeneration. A linen scrap also gives 30% Attack speed for 4 seconds. |  | 26 |
 | 𓆇 | Egg of the Great Goose | +10 Health |  | 27 |
 | 𓃷 | Howling Baboon | +14% Attack speed, −3 Armor |  | 25 |
 | 𓅐 | Vulture Collar | +5 Health, +3 Armor |  | 28 |
@@ -146,7 +146,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | 𓀭 | Loyal Shabti | A clay servant fights beside you. |  | 30 |
 | 𓎿 | Burning Pitch | +7% Magic. Fire burns twice as long. |  | 25 |
 | 𓅃 | Falcon's Hood | +9% Critical chance, +5% Range |  | 28 |
-| 𓌟 | Barbed Point | +7% Strength, +3% Life steal |  | 27 |
+| 𓌟 | Barbed Point | +7% Strength, +0.2/hit Life steal |  | 27 |
 | 𓍢 | Binding Rope | +4% Range. 1 in 12 hits stops a normal enemy for a second. |  | 28 |
 
 ### Rare
@@ -169,7 +169,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | 𓆙 | Scale of Apep | +10% Magic. Poisoned enemies explode when they die and poison the others. | +2 | 42 |
 | 𓇳 | Bronze Mirror | +6% Dodge. When you dodge, six darts of light fly out. |  | 46 |
 | 𓈍 | Ball of Khepri | +6% Strength. 1 in 7 killed enemies releases a golden scarab that fights for you. |  | 47 |
-| 𓊵 | Incense of Dawn | +6 Regeneration. The sun boat stays 60% longer. |  | 42 |
+| 𓊵 | Incense of Dawn | +0.6/s Regeneration. The sun boat stays 60% longer. |  | 42 |
 
 ### Legendary
 
@@ -181,7 +181,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | 𓆄 | Feather of Ma'at | +6 Health, +10% Strength, +10% Magic, +8% Attack speed, +3 Armor | −4 | 90 |
 | 𓇼 | Fallen Star | +15% Magic. Every 20th kill makes a star fall on your enemies. |  | 88 |
 | 𓋔 | Red Crown of Set | +36% Strength, +36% Magic, +15% Attack speed, −12 Health | +3 | 78 |
-| 𓋑 | White Crown of Osiris | +26 Health, +8 Armor, +10 Regeneration, −8% Attack speed |  | 86 |
+| 𓋑 | White Crown of Osiris | +26 Health, +8 Armor, +1/s Regeneration, −8% Attack speed |  | 86 |
 | 𓍷 | The Unspoken Name | Every weapon you hold goes up one rank. | +2 | 95 |
 
 ### Gifts of the gods, only after a judgement
@@ -189,7 +189,7 @@ hieroglyphs. If your device has no font for them, look at the shop in the game.
 | | Relic | Effect | Sin | Price |
 | --- | --- | --- | ---: | ---: |
 | 𓅃 | Wings of Horus | +18% Range, +12% Speed, +10% Critical chance |  | — |
-| 𓃬 | Thirst of Sekhmet | +28% Strength, +5% Life steal |  | — |
+| 𓃬 | Thirst of Sekhmet | +28% Strength, +0.3/hit Life steal |  | — |
 | 𓇶 | Ember of Ra | +12% Magic. You always have half the effect of the sun boat's light. |  | — |
 | 𓅝 | Ledger of Thoth | +10% Luck. One more level-up after every hour. |  | — |
 | 𓃢 | Hand of Anubis | +8% Strength, +8% Magic. You deal 25% more damage to bosses and golden enemies. |  | — |

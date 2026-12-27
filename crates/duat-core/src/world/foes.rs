@@ -248,9 +248,9 @@ impl World {
         self.afflict(index, blow, damage);
 
         if blow.slot.is_some() {
-            if self.steal_left >= 1.0 && self.rng.chance(blow.life_steal) {
-                self.steal_left -= 1.0;
-                self.heal(1.0, Healing::LifeSteal);
+            if blow.life_steal > 0.0 && self.steals_left >= 1.0 {
+                self.steals_left -= 1.0;
+                self.heal(blow.life_steal, Healing::LifeSteal);
             }
             if critical && self.load.jar(Jar::Duamutef, 1) && self.clocks.feast >= 3.0 {
                 self.clocks.feast = 0.0;

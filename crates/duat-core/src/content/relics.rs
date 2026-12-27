@@ -257,7 +257,7 @@ pub static RELICS: [RelicDef; 73] = [
         &[(Strength, 7.0), (Critical, -2.0)],
     ),
     relic(R::ReedSandals, "Reed Sandals", '\u{132F8}', Clay, 13, &[(Speed, 5.0)]),
-    relic(R::OilLamp, "Oil Lamp", '\u{132AE}', Clay, 12, &[(Regeneration, 4.0)]),
+    relic(R::OilLamp, "Oil Lamp", '\u{132AE}', Clay, 12, &[(Regeneration, 0.4)]),
     relic(R::TilapiaCharm, "Tilapia Charm", '\u{1319B}', Clay, 12, &[(Luck, 9.0)]),
     relic(R::OxHorn, "Ox Horn", '\u{1310F}', Clay, 14, &[(Strength, 5.0), (Health, 2.0)]),
     relic(R::DuckDecoy, "Duck Decoy", '\u{1316D}', Clay, 14, &[(Dodge, 4.0)]),
@@ -279,7 +279,7 @@ pub static RELICS: [RelicDef; 73] = [
         '\u{131A4}',
         Clay,
         15,
-        &[(LifeSteal, 2.0), (Regeneration, 2.0)],
+        &[(LifeSteal, 0.1), (Regeneration, 0.2)],
     ),
     relic(
         R::FlintKnife,
@@ -295,7 +295,7 @@ pub static RELICS: [RelicDef; 73] = [
         '\u{1318F}',
         Clay,
         13,
-        &[(Health, 2.0), (Regeneration, 2.0)],
+        &[(Health, 2.0), (Regeneration, 0.2)],
     ),
     relic(
         R::StubbornDonkey,
@@ -320,7 +320,7 @@ pub static RELICS: [RelicDef; 73] = [
     ),
     relic(R::RiverReed, "River Reed", '\u{131CB}', Clay, 13, &[(Range, 4.0), (Magic, 4.0)]),
     // Faience
-    relic(R::BlueLotus, "Blue Lotus", '\u{131B8}', Faience, 26, &[(Regeneration, 3.0)])
+    relic(R::BlueLotus, "Blue Lotus", '\u{131B8}', Faience, 26, &[(Regeneration, 0.3)])
         .power(Power::LotusSpeed),
     relic(R::GooseEgg, "Egg of the Great Goose", '\u{13187}', Faience, 27, &[(Health, 10.0)]),
     relic(
@@ -397,7 +397,7 @@ pub static RELICS: [RelicDef; 73] = [
         '\u{1331F}',
         Faience,
         27,
-        &[(Strength, 7.0), (LifeSteal, 3.0)],
+        &[(Strength, 7.0), (LifeSteal, 0.2)],
     ),
     relic(R::BindingRope, "Binding Rope", '\u{13362}', Faience, 28, &[(Range, 4.0)])
         .power(Power::Snare),
@@ -448,7 +448,7 @@ pub static RELICS: [RelicDef; 73] = [
         .power(Power::MirrorDarts),
     relic(R::KhepriBall, "Ball of Khepri", '\u{1320D}', Gold, 47, &[(Strength, 6.0)])
         .power(Power::KhepriSwarm),
-    relic(R::DawnIncense, "Incense of Dawn", '\u{132B5}', Gold, 42, &[(Regeneration, 6.0)])
+    relic(R::DawnIncense, "Incense of Dawn", '\u{132B5}', Gold, 42, &[(Regeneration, 0.6)])
         .power(Power::SlowBarque),
     // Divine
     relic(R::Ankh, "Unbroken Ankh", '\u{132F9}', Divine, 88, &[(Health, 8.0)])
@@ -484,7 +484,7 @@ pub static RELICS: [RelicDef; 73] = [
         '\u{132D1}',
         Divine,
         86,
-        &[(Health, 26.0), (Armor, 8.0), (Regeneration, 10.0), (AttackSpeed, -8.0)],
+        &[(Health, 26.0), (Armor, 8.0), (Regeneration, 1.0), (AttackSpeed, -8.0)],
     )
     .cap(1),
     relic(R::UnspokenName, "The Unspoken Name", '\u{13377}', Divine, 95, &[])
@@ -506,7 +506,7 @@ pub static RELICS: [RelicDef; 73] = [
         '\u{130EC}',
         Boon,
         60,
-        &[(Strength, 28.0), (LifeSteal, 5.0)],
+        &[(Strength, 28.0), (LifeSteal, 0.3)],
     )
     .cap(1),
     relic(R::EmberOfRa, "Ember of Ra", '\u{131F6}', Boon, 60, &[(Magic, 12.0)])

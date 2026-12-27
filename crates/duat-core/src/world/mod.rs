@@ -34,7 +34,7 @@ use crate::content::jars::Jar;
 use crate::content::relics::Power;
 use crate::content::weapons::WeaponId;
 use crate::rng::Rng;
-use crate::stats::{Stat, Stats};
+use crate::stats::{STEALING_HITS, Stat, Stats};
 use grid::Grid;
 use spawner::Spawner;
 
@@ -194,8 +194,8 @@ pub struct World {
     trail: VecDeque<Vec2>,
     next_id: u32,
     clocks: Clocks,
-    /// Health that Life steal may still restore. It fills up again slowly.
-    steal_left: f32,
+    /// Hits that Life steal may still heal with. They come back with time.
+    steals_left: f32,
 }
 
 /// Timers of the relic powers.
@@ -282,7 +282,7 @@ impl World {
             trail: VecDeque::new(),
             next_id: 1,
             clocks: Clocks::default(),
-            steal_left: 1.0,
+            steals_left: STEALING_HITS,
         }
     }
 
@@ -343,7 +343,7 @@ impl World {
 
     fn fight(&mut self, input: Input) {
         self.time += DT;
-        self.steal_left = (self.steal_left + STEAL_PER_SECOND * DT).min(1.0);
+        self.steals_left = (self.steals_left + STEALING_HITS * DT).min(STEALING_HITS);
         self.eclipse = (self.eclipse - DT).max(0.0);
         self.move_barque();
         self.move_player(input);
@@ -602,8 +602,6 @@ impl World {
         self.load.stats.power(Stat::Strength) * self.fury()
     }
 }
-
-const STEAL_PER_SECOND: f32 = 1.0 / 3.0;
 
 impl Barque {
     fn hidden() -> Self {

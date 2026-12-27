@@ -105,7 +105,7 @@ fn worth(run: &Run, mods: &[Mod]) -> f32 {
         .map(|&(stat, amount)| {
             let each = match stat {
                 Stat::Health => 1.7,
-                Stat::Regeneration => 1.6,
+                Stat::Regeneration => 22.0,
                 Stat::Armor => 3.0,
                 Stat::Dodge => 1.6,
                 Stat::Speed => 1.1,
@@ -114,7 +114,7 @@ fn worth(run: &Run, mods: &[Mod]) -> f32 {
                 Stat::AttackSpeed => 1.4,
                 Stat::Critical => 1.2,
                 Stat::Range => 0.7 * ranged,
-                Stat::LifeSteal => 2.0,
+                Stat::LifeSteal => 45.0,
                 Stat::Luck => 0.9 - 0.06 * f32::from(run.hour),
             };
             each * amount

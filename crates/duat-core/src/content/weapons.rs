@@ -264,10 +264,10 @@ pub static WEAPONS: [WeaponDef; 24] = [
         range: 86.0,
         crit: 10.0,
         knock: 30.0,
-        life_steal: 5.0,
+        life_steal: 0.1,
         pattern: Pattern::Sweep { arc: 1.4, time: 0.13 },
         price: 19,
-        blurb: "Very fast at close range. Heals you now and then.",
+        blurb: "Very fast at close range. Every hit heals you a little.",
         ..BASE
     },
     WeaponDef {
@@ -480,10 +480,10 @@ pub static WEAPONS: [WeaponDef; 24] = [
         range: 100.0,
         crit: 5.0,
         knock: 60.0,
-        life_steal: 8.0,
+        life_steal: 0.3,
         pattern: Pattern::Thrust { width: 40.0, time: 0.28 },
         price: 20,
-        blurb: "A slow, huge bite right in front of you.",
+        blurb: "A slow, huge bite right in front of you. It heals you too.",
         ..BASE
     },
     WeaponDef {

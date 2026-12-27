@@ -13,7 +13,7 @@ use crate::content::jars::{JAR_OPENS_AT, Jar, LevelUp};
 use crate::content::relics::{Power, RELICS, RelicId, Tier};
 use crate::content::weapons::{RANKS, WeaponDef, WeaponId};
 use crate::rng::Rng;
-use crate::stats::{Stat, Stats};
+use crate::stats::{NEVER, Stat, Stats};
 use crate::world::{Healing, Held, Input, Loadout, World};
 
 /// Weapon slots that no relic can exceed.
@@ -292,6 +292,9 @@ impl Run {
         for &god in God::ALL {
             let steps = self.devotion(god).saturating_sub(1);
             stats.add(god.def().bonus, f32::from(steps));
+        }
+        if hero.gift == Gift::Unravelled {
+            stats[Stat::Regeneration] = NEVER;
         }
         stats
     }
