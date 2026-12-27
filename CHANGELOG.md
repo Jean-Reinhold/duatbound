@@ -2,6 +2,20 @@
 
 What changed for the player. The newest version is at the top.
 
+## Unreleased
+
+- Every mummy gets 0.2 health back every second. Regeneration now counts health per second.
+- Life steal gives health back with every hit, for up to four hits in a second. It was a chance
+  to heal 1 health every 3 seconds.
+- On a touch screen, you can dash and pause while the other thumb walks.
+- PS5 controllers work everywhere, also on a phone. The game shows the signs on their buttons,
+  sliders and long pages react to the sticks, and the screen stays on.
+- The game pauses when a controller loses its connection.
+- New menus, made of glass. On a phone, the main menu lies under your thumbs, and all four
+  bonuses of a level-up fit on one screen.
+- There is a menu between two hours. From there and from the pause you can go to the main menu
+  and continue the run later.
+
 ## 0.1.0 (2026-12-23)
 
 The first version.
