@@ -353,12 +353,18 @@ impl Run {
         }
     }
 
-    fn start_hour(&mut self) {
+    /// Goes on into a new hour. Only here the Book of Gates gives its bonus, and
+    /// not when a stored run starts its hour again.
+    fn begin_hour(&mut self) {
         if self.count_power(Power::GateBonus) > 0 {
             let jar = self.rng.pick(Jar::ALL);
             let bonus = LevelUp::roll(jar, 2, &mut self.rng);
             self.take_level_up(bonus);
         }
+        self.start_hour();
+    }
+
+    fn start_hour(&mut self) {
         let rng = self.rng.fork();
         let world = World::new(self.hour, self.difficulty, self.loadout(), self.ammit_hunts, rng);
         self.world = Some(Box::new(world));
@@ -843,7 +849,7 @@ impl Run {
                 self.kept =
                     market.wares.into_iter().filter(|ware| ware.locked && !ware.sold).collect();
                 self.hour += 1;
-                self.start_hour();
+                self.begin_hour();
             }
             (Action::SailOn, Stage::Over(true)) if self.hour >= LAST_HOUR => {
                 self.advance();
