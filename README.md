@@ -145,6 +145,9 @@ No game engine, no bitmap images and no audio files.
   numbers when the game starts.
 - **Balance:** [`duat-bot`](crates/duat-bot) plays a thousand runs in less than a minute, so
   a change to a number is measured and not guessed.
+- **Paths:** [`docs/model`](docs/model) describes every page and every button in TLA+. A
+  checker goes through 17.8 million states: no run gets lost, and no button leads nowhere. A
+  test then takes the same paths in the real game.
 
 The [architecture page](docs/architecture.md) explains the rest.
 
@@ -162,9 +165,10 @@ trunk serve --open
 
 | Command | What it does |
 | --- | --- |
-| `cargo test --workspace --exclude duat-web` | Runs all tests |
+| `cargo test --workspace` | Runs all tests |
 | `cargo balance --runs 100` | Lets the bot play 100 runs with every mummy |
 | `cargo reference` | Writes the tables in `docs/reference.md` |
+| `scripts/model.sh` | Checks every path through the pages |
 | `scripts/render-art.sh` | Renders the drawings for the docs |
 
 ## Read more
@@ -177,6 +181,7 @@ trunk serve --open
 | [Design](docs/design.md) | Where the ideas come from and why the rules are like this |
 | [Balance](docs/balance.md) | How hard the game is, measured |
 | [Architecture](docs/architecture.md) | The crates, the frame, saving and publishing |
+| [Paths](docs/model/README.md) | Every way through the pages, as a model that a machine checks |
 | [Sound](docs/sound.md) | How the music works |
 | [Art style](docs/art-style.md) | Palette and rules for new drawings |
 
