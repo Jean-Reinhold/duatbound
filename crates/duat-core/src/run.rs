@@ -109,6 +109,7 @@ pub enum Refusal {
     NoFreeSlot,
     CannotHold,
     AlreadyBest,
+    LastWeapon,
 }
 
 impl Refusal {
@@ -119,6 +120,7 @@ impl Refusal {
             Self::NoFreeSlot => "No free weapon slot. Sell a weapon first.",
             Self::CannotHold => "This mummy cannot hold that weapon.",
             Self::AlreadyBest => "You cannot hold more of this relic.",
+            Self::LastWeapon => "You need at least one weapon.",
         }
     }
 
@@ -130,6 +132,7 @@ impl Refusal {
             Self::NoFreeSlot => "No free slot",
             Self::CannotHold => "Cannot hold it",
             Self::AlreadyBest => "Limit reached",
+            Self::LastWeapon => "Last weapon",
         }
     }
 }
@@ -662,6 +665,11 @@ impl Run {
         Some((step * 1.15 * self.market_factor()).round() as i32)
     }
 
+    /// Without any weapon, the boss of the next hour could not fall.
+    pub fn can_sell(&self) -> bool {
+        self.arms.len() > 1
+    }
+
     pub fn sell_value(&self, slot: usize) -> i32 {
         self.arms.get(slot).map_or(0, |held| {
             let value = Self::weapon_value(held.weapon.def(), held.rank);
@@ -822,6 +830,9 @@ impl Run {
             (Action::Sell(slot), Stage::Market(_)) => {
                 if slot >= self.arms.len() {
                     return Err(Refusal::NoSuchThing);
+                }
+                if !self.can_sell() {
+                    return Err(Refusal::LastWeapon);
                 }
                 let value = self.sell_value(slot);
                 self.arms.remove(slot);

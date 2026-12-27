@@ -4,7 +4,7 @@ use duat_core::content::heroes::HeroId;
 use duat_core::content::hours::{LAST_HOUR, WEIGHINGS, hour};
 use duat_core::content::jars::{JAR_OPENS_AT, LevelUp};
 use duat_core::content::relics::RelicId;
-use duat_core::run::{Action, Goods, Market, Run, SIN_LIMITS, Stage, Verdict, Ware};
+use duat_core::run::{Action, Goods, Market, Refusal, Run, SIN_LIMITS, Stage, Verdict, Ware};
 use duat_core::world::Held;
 use maud::{Html, html};
 
@@ -390,6 +390,8 @@ fn weapon_bench(run: &Run) -> Html {
                             span.full { "Highest rank" }
                         }
                         button.sell type="button" data-key=(format!("sell{slot}"))
+                            aria-disabled=(!run.can_sell())
+                            title=[(!run.can_sell()).then_some(Refusal::LastWeapon.text())]
                             data-do=(order(Command::Act(Action::Sell(slot)))) {
                             "Sell " (gold(run.sell_value(slot)))
                         }

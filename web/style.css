@@ -2151,6 +2151,12 @@ button.card:active {
   color: var(--linen);
 }
 
+/* The last weapon stays. */
+.sell[aria-disabled="true"] {
+  background: none;
+  opacity: 0.45;
+}
+
 .sell .gold {
   color: inherit;
 }
