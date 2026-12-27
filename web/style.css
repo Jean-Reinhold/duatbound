@@ -576,7 +576,7 @@ button {
 /* The sun boat with the chosen mummy aboard. */
 #sky .boat {
   position: absolute;
-  right: 5%;
+  right: 3%;
   bottom: 11%;
   width: min(50vw, 88vh);
   filter: drop-shadow(0 0 3rem rgb(255 200 90 / 0.5));
@@ -824,11 +824,13 @@ meter::-moz-meter-bar {
 
 /* Title */
 
-/* The face of the goddess stays free above the name. */
+/* The face of the goddess stays free above the name. The text keeps to the left
+   edge of the window and the boat to the right one, so that they never meet. */
 #page > .title {
   grid-template-rows: 1fr auto auto auto;
   justify-items: start;
-  padding-left: clamp(0rem, 3vw, 4rem);
+  width: 100%;
+  padding-left: 6vw;
 }
 
 #page > .title > header {
@@ -840,7 +842,7 @@ meter::-moz-meter-bar {
   color: transparent;
   background: linear-gradient(#fff3c8 18%, #ffd873 52%, #e79a2b 88%);
   background-clip: text;
-  font-size: clamp(3.4rem, 8vw, 7.4rem);
+  font-size: clamp(3.4rem, 7.2vw, 7.4rem);
   line-height: 1.05;
   filter: drop-shadow(0 0.2rem 1.4rem rgb(255 176 60 / 0.35)) drop-shadow(0 0.1rem 0.2rem rgb(20 8 30 / 0.7));
 }
