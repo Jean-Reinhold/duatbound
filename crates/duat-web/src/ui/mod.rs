@@ -275,11 +275,13 @@ impl Ui {
         let _ = self.root.set_attribute("data-scene", scene);
     }
 
-    /// The style sheet shows the focus only to players who steer with it.
+    /// The style sheet shows the focus only to players who steer with it, and
+    /// names the buttons of the gamepad that they hold.
     pub fn set_device(&self, device: Device) {
         let name = match device {
-            // Both move a focus that the player has to see.
-            Device::Keys | Device::Pad => "keys",
+            Device::Keys => "keys",
+            Device::Pad => "pad",
+            Device::PlayStation => "playstation",
             Device::Mouse => "mouse",
             Device::Touch => "touch",
         };

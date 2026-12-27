@@ -249,7 +249,11 @@ impl App {
         self.last = now;
         let dt = dt.clamp(0.0, MOST_SECONDS);
 
-        self.controls.poll(&self.window.navigator());
+        let navigator = self.window.navigator();
+        if self.controls.poll(&navigator, dt) {
+            self.wake_speaker();
+        }
+        self.ui.set_device(self.controls.device());
         for wish in self.controls.wishes() {
             self.grant(wish);
         }
@@ -308,7 +312,7 @@ impl App {
             (world.player.pos - self.view.center) / self.view.half * page / 2.0 + page / 2.0
         });
         let before = run.world.as_ref().map_or(0.0, |world| world.seconds_left());
-        run.tick(self.controls.read(&self.window.navigator(), player));
+        run.tick(self.controls.read(player));
         let Some(world) = &run.world else {
             self.leave_hour();
             return;

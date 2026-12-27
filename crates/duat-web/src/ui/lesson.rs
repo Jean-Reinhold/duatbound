@@ -5,7 +5,7 @@ use maud::{Html, html};
 use web_sys::{Document, HtmlElement};
 
 use super::element;
-use super::parts::{ferryman, icon, skip};
+use super::parts::{ferryman, icon, pad_key, skip};
 use crate::input::Device;
 
 /// Everything that changes the panel.
@@ -79,7 +79,7 @@ fn words(lesson: Lesson, device: Device) -> (&'static str, Html) {
         Lesson::Walk => {
             let how = match device {
                 Device::Touch => html! { "Drag your thumb anywhere on the screen." },
-                Device::Pad => html! { "Use the left stick." },
+                Device::Pad | Device::PlayStation => html! { "Use the left stick." },
                 Device::Keys | Device::Mouse => html! {
                     "Use " kbd { "W" } kbd { "A" } kbd { "S" } kbd { "D" } " or the arrow keys."
                 },
@@ -95,8 +95,10 @@ fn words(lesson: Lesson, device: Device) -> (&'static str, Html) {
         }
         Lesson::Dash => {
             let how = match device {
-                Device::Touch => html! { "Tap the round button." (safe) },
-                Device::Pad => html! { "Press " kbd { "A" } "." (safe) },
+                Device::Touch => html! { "Tap the round button with your other thumb." (safe) },
+                Device::Pad | Device::PlayStation => {
+                    html! { "Press " (pad_key("cross", "A")) "." (safe) }
+                }
                 Device::Keys | Device::Mouse => html! { "Press " kbd { "Space" } "." (safe) },
             };
             ("Dash", how)

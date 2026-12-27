@@ -69,11 +69,17 @@
         <div id="lesson" aria-live="polite" hidden></div>
         <button type="button" class="dash" id="dash" data-quick data-do='"Dash"' aria-label="Dash">
           <svg class="icon" aria-hidden="true"><use href="icons.svg#step"></use></svg>
+          <kbd class="space" aria-hidden="true">Space</kbd>
+          <kbd class="pad" aria-hidden="true"><b>A</b><svg class="icon"><use href="icons.svg#cross"></use></svg></kbd>
         </button>
         <div class="stick" id="stick" hidden><i id="thumb"></i></div>
       </div>
 
       <div id="page" hidden></div>
+      <p id="prompts" aria-hidden="true">
+        <kbd class="pad"><b>A</b><svg class="icon"><use href="icons.svg#cross"></use></svg></kbd> Select
+        <kbd class="pad"><b>B</b><svg class="icon"><use href="icons.svg#circle"></use></svg></kbd> Back
+      </p>
       <div id="coach" hidden>
         <div id="coach-ring"></div>
         <div id="coach-bubble" role="dialog" aria-label="Tutorial" aria-live="polite"></div>

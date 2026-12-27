@@ -50,6 +50,7 @@ features = [
     "GainNode",
     "Gamepad",
     "GamepadButton",
+    "GamepadMappingType",
     "HtmlCanvasElement",
     "HtmlElement",
     "HtmlInputElement",

@@ -58,6 +58,12 @@ pub fn button(label: &str, command: Command) -> Html {
     html! { button.plain type="button" data-do=(order(command)) { (label) } }
 }
 
+/// A button of a gamepad. The style sheet shows its `shape` to players with a
+/// controller from Sony, and its `letter` to all others.
+pub fn pad_key(shape: &str, letter: &str) -> Html {
+    html! { kbd.pad { b { (letter) } (icon(shape)) } }
+}
+
 /// The ferryman keeps the shop and teaches.
 pub fn ferryman() -> Html {
     html! { div.ferryman { img src="art/npc/ferryman.svg" alt=""; } }

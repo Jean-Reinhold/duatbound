@@ -8,11 +8,17 @@ use duat_core::world::Input;
 use glam::Vec2;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
-use web_sys::{Element, EventTarget, Gamepad, KeyboardEvent, PointerEvent};
+use web_sys::{
+    Element, EventTarget, Gamepad, GamepadButton, GamepadMappingType, KeyboardEvent, PointerEvent,
+};
 
 /// Distance in CSS pixels at which the touch stick is fully pushed.
 const STICK_REACH: f32 = 52.0;
 const DEAD_ZONE: f32 = 0.24;
+
+/// Seconds until a held direction moves the focus again, and between two more moves.
+const FIRST_REPEAT: f32 = 0.42;
+const NEXT_REPEAT: f32 = 0.11;
 
 /// A wish that the interface handles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,7 +40,10 @@ pub enum Wish {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Device {
     Keys,
+    /// A gamepad with letters on its buttons.
     Pad,
+    /// A gamepad from Sony. It has a cross and a circle instead of A and B.
+    PlayStation,
     #[default]
     Mouse,
     Touch,
@@ -46,6 +55,67 @@ pub struct Stick {
     pointer: i32,
     pub origin: Vec2,
     pub at: Vec2,
+}
+
+/// What all gamepads say in one frame. The player may hold any of them.
+#[derive(Clone, Copy, Debug, Default)]
+struct Pad {
+    /// One bit for every button that is down, in the order of the standard layout.
+    down: u32,
+    /// The left stick and the directional buttons.
+    lean: Vec2,
+    /// The right stick, up and down.
+    scroll: f32,
+}
+
+impl Pad {
+    fn read(gamepad: &Gamepad) -> Self {
+        let axes = gamepad.axes();
+        let axis = |index| axes.get(index).as_f64().unwrap_or(0.0) as f32;
+        let buttons = gamepad.buttons();
+        let down = (0..buttons.length().min(u32::BITS))
+            .filter(|&index| buttons.get(index).unchecked_into::<GamepadButton>().pressed())
+            .fold(0, |down, index| down | 1 << index);
+        let held = |button: u32| (down >> button & 1) as f32;
+        let cross = Vec2::new(held(15) - held(14), held(13) - held(12));
+        let stick = Vec2::new(axis(0), axis(1));
+        // Without the standard layout, this axis can be a trigger. That one rests at its end.
+        let scroll = if is_standard(gamepad) { axis(3) } else { 0.0 };
+        Self {
+            down,
+            lean: cross + if stick.length() > DEAD_ZONE { stick } else { Vec2::ZERO },
+            scroll: if scroll.abs() > DEAD_ZONE { scroll } else { 0.0 },
+        }
+    }
+
+    fn is_used(self) -> bool {
+        self.down != 0 || self.lean != Vec2::ZERO || self.scroll != 0.0
+    }
+
+    fn with(self, other: Self) -> Self {
+        let longer = other.lean.length_squared() > self.lean.length_squared();
+        Self {
+            down: self.down | other.down,
+            lean: if longer { other.lean } else { self.lean },
+            scroll: if self.scroll == 0.0 { other.scroll } else { self.scroll },
+        }
+    }
+
+    /// Where the gamepad moves the focus. A stick that trembles at the edge, or
+    /// between two directions, stays with the `last` one.
+    fn push(self, last: Option<Wish>) -> Option<Wish> {
+        let Vec2 { x, y } = self.lean;
+        let edge = if last.is_some() { 0.4 } else { 0.6 };
+        if self.lean.length() < edge {
+            None
+        } else if x.abs() > y.abs() * 1.3 {
+            Some(if x > 0.0 { Wish::Right } else { Wish::Left })
+        } else if y.abs() > x.abs() * 1.3 {
+            Some(if y > 0.0 { Wish::Down } else { Wish::Up })
+        } else {
+            last
+        }
+    }
 }
 
 #[derive(Default)]
@@ -61,9 +131,10 @@ struct State {
 
 pub struct Controls {
     state: Rc<RefCell<State>>,
-    /// Gamepad buttons that were down in the last frame.
-    pad_down: [bool; 17],
-    pad_lean: Option<Wish>,
+    pad: Pad,
+    /// Where the gamepad moves the focus, and the seconds until it does so again.
+    push: Option<Wish>,
+    repeat: f32,
 }
 
 /// Registers a listener for the lifetime of the page.
@@ -91,53 +162,51 @@ impl Controls {
         let state = Rc::new(RefCell::new(State::default()));
         listen_to_keys(window, &state);
         listen_to_pointers(window, canvas, &state);
-        Self { state, pad_down: [false; 17], pad_lean: None }
+        Self { state, pad: Pad::default(), push: None, repeat: 0.0 }
     }
 
     /// Reads the gamepads. They have no events for buttons. Call once a frame.
-    pub fn poll(&mut self, navigator: &web_sys::Navigator) {
-        let Some(pad) = first_pad(navigator) else { return };
+    /// Returns true if the player pressed a button.
+    pub fn poll(&mut self, navigator: &web_sys::Navigator, dt: f32) -> bool {
+        let mut pad = Pad::default();
+        let mut used = None;
+        for gamepad in gamepads(navigator) {
+            let now = Pad::read(&gamepad);
+            pad = pad.with(now);
+            if now.is_used() {
+                used = Some(gamepad);
+            }
+        }
+        let pressed = pad.down & !self.pad.down;
+        let push = pad.push(self.push);
         let mut state = self.state.borrow_mut();
-        let buttons = pad.buttons();
-        for index in 0..self.pad_down.len() {
-            let down = buttons
-                .get(index as u32)
-                .dyn_into::<web_sys::GamepadButton>()
-                .is_ok_and(|button| button.pressed());
-            if down && !self.pad_down[index] {
-                state.device = Device::Pad;
-                match index {
-                    0 => {
-                        state.dash = true;
-                        state.wishes.push(Wish::Confirm);
-                    }
-                    1 => state.wishes.push(Wish::Back),
-                    5 | 7 => state.dash = true,
-                    8 | 9 => state.wishes.push(Wish::Pause),
-                    12 => state.wishes.push(Wish::Up),
-                    13 => state.wishes.push(Wish::Down),
-                    14 => state.wishes.push(Wish::Left),
-                    15 => state.wishes.push(Wish::Right),
-                    _ => {}
+        self.repeat -= dt;
+        if push != self.push || self.repeat <= 0.0 {
+            self.repeat = if push == self.push { NEXT_REPEAT } else { FIRST_REPEAT };
+            state.wishes.extend(push);
+        }
+        (self.pad, self.push) = (pad, push);
+        if let Some(gamepad) = used.filter(|_| pressed != 0 || push.is_some()) {
+            let sony = is_playstation(&gamepad.id());
+            state.device = if sony { Device::PlayStation } else { Device::Pad };
+        }
+        for button in (0..u32::BITS).filter(|button| pressed >> button & 1 == 1) {
+            match button {
+                // Cross, or A.
+                0 => {
+                    state.dash = true;
+                    state.wishes.push(Wish::Confirm);
                 }
+                // Circle, or B.
+                1 => state.wishes.push(Wish::Back),
+                // R1 and R2.
+                5 | 7 => state.dash = true,
+                // Create and Options, or View and Menu.
+                8 | 9 => state.wishes.push(Wish::Pause),
+                _ => {}
             }
-            self.pad_down[index] = down;
         }
-        // One push of the stick moves the focus once.
-        let lean = match lean_of(&pad) {
-            lean if lean.length() < 0.6 => None,
-            lean if lean.x.abs() > lean.y.abs() => {
-                Some(if lean.x > 0.0 { Wish::Right } else { Wish::Left })
-            }
-            lean => Some(if lean.y > 0.0 { Wish::Down } else { Wish::Up }),
-        };
-        if lean != self.pad_lean {
-            if lean.is_some() {
-                state.device = Device::Pad;
-            }
-            state.wishes.extend(lean);
-            self.pad_lean = lean;
-        }
+        pressed != 0
     }
 
     pub fn wishes(&self) -> Vec<Wish> {
@@ -145,9 +214,9 @@ impl Controls {
     }
 
     /// Input for the next step. `player` is where the mummy stands on the page.
-    pub fn read(&self, navigator: &web_sys::Navigator, player: Vec2) -> Input {
+    pub fn read(&self, player: Vec2) -> Input {
         let mut state = self.state.borrow_mut();
-        let mut steer = Vec2::ZERO;
+        let mut steer = self.pad.lean;
         for (codes, dir) in [
             (["KeyW", "ArrowUp"], Vec2::NEG_Y),
             (["KeyS", "ArrowDown"], Vec2::Y),
@@ -165,16 +234,13 @@ impl Controls {
             let to = mouse - player;
             steer += if to.length() > 14.0 { to.normalize() } else { Vec2::ZERO };
         }
-        if let Some(pad) = first_pad(navigator) {
-            let lean = lean_of(&pad);
-            let cross = Vec2::new(
-                f32::from(u8::from(self.pad_down[15])) - f32::from(u8::from(self.pad_down[14])),
-                f32::from(u8::from(self.pad_down[13])) - f32::from(u8::from(self.pad_down[12])),
-            );
-            steer += cross + if lean.length() > DEAD_ZONE { lean } else { Vec2::ZERO };
-        }
         let steer = steer.normalize_or_zero() * steer.length().min(1.0);
         Input { steer, dash: std::mem::take(&mut state.dash) }
+    }
+
+    /// How far the right stick of a gamepad leans down, from minus one to one.
+    pub fn scroll(&self) -> f32 {
+        self.pad.scroll
     }
 
     /// Asks for a dash, from the button on the touch screen.
@@ -324,12 +390,27 @@ fn listen_to_pointers(window: &web_sys::Window, canvas: &Element, state: &Rc<Ref
     }
 }
 
-fn first_pad(navigator: &web_sys::Navigator) -> Option<Gamepad> {
-    let pads = navigator.get_gamepads().ok()?;
-    pads.iter().find_map(|pad| pad.dyn_into::<Gamepad>().ok().filter(Gamepad::connected))
+/// The gamepads that are connected. Some keyboards and mice claim to be one too.
+/// The browser does not know their layout, so a real gamepad goes before them.
+fn gamepads(navigator: &web_sys::Navigator) -> Vec<Gamepad> {
+    let Ok(all) = navigator.get_gamepads() else { return Vec::new() };
+    let mut pads: Vec<Gamepad> = all
+        .iter()
+        .filter_map(|pad| pad.dyn_into::<Gamepad>().ok())
+        .filter(Gamepad::connected)
+        .collect();
+    if pads.iter().any(is_standard) {
+        pads.retain(is_standard);
+    }
+    pads
 }
 
-fn lean_of(pad: &Gamepad) -> Vec2 {
-    let axis = |index| pad.axes().get(index).as_f64().unwrap_or(0.0) as f32;
-    Vec2::new(axis(0), axis(1))
+fn is_standard(gamepad: &Gamepad) -> bool {
+    gamepad.mapping() == GamepadMappingType::Standard
+}
+
+/// Chrome and Firefox name the maker by its number, Safari names the gamepad.
+fn is_playstation(id: &str) -> bool {
+    let id = id.to_ascii_lowercase();
+    ["054c", "54c-", "dualsense", "dualshock", "playstation"].iter().any(|sign| id.contains(sign))
 }
