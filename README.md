@@ -119,18 +119,19 @@ tutorial that ends with a small boss.
   </tr>
 </table>
 
-On a phone, drag a thumb to walk and tap the round button to dash:
+On a phone, one thumb walks and the other one taps the round button to dash. A controller works
+there too:
 
 ![The title, the shop and the arena on a phone](docs/media/phones.webp)
 
 ## Controls
 
-| | Keyboard | Gamepad | Touch |
-| --- | --- | --- | --- |
-| Walk | `W` `A` `S` `D` or arrow keys | Left stick | Drag a thumb |
-| Dash | `Space` or `Shift` | `A` | Round button |
-| Pause | `P` or `Esc` | `Start` | Pause button |
-| Mute, full screen | `M`, `F` | | In the settings |
+| | Keyboard | PS5 controller | Xbox controller | Touch |
+| --- | --- | --- | --- | --- |
+| Walk | `W` `A` `S` `D` or arrow keys | Left stick | Left stick | Drag a thumb |
+| Dash | `Space` or `Shift` | Cross or `R2` | `A` or `RT` | Round button |
+| Pause | `P` or `Esc` | Options | Menu | Pause button |
+| Mute, full screen | `M`, `F` | | | In the settings |
 
 ## How it is made
 
