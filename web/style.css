@@ -424,6 +424,11 @@ button {
   color: var(--dim);
 }
 
+/* This one says why the button is off. */
+.buy[aria-disabled="true"] small {
+  color: #e9e5f5;
+}
+
 .poor .gold,
 .reroll[aria-disabled="true"] .gold {
   color: var(--bad);
@@ -2131,7 +2136,7 @@ button.card:active {
 }
 
 .upgrade small {
-  color: var(--dim);
+  color: #d8d3ea;
   font-size: 0.8rem;
   font-weight: 600;
 }
