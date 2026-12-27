@@ -27,6 +27,10 @@ const WARES: usize = 4;
 /// Gold in the shop of the tutorial. It pays for the bow and for an upgrade.
 const PRACTICE_GOLD: i32 = 60;
 
+/// Grows when a stat gets another unit. A run of version 0.1.0 has no such
+/// number, which reads as zero.
+const UNITS: u8 = 1;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Owned {
     pub relic: RelicId,
@@ -169,6 +173,9 @@ pub struct Run {
     pub ka: f32,
     pub arms: Vec<Held>,
     pub relics: Vec<Owned>,
+    /// Units of the amounts in this run.
+    #[serde(default)]
+    units: u8,
     /// Sum of all level-ups taken.
     pub learned: Stats,
     /// Level-ups in each canopic jar.
@@ -227,6 +234,7 @@ impl Run {
             ka: 0.0,
             arms: vec![Held { weapon, rank: 0 }],
             relics: Vec::new(),
+            units: UNITS,
             learned: Stats::default(),
             jars: [0; 4],
             sin: def.sin,
@@ -352,6 +360,28 @@ impl Run {
         let world = World::new(self.hour, self.difficulty, self.loadout(), self.ammit_hunts, rng);
         self.world = Some(Box::new(world));
         self.stage = Stage::Hour;
+    }
+
+    /// Brings a stored run up to date. In version 0.1.0, Regeneration was health
+    /// in 30 seconds, and Life steal was a chance in percent.
+    pub fn renew(&mut self) {
+        if self.units == UNITS {
+            return;
+        }
+        self.units = UNITS;
+        let worth = |stat| match stat {
+            Stat::Regeneration => 0.1,
+            Stat::LifeSteal => 0.05,
+            _ => 1.0,
+        };
+        for stat in Stat::ALL {
+            self.learned[stat] *= worth(stat);
+        }
+        if let Stage::LevelUp { cards, .. } = &mut self.stage {
+            for card in cards {
+                card.amount *= worth(card.stat);
+            }
+        }
     }
 
     /// Restarts the clock of an hour after a save was loaded during it.

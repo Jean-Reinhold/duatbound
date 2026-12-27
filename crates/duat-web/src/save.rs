@@ -116,7 +116,9 @@ impl Vault {
     }
 
     pub fn run(&self) -> Option<Run> {
-        self.load(RUN)
+        let mut run: Run = self.load(RUN)?;
+        run.renew();
+        Some(run)
     }
 
     /// The tutorial is not stored. It must not replace the run of the player.
