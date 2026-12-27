@@ -911,6 +911,12 @@ meter::-moz-meter-bar {
   flex-basis: 100%;
 }
 
+/* Room for a finger, without room on the page. */
+.title footer a {
+  margin: -0.5rem 0;
+  padding: 0.5rem 0;
+}
+
 /* Hero choice */
 
 /* The mummy stands in the middle, right above its face in the row. */
