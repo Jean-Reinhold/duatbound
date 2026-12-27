@@ -366,7 +366,7 @@ pub fn pause(run: &Run) -> Html {
                 @if run.is_practice() {
                     (button("Leave the tutorial", Command::Leave))
                 } @else {
-                    (button("Quit run", Command::Open(Page::Quit)))
+                    (button("Leave the run", Command::Open(Page::Quit)))
                 }
             }
             div {
@@ -397,12 +397,14 @@ pub fn menu(run: &Run) -> Html {
 
 pub fn quit(run: &Run) -> Html {
     html! {
-        main.quit role="dialog" aria-label="Quit this run?" {
-            h1 { "Quit this run?" }
-            p { "You are in hour " (run.hour) ". The run is lost, but everything you unlocked stays." }
+        main.dialog.glass role="dialog" aria-label="Leave this run?" {
+            h1 { "Leave this run?" }
+            p { "In the main menu, you can continue from the start of hour " (run.hour) "." }
+            p { "If you end the run, it is over. Everything you unlocked stays." }
             nav {
                 (main_button("Keep playing", Command::Back))
-                (button("Quit run", Command::Quit))
+                (button("Main menu", Command::Leave))
+                button.plain.bad type="button" data-do=(order(Command::Quit)) { "End the run" }
             }
         }
     }
