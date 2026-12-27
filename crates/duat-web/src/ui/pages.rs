@@ -219,7 +219,8 @@ pub fn choose(choice: Choice, progress: &Progress, saved: Option<&Run>) -> Html 
     }
 }
 
-pub fn settings(settings: &Settings, full_screen: bool) -> Html {
+/// `full_screen` is none if the browser has no such mode. An iPhone does not.
+pub fn settings(settings: &Settings, full_screen: Option<bool>) -> Html {
     let slider = |name: &str, slider: Slider, value: f32| {
         html! {
             label.slide {
@@ -230,11 +231,15 @@ pub fn settings(settings: &Settings, full_screen: bool) -> Html {
             }
         }
     };
-    let switch = |name: &str, note: &str, command: Command, on: bool| {
+    let switch = |name: &str, key: Option<&str>, note: &str, command: Command, on: bool| {
         html! {
             button.switch type="button" role="switch" aria-checked=(on)
                 data-do=(order(command)) {
-                span { (name) small { (note) } }
+                span {
+                    (name)
+                    @if let Some(key) = key { " " kbd { (key) } }
+                    small { (note) }
+                }
                 i aria-hidden="true" {}
             }
         }
@@ -246,25 +251,42 @@ pub fn settings(settings: &Settings, full_screen: bool) -> Html {
                 h2 { "Sound" }
                 (slider("Music", Slider::Music, settings.music))
                 (slider("Effects", Slider::Effects, settings.effects))
-                (switch("Mute", "Key M", Command::Flip(Switch::Muted), settings.muted))
+                (switch(
+                    "Mute",
+                    Some("M"),
+                    "Turn off music and effects",
+                    Command::Flip(Switch::Muted),
+                    settings.muted,
+                ))
             }
             section {
                 h2 { "Picture" }
-                (switch("Full screen", "Key F", Command::Fullscreen, full_screen))
+                @if let Some(on) = full_screen {
+                    (switch(
+                        "Full screen",
+                        Some("F"),
+                        "Hide everything around the game",
+                        Command::Fullscreen,
+                        on,
+                    ))
+                }
                 (switch(
                     "Damage numbers",
+                    None,
                     "Show the damage of every hit",
                     Command::Flip(Switch::Numbers),
                     settings.numbers,
                 ))
                 (switch(
                     "Camera shake",
+                    None,
                     "Shake the view on heavy hits",
                     Command::Flip(Switch::Shake),
                     settings.shake > 0.0,
                 ))
                 (switch(
                     "Fewer flashes",
+                    None,
                     "Dim bright bursts of light",
                     Command::Flip(Switch::Calm),
                     settings.calm,

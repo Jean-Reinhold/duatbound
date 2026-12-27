@@ -820,7 +820,9 @@ impl App {
                 Page::Welcome => ui::welcome(),
                 Page::Choose => ui::choose(self.choice, &self.progress, self.vault.run().as_ref()),
                 Page::Settings => {
-                    ui::settings(&self.settings, self.document.fullscreen_element().is_some())
+                    let on = self.document.fullscreen_element().is_some();
+                    let able = self.document.fullscreen_enabled();
+                    ui::settings(&self.settings, able.then_some(on))
                 }
                 Page::Collection(tab) => ui::collection(*tab, &self.progress),
                 Page::Help => ui::help(self.run.is_none()),
