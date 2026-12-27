@@ -123,6 +123,17 @@ fn closest(event: &web_sys::Event, selector: &str) -> Option<Element> {
     event.target()?.dyn_into::<Element>().ok()?.closest(selector).ok()?
 }
 
+/// The command that a button carries.
+fn command_of(button: &Element) -> Option<Command> {
+    serde_json::from_str(&button.get_attribute("data-do")?).ok()
+}
+
+/// The place of a slider as a command.
+fn slide_of(input: &HtmlInputElement) -> Option<Command> {
+    let slider = serde_json::from_str(&input.get_attribute("data-slide")?).ok()?;
+    Some(Command::Slide(slider, input.value_as_number() as f32 / 100.0))
+}
+
 impl Ui {
     pub fn new(document: &Document) -> Result<Self, String> {
         let root = element(document, "ui")?;
@@ -140,21 +151,22 @@ impl Ui {
             if !allowed.get().is_none_or(reacts) {
                 return;
             }
-            let command = button.get_attribute("data-do");
-            if let Some(command) = command.and_then(|text| serde_json::from_str(&text).ok()) {
-                clicks.borrow_mut().push(command);
-            }
+            clicks.borrow_mut().extend(command_of(&button));
+        });
+        // Browsers make a click for the first finger only. The buttons of the
+        // arena also work while a thumb walks, so they react to the touch.
+        let arena = element(document, "hud")?;
+        let taps = Rc::clone(&queue);
+        listen::<web_sys::Event>(&arena, "touchstart", false, move |event| {
+            let Some(button) = closest(&event, "[data-quick]") else { return };
+            // Now no click follows, and the command does not come twice.
+            event.prevent_default();
+            taps.borrow_mut().extend(command_of(&button));
         });
         let slides = Rc::clone(&queue);
         listen::<web_sys::Event>(&root, "input", true, move |event| {
-            let Some(target) = closest(&event, "[data-slide]") else { return };
-            let slider = target
-                .get_attribute("data-slide")
-                .and_then(|text| serde_json::from_str::<Slider>(&text).ok());
-            let value = target.dyn_into::<HtmlInputElement>().map(|input| input.value_as_number());
-            if let (Some(slider), Ok(value)) = (slider, value) {
-                slides.borrow_mut().push(Command::Slide(slider, value as f32 / 100.0));
-            }
+            let input = event.target().and_then(|target| target.dyn_into().ok());
+            slides.borrow_mut().extend(input.as_ref().and_then(slide_of));
         });
         // The sound of a button must not repeat while the pointer rests on it.
         for name in ["pointerover", "focusin"] {
