@@ -16,38 +16,38 @@ Wins of a bot with skill 0.85, in 1,000 runs for each difficulty:
 
 | Difficulty | Wins | Lost health that it healed |
 | --- | ---: | ---: |
-| Normal | 56% | 51% |
-| Hard | 42% | 51% |
-| Very hard | 28% | 48% |
-| Brutal | 25% | 47% |
-| Nightmare | 8% | 41% |
-| Apep | 4% | 36% |
+| Normal | 65% | 79% |
+| Hard | 50% | 78% |
+| Very hard | 36% | 75% |
+| Brutal | 34% | 75% |
+| Nightmare | 13% | 70% |
+| Apep | 9% | 66% |
 
-On Normal, skill matters less than the build. The bot wins 44% of its runs with skill 0.4 and
-52% with skill 0.6.
+On Normal, skill matters less than the build. The bot wins 58% of its runs with skill 0.4 and
+61% with skill 0.6.
 
 The bot is not a person. It sees the whole arena at once and never gets tired, but it does not
 plan and it does not learn a boss. Compare its numbers with each other and not with your own.
 
 ## Where runs end
 
-Runs that ended in each hour, out of 1,000 on Normal with skill 0.6. The other 517 saw the
+Runs that ended in each hour, out of 1,000 on Normal with skill 0.6. The other 610 saw the
 dawn.
 
 | Hour | Runs that ended | Seconds to defeat the boss |
 | ---: | ---: | ---: |
-| 1 | 34 | 23 |
-| 2 | 4 | 31 |
-| 3 | 19 | 21 |
-| 4 | 18 | 22 |
-| 5 | 28 | 22 |
-| 6 | 62 | 28 |
-| 7 | 60 | 26 |
-| 8 | 32 | 26 |
-| 9 | 54 | 32 |
-| 10 | 12 | 29 |
-| 11 | 75 | 23 |
-| 12 | 85 | 40 |
+| 1 | 22 | 23 |
+| 2 | 7 | 31 |
+| 3 | 6 | 21 |
+| 4 | 6 | 22 |
+| 5 | 14 | 23 |
+| 6 | 29 | 30 |
+| 7 | 31 | 27 |
+| 8 | 41 | 28 |
+| 9 | 31 | 35 |
+| 10 | 23 | 31 |
+| 11 | 80 | 24 |
+| 12 | 100 | 42 |
 
 ## Where health comes from
 
@@ -55,20 +55,27 @@ Health healed in one minute, in the same runs:
 
 | Source | Health |
 | --- | ---: |
-| Linen scraps | 4.5 |
-| Regeneration | 1.9 |
-| Life steal | 1.4 |
-| Critical hits, with the Hunger jar | 1.2 |
-| Bread | 0.9 |
-| Light of the sun boat | 0.4 |
+| Life steal | 8.1 |
+| Linen scraps | 6.2 |
+| Regeneration | 4.8 |
+| Critical hits, with the Hunger jar | 0.6 |
+| Bread | 0.5 |
+| Light of the sun boat | 0.2 |
 
 In the first version, the bot healed 85% of the health it lost and won 89% of its runs.
-Standing in a crowd was a plan. Two rounds of changes brought healing down to about half.
+Standing in a crowd was a plan. Two rounds of changes brought healing down to about half, and
+then it was too hard to recover from a mistake. Now every mummy gets 0.2 health back every
+second, and Life steal heals with every hit.
+
+A crowd is still not a plan, because Life steal counts four hits in a second at most. Healing
+also costs damage. A bot that takes healing before everything else wins 47% of its runs, and
+not 61%.
 
 ## What we want
 
 - Every difficulty is clearly harder than the one before.
-- Healing gives back about half of the lost health on Normal, and less above it.
+- Healing gives back about four fifths of the lost health on Normal, and less above it.
+- A build that only heals wins less often than a mixed one.
 - No mummy wins twice as often as another one.
 - No hour ends more than a tenth of all runs.
 - A boss falls in 20 to 45 seconds. After 45 seconds it rages.
